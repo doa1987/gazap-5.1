@@ -1,8 +1,41 @@
 {
-  "byType": {},
-  "byCoin": {},
-  "totalEvents": 825,
-  "resolvedEvents": 0,
-  "overallAccuracy": 0,
-  "lastUpdated": 1780632474437
+  "byType": {
+    "UNKNOWN": {
+      "count": 15,
+      "correct": 9,
+      "accuracy": 60,
+      "avgMove": 0
+    }
+  },
+  "byCoin": {
+    "BTC": {
+      "count": 3,
+      "correct": 3,
+      "accuracy": 100
+    },
+    "ETH": {
+      "count": 3,
+      "correct": 0,
+      "accuracy": 0
+    },
+    "XRP": {
+      "count": 3,
+      "correct": 3,
+      "accuracy": 100
+    },
+    "BNB": {
+      "count": 3,
+      "correct": 3,
+      "accuracy": 100
+    },
+    "DOGE": {
+      "count": 3,
+      "correct": 0,
+      "accuracy": 0
+    }
+  },
+  "totalEvents": 298,
+  "resolvedEvents": 15,
+  "overallAccuracy": 60,
+  "lastUpdated": 1780630075107
 }

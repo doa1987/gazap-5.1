@@ -1,0 +1,803 @@
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║          KRİPTO SCALP BOT — TAM KULLANIM KILAVUZU                             ║
+║          Sürüm: Haziran 2025  |  RMSE Scalping Bot for Binance                ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+Bu kılavuz botun her ekranını, her sekmeyi ve her düğmeyi Türkçe olarak açıklar.
+Hiç kod bilmeden sadece bu kılavuzu okuyarak botu eksiksiz kullanabilirsin.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+İÇİNDEKİLER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ 1. Sistemin Genel Mimarisi
+ 2. Ana Sayfa (Dashboard) — Üst Kartlar
+ 3. RMSE Scalp Botu — Canlı Pozisyonlar ve İşlemler
+ 4. Shadow (Sanal) Bot Paneli
+    4.1  Portföy Sekmesi
+    4.2  İstatistik Sekmesi
+    4.3  Performans Sekmesi
+    4.4  Analiz Sekmesi
+    4.5  Coinler Sekmesi
+ 5. Ayarlar Çekmecesi
+    5.1  Strateji Sekmesi
+    5.2  Orkestratör Sekmesi
+    5.3  RMSE Bot Sekmesi
+    5.4  Acil Sekmesi
+ 6. Strateji Modları (9 mod)
+ 7. Akıllı Filtreler (10 filtre)
+ 8. AUTO-TUNE Motoru
+ 9. Orkestratör Detayı
+10. Coin Yönetimi (Master / Slave)
+11. Telegram Bildirimleri
+12. Sık Sorulan Sorular (SSS)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. SİSTEMİN GENEL MİMARİSİ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Bot üç katmandan oluşur:
+
+┌─────────────────────────────────────────────────────────────────┐
+│  KATMAN 1 — Piyasa Analizi                                      │
+│  Breadth Engine · Volatility Engine · Market Regime Engine      │
+│  Her 5-15 dakikada piyasanın genel sağlığını hesaplar           │
+│  Sonuç: BULL / SIDEWAYS / CHAOS / RECOVERY                      │
+├─────────────────────────────────────────────────────────────────┤
+│  KATMAN 2 — Karar Motoru                                        │
+│  Orkestratör → Strateji Seçimi → Filtreler → Sinyal Kalitesi   │
+│  Her alım öncesi izin verir ya da bloklar                       │
+├─────────────────────────────────────────────────────────────────┤
+│  KATMAN 3 — İşlem Motoru                                        │
+│  RMSE Scalp Bot (gerçek para) + Shadow Bot (sanal test)         │
+│  TP1 %50 sat · TP2 tam çıkış · SL stop-loss                    │
+└─────────────────────────────────────────────────────────────────┘
+
+Korunan Coinler (asla otomatik satılmaz, silinemez):
+  BTC · ETH · BNB · XRP
+
+VPS: 82.165.180.44 — Bot burada çalışır. Dashboard sadece görüntüler.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. ANA SAYFA (DASHBOARD) — ÜST KARTLAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sayfanın üstünde birkaç bilgi kartı bulunur:
+
+┌──────────────────────────────────────────────────────────────────┐
+│  BAKIYE KARTI (BalanceCard)                                      │
+│  Binance cüzdanındaki toplam USDT, BTC, ETH, BNB, XRP bakiyeni  │
+│  gösterir. Gerçek zamanlı, her 15 saniyede güncellenir.          │
+│                                                                  │
+│  Düğmeler:                                                       │
+│  ↻  (Yenile) — Bakiyeyi anında Binance'dan çeker                │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│  FİYAT KART (PriceCard)                                          │
+│  BTC/USDT ve izlenen coinlerin anlık fiyatlarını gösterir.       │
+│  Yeşil = yükseliş · Kırmızı = düşüş (son 24 saate göre)         │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│  PORTFÖY ÖZET KARTI (PortfolioSummaryCard)                       │
+│  Tüm açık pozisyonların toplam değeri ve kâr/zarar özeti.        │
+│  VPS üzerinde çalışır (Replit'te Binance bölgesel engel var).    │
+└──────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────┐
+│  PIYASA REJİMİ BANERİ                                            │
+│  BULL  🟢  — Yükseliş trendi, botlar aktif alım yapar           │
+│  SIDEWAYS 🟡  — Yatay piyasa, seçici alım                        │
+│  CHAOS 🔴  — Kaotik volatilite, alımlar durur                    │
+│  RECOVERY 🔵  — Düzelme başlangıcı                              │
+└──────────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. RMSE SCALP BOTU — CANLI POZİSYONLAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Botun çalışma mantığı:
+
+  Fiyat dip yapar (RMSE sinyali + momentum onayı)
+    → Filtrelerden geçerse alım yapılır
+    → TP1 seviyesine ulaşınca pozisyonun %50'si satılır
+    → TP2 seviyesinde kalan %50 satılır
+    → Stop-Loss tetiklenirse tüm pozisyon kapatılır
+
+AÇIK POZİSYONLAR KARTI (OpenPositionsCard)
+┌──────────────────────────────────────────────────────────────────┐
+│  Her coin için gösterir:                                         │
+│  · Alış fiyatı  · Anlık fiyat  · Kâr/Zarar %                   │
+│  · Alım miktarı  · Toplam değer                                  │
+│                                                                  │
+│  Düğmeler (her pozisyon için):                                   │
+│  [Sat]    — Seçilen coini piyasa fiyatından hemen satar          │
+│  [SL ↑]   — Stop-Loss seviyesini manuel artırır                  │
+│  [TP1 ↑]  — TP1 hedefini manuel yükseltir                        │
+└──────────────────────────────────────────────────────────────────┘
+
+İŞLEM GEÇMİŞİ KARTI (TradeHistory)
+┌──────────────────────────────────────────────────────────────────┐
+│  Son 100 işlemi listeler:                                        │
+│  · Tarih/saat  · Coin  · Alış/Satış  · PnL ($)  · PnL (%)      │
+│  · Kapanış sebebi: TP1 / TP2 / SL / Manual                     │
+│                                                                  │
+│  Üst filtreler:                                                  │
+│  [Tümü] [Kazanç] [Kayıp] [Bugün] [Bu Hafta]                    │
+└──────────────────────────────────────────────────────────────────┘
+
+RMSE BOT İSTATİSTİK KARTI (SimpleBotStats)
+┌──────────────────────────────────────────────────────────────────┐
+│  Win Rate % · Toplam PnL · Ortalama işlem süresi                │
+│  En iyi işlem · En kötü işlem · Günlük işlem sayısı             │
+└──────────────────────────────────────────────────────────────────┘
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. SHADOW (SANAL) BOT PANELİ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Shadow Bot, aynı stratejiyle sanal para kullanarak işlem yapar.
+Gerçek para riske girmez. Canlı botu test etmek, yeni strateji denemek
+ve performansı ölçmek için kullanılır.
+
+ÜSTTEKI BUTONLAR (Shadow Ana Panel)
+┌──────────────────────────────────────────────────────────────────┐
+│  [Başlat / Durdur]                                               │
+│  Shadow botu açar veya kapatır. Yeşil = aktif, gri = pasif.     │
+│  Başlarken sanal başlangıç bakiyesini seçebilirsin:              │
+│  $1.000 · $5.000 · $10.000 · $25.000                            │
+│                                                                  │
+│  [Sıfırla]                                                       │
+│  Tüm sanal pozisyonları, işlem geçmişini ve PnL'i siler.        │
+│  UYARI: Bu işlem geri alınamaz!                                  │
+│                                                                  │
+│  [Acil Kapat] (kırmızı buton)                                    │
+│  Tüm SANAL pozisyonları anında kapatır. Gerçek işlem yapmaz.    │
+│  Onay penceresi açılır, "Evet Kapat" ile onaylanır.             │
+│                                                                  │
+│  [▼/▲ Katla]                                                     │
+│  Panel görünümünü küçültür/genişletir (yer tasarrufu).          │
+└──────────────────────────────────────────────────────────────────┘
+
+SANAL BAKIYE GÖSTERGESI
+┌──────────────────────────────────────────────────────────────────┐
+│  Başlangıç bakiyesi, anlık bakiye ve toplam PnL gösterilir.     │
+│  PnL% = (Anlık − Başlangıç) / Başlangıç × 100                  │
+└──────────────────────────────────────────────────────────────────┘
+
+─────────────────────────────────────────────────────────────────
+4.1  PORTFÖY SEKMESİ
+─────────────────────────────────────────────────────────────────
+Shadow botun şu an açık olan sanal pozisyonlarını gösterir.
+
+Her pozisyon kartında:
+  · Coin adı
+  · Alış fiyatı ve anlık fiyat
+  · Kâr/Zarar % (yeşil/kırmızı)
+  · Pozisyon değeri ($)
+  · Holding mi? (portföy coini işareti 🏛)
+
+[Holding ⇌]  Düğmesi
+  Bu coini "holding" (portföy) kategorisine alır veya çıkarır.
+  Holding coinlerin scalp PnL'ine dahil edilmez — uzun vadeli
+  tutulan BTC, ETH gibi coinler için kullanılır.
+
+Boş ise: "Henüz açık pozisyon yok" mesajı gösterilir.
+
+─────────────────────────────────────────────────────────────────
+4.2  İSTATİSTİK SEKMESİ
+─────────────────────────────────────────────────────────────────
+Shadow botun toplam performans istatistikleri:
+
+  · Toplam işlem sayısı
+  · Win Rate % (kazanma oranı)
+  · Kazanan / Kaybeden işlem sayısı
+  · Toplam PnL ($) ve PnL (%)
+  · Ortalama kazanç / kayıp
+  · En iyi işlem / En kötü işlem
+  · Komisyon ayarı
+
+KOMİSYON AYARI
+  [%0.075] [%0.05] [%0.025] [%0]
+  BNB ile işlem yapıyorsan %0.075'i seç.
+  Üçüncü parti seçenekleri de listelenmiştir.
+  Seçilen komisyon oranı tüm shadow PnL hesaplamalarına yansır.
+
+─────────────────────────────────────────────────────────────────
+4.3  PERFORMANS SEKMESİ
+─────────────────────────────────────────────────────────────────
+PnL grafiği ve strateji modu bazında performans analizi.
+
+  · Kümülatif PnL eğrisi (zaman serisi grafiği)
+  · Her işlem noktası grafikte işaretlidir
+  · [↻ Yenile] — Grafik verisini yeniden çeker
+  · Strateji Modu bazında win rate karşılaştırması
+
+─────────────────────────────────────────────────────────────────
+4.4  ANALİZ SEKMESİ
+─────────────────────────────────────────────────────────────────
+Shadow bot sonuçları üzerinde otomatik analiz yapar.
+
+Otomatik Öneriler:
+  Sistematik kayıp deseni tespit edilirse şu önerileri üretir:
+  · "SL seviyesi çok dar — biraz daha geniş tutun"
+  · "XRP'de 3 tekrarlı kayıp — geçici izlemeden çıkarın"
+  · "Ortalama kayıp yüksek — lot büyüklüğünü azaltın"
+  · "Son işlemler iyi gidiyor — strateji korunuyor"
+
+[📊 Kayıp Raporu Gönder]
+  Son 20 işlemin detaylı kayıp analizini Telegram'a gönderir.
+  Hangi coinlerde, hangi saatlerde, hangi rejimde kaybedildi?
+
+[🧠 Analiz Gönder]
+  Genel performans analizini Telegram'a gönderir.
+
+─────────────────────────────────────────────────────────────────
+4.5  COİNLER SEKMESİ
+─────────────────────────────────────────────────────────────────
+Shadow botun izlediği coin listesini ve önerileri yönetir.
+
+SHADOW COİN LİSTESİ
+  · Liste boşsa: Shadow bot, canlı botun coin listesini takip eder
+  · Coin eklersen: Sadece eklediğin coinlerde işlem yapar
+  · Maksimum 12 coin eklenebilir
+  · Kilitli coinler (BTC/ETH/BNB/XRP) listeden silinemez
+
+Her coin için:
+  [⏸ Duraklat] — Bu coinde geçici olarak işlem durdurur
+  [▶ Devam]    — Duraklatılmış coini tekrar aktif eder
+  [✕ Sil]     — Coini listeden kaldırır (kilitli coinlerde gizli)
+
+[+ Coin Ekle] (alt kısım)
+  Ticker yaz (örn: DOGE, ADA, AVAX) → Enter veya [Ekle] butonuna bas
+  Bot otomatik olarak USDT paritesine ekler.
+
+YAPAYZEKâ COIN ÖNERİSİ (Advisor)
+  60+ coini 5 kritere göre puanlar ve en iyilerini önerir.
+  Tarama her 6 saatte bir otomatik çalışır.
+
+  Puanlama kriterleri:
+    1. 7 günlük momentum (fiyat trendi)
+    2. Yeşil mum yüzdesi (son 50 mumdaki pozitif kapanış oranı)
+    3. 24 saatlik hacim (M$ cinsinden)
+    4. Volatilite (optimal aralıkta mı?)
+    5. BTC korelasyonu (0.5-0.85 = ideal aralık)
+
+  [🔍 Şimdi Tara]
+    Tüm evreni anında tarar ve sonuçları gösterir.
+    Binance API'ye bağlanır, 60+ coini analiz eder (~30 saniye)
+
+  [✅ Önerileri Uygula]
+    Tarama sonuçlarındaki önerilen coinleri shadow listesine ekler.
+    Mevcut liste silinir, önerilen liste geçer.
+    Onay penceresi açılır.
+
+  Coin durumları:
+    ✅ Yeşil — Öneri listesinde, listede kalması öneriliyor
+    ⚠️ Sarı  — Öneri listesinde değil, ama çıkarılmıyor
+    ❌ Kırmızı — Çıkarılması öneriliyor (kötü performans)
+
+  Coinler sekmesinin üstünde turuncu badge (örn: 🟠3) görünürse
+  3 adet yeni öneri var demektir.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. AYARLAR ÇEKMECESİ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sol üstteki ⚙️ (Ayarlar) düğmesine tıklayınca açılır.
+4 sekme vardır: Strateji · Orkestratör · RMSE Bot · Acil
+
+─────────────────────────────────────────────────────────────────
+5.1  STRATEJİ SEKMESİ
+─────────────────────────────────────────────────────────────────
+Botun alım-satım stratejisini ayarlar.
+
+MOD SEÇİCİ (Live / Shadow ayrı)
+  9 strateji modundan birini seçebilirsin (bkz. Bölüm 6).
+  [Live için seç]   — Gerçek bot için mod
+  [Shadow için seç] — Sanal bot için mod (bağımsız)
+
+[Uygula / Kaydet]
+  Seçilen modu botlara uygular.
+
+PERFORMANS KARŞILAŞTIRMASI
+  Her mod için son 30 günlük win rate ve PnL gösterilir.
+  Hangi mod bu piyasada daha iyi çalışmış görebilirsin.
+
+ETKIN STRATEJI PARAMETRELERİ (AUTO-TUNE aktifken)
+  🔴 LIVE · 🔵 SHADOW kartları yan yana görünür.
+  TP1 · TP2 · SL değerleri anlık olarak gösterilir.
+  "sinyal" rozeti = piyasa sinyaline göre parametre ayarlandı.
+  ↑ yeşil = parametreler yukarı, ↓ kırmızı = aşağı ayarlı.
+
+─────────────────────────────────────────────────────────────────
+5.2  ORKESTRATÖR SEKMESİ
+─────────────────────────────────────────────────────────────────
+Orkestratör, piyasayı izleyip botların ne zaman alım yapacağına
+karar veren üst düzey kontrol sistemidir.
+
+LIVE ve SHADOW paneli (ayrı ayrı)
+  [LIVE Etkinleştir / Devre Dışı]
+    Canlı bot için orkestratörü açar/kapatır.
+    Kapalıysa: Bot filtreler izin verdiği her an alım yapar.
+    Açıksa:    Orkestratör KAOS/ZAYIF piyasada alımı durdurur.
+
+  [SHADOW Etkinleştir / Devre Dışı]
+    Sanal bot için aynı kontrol.
+
+  [Coin Listesini Göster ↓]
+    Her coinin anlık sinyal durumunu gösterir:
+    🟢 GREEN — Alım sinyali var
+    🟡 AMBER — Bekle, kararsız
+    🔴 RED   — Alım yapma
+
+[Override Aktif/Pasif]
+  Orkestratörün kararını override eder — alımları zorla açar.
+  Dikkat: Piyasa analizi devre dışı kalır!
+
+[Şimdi Hesapla]
+  Orkestratörü beklemeden anında çalıştırır.
+  Güncel rejim/breadth verisiyle yeni karar üretir.
+
+[Telegram'a Gönder]
+  Mevcut orkestratör kararını ve coin durumlarını Telegram'a iletir.
+
+[Acil Kapat] (kırmızı düğme)
+  Sadece canlı botun DCA pozisyonlarını kapatır.
+  RMSE pozisyonlarını etkilemez.
+  Onay penceresi açılır.
+
+[Toz Çevirme] (Dust Convert)
+  Binance'daki küçük bakiyeleri (toz) BNB'ye çevirir.
+  Minimum işlem miktarının altındaki coinler için kullanılır.
+
+─────────────────────────────────────────────────────────────────
+5.3  RMSE BOT SEKMESİ
+─────────────────────────────────────────────────────────────────
+RMSE scalp botunun parametrelerini ayarlar.
+
+SAYISAL AYARLAR (±düğmeleri ile)
+  [Slot Tutarı $]
+    Her işlemde ne kadar USDT kullanılacağı.
+    Örn: 25 = her alımda 25 USDT harcanır.
+    Min: 5$  Max: 100.000$
+
+  [Soğuma Süresi sn]
+    Bir işlem kapandıktan sonra aynı coin için kaç saniye beklenir.
+    Örn: 20 = 20 saniye aynı coini almaz.
+
+  [TP1 % — Kısmi Satış]
+    İlk kâr hedefi. Bu seviyeye ulaşınca pozisyonun %50'si satılır.
+    Örn: 0.25 = %0.25 kâra ulaşınca kısmi satış.
+
+  [TP2 % — Tam Çıkış]
+    İkinci kâr hedefi. Kalan %50 bu seviyede satılır.
+    Örn: 0.40 = %0.40 kâra ulaşınca tam çıkış.
+
+  [Stop Loss %]
+    Kayıp limiti. Bu seviyeye düşünce pozisyon kapatılır.
+    Örn: 0.40 = %0.40 kayıpta dur.
+
+BOOST MODU
+  [Boost Aç/Kapat] Toggle
+    Açıkken: Aynı coinde 2'ye kadar kademeli alım yapılabilir.
+    Dip yaparsa ikinci bir alım yaparak ortalama düşürür.
+    Kapalıyken: Her coinde en fazla 1 açık pozisyon.
+
+COİN LİSTESİ
+  Botun aktif takip ettiği coin listesi.
+  Her coin için:
+    [M] Mavi rozet = Master coin (korumalı, silinemez)
+    [S] Gri rozet  = Slave coin (silinebilir, rolü değiştirilebilir)
+    [⏸] = Duraklatılmış (geçici olarak işlem yapılmıyor)
+    [✕] = Coini listeden sil (sadece slave coinlerde görünür)
+
+  Rol değiştirme:
+    [M] veya [S] rozetine tıkla → Rol değişir
+    Master'lar: BTC, ETH, BNB, XRP — silinemez, sadece duraklatılır
+    Slave'ler: Diğer coinler — silinebilir, master'a yükseltilebilir
+
+  [+ Coin Ekle]
+    Ticker yaz (örn: LINK, MATIC) → [Ekle] düğmesine bas
+    Rol seç: Master veya Slave
+
+[Kaydet]
+  Tüm parametre değişikliklerini kaydeder ve bota uygular.
+
+─────────────────────────────────────────────────────────────────
+5.4  ACİL SEKMESİ
+─────────────────────────────────────────────────────────────────
+Piyasa çöküşü veya acil durum için hızlı çıkış butonu.
+
+⚠️ UYARI: Bu işlem geri alınamaz! Gerçek alım-satım yapar.
+
+[🛑 Basılı Tut — Acil Çıkış] (3 saniye basılı tut)
+  Kazara tıklamayı önlemek için 3 saniye basılı tutulması gerekir.
+  Bırakırsan iptal olur. 3 saniye dolunca işlem başlar.
+
+  Ne yapar:
+    1. RMSE Scalp Bot DURDURULUR
+    2. DCA Bot DURDURULUR
+    3. Tüm açık pozisyonlar piyasa fiyatından kapatılır
+    4. Cüzdandaki coinler USDT'ye çevrilir
+       (BTC · ETH · BNB · XRP HARİÇ — bunlar korunur)
+    5. Telegram'a bildirim gönderilir
+
+  İşlem sonucu:
+    ✅ Kapatılanlar: BTC/SOLANA/AVAX gibi kapatılan pozisyonlar
+    ✅ Satılanlar: USDT'ye çevrilen coinler
+    🔒 Korunanlar: BTC · ETH · BNB · XRP
+    ⚠️ Uyarılar: Varsa hata mesajları
+
+[Kapat] — Sonuç ekranını temizler, butona geri döner.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. STRATEJİ MODLARI (9 MOD)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ SCALP (Varsayılan)
+  TP1: %0.25 · TP2: %0.40 · SL: %0.40
+  Küçük hızlı kârlar, düşük risk.
+  Ne zaman kullanılır: Yatay piyasa, düşük volatilite, her gün.
+  Avantaj: En tutarlı, en az risk.
+
+🛡 GÜVENLİ
+  TP1: %0.30 · TP2: %0.60 · SL: breakeven (başa baş)
+  Kâr eşiği geçince stop otomatik olarak maliyete taşınır.
+  Ne zaman kullanılır: Belirsiz piyasalar, sermaye koruma öncelikli.
+  Avantaj: Zarar etme ihtimali çok düşer.
+
+📈 DİNAMİK
+  TP1: %0.35 · TP2: dinamik · SL: trailing
+  Trailing stop — fiyat yükseldikçe stop otomatik kayar.
+  Ne zaman kullanılır: Yükseliş trendleri, güçlü momentum.
+  Avantaj: Trendi sonuna kadar takip eder.
+
+🚀 AGRESİF
+  TP1: %0.50 · TP2: %1.00 · SL: %0.60
+  Büyük hareketleri yakalar, büyük pozisyonlar.
+  Ne zaman kullanılır: Güçlü BULL rejimi, yüksek volatilite.
+  Dikkat: Yüksek risk, yavaş çalışır.
+
+🔄 MEAN REVERSION (Ortalamaya Dönüş)
+  EMA altına düşünce al, EMA'ya dönünce sat.
+  Ne zaman kullanılır: Yatay sıkışma dönemleri (ADX < 20).
+  Avantaj: Range piyasada çok iyi çalışır.
+
+🏄 MOMENTUM RIDE
+  TP1: %0.40 · TP2: —  · SL: trailing
+  Güçlü momentum yakalar, zayıflayınca trailing ile çıkar.
+  Ne zaman kullanılır: BULL rejimi, güçlü yükseliş.
+  Avantaj: Uzun momentum dalgalarından yararlanır.
+
+🌊 VOLATİLİTE
+  TP1: %0.25 · TP2: %0.40 · SL: %0.40 — dinamik parametre
+  Piyasa volatilitesine göre parametreleri otomatik ayarlar.
+  Ne zaman kullanılır: Her piyasa koşulu, adaptif.
+  Avantaj: Volatilite arttığında TP/SL genişler, azaldığında daralır.
+
+🤖 OTOMATİK
+  Orkestratör piyasa koşuluna göre modu otomatik seçer.
+  BULL → Agresif · SIDEWAYS → Scalp · CHAOS → Kaos
+  Ne zaman kullanılır: Sık kontrol etmek istemeyenler için.
+
+🌪 KAOS
+  TP1: %0.20 · TP2: %0.38 · SL: %0.30 — küçük pozisyon
+  Kaotik volatilite için: hızlı kâr al, sıkı stop, az pozisyon.
+  Ne zaman kullanılır: CHAOS rejimi, öngörülemeyen hareketler.
+
+🎯 AUTO-TUNE (Bölüm 8'e bak)
+  TP1/TP2/SL otomatik optimize edilir.
+  Bot kendi işlem sonuçlarını analiz edip parametreleri kendisi ayarlar.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. AKILLI FİLTRELER (10 FİLTRE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Filtreler Ayarlar → Strateji sekmesinde açılır/kapanır.
+Her filtre kaldıraç gibi çalışır: alım kalitesini artırır ama fırsatları azaltır.
+
+1. REJİM ENGELİ
+   DANGER modunda (CHAOS rejimi yoğunsa) alım tamamen durur.
+   [Açık] = CHAOS gelince bekler · [Kapalı] = Her rejimde alım
+
+2. VOLATİLİTE KORUMASI
+   Extreme / High volatilitede alım atlanır.
+   [Açık] = Aşırı oynaklıkta dur · [Kapalı] = Her volatilitede al
+
+3. SOĞUMA FİLTRESİ + [Dakika Değeri]
+   Son alımdan sonra belirtilen süre aynı coinde beklenir.
+   Değer: 0-1440 dakika. Örn: 30 = 30 dk soğuma.
+   [Açık] = Soğuma aktif · [Kapalı] = Anlık tekrar alım
+
+4. PİYASA GENİŞLİĞİ
+   Piyasanın çoğu coini düşerken (WEAK) alım durur.
+   [Açık] = Zayıf piyasada dur · [Kapalı] = Piyasa durumundan bağımsız
+
+5. CÜZDAN MARUZİYETİ
+   Bakiyenin %40'tan fazlası açık pozisyondaysa yeni alım yapılmaz.
+   [Açık] = Aşırı pozisyona karşı koruma · [Kapalı] = Limit yok
+
+6. KALİTE SKORU + [Min Değer /100]
+   Sinyal kalitesi bu değerin altındaysa alım atlanır.
+   Değer: 20-90. Örn: 60 = 60/100 altındaki sinyaller atlanır.
+   Yüksek değer = Az ama kaliteli işlem
+
+7. RSI EŞİĞİ + [RSI Değeri]
+   RSI bu değerin üstündeyse coin aşırı alım bölgesinde, alım yapılmaz.
+   Değer: 20-80. Örn: 70 = RSI > 70 ise atla.
+   Yüksek değer = Daha az sinyal atlanır
+
+8. MAX POZİSYON + [Pozisyon Sayısı]
+   Açık pozisyon bu sayıyı geçemez.
+   Değer: 1-5. Örn: 3 = Aynı anda max 3 açık pozisyon.
+
+9. KORELASYON KONTROLÜ
+   Birbirine çok benzer hareket eden varlıklar aynı anda alınmaz.
+   Örn: ETH açıkken, ETH'e %90 paralel hareket eden ADA alınmaz.
+   [Açık] = Çakışma engeli var · [Kapalı] = Korelasyon önemsiz
+
+10. HACİM FİLTRESİ
+    24 saatlik işlem hacmi çok düşük coinde alım yapılmaz.
+    [Açık] = Düşük hacimli coin atlanır · [Kapalı] = Hacim önemsiz
+
+MOD BAZLI FİLTRE AYARLARI
+  Her strateji modu (TURBO, CONSERVATIVE, GROWTH, FREKANS, SAFE) için
+  filtreleri ayrı ayrı ayarlayabilirsin.
+  Üstten modu seç → Filtre ayarlarını değiştir → Kaydet.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. AUTO-TUNE MOTORU
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Auto-Tune, TP1/TP2/SL/Momentum gibi parametreleri işlem sonuçlarına
+ve canlı piyasa sinyallerine göre otomatik optimize eder.
+
+AŞAMALAR
+  1. Veri Toplama   — LIVE: 100 işlem · SHADOW: 50 işlem toplanır
+  2. Optimizasyon   — Parametreler teker teker değiştirilir, sonuç ölçülür
+  3. Doğrulama      — Yeni parametreler ek işlemlerle test edilir
+  4. Öneri Hazır    — Kullanıcı onayı beklenir
+
+PARAMETRE AYARLARI
+  TP1:     %0.20 — %1.0  (adım: 0.01)
+  TP2:     %0.35 — %2.0  (adım: 0.01)
+  SL:      %0.25 — %1.5  (adım: 0.01)
+  Momentum Tick: 2 — 8
+  Kalite Min: 45 — 80
+
+MİKRO AYARLAMA (Anlık Sinyal Tepkisi)
+  Piyasa sağlığı %72 üstüyse  → TP1/TP2 biraz genişletilir
+  Piyasa sağlığı %30 altıysa  → TP1/TP2 daraltılır, SL sıkılaşır
+  "sinyal" rozeti = Micro-adjust aktif, parametre gerçek zamanlı ayarlı
+
+KARTI ANLAMA
+  [🔴 LIVE] ve [🔵 SHADOW] yan yana görünür.
+  Faz göstergesi: Veri Toplama / Optimizasyon / Doğrulama / Öneri Hazır
+  İlerleme çubuğu: Kaç işlem toplandı / Hedefe ne kadar kaldı
+  TP1 ↑ yeşil = Default üzerinde · TP1 ↓ kırmızı = Default altında
+
+[Terfi Et] (Öneri Hazır fazında çıkar)
+  Optimize edilmiş parametreleri bota uygular.
+  Bu düğmeye basana kadar eski parametreler geçerlidir.
+
+[Sıfırla]
+  Auto-Tune geçmişini ve optimize edilmiş parametreleri temizler.
+  Bot varsayılan TP1/TP2/SL değerlerine döner.
+
+[Override Kaldır]
+  Manuel olarak ayarlanmış parametre override'ını kaldırır.
+  Bot tekrar varsayılan / auto-tune parametrelerine döner.
+
+SINYAL PANELİ
+  Her botun anlık sinyal dağılımı: % Bullish / Bearish / Nötr
+  Koin bazında sinyal durumu (GREEN/AMBER/RED)
+  Breadth Health %: Piyasanın genel sağlığı
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. ORKESTRATÖR DETAYI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Orkestratör her 5 dakikada üç motoru okur ve karar üretir:
+
+┌────────────────┬──────────────────────────────────────────────────┐
+│ Motor          │ Ne Ölçer?                                        │
+├────────────────┼──────────────────────────────────────────────────┤
+│ Breadth Engine │ Kaç coin yükseliyor / düşüyor oranı (her 5 dk)  │
+│ Regime Engine  │ BTC trendine göre BULL/SIDEWAYS/CHAOS (15 dk)   │
+│ Volatility Eng │ Piyasa oynaklığı (her 10 dk)                    │
+└────────────────┴──────────────────────────────────────────────────┘
+
+KARAR SENARYOLARI
+  BULL    → Alımlar serbest, agresif mod önerilir
+  SIDEWAYS → Seçici alım, scalp mod önerilir
+  CHAOS   → Alımlar durur, mevcut pozisyonlar korunur
+  RECOVERY → Dikkatli alım, güvenli mod önerilir
+
+BREADTH DEĞERLERİ
+  strong  → Piyasanın çoğu coini yükseliyor — ideal
+  neutral → Karışık sinyaller
+  weak    → Piyasanın çoğu coini düşüyor — alım durur (filtre açıksa)
+
+KİLİT MEKANİZMASI (TradingLock)
+  Başlangıçta bot ilk orkestratör kararını bekler (kilit).
+  Karar gelince kilit kalkar, alımlar başlar.
+  Orkestratör devre dışıysa: kilit anında kalkar.
+
+KAOS ZAMAN AŞIMI
+  Kaos başladığında sayaç başlar.
+  Varsayılan: X saat sonra kaos timeout gerçekleşir (ayarlanabilir).
+  Timeout dolunca RECOVERY moduna geçilir.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. COİN YÖNETİMİ (MASTER / SLAVE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Bot iki tip coin tanır:
+
+MASTER COİNLER (Korumalı)
+  BTC · ETH · BNB · XRP
+  · Silinemez (listeden çıkarılamaz)
+  · Sadece duraklatılabilir
+  · Acil çıkışta SATILMAZ — her zaman korunur
+  · Portföy çekirdeği sayılır
+
+SLAVE COİNLER (Serbest)
+  Diğer tüm coinler (DOGE, ADA, AVAX, LINK, vb.)
+  · Silinebilir
+  · Master'a yükseltilebilir
+  · Acil çıkışta satılır
+  · Performance düşükse listeden çıkarılabilir
+
+ROL DEĞİŞTİRME
+  RMSE Bot Sekmesi → Coin listesi → [M] veya [S] rozetine tıkla
+  Korumalı master coinlerin rozeti tıklanamaz (gri görünür).
+
+WALLET SYNC (Cüzdan Senkronizasyonu)
+  Bot, Binance cüzdanında bulunan coinleri otomatik algılar.
+  Cüzdanda var ama listede yoksa, bot onu takibe almaz.
+  Cüzdanda yoksa alım yapmaz.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+11. TELEGRAM BİLDİRİMLERİ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Bot aşağıdaki olaylar için Telegram'a mesaj gönderir:
+
+OTOMATİK BİLDİRİMLER
+  📈 Alım yapıldı          — Coin, fiyat, miktar, strateji modu
+  💰 TP1 satışı           — %50 satış, kâr miktarı
+  ✅ TP2 tam çıkış         — Pozisyon kapatıldı, toplam kâr
+  🛑 Stop-Loss            — Zarar kesildi, kayıp miktarı
+  🌪 KAOS algılandı        — Alımlar durduruldu
+  🟢 KAOS geçti           — Alımlar yeniden açıldı
+  📊 Shadow Coin Önerisi  — 6 saatlik tarama sonuçları
+  🚨 Acil Çıkış           — Emergency exit tamamlandı
+  🌐 IP Değişikliği       — VPS IP adresi değişti
+
+MANUEL BİLDİRİMLER
+  [Telegram'a Gönder] butonu (Orkestratör paneli)
+    Mevcut bot durumu, coin sinyalleri ve karar özetini gönderir.
+
+  [Kayıp Raporu Gönder] butonu (Shadow Analiz sekmesi)
+    Son 20 işlemin detaylı kayıp analizini gönderir.
+
+  [Analiz Gönder] butonu (Shadow Analiz sekmesi)
+    Genel performans analizini gönderir.
+
+TELEGRAM KURULUMU
+  Bot yönetimiyle iletişime geç veya /start komutu gönder.
+  Chat ID otomatik kaydedilir.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+12. SIK SORULAN SORULAR (SSS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+S: Bot neden hiç alım yapmıyor?
+C: Şu sıralamayla kontrol et:
+   1. Orkestratör Paneli → LIVE açık mı?
+   2. Rejim = CHAOS değil mi?
+   3. Filtreler çok kısıtlayıcı mı? (Max Pozisyon filtresi)
+   4. USDT bakiyesi var mı?
+   5. Breadth = "weak" mi?
+
+S: Shadow bot neden canlı botten farklı işlem yapıyor?
+C: Normal ve beklenen. Shadow bota farklı strateji modu veya coin listesi
+   atanmış olabilir. Ayrıca shadow komisyon ücreti ödemez.
+
+S: TP1 satışından sonra fiyat düşerse ne olur?
+C: Kalan %50'lik pozisyon stop-loss tarafından kapatılır. En kötü senaryoda
+   TP1 kârı SL kaybından büyük olacağı için toplam sonuç pozitif olur.
+
+S: Auto-Tune "Veri Toplama" aşamasında ne kadar kalır?
+C: LIVE için 100 işlem, SHADOW için 50 işlem birikene kadar. Aktif trading
+   döneminde bu birkaç günde tamamlanabilir.
+
+S: "sinyal" rozeti ne demek?
+C: Piyasa sağlığı iyi olduğunda (breadth health > %72) bot TP1/TP2'yi
+   biraz yukarı çeker. Bu ayarlama aktifken "sinyal" rozeti görünür.
+   Parametreler gerçek zamanlı olarak piyasaya adapte ediliyor demektir.
+
+S: Acil çıkış yaptım ama BTC hâlâ cüzdanda — neden?
+C: Doğru davranış! BTC, ETH, BNB, XRP korumalı coinlerdir. Acil çıkış
+   bunları kasıtlı olarak satmaz. Bu coinler uzun vadeli tutulur.
+
+S: Shadow coin önerisini nasıl uygularım?
+C: Shadow Paneli → Coinler sekmesi → [🔍 Şimdi Tara] → Sonuçlar gelince
+   [✅ Önerileri Uygula] → Onay penceresinde "Evet"
+
+S: Bot Binance API'ye bağlantı kuramıyorsa ne olur?
+C: Binance API hatalarında bot alım yapmaz, mevcut pozisyonları açık tutar.
+   VPS loglarını kontrol et. API anahtarlarının geçerliliğini doğrula.
+
+S: VPS'deki botu dashboard olmadan nasıl izlerim?
+C: Telegram bildirimleri her önemli işlemde otomatik gelir.
+   pm2 logs api-server ile VPS konsolundan log izlenebilir.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HIZLI BAŞVURU — TÜM DÜĞMELER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SHADOW PANEL
+  [Başlat]              → Shadow botu başlatır
+  [Durdur]              → Shadow botu durdurur
+  [Sıfırla]             → Tüm shadow verilerini siler
+  [Acil Kapat]          → Shadow pozisyonlarını kapatır (sanal)
+  [▼ Katla / ▲ Aç]      → Paneli küçültür/büyütür
+  [Holding ⇌]           → Coini holding kategorisine al/çıkar
+  [⏸ Duraklat]          → Shadow coinde işlem durdur
+  [▶ Devam]             → Duraklatılmış coini aktif et
+  [✕ Sil]              → Coini shadow listesinden kaldır
+  [🔍 Şimdi Tara]       → AI coin taramasını başlat
+  [✅ Önerileri Uygula] → Önerilen coinleri listeye ekle
+  [📊 Kayıp Raporu]     → Telegram'a kayıp analizi gönder
+  [🧠 Analiz Gönder]    → Telegram'a performans analizi gönder
+  [Komisyon Seç]        → %0.075 / %0.05 / %0.025 / %0
+
+ORKESTRATÖR PANELİ
+  [LIVE Etkinleştir]    → Canlı bot orkestratörünü açar
+  [LIVE Devre Dışı]     → Canlı bot orkestratörünü kapatır
+  [SHADOW Etkinleştir]  → Shadow bot orkestratörünü açar
+  [Coin Listesini Göster] → Sinyal durumlarını gösterir
+  [Override Aktif]      → Orkestratör kararını bypass et
+  [Şimdi Hesapla]       → Anında orkestratör kararı al
+  [Telegram'a Gönder]   → Durum raporu Telegram'a git
+  [Acil Kapat]          → DCA pozisyonlarını kapat (gerçek!)
+  [Toz Çevirme]         → Küçük bakiyeleri BNB'ye çevir
+
+RMSE BOT SEKMESİ
+  [−] / [+]             → Parametre değerini azalt/artır
+  [Boost Aç/Kapat]      → Kademeli alım modunu aç/kapat
+  [M] / [S] rozeti      → Master/Slave rol değiştir
+  [⏸]                   → Coini duraklat
+  [✕]                   → Coini sil
+  [+ Coin Ekle]         → Yeni coin ekle
+  [Kaydet]              → Değişiklikleri uygula
+
+ACİL SEKMESİ
+  [🛑 Basılı Tut]       → 3sn bas → Acil çıkış (gerçek!)
+  [Kapat]               → Sonuç ekranını temizle
+
+AUTO-TUNE KARTI
+  [Terfi Et]            → Optimize parametreleri uygula
+  [Sıfırla]             → Tune geçmişini temizle
+  [Override Kaldır]     → Manuel override'ı kaldır
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Son güncelleme: 03.06.2026
+Kılavuz tüm aktif özellikleri kapsar.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

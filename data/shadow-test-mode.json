@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "enabledAt": 1780690596606,
+  "enabledAt": 1780754965331,
   "enabledBy": "manual",
   "reason": "GazapPanel manuel",
   "overrides": {
@@ -11,6 +11,6 @@
     "cooldown": true,
     "funding": true
   },
-  "testTrades": 100,
-  "testPnl": -51.496718446630815
+  "testTrades": 105,
+  "testPnl": -53.77551486761732
 }

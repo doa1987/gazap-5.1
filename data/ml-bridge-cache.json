@@ -1,18 +1,18 @@
 {
-  "updatedAt": 1780729666776,
-  "totalTrades": 2577,
+  "updatedAt": 1780756856479,
+  "totalTrades": 2583,
   "combinations": [
     {
       "coin": "XRP",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
-      "trades": 103,
-      "wins": 55,
-      "winRate": 53.4,
-      "totalPnl": 7.22,
-      "avgPnl": 0.0701,
-      "avgPnlPct": 0.01,
-      "expectancy": 0.01,
+      "trades": 107,
+      "wins": 58,
+      "winRate": 54.2,
+      "totalPnl": 6.75,
+      "avgPnl": 0.0631,
+      "avgPnlPct": 0,
+      "expectancy": 0,
       "banned": false,
       "banReason": ""
     },
@@ -241,20 +241,6 @@
       "banReason": ""
     },
     {
-      "coin": "ETH",
-      "regime": "SIDEWAYS",
-      "mode": "UNKNOWN",
-      "trades": 85,
-      "wins": 40,
-      "winRate": 47.1,
-      "totalPnl": -54.86,
-      "avgPnl": -0.6454,
-      "avgPnlPct": -0.09,
-      "expectancy": -0.09,
-      "banned": false,
-      "banReason": ""
-    },
-    {
       "coin": "BNB",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
@@ -265,6 +251,20 @@
       "avgPnl": -1.029,
       "avgPnlPct": -0.15,
       "expectancy": -0.15,
+      "banned": false,
+      "banReason": ""
+    },
+    {
+      "coin": "ETH",
+      "regime": "SIDEWAYS",
+      "mode": "UNKNOWN",
+      "trades": 87,
+      "wins": 41,
+      "winRate": 47.1,
+      "totalPnl": -58.1,
+      "avgPnl": -0.6678,
+      "avgPnlPct": -0.1,
+      "expectancy": -0.1,
       "banned": false,
       "banReason": ""
     },
@@ -301,10 +301,10 @@
     {
       "coin": "XRP",
       "score": 56,
-      "trades": 487,
-      "winRate": 50.1,
-      "totalPnl": -5.77,
-      "avgPnl": -0.0118,
+      "trades": 491,
+      "winRate": 50.3,
+      "totalPnl": -6.23,
+      "avgPnl": -0.0127,
       "bestRegime": "SIDEWAYS",
       "worstRegime": "CHAOS",
       "recommendation": "WATCH"
@@ -323,10 +323,10 @@
     {
       "coin": "ETH",
       "score": 44,
-      "trades": 410,
+      "trades": 412,
       "winRate": 51,
-      "totalPnl": -52.05,
-      "avgPnl": -0.127,
+      "totalPnl": -55.29,
+      "avgPnl": -0.1342,
       "bestRegime": "CHAOS",
       "worstRegime": "SIDEWAYS",
       "recommendation": "WATCH"
@@ -425,7 +425,7 @@
       "coin": "ALL",
       "winRate": 49.9,
       "winLossRatio": 0.77,
-      "kellyFraction": -0.1538,
+      "kellyFraction": -0.1541,
       "safeFraction": 0,
       "suggestedUsdt": 0,
       "confidence": "HIGH"
@@ -483,16 +483,16 @@
     },
     {
       "hour": 7,
-      "trades": 110,
-      "winRate": 51.8,
-      "avgPnl": 0.1602,
+      "trades": 112,
+      "winRate": 52.7,
+      "avgPnl": 0.1908,
       "bestMode": "UNKNOWN"
     },
     {
       "hour": 8,
-      "trades": 75,
-      "winRate": 53.3,
-      "avgPnl": -0.1683,
+      "trades": 77,
+      "winRate": 54.5,
+      "avgPnl": -0.1007,
       "bestMode": "UNKNOWN"
     },
     {
@@ -504,9 +504,9 @@
     },
     {
       "hour": 10,
-      "trades": 109,
-      "winRate": 58.7,
-      "avgPnl": -0.4458,
+      "trades": 111,
+      "winRate": 57.7,
+      "avgPnl": -0.5488,
       "bestMode": "UNKNOWN"
     },
     {
@@ -607,13 +607,13 @@
       "coin": "XRP",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
-      "trades": 103,
-      "wins": 55,
-      "winRate": 53.4,
-      "totalPnl": 7.22,
-      "avgPnl": 0.0701,
-      "avgPnlPct": 0.01,
-      "expectancy": 0.01,
+      "trades": 107,
+      "wins": 58,
+      "winRate": 54.2,
+      "totalPnl": 6.75,
+      "avgPnl": 0.0631,
+      "avgPnlPct": 0,
+      "expectancy": 0,
       "banned": false,
       "banReason": ""
     },
@@ -805,13 +805,13 @@
       "coin": "ETH",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
-      "trades": 85,
-      "wins": 40,
+      "trades": 87,
+      "wins": 41,
       "winRate": 47.1,
-      "totalPnl": -54.86,
-      "avgPnl": -0.6454,
-      "avgPnlPct": -0.09,
-      "expectancy": -0.09,
+      "totalPnl": -58.1,
+      "avgPnl": -0.6678,
+      "avgPnlPct": -0.1,
+      "expectancy": -0.1,
       "banned": false,
       "banReason": ""
     },
@@ -886,5 +886,5 @@
       "banReason": ""
     }
   ],
-  "lastAutoTrainAt": 2577
+  "lastAutoTrainAt": 2583
 }

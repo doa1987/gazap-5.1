@@ -2,16 +2,16 @@
   "phase": 1,
   "status": "LEARNING",
   "manualInfluence": false,
-  "totalRecords": 381,
+  "totalRecords": 386,
   "liveCount": 0,
-  "shadowCount": 381,
-  "totalPredictions": 243,
-  "resolvedPredictions": 201,
-  "correctPredictions": 27,
+  "shadowCount": 386,
+  "totalPredictions": 248,
+  "resolvedPredictions": 246,
+  "correctPredictions": 49,
   "economicCorrect": 9,
   "economicTotal": 12,
-  "emotionalCorrect": 18,
-  "emotionalTotal": 189,
+  "emotionalCorrect": 40,
+  "emotionalTotal": 234,
   "observationDays": 1,
   "firstRecordAt": 1780633166713,
   "economicAccuracy": 57,
@@ -26,8 +26,8 @@
   "economicModelWeight": 50,
   "narrativeModelWeight": 50,
   "portfolioContribution": 0,
-  "expectedValue": -0.3007740158944652,
-  "profitFactor": 0.4384588808338166,
+  "expectedValue": -0.3027815970900978,
+  "profitFactor": 0.43709605885352465,
   "currentWeight": 0,
   "activationReady": false,
   "activationChecks": [
@@ -39,7 +39,7 @@
     {
       "label": "Tahmin Sayısı ≥ 100",
       "met": true,
-      "value": "201"
+      "value": "246"
     },
     {
       "label": "Gözlem ≥ 30 gün",
@@ -54,7 +54,7 @@
     {
       "label": "Expected Value > 0",
       "met": false,
-      "value": "-0.301"
+      "value": "-0.303"
     },
     {
       "label": "Data Quality ≥ 60",
@@ -75,14 +75,14 @@
   "surpriseCorrect": 0,
   "missedOpportunityCount": 0,
   "missedWouldHaveWon": 0,
-  "updatedAt": 1780729795588,
+  "updatedAt": 1780740115198,
   "systemStartTs": 1780633166713,
   "shadowStartTs": 1780656187375,
-  "shadowPnlUsdt": -563.0307031815848,
+  "shadowPnlUsdt": -571.6528725151906,
   "shadowPeakPnlUsdt": 4.855132749384717,
   "shadowMaxDrawdown": 12012.742664703172,
-  "shadowWinCount": 93,
-  "shadowLossCount": 124,
+  "shadowWinCount": 96,
+  "shadowLossCount": 126,
   "sharpeScore": -0.4,
   "killSwitchActive": false,
   "killSwitchReason": "",

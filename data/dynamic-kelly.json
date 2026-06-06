@@ -1,51 +1,6 @@
 {
   "trades": [
     {
-      "ts": 1780603433735,
-      "mode": "KAOS",
-      "pnlUsdt": -4.7576472228772335,
-      "pnlPct": -0.5980941704035817,
-      "portfolioAt": 3570.9517986681894,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780603955738,
-      "mode": "KAOS",
-      "pnlUsdt": 5.105832040746945,
-      "pnlPct": 0.6448579545454571,
-      "portfolioAt": 2781.768076889299,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780604075740,
-      "mode": "KAOS",
-      "pnlUsdt": 3.466217926852901,
-      "pnlPct": 0.43573810347477554,
-      "portfolioAt": 2790.7317190711997,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780604558291,
-      "mode": "KAOS",
-      "pnlUsdt": 2.378449571958673,
-      "pnlPct": 0.30062006764375127,
-      "portfolioAt": 2792.741635237192,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780604798291,
-      "mode": "KAOS",
-      "pnlUsdt": -9.909107485862979,
-      "pnlPct": -1.2441218844546722,
-      "portfolioAt": 2786.6204204702726,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
       "ts": 1780604798301,
       "mode": "KAOS",
       "pnlUsdt": -7.969034905885639,
@@ -4499,22 +4454,67 @@
       "portfolioAt": 8273.924058983432,
       "sniperScore": 0,
       "confidence": 55
+    },
+    {
+      "ts": 1780731955152,
+      "mode": "KAOS",
+      "pnlUsdt": 1.0924511023338543,
+      "pnlPct": 0.2890297482837531,
+      "portfolioAt": 8275.584713359694,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780734595151,
+      "mode": "KAOS",
+      "pnlUsdt": 1.2921755902072807,
+      "pnlPct": 0.3417479267292625,
+      "portfolioAt": 8277.445446209593,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780734595167,
+      "mode": "KAOS",
+      "pnlUsdt": 2.4368166474712334,
+      "pnlPct": 0.6446423013650119,
+      "portfolioAt": 8658.462197986531,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780740115159,
+      "mode": "KAOS",
+      "pnlUsdt": -6.632836977806,
+      "pnlPct": -1.7539471297723759,
+      "portfolioAt": 8274.072224348878,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780740115176,
+      "mode": "KAOS",
+      "pnlUsdt": -6.810775695812044,
+      "pnlPct": -1.8002692675921468,
+      "portfolioAt": 8646.144075922752,
+      "sniperScore": 0,
+      "confidence": 55
     }
   ],
   "peakEquity": 9163.120513430831,
-  "currentDrawdown": 0.09704079010464405,
-  "consecutiveLoss": 0,
-  "lastLossAt": 1780729075361,
-  "learnedWinRate": 0.52,
-  "learnedAvgWin": 0.4404899722526521,
-  "learnedAvgLoss": 1.5500457709118483,
+  "currentDrawdown": 0.056419255509116355,
+  "consecutiveLoss": 2,
+  "lastLossAt": 1780740115177,
+  "learnedWinRate": 0.5,
+  "learnedAvgWin": 0.4410111750439372,
+  "learnedAvgLoss": 1.5591282680226646,
   "modeStats": {
     "KAOS": {
-      "trades": 695,
-      "wins": 309,
-      "avgWin": 0.4457183367818779,
-      "avgLoss": 1.683694770527453
+      "trades": 700,
+      "wins": 312,
+      "avgWin": 0.4435616206671078,
+      "avgLoss": 1.7016749325659655
     }
   },
-  "updatedAt": 1780729795568
+  "updatedAt": 1780740115177
 }

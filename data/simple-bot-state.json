@@ -111,10 +111,10 @@
       "minDustQty": 0.5,
       "role": "slave"
     },
-    "XLM": {
-      "binanceSym": "XLMUSDT",
+    "SUI": {
+      "binanceSym": "SUIUSDT",
       "minNotional": 5,
-      "asset": "XLM",
+      "asset": "SUI",
       "minDustQty": 10,
       "role": "slave"
     }
@@ -126,7 +126,7 @@
     "DOGE",
     "ETH"
   ],
-  "lastDustConvertAt": 1780728380102,
+  "lastDustConvertAt": 1780756890324,
   "dynamicSlotEnabled": true,
   "phasingOutCoins": [],
   "pendingSwapCoin": null,
@@ -254,7 +254,7 @@
         "lots": []
       }
     },
-    "XLM": {
+    "SUI": {
       "lastBuyPrice": 0,
       "lastSellAt": 0,
       "position": {

@@ -11,12 +11,12 @@
     "edgeDecay": 0
   },
   "ETF": {
-    "samples": 13,
-    "correct": 9,
-    "accuracy": 69,
-    "avgPnlWhenUp": 0.2835978516277846,
-    "avgPnlWhenDown": -1.8290141214944537,
-    "lastUpdated": 1780729795588,
+    "samples": 16,
+    "correct": 10,
+    "accuracy": 63,
+    "avgPnlWhenUp": 0.2878366497449477,
+    "avgPnlWhenDown": -1.8243224345118239,
+    "lastUpdated": 1780740115194,
     "accuracy30d": 0,
     "accuracy90d": 0,
     "edgeDecay": 0

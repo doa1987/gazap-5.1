@@ -105,16 +105,16 @@
   },
   "XRP": {
     "SIDEWAYS": {
-      "samples": 39,
-      "wins": 22,
-      "totalPnl": -44.10569787491459,
-      "fearLowWinRate": 0.45874358974358986,
+      "samples": 42,
+      "wins": 24,
+      "totalPnl": -48.35390816017946,
+      "fearLowWinRate": 0.4735952380952382,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 54,
-      "lastUpdated": 1780729795587
+      "weightedWinRate": 55,
+      "lastUpdated": 1780740115193
     },
     "CHAOS": {
       "samples": 1,
@@ -145,16 +145,16 @@
   },
   "ETH": {
     "SIDEWAYS": {
-      "samples": 32,
-      "wins": 17,
-      "totalPnl": -55.96219834941897,
-      "fearLowWinRate": 0.4909375000000001,
+      "samples": 34,
+      "wins": 18,
+      "totalPnl": -60.33615739775978,
+      "fearLowWinRate": 0.4914705882352942,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
       "weightedWinRate": 50,
-      "lastUpdated": 1780725835141
+      "lastUpdated": 1780740115197
     },
     "CHAOS": {
       "samples": 1,

@@ -4,16 +4,16 @@
   "personalities": {
     "SCALPER": {
       "key": "SCALPER",
-      "trades": 1,
+      "trades": 0,
       "wins": 0,
-      "totalPnl": -2.563803320800001,
-      "avgPnl": -2.563803320800001,
+      "totalPnl": 0,
+      "avgPnl": 0,
       "winRate": 0,
       "score": 0,
       "status": "shadow",
-      "shadowTrades": 1,
-      "shadowPnl": -2.563803320800001,
-      "lastActive": 1780582792353,
+      "shadowTrades": 0,
+      "shadowPnl": 0,
+      "lastActive": null,
       "archiveReason": null,
       "mutations": []
     },
@@ -104,5 +104,5 @@
     "progress": 100,
     "nextTarget": "100 işlem + 2 strateji → Seviye 2"
   },
-  "lastTickAt": 1780730566735
+  "lastTickAt": 1780756856464
 }

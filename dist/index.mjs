@@ -367228,6 +367228,7 @@ __export(shadow_engine_exports, {
   addShadowEngineBalance: () => addShadowEngineBalance,
   applyShadowCoinList: () => applyShadowCoinList,
   checkShadowEngineExits: () => checkShadowEngineExits,
+  clearShadowCoinAutoPause: () => clearShadowCoinAutoPause,
   emergencyCloseShadow: () => emergencyCloseShadow,
   getHoldingCoins: () => getHoldingCoins,
   getShadowAvgEntry: () => getShadowAvgEntry,
@@ -367884,13 +367885,20 @@ function resetShadowCoinData(coin) {
   }
   se.trades = se.trades.filter((t) => t.coin !== upper);
   delete shadowCoinPauseMap[upper];
-  delete shadowCoinLossCount[`${upper}_${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}`];
+  delete shadowCoinLossCount[`${upper}_${(/* @__PURE__ */ new Date()).toDateString()}`];
   const midx = se.manualPausedCoins.indexOf(upper);
   if (midx >= 0) se.manualPausedCoins.splice(midx, 1);
   const cleared = before - se.trades.length;
   persist2();
   logger.info({ coin: upper, clearedTrades: cleared }, "Shadow coin verisi s\u0131f\u0131rland\u0131");
   return { ok: true, message: `${upper} s\u0131f\u0131rland\u0131 (${cleared} i\u015Flem silindi)`, clearedTrades: cleared };
+}
+function clearShadowCoinAutoPause(coin) {
+  const upper = coin.toUpperCase().replace(/USDT$/i, "");
+  delete shadowCoinPauseMap[upper];
+  delete shadowCoinLossCount[`${upper}_${(/* @__PURE__ */ new Date()).toDateString()}`];
+  logger.info({ coin: upper }, "Shadow coin otomatik duraklama kald\u0131r\u0131ld\u0131");
+  return { ok: true, message: `${upper} duraklama kald\u0131r\u0131ld\u0131 \u2014 al\u0131m tekrar aktif` };
 }
 function applyShadowCoinList(coins) {
   const upper = coins.map((c) => c.toUpperCase().replace(/USDT$/i, ""));
@@ -431902,6 +431910,15 @@ router3.post("/autotrade/shadow-coin-reset", (req, res) => {
     return;
   }
   const result = resetShadowCoinData(coin);
+  res.json(result);
+});
+router3.post("/autotrade/shadow-coin-clear-pause", (req, res) => {
+  const { coin } = req.body;
+  if (!coin) {
+    res.status(400).json({ ok: false, error: "coin required" });
+    return;
+  }
+  const result = clearShadowCoinAutoPause(coin);
   res.json(result);
 });
 router3.get("/autotrade/shadow-coin-suggestions", (_req, res) => {
