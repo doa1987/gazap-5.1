@@ -11,11 +11,10 @@
   },
   "cooldownUntilTrade": 2621,
   "lastDominant": "NO_EDGE",
-  "lastRunAt": 1780730266749,
+  "lastRunAt": 1780730866750,
   "driftScore": 100,
   "driftBaseline": -0.11443040937260099,
   "windowPnlHistory": [
-    -0.1762297518751635,
     -0.18602091498398104,
     -0.18582118520888707,
     -0.20019974401249363,
@@ -34,14 +33,15 @@
     -0.19010762311752205,
     -0.19010762311752205,
     -0.19155396776190237,
+    -0.19067034551007828,
     -0.19067034551007828
   ],
   "enabled": true,
   "cb": {
     "consecutiveLosses": 0,
     "tier": 3,
-    "triggeredAt": 1780730266751,
-    "resumeAt": 1780816666751,
+    "triggeredAt": 1780730866753,
+    "resumeAt": 1780817266753,
     "dailyPnlUsd": -17.543216043295526,
     "lastReset": "2026-06-06",
     "cbEnabled": true
