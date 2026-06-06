@@ -1,0 +1,254 @@
+{
+  "FIL": {
+    "SIDEWAYS": {
+      "samples": 16,
+      "wins": 4,
+      "totalPnl": -49.630122885548374,
+      "fearLowWinRate": 0.10350625000000001,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0.06666666666666667,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 29,
+      "lastUpdated": 1780718755132
+    },
+    "CHAOS": {
+      "samples": 1,
+      "wins": 0,
+      "totalPnl": -13.160041475437161,
+      "fearLowWinRate": 0,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 0,
+      "lastUpdated": 1780673007656
+    }
+  },
+  "NEAR": {
+    "SIDEWAYS": {
+      "samples": 37,
+      "wins": 15,
+      "totalPnl": -95.91764821675997,
+      "fearLowWinRate": 0.3243243243243244,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0.08788947677836566,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 40,
+      "lastUpdated": 1780702555530
+    },
+    "CHAOS": {
+      "samples": 1,
+      "wins": 0,
+      "totalPnl": -15.362675272736922,
+      "fearLowWinRate": 0,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 0,
+      "lastUpdated": 1780673007655
+    }
+  },
+  "SOL": {
+    "SIDEWAYS": {
+      "samples": 33,
+      "wins": 16,
+      "totalPnl": -65.68750569750367,
+      "fearLowWinRate": 0.35542424242424253,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 45,
+      "lastUpdated": 1780720435142
+    },
+    "CHAOS": {
+      "samples": 1,
+      "wins": 0,
+      "totalPnl": -13.65071863255294,
+      "fearLowWinRate": 0,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 0,
+      "lastUpdated": 1780675809094
+    }
+  },
+  "DOGE": {
+    "SIDEWAYS": {
+      "samples": 27,
+      "wins": 12,
+      "totalPnl": -69.77368860644677,
+      "fearLowWinRate": 0.2962962962962964,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 41,
+      "lastUpdated": 1780721635124
+    },
+    "CHAOS": {
+      "samples": 1,
+      "wins": 1,
+      "totalPnl": 2.4569665791966147,
+      "fearLowWinRate": 0.1,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 100,
+      "lastUpdated": 1780673239829
+    }
+  },
+  "XRP": {
+    "SIDEWAYS": {
+      "samples": 39,
+      "wins": 22,
+      "totalPnl": -44.10569787491459,
+      "fearLowWinRate": 0.45874358974358986,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 54,
+      "lastUpdated": 1780729795587
+    },
+    "CHAOS": {
+      "samples": 1,
+      "wins": 0,
+      "totalPnl": -13.434460047072548,
+      "fearLowWinRate": 0,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 0,
+      "lastUpdated": 1780674105845
+    }
+  },
+  "BNB": {
+    "SIDEWAYS": {
+      "samples": 19,
+      "wins": 8,
+      "totalPnl": -60.43101118688523,
+      "fearLowWinRate": 0.23979473684210525,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0.20526315789473687,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 33,
+      "lastUpdated": 1780720435145
+    }
+  },
+  "ETH": {
+    "SIDEWAYS": {
+      "samples": 32,
+      "wins": 17,
+      "totalPnl": -55.96219834941897,
+      "fearLowWinRate": 0.4909375000000001,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 50,
+      "lastUpdated": 1780725835141
+    },
+    "CHAOS": {
+      "samples": 1,
+      "wins": 1,
+      "totalPnl": 2.185697362690195,
+      "fearLowWinRate": 0.1,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 100,
+      "lastUpdated": 1780673236807
+    }
+  },
+  "ZEC": {
+    "SIDEWAYS": {
+      "samples": 29,
+      "wins": 15,
+      "totalPnl": 35.414071597215894,
+      "fearLowWinRate": 0.3758620689655173,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 53,
+      "lastUpdated": 1780701835086
+    }
+  },
+  "BTC": {
+    "SIDEWAYS": {
+      "samples": 14,
+      "wins": 4,
+      "totalPnl": -39.81660547665156,
+      "fearLowWinRate": 0.19492857142857145,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 41,
+      "lastUpdated": 1780670286392
+    },
+    "CHAOS": {
+      "samples": 1,
+      "wins": 0,
+      "totalPnl": -13.14890903067824,
+      "fearLowWinRate": 0,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 0,
+      "lastUpdated": 1780673986080
+    }
+  },
+  "ADA": {
+    "SIDEWAYS": {
+      "samples": 9,
+      "wins": 4,
+      "totalPnl": -14.51509579864998,
+      "fearLowWinRate": 0.2678031,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 44,
+      "lastUpdated": 1780701595026
+    }
+  },
+  "SUI": {
+    "SIDEWAYS": {
+      "samples": 1,
+      "wins": 0,
+      "totalPnl": -6.965796634951239,
+      "fearLowWinRate": 0,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 0,
+      "lastUpdated": 1780660905890
+    }
+  },
+  "LINK": {
+    "SIDEWAYS": {
+      "samples": 11,
+      "wins": 5,
+      "totalPnl": -32.73721287724063,
+      "fearLowWinRate": 0.26566430809090913,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 45,
+      "lastUpdated": 1780720315616
+    }
+  }
+}

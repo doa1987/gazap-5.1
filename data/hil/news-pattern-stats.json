@@ -1,0 +1,24 @@
+{
+  "FED": {
+    "samples": 14,
+    "correct": 10,
+    "accuracy": 71,
+    "avgPnlWhenUp": 0.387866117610364,
+    "avgPnlWhenDown": -0.6118839096956262,
+    "lastUpdated": 1780670286392,
+    "accuracy30d": 0,
+    "accuracy90d": 0,
+    "edgeDecay": 0
+  },
+  "ETF": {
+    "samples": 13,
+    "correct": 9,
+    "accuracy": 69,
+    "avgPnlWhenUp": 0.2835978516277846,
+    "avgPnlWhenDown": -1.8290141214944537,
+    "lastUpdated": 1780729795588,
+    "accuracy30d": 0,
+    "accuracy90d": 0,
+    "edgeDecay": 0
+  }
+}

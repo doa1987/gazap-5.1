@@ -1,0 +1,53 @@
+{
+  "active": false,
+  "filters": {
+    "regime": {
+      "enabled": true
+    },
+    "volatility": {
+      "enabled": true
+    },
+    "quality": {
+      "enabled": true,
+      "value": 30
+    },
+    "cooldown": {
+      "enabled": true
+    },
+    "breadth": {
+      "enabled": true
+    },
+    "correlation": {
+      "enabled": false
+    },
+    "exposure": {
+      "enabled": true
+    },
+    "rsi": {
+      "enabled": true,
+      "value": 40
+    },
+    "volume": {
+      "enabled": false
+    },
+    "maxPositions": {
+      "enabled": false,
+      "value": 5
+    }
+  },
+  "config": {
+    "amountUsdt": 25,
+    "dipPct": 1.5,
+    "takeProfitPct": 0.8,
+    "stopLossPct": 0,
+    "cooldownMinutes": 8,
+    "multiPosition": false,
+    "maxMultiBuy": 3,
+    "startingBalanceUsdt": 1000
+  },
+  "positions": {},
+  "tradeHistory": [],
+  "totalPnl": 0,
+  "virtualBalance": 1000,
+  "lastShadowBuyAt": 0
+}

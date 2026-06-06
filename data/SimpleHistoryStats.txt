@@ -1,0 +1,122 @@
+import { useState, useEffect, useCallback } from "react";
+import { RefreshCw } from "lucide-react";
+
+type Period = "daily" | "weekly" | "monthly";
+
+interface PeriodStats {
+  totalTrades: number;
+  sells: number;
+  winCount: number;
+  lossCount: number;
+  netPnl: number;
+}
+interface StatsResp {
+  basicMod?: {
+    stats?: {
+      daily: PeriodStats;
+      weekly: PeriodStats;
+      monthly: PeriodStats;
+    };
+  };
+}
+
+export function SimpleHistoryStats() {
+  const [period, setPeriod]       = useState<Period>("daily");
+  const [data, setData]           = useState<StatsResp | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const load = useCallback(async (quiet = false) => {
+    if (quiet) setRefreshing(true);
+    try {
+      const r = await fetch("/api/stats/all");
+      if (r.ok) setData(await r.json() as StatsResp);
+    } catch { /* silent */ }
+    finally { setRefreshing(false); }
+  }, []);
+
+  useEffect(() => {
+    void load();
+    const t = setInterval(() => void load(true), 30_000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  const ps      = data?.basicMod?.stats?.[period];
+  const pos     = ps?.winCount  ?? 0;
+  const neg     = ps?.lossCount ?? 0;
+  const total   = ps?.totalTrades ?? 0;
+  const sells   = ps?.sells ?? 0;
+  const neutral = Math.max(0, sells - pos - neg);
+  const pnl     = ps?.netPnl ?? 0;
+
+  const PERIODS: { key: Period; label: string }[] = [
+    { key: "daily",   label: "Günlük" },
+    { key: "weekly",  label: "Haftalık" },
+    { key: "monthly", label: "Aylık" },
+  ];
+
+  return (
+    <div className="px-1 pt-3 pb-1 space-y-3">
+
+      {/* Period selector */}
+      <div className="flex items-center justify-between">
+        <div className="bg-[#e5e5ea] p-0.5 rounded-xl flex gap-0.5">
+          {PERIODS.map(({ key, label }) => (
+            <button
+              key={key}
+              onClick={() => setPeriod(key)}
+              className={`px-3 py-1 rounded-[9px] text-[11px] font-semibold transition-all ${
+                period === key
+                  ? "bg-white shadow-sm text-[#007aff]"
+                  : "text-[#8e8e93] hover:text-[#1c1c1e]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <button
+          onClick={() => void load(true)}
+          disabled={refreshing}
+          className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-black/[0.06] transition-colors"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 text-[#8e8e93] ${refreshing ? "animate-spin" : ""}`} />
+        </button>
+      </div>
+
+      {/* Stats row */}
+      {!data ? (
+        <div className="h-14 bg-black/[0.04] rounded-2xl animate-pulse" />
+      ) : (
+        <div className="grid grid-cols-4 gap-2">
+
+          {/* Toplam */}
+          <div className="bg-[#f9f9f9] border border-black/[0.05] rounded-2xl px-2 py-3 text-center">
+            <p className="text-[18px] font-black tabular-nums text-[#1c1c1e]">{total}</p>
+            <p className="text-[9px] text-[#8e8e93] mt-0.5 leading-tight">işlem</p>
+          </div>
+
+          {/* Pozitif */}
+          <div className="bg-[#30d158]/08 border border-[#30d158]/20 rounded-2xl px-2 py-3 text-center">
+            <p className="text-[18px] font-black tabular-nums text-[#30d158]">{pos}</p>
+            <p className="text-[9px] text-[#30d158]/80 mt-0.5 leading-tight font-semibold">
+              {pnl >= 0 ? "+" : ""}{pnl.toFixed(2)}$
+            </p>
+          </div>
+
+          {/* Nötr */}
+          <div className="bg-[#f9f9f9] border border-black/[0.05] rounded-2xl px-2 py-3 text-center">
+            <p className="text-[18px] font-black tabular-nums text-[#8e8e93]">{neutral}</p>
+            <p className="text-[9px] text-[#8e8e93] mt-0.5 leading-tight">nötr</p>
+          </div>
+
+          {/* Zarar */}
+          <div className="bg-[#ff453a]/08 border border-[#ff453a]/20 rounded-2xl px-2 py-3 text-center">
+            <p className="text-[18px] font-black tabular-nums text-[#ff453a]">{neg}</p>
+            <p className="text-[9px] text-[#ff453a]/80 mt-0.5 leading-tight">zarar</p>
+          </div>
+
+        </div>
+      )}
+    </div>
+  );
+}

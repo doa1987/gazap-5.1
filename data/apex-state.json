@@ -1,0 +1,9 @@
+{
+  "active": false,
+  "target": "live",
+  "lastDecision": null,
+  "history": [],
+  "intervalMs": 300000,
+  "minTradesRequired": 10,
+  "locked": false
+}

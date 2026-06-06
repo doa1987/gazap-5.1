@@ -1,0 +1,60 @@
+{
+  "version": 38,
+  "side": "shadow",
+  "phase": "experiment",
+  "params": {
+    "tp1": 0.24,
+    "tp2": 0.4,
+    "sl": 0.4,
+    "momTick": 3,
+    "qualMin": 55
+  },
+  "cooldownUntilTrade": 0,
+  "lastDominant": "NO_EDGE",
+  "lastRunAt": 1780720066741,
+  "driftScore": 5,
+  "driftBaseline": -0.16375333085332325,
+  "windowPnlHistory": [
+    -0.1601372104819631,
+    -0.1601372104819631,
+    -0.15857610092659155,
+    -0.15857610092659155,
+    -0.15857610092659155,
+    -0.16083441550983388,
+    -0.16083441550983388,
+    -0.16914077753464626,
+    -0.16914077753464626,
+    -0.16763918371420308,
+    -0.16609965901492296,
+    -0.16609965901492296,
+    -0.16609965901492296,
+    -0.16609965901492296,
+    -0.1729039346858964,
+    -0.17222674670778676,
+    -0.17222674670778676,
+    -0.1762297518751635,
+    -0.18602091498398104,
+    -0.18582118520888707
+  ],
+  "enabled": true,
+  "cb": {
+    "consecutiveLosses": 0,
+    "tier": 0,
+    "triggeredAt": null,
+    "resumeAt": null,
+    "dailyPnlUsd": -41.0532261306907,
+    "lastReset": "2026-06-04",
+    "cbEnabled": false
+  },
+  "experiment": {
+    "target": "tp1",
+    "direction": "down",
+    "prevValue": 0.25,
+    "newValue": 0.24,
+    "startedAt": 1780720066742,
+    "startTradeCount": 2560,
+    "window": 25,
+    "dominantCause": "NO_EDGE",
+    "actionLabel": "TP1 düşür (edge yok, erken çık)"
+  }
+}

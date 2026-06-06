@@ -1,0 +1,436 @@
+import { useState, useEffect } from "react";
+import { ArrowUpRight, ArrowDownRight, TrendingDown, ChevronDown, ChevronUp } from "lucide-react";
+import { useGetPrice, getGetPriceQueryKey } from "@workspace/api-client-react";
+
+const BASE = import.meta.env.BASE_URL;
+
+interface BalanceData {
+  usdt: number; btc: number; xrp: number; eth: number;
+  sol: number; bnb: number; doge: number; link: number; near: number;
+  btcValueInUsdt: number; xrpValueInUsdt: number; ethValueInUsdt: number;
+  solValueInUsdt: number; bnbValueInUsdt: number; dogeValueInUsdt: number;
+  linkValueInUsdt: number; nearValueInUsdt: number;
+  xrpPrice: number; ethPrice: number;
+  solPrice: number; bnbPrice: number; dogePrice: number; linkPrice: number; nearPrice: number;
+  altcoinTotalUsdt: number;
+  totalValueInUsdt: number;
+}
+
+interface ScalpData {
+  xrp: { price: number; change24h: number; high24h: number; low24h: number; dipFromHigh: number };
+  eth: { price: number; change24h: number; high24h: number; low24h: number; dipFromHigh: number };
+}
+
+interface PnlEntries {
+  btcAvg: number;
+  xrpAvg: number; ethAvg: number;
+  solAvg: number; bnbAvg: number; dogeAvg: number; linkAvg: number; nearAvg: number;
+}
+
+interface WalletCoin {
+  coin: string; role: string;
+  qty: number; price: number; valueUsdt: number;
+  avgEntry: number; hasPosition: boolean;
+}
+
+type CoinMetaEntry = { icon: string; color: string; fmt: (v: number) => string; fmtQty: (v: number) => string };
+
+// Coin görsel konfigürasyonu
+const COIN_META: Record<string, CoinMetaEntry> = {
+  XRP:  { icon: "✕", color: "#00aae4", fmt: v => `$${v.toFixed(4)}`, fmtQty: v => `${Math.floor(v)} XRP` },
+  ETH:  { icon: "Ξ", color: "#627eea", fmt: v => `$${v.toFixed(0)}`,  fmtQty: v => `${v.toFixed(4)} ETH` },
+  SOL:  { icon: "◎", color: "#9945ff", fmt: v => `$${v.toFixed(2)}`,  fmtQty: v => `${v.toFixed(3)} SOL` },
+  BNB:  { icon: "◈", color: "#f3ba2f", fmt: v => `$${v.toFixed(2)}`,  fmtQty: v => `${v.toFixed(3)} BNB` },
+  DOGE: { icon: "Ð", color: "#c2a633", fmt: v => `$${v.toFixed(5)}`,  fmtQty: v => `${Math.round(v)} DOGE` },
+  LINK: { icon: "⬡", color: "#2a5ada", fmt: v => `$${v.toFixed(2)}`,  fmtQty: v => `${v.toFixed(2)} LINK` },
+  NEAR: { icon: "Ⓝ", color: "#00c08b", fmt: v => `$${v.toFixed(4)}`,  fmtQty: v => `${v.toFixed(2)} NEAR` },
+  TRX:  { icon: "◬", color: "#eb0029", fmt: v => `$${v.toFixed(5)}`,  fmtQty: v => `${Math.round(v)} TRX` },
+  ADA:  { icon: "₳", color: "#0033ad", fmt: v => `$${v.toFixed(4)}`,  fmtQty: v => `${Math.round(v)} ADA` },
+  AVAX: { icon: "▲", color: "#e84142", fmt: v => `$${v.toFixed(2)}`,  fmtQty: v => `${v.toFixed(3)} AVAX` },
+  DOT:  { icon: "●", color: "#e6007a", fmt: v => `$${v.toFixed(3)}`,  fmtQty: v => `${v.toFixed(2)} DOT` },
+  MATIC:{ icon: "⬡", color: "#8247e5", fmt: v => `$${v.toFixed(4)}`,  fmtQty: v => `${Math.round(v)} MATIC` },
+};
+
+function getCoinMeta(coin: string): CoinMetaEntry {
+  return COIN_META[coin] ?? {
+    icon: coin[0] ?? "?", color: "#8e8e93",
+    fmt:    v => v >= 1 ? `$${v.toFixed(2)}` : `$${v.toFixed(5)}`,
+    fmtQty: v => `${v.toFixed(4)} ${coin}`,
+  };
+}
+
+const ZERO_BAL: BalanceData = {
+  usdt: 0, btc: 0, xrp: 0, eth: 0, sol: 0, bnb: 0, doge: 0, link: 0, near: 0,
+  btcValueInUsdt: 0, xrpValueInUsdt: 0, ethValueInUsdt: 0,
+  solValueInUsdt: 0, bnbValueInUsdt: 0, dogeValueInUsdt: 0, linkValueInUsdt: 0, nearValueInUsdt: 0,
+  xrpPrice: 0, ethPrice: 0, solPrice: 0, bnbPrice: 0, dogePrice: 0, linkPrice: 0, nearPrice: 0,
+  altcoinTotalUsdt: 0, totalValueInUsdt: 0,
+};
+
+function DipMeter({ dipPct, label, color }: { dipPct: number; label: string; color: string }) {
+  const inBuyZone = dipPct >= 2.0;
+  const hotZone   = dipPct >= 4.0;
+  return (
+    <div className="mt-1">
+      <div className="flex items-center justify-between mb-0.5">
+        <div className="flex items-center gap-0.5 text-[8px] text-[#8e8e93]">
+          <TrendingDown className="w-2.5 h-2.5" /><span>Dipten</span>
+        </div>
+        <span className={`text-[9px] font-bold tabular ${hotZone ? "text-[#ff9f0a]" : inBuyZone ? "text-[#007aff]" : "text-[#8e8e93]"}`}>
+          -{dipPct.toFixed(1)}%
+        </span>
+      </div>
+      <div className="h-1 bg-[#e5e5ea] rounded-full overflow-hidden">
+        <div className="h-full rounded-full transition-all duration-700" style={{
+          width:           `${Math.min(100, (dipPct / 8) * 100)}%`,
+          backgroundColor: hotZone ? "#ff9f0a" : inBuyZone ? "#007aff" : color,
+        }} />
+      </div>
+    </div>
+  );
+}
+
+function PnlChip({ current, avgEntry }: { current: number; avgEntry: number }) {
+  if (!avgEntry || avgEntry === 0) return <span className="text-[9px] text-[#c7c7cc]">—</span>;
+  const pct = ((current - avgEntry) / avgEntry) * 100;
+  const pos = pct >= 0;
+  return (
+    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full tabular ${
+      pos ? "bg-[#30d158]/12 text-[#30d158]" : "bg-[#ff453a]/12 text-[#ff453a]"
+    }`}>
+      {pos ? "+" : ""}{pct.toFixed(2)}%
+    </span>
+  );
+}
+
+export function PriceBalanceCard({ defaultExpanded = false }: { defaultExpanded?: boolean }) {
+  const [spinning, setSpinning]       = useState(false);
+  const [balance, setBalance]         = useState<BalanceData>(ZERO_BAL);
+  const [scalp, setScalp]             = useState<ScalpData | null>(null);
+  const [balLoading, setBalLoading]   = useState(true);
+  const [expanded, setExpanded]       = useState(defaultExpanded);
+  const [pnl, setPnl]                 = useState<PnlEntries | null>(null);
+  const [walletCoins, setWalletCoins] = useState<WalletCoin[]>([]);
+
+  const { data: price, isLoading: priceLoading } = useGetPrice({
+    query: { refetchInterval: 10_000, queryKey: getGetPriceQueryKey() },
+  });
+
+  const loadBalance = async (silent = false) => {
+    if (!silent) setBalLoading(true);
+    try {
+      const r    = await fetch(`${BASE}api/trading/balance`);
+      const data = await r.json() as BalanceData;
+      if (data && typeof data.usdt === "number") setBalance(data);
+    } catch { setBalance(ZERO_BAL); }
+    finally { if (!silent) setBalLoading(false); }
+  };
+
+  const loadWallet = async () => {
+    try {
+      const r = await fetch(`${BASE}api/simple-bot/wallet`);
+      if (r.ok) {
+        const d = await r.json() as { coins: WalletCoin[] };
+        setWalletCoins(d.coins ?? []);
+      }
+    } catch { /* ignore */ }
+  };
+
+  const loadScalp = async () => {
+    try {
+      const r = await fetch(`${BASE}api/altcoin-scalp`);
+      if (r.ok) setScalp(await r.json() as ScalpData);
+    } catch { /* ignore */ }
+  };
+
+  const loadPnl = async () => {
+    try {
+      const [sbRes, dcaRes] = await Promise.all([
+        fetch(`${BASE}api/simple-bot/state`),
+        fetch(`${BASE}api/autotrade/dca`),
+      ]);
+      type CoinPos = { position?: { avgEntry?: number } };
+      const sb  = sbRes.ok  ? (await sbRes.json()) as { coins?: Record<string, CoinPos> } : null;
+      const dca = dcaRes.ok ? (await dcaRes.json()) as { openPositions?: Array<{ avgEntry?: number }> } : null;
+      const avg = (c: string) => sb?.coins?.[c]?.position?.avgEntry ?? 0;
+      setPnl({
+        btcAvg:  dca?.openPositions?.[0]?.avgEntry ?? avg("BTC"),
+        xrpAvg:  avg("XRP"), ethAvg:  avg("ETH"),
+        solAvg:  avg("SOL"), bnbAvg:  avg("BNB"),
+        dogeAvg: avg("DOGE"), linkAvg: avg("LINK"), nearAvg: avg("NEAR"),
+      });
+    } catch { /* ignore */ }
+  };
+
+  useEffect(() => {
+    void loadBalance();
+    void loadScalp();
+    void loadWallet();
+    const tb = setInterval(() => void loadBalance(true), 20_000);
+    const ts = setInterval(() => void loadScalp(), 15_000);
+    const tw = setInterval(() => void loadWallet(), 30_000);
+    const onCoinChange = () => { void loadWallet(); };
+    window.addEventListener("coinListChanged", onCoinChange);
+    return () => {
+      clearInterval(tb); clearInterval(ts); clearInterval(tw);
+      window.removeEventListener("coinListChanged", onCoinChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    void loadPnl();
+    const tp = setInterval(() => void loadPnl(), 30_000);
+    return () => clearInterval(tp);
+  }, [expanded]);
+
+  const handleRefresh = () => {
+    setSpinning(true);
+    Promise.all([loadBalance(), loadScalp(), expanded ? loadPnl() : Promise.resolve()])
+      .finally(() => setTimeout(() => setSpinning(false), 600));
+  };
+
+  const isLoading    = priceLoading || balLoading;
+  const pos          = (price?.change24h ?? 0) >= 0;
+
+  // walletCoins'ten USDT/BTC/altcoin'leri ayır
+  const usdtW      = walletCoins.find(c => c.coin === "USDT");
+  const btcW       = walletCoins.find(c => c.coin === "BTC");
+  const altWallets = walletCoins.filter(c => c.coin !== "USDT" && c.coin !== "BTC");
+  const walletTotal = walletCoins.reduce((s, c) => s + c.valueUsdt, 0);
+  const altcoinValue = altWallets.reduce((s, c) => s + c.valueUsdt, 0);
+
+  // Görüntü için değerler: wallet yüklendiyse oradan, yoksa balance fallback
+  const dispUsdt        = usdtW?.qty          ?? balance.usdt;
+  const dispUsdtVal     = usdtW?.valueUsdt    ?? balance.usdt;
+  const dispBtcQty      = btcW?.qty           ?? balance.btc;
+  const dispBtcVal      = btcW?.valueUsdt     ?? balance.btcValueInUsdt;
+  const dispTotal       = walletTotal > 0     ? walletTotal : balance.totalValueInUsdt;
+
+  if (isLoading && !price && !balance) return (
+    <div className="apple-card p-4 space-y-3">
+      {[1, 2, 3].map(i => <div key={i} className="h-4 bg-black/[0.06] rounded-full animate-pulse" />)}
+    </div>
+  );
+
+  return (
+    <div className="apple-card">
+      {/* ── BTC Fiyat Bölümü ─────────────────────────────── */}
+      <div className="p-4">
+        <div className="flex items-center justify-between mb-2.5">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-full bg-[#f7931a]/15 flex items-center justify-center">
+              <span className="text-[9px] font-bold text-[#f7931a]">₿</span>
+            </div>
+            <span className="text-[13px] font-semibold text-[#1c1c1e]">BTC/USDT</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 text-[10px] text-[#30d158]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#30d158] animate-pulse" />Canlı
+            </div>
+            <button onClick={handleRefresh} title="Yenile"
+              className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-black/[0.06] transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                className={`w-3.5 h-3.5 text-[#8e8e93] transition-transform duration-500 ${spinning ? "rotate-180" : ""}`}>
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div className="mb-1">
+          <div className="text-2xl font-bold tabular tracking-tight text-[#1c1c1e]">
+            {price ? `$${price.price.toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}` : "—"}
+          </div>
+          {price && (
+            <div className={`flex items-center gap-0.5 mt-0.5 text-[11px] tabular font-medium ${pos ? "text-[#30d158]" : "text-[#ff453a]"}`}>
+              {pos ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+              {pos ? "+" : ""}{price.changePercent24h.toFixed(2)}%
+              <span className="text-[#8e8e93] font-normal ml-1">24s</span>
+            </div>
+          )}
+        </div>
+
+        {price && (
+          <div className="mb-3">
+            <div className="flex justify-between text-[9px] text-[#8e8e93] mb-0.5">
+              <span>${price.low24h.toLocaleString("tr-TR")}</span>
+              <span>24s Aralık</span>
+              <span>${price.high24h.toLocaleString("tr-TR")}</span>
+            </div>
+            <div className="h-1.5 bg-[#e5e5ea] rounded-full overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-[#ff453a] via-[#ff9f0a] to-[#30d158] rounded-full" style={{
+                width: `${price.high24h > price.low24h
+                  ? ((price.price - price.low24h) / (price.high24h - price.low24h)) * 100
+                  : 50}%`
+              }} />
+            </div>
+          </div>
+        )}
+
+        {/* ── Portföy ─────────────────────────────────────── */}
+        <div className="border-t border-black/[0.07] pt-3">
+          {/* Başlık — her zaman görünür, tıklanabilir */}
+          <button
+            onClick={() => setExpanded(e => !e)}
+            className="w-full flex items-center justify-between mb-2 hover:opacity-70 active:opacity-50 transition-opacity"
+          >
+            <span className="text-[10px] font-semibold text-[#8e8e93] uppercase tracking-wide">Portföy</span>
+            <div className="flex items-center gap-2">
+              {dispTotal > 0 && (
+                <span className="text-[13px] font-bold text-[#1c1c1e] tabular">
+                  ${dispTotal.toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+                </span>
+              )}
+              {expanded
+                ? <ChevronUp className="w-3.5 h-3.5 text-[#8e8e93]" />
+                : <ChevronDown className="w-3.5 h-3.5 text-[#8e8e93]" />
+              }
+            </div>
+          </button>
+
+          {/* Kapalı görünüm — sadece özet */}
+          {!expanded && (
+            <div className="flex items-center gap-1.5 text-[10px] text-[#8e8e93] flex-wrap">
+              <span>₮ ${dispUsdt.toFixed(2)}</span>
+              <span className="text-[#e5e5ea]">·</span>
+              <span>₿ ${dispBtcVal.toFixed(0)}</span>
+              {altcoinValue > 0 && (
+                <>
+                  <span className="text-[#e5e5ea]">·</span>
+                  <span className="font-semibold text-[#007aff]">Altcoin ${altcoinValue.toFixed(2)}</span>
+                </>
+              )}
+              <span className="ml-auto text-[9px] text-[#c7c7cc]">detay ›</span>
+            </div>
+          )}
+
+          {/* Açık görünüm — cüzdan */}
+          {expanded && (
+            <div className="space-y-2.5 mt-1">
+              {/* USDT */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <div className="w-7 h-7 rounded-full bg-[#26a17b]/12 flex items-center justify-center">
+                    <span className="text-[9px] font-bold text-[#26a17b]">₮</span>
+                  </div>
+                  <div>
+                    <p className="text-[12px] font-medium text-[#3c3c43]">USDT</p>
+                    <p className="text-[9px] text-[#8e8e93] tabular">{dispUsdt.toFixed(2)} USDT</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <p className="text-[12px] font-semibold text-[#1c1c1e] tabular">${dispUsdtVal.toFixed(2)}</p>
+                </div>
+              </div>
+
+              {/* BTC */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <div className="w-7 h-7 rounded-full bg-[#f7931a]/12 flex items-center justify-center">
+                    <span className="text-[9px] font-bold text-[#f7931a]">₿</span>
+                  </div>
+                  <div>
+                    <p className="text-[12px] font-medium text-[#3c3c43]">BTC</p>
+                    {dispBtcQty > 0 && (
+                      <p className="text-[9px] text-[#8e8e93] tabular">{dispBtcQty.toFixed(6)} BTC</p>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  {price && pnl && <PnlChip current={price.price} avgEntry={pnl.btcAvg} />}
+                  <div className="text-right">
+                    <p className="text-[12px] font-semibold text-[#1c1c1e] tabular">
+                      ${dispBtcVal.toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tüm bot coinleri — USDT/BTC hariç dinamik liste */}
+              {altWallets.map(({ coin, qty, price: cp, valueUsdt: val, avgEntry: avg }) => {
+                const meta = getCoinMeta(coin);
+                return (
+                  <div key={coin} className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-7 h-7 rounded-full flex items-center justify-center"
+                        style={{ backgroundColor: `${meta.color}1e` }}>
+                        <span className="text-[9px] font-bold" style={{ color: meta.color }}>{meta.icon}</span>
+                      </div>
+                      <div>
+                        <p className="text-[12px] font-medium text-[#3c3c43]">{coin}</p>
+                        {qty > 0 && (
+                          <p className="text-[9px] text-[#8e8e93] tabular">{meta.fmtQty(qty)}</p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {qty > 0 && avg > 0 && <PnlChip current={cp} avgEntry={avg} />}
+                      <div className="text-right">
+                        <p className="text-[12px] font-semibold text-[#1c1c1e] tabular">
+                          {qty > 0 ? `$${val.toFixed(2)}` : meta.fmt(cp)}
+                        </p>
+                        {qty === 0 && (
+                          <p className="text-[9px] text-[#c7c7cc]">fiyat/{coin}</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Altcoin toplam */}
+              {altcoinValue > 0.01 && (
+                <div className="flex items-center justify-between pt-1.5 border-t border-black/[0.05]">
+                  <span className="text-[10px] text-[#8e8e93]">Altcoin Toplam</span>
+                  <span className="text-[11px] font-semibold text-[#007aff] tabular">${altcoinValue.toFixed(2)}</span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ── Micro Scalp Bölümü (XRP + ETH Dip Meter) ─── */}
+      {scalp && !expanded && (
+        <div className="border-t border-black/[0.06] px-4 py-3">
+          <p className="text-[9px] font-semibold text-[#8e8e93] uppercase tracking-wide mb-2">
+            Micro Scalp · XRP · ETH
+          </p>
+          <div className="flex gap-3">
+            {([
+              { key: "xrp" as const, label: "XRP/USDT", color: "#00aae4", icon: "✕" },
+              { key: "eth" as const, label: "ETH/USDT", color: "#627eea", icon: "Ξ" },
+            ]).map(({ key, label, color, icon }) => {
+              const coin = scalp[key];
+              const cpos = coin.change24h >= 0;
+              return (
+                <div key={key} className="flex-1 bg-[#f9f9fb] rounded-xl p-2.5">
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center gap-1">
+                      <div className="w-4 h-4 rounded-full flex items-center justify-center" style={{ backgroundColor: `${color}22` }}>
+                        <span className="text-[8px] font-bold" style={{ color }}>{icon}</span>
+                      </div>
+                      <span className="text-[10px] font-semibold text-[#1c1c1e]">{label}</span>
+                    </div>
+                  </div>
+                  <div className="text-[13px] font-bold tabular text-[#1c1c1e]">
+                    {coin.price >= 100
+                      ? `$${coin.price.toLocaleString("tr-TR", { maximumFractionDigits: 0 })}`
+                      : `$${coin.price.toFixed(4)}`}
+                  </div>
+                  <div className={`flex items-center gap-0.5 text-[9px] tabular font-medium mb-1 ${cpos ? "text-[#30d158]" : "text-[#ff453a]"}`}>
+                    {cpos ? <ArrowUpRight className="w-2 h-2" /> : <ArrowDownRight className="w-2 h-2" />}
+                    {cpos ? "+" : ""}{coin.change24h.toFixed(2)}%
+                  </div>
+                  <DipMeter dipPct={coin.dipFromHigh} label={label} color={color} />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

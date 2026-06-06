@@ -1,0 +1,290 @@
+[
+  {
+    "id": "1780519679232-cooldownMinutes",
+    "timestamp": "2026-06-03T20:47:59.232Z",
+    "param": "cooldownMinutes",
+    "from": 40,
+    "to": 45,
+    "trigger": "LATE_ENTRY_RATE 100% ≥ 30%",
+    "reason": "Son 13 kayıptan %100'i geç giriş — cooldown artırıldı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-03T20:47:59.233Z",
+      "tradeCount": 14,
+      "winRate": 7.142857142857142,
+      "expectancyUsdt": 0.004142200000000732,
+      "avgLossPct": -0.3270883828735286,
+      "dominantLossCategory": "LATE_ENTRY"
+    },
+    "reviewAt": "2026-06-10T20:47:59.233Z"
+  },
+  {
+    "id": "1780520005779-cooldownMinutes",
+    "timestamp": "2026-06-03T20:53:25.779Z",
+    "param": "cooldownMinutes",
+    "from": 45,
+    "to": 50,
+    "trigger": "LATE_ENTRY_RATE 100% ≥ 30%",
+    "reason": "Son 14 kayıptan %100'i geç giriş — cooldown artırıldı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-03T20:53:25.779Z",
+      "tradeCount": 15,
+      "winRate": 6.666666666666667,
+      "expectancyUsdt": 0.0014393866666674627,
+      "avgLossPct": -0.32458607515158666,
+      "dominantLossCategory": "LATE_ENTRY"
+    },
+    "reviewAt": "2026-06-10T20:53:25.779Z"
+  },
+  {
+    "id": "1780520684708-cooldownMinutes",
+    "timestamp": "2026-06-03T21:04:44.708Z",
+    "param": "cooldownMinutes",
+    "from": 50,
+    "to": 55,
+    "trigger": "LATE_ENTRY_RATE 100% ≥ 30%",
+    "reason": "Son 15 kayıptan %100'i geç giriş — cooldown artırıldı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-03T21:04:44.708Z",
+      "tradeCount": 16,
+      "winRate": 6.25,
+      "expectancyUsdt": -0.0019724874999992297,
+      "avgLossPct": -0.33159861406527846,
+      "dominantLossCategory": "LATE_ENTRY"
+    },
+    "reviewAt": "2026-06-10T21:04:44.708Z"
+  },
+  {
+    "id": "1780521112954-cooldownMinutes",
+    "timestamp": "2026-06-03T21:11:52.954Z",
+    "param": "cooldownMinutes",
+    "from": 55,
+    "to": 60,
+    "trigger": "LATE_ENTRY_RATE 100% ≥ 30%",
+    "reason": "Son 15 kayıptan %100'i geç giriş — cooldown artırıldı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-03T21:11:52.955Z",
+      "tradeCount": 16,
+      "winRate": 6.25,
+      "expectancyUsdt": -0.0019724874999992297,
+      "avgLossPct": -0.33159861406527846,
+      "dominantLossCategory": "LATE_ENTRY"
+    },
+    "reviewAt": "2026-06-10T21:11:52.955Z"
+  },
+  {
+    "id": "1780521762359-cooldownMinutes",
+    "timestamp": "2026-06-03T21:22:42.359Z",
+    "param": "cooldownMinutes",
+    "from": 60,
+    "to": 65,
+    "trigger": "LATE_ENTRY_RATE 100% ≥ 30%",
+    "reason": "Son 15 kayıptan %100'i geç giriş — cooldown artırıldı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-03T21:22:42.359Z",
+      "tradeCount": 16,
+      "winRate": 6.25,
+      "expectancyUsdt": -0.0019724874999992297,
+      "avgLossPct": -0.33159861406527846,
+      "dominantLossCategory": "LATE_ENTRY"
+    },
+    "reviewAt": "2026-06-10T21:22:42.359Z"
+  },
+  {
+    "id": "1780522086375-cooldownMinutes",
+    "timestamp": "2026-06-03T21:28:06.375Z",
+    "param": "cooldownMinutes",
+    "from": 65,
+    "to": 70,
+    "trigger": "LATE_ENTRY_RATE 100% ≥ 30%",
+    "reason": "Son 15 kayıptan %100'i geç giriş — cooldown artırıldı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-03T21:28:06.375Z",
+      "tradeCount": 16,
+      "winRate": 6.25,
+      "expectancyUsdt": -0.0019724874999992297,
+      "avgLossPct": -0.33159861406527846,
+      "dominantLossCategory": "LATE_ENTRY"
+    },
+    "reviewAt": "2026-06-10T21:28:06.375Z"
+  },
+  {
+    "id": "1780543529798-cooldownMinutes",
+    "timestamp": "2026-06-04T03:25:29.798Z",
+    "param": "cooldownMinutes",
+    "from": 70,
+    "to": 67,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T03:25:29.799Z",
+      "tradeCount": 45,
+      "winRate": 6.666666666666667,
+      "expectancyUsdt": -0.028107344444444373,
+      "avgLossPct": -0.33911191745166647,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T03:25:29.799Z"
+  },
+  {
+    "id": "1780544340437-cooldownMinutes",
+    "timestamp": "2026-06-04T03:39:00.437Z",
+    "param": "cooldownMinutes",
+    "from": 67,
+    "to": 64,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T03:39:00.437Z",
+      "tradeCount": 45,
+      "winRate": 6.666666666666667,
+      "expectancyUsdt": -0.028107344444444373,
+      "avgLossPct": -0.33911191745166647,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T03:39:00.437Z"
+  },
+  {
+    "id": "1780570571976-cooldownMinutes",
+    "timestamp": "2026-06-04T10:56:11.976Z",
+    "param": "cooldownMinutes",
+    "from": 64,
+    "to": 61,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T10:56:11.978Z",
+      "tradeCount": 1975,
+      "winRate": 50.43037974683544,
+      "expectancyUsdt": -0.011534010658796286,
+      "avgLossPct": -0.44527526097438563,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T10:56:11.978Z"
+  },
+  {
+    "id": "1780571302256-cooldownMinutes",
+    "timestamp": "2026-06-04T11:08:22.256Z",
+    "param": "cooldownMinutes",
+    "from": 61,
+    "to": 58,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T11:08:22.257Z",
+      "tradeCount": 1980,
+      "winRate": 50.505050505050505,
+      "expectancyUsdt": -0.00571396712180564,
+      "avgLossPct": -0.4453296829028441,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T11:08:22.257Z"
+  },
+  {
+    "id": "1780572120613-cooldownMinutes",
+    "timestamp": "2026-06-04T11:22:00.613Z",
+    "param": "cooldownMinutes",
+    "from": 58,
+    "to": 55,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T11:22:00.614Z",
+      "tradeCount": 1992,
+      "winRate": 50.35140562248996,
+      "expectancyUsdt": -0.02942627581162138,
+      "avgLossPct": -0.44888966961052623,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T11:22:00.614Z"
+  },
+  {
+    "id": "1780572792860-cooldownMinutes",
+    "timestamp": "2026-06-04T11:33:12.860Z",
+    "param": "cooldownMinutes",
+    "from": 55,
+    "to": 52,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T11:33:12.861Z",
+      "tradeCount": 1994,
+      "winRate": 50.4012036108325,
+      "expectancyUsdt": -0.024512867847736795,
+      "avgLossPct": -0.44888966961052623,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T11:33:12.861Z"
+  },
+  {
+    "id": "1780573273691-cooldownMinutes",
+    "timestamp": "2026-06-04T11:41:13.691Z",
+    "param": "cooldownMinutes",
+    "from": 52,
+    "to": 49,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T11:41:13.692Z",
+      "tradeCount": 1994,
+      "winRate": 50.4012036108325,
+      "expectancyUsdt": -0.024512867847736795,
+      "avgLossPct": -0.44888966961052623,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T11:41:13.692Z"
+  },
+  {
+    "id": "1780580582113-cooldownMinutes",
+    "timestamp": "2026-06-04T13:43:02.113Z",
+    "param": "cooldownMinutes",
+    "from": 49,
+    "to": 46,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T13:43:02.115Z",
+      "tradeCount": 2000,
+      "winRate": 51.449999999999996,
+      "expectancyUsdt": 0.0008483862345801163,
+      "avgLossPct": -0.4540905538796151,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T13:43:02.115Z"
+  },
+  {
+    "id": "1780584097136-cooldownMinutes",
+    "timestamp": "2026-06-04T14:41:37.136Z",
+    "param": "cooldownMinutes",
+    "from": 46,
+    "to": 43,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T14:41:37.137Z",
+      "tradeCount": 2000,
+      "winRate": 51.349999999999994,
+      "expectancyUsdt": -0.0031986263781928264,
+      "avgLossPct": -0.45886993745749005,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T14:41:37.137Z"
+  },
+  {
+    "id": "1780584632855-cooldownMinutes",
+    "timestamp": "2026-06-04T14:50:32.855Z",
+    "param": "cooldownMinutes",
+    "from": 43,
+    "to": 40,
+    "trigger": "LATE_ENTRY_RATE 0% < 12% (iyileşti)",
+    "reason": "Geç giriş riski azaldı — cooldown kısmen geri alındı",
+    "beforeSnapshot": {
+      "takenAt": "2026-06-04T14:50:32.857Z",
+      "tradeCount": 2000,
+      "winRate": 51.4,
+      "expectancyUsdt": -0.005676355661138038,
+      "avgLossPct": -0.4608340804158392,
+      "dominantLossCategory": "NO_EDGE"
+    },
+    "reviewAt": "2026-06-11T14:50:32.857Z"
+  }
+]

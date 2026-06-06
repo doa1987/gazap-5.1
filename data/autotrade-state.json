@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "mode": "auto",
+  "buyBelowPrice": null,
+  "sellAbovePrice": null,
+  "buyAmountUsdt": 10,
+  "riskPercent": 30,
+  "totalAutoTrades": 0
+}

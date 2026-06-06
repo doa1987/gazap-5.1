@@ -1,0 +1,86 @@
+[
+  {
+    "ts": 1780437685025,
+    "side": "live",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "CHAOS rejimi"
+  },
+  {
+    "ts": 1780456896368,
+    "side": "live",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite yüksek (σ=9.5 > 4)"
+  },
+  {
+    "ts": 1780463052578,
+    "side": "live",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite yüksek (σ=9.9 > 6)"
+  },
+  {
+    "ts": 1780517798736,
+    "side": "live",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=15.9 > 12)"
+  },
+  {
+    "ts": 1780535952931,
+    "side": "live",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=12.5 > 12)"
+  },
+  {
+    "ts": 1780538714447,
+    "side": "shadow",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=21.4 > 12)"
+  },
+  {
+    "ts": 1780671726363,
+    "side": "shadow",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=15.5 > 12)"
+  },
+  {
+    "ts": 1780672323022,
+    "side": "shadow",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=12.8 > 12)"
+  },
+  {
+    "ts": 1780672940020,
+    "side": "shadow",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=16.7 > 12)"
+  },
+  {
+    "ts": 1780675808789,
+    "side": "shadow",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=15.0 > 12)"
+  },
+  {
+    "ts": 1780699555000,
+    "side": "shadow",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=12.8 > 12)"
+  },
+  {
+    "ts": 1780718635100,
+    "side": "shadow",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=18.7 > 12)"
+  }
+]

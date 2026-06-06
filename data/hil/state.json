@@ -1,0 +1,92 @@
+{
+  "phase": 1,
+  "status": "LEARNING",
+  "manualInfluence": false,
+  "totalRecords": 381,
+  "liveCount": 0,
+  "shadowCount": 381,
+  "totalPredictions": 243,
+  "resolvedPredictions": 201,
+  "correctPredictions": 27,
+  "economicCorrect": 9,
+  "economicTotal": 12,
+  "emotionalCorrect": 18,
+  "emotionalTotal": 189,
+  "observationDays": 1,
+  "firstRecordAt": 1780633166713,
+  "economicAccuracy": 57,
+  "emotionalAccuracy": 42,
+  "consistencyScore": 61,
+  "combinedReliability": 52,
+  "featureContributionScore": 45,
+  "calibrationScore": 50,
+  "surpriseHandlingScore": 50,
+  "dataQualityScore": 80,
+  "emotionalModelWeight": 50,
+  "economicModelWeight": 50,
+  "narrativeModelWeight": 50,
+  "portfolioContribution": 0,
+  "expectedValue": -0.3007740158944652,
+  "profitFactor": 0.4384588808338166,
+  "currentWeight": 0,
+  "activationReady": false,
+  "activationChecks": [
+    {
+      "label": "Combined Reliability ≥ 60",
+      "met": false,
+      "value": "%52"
+    },
+    {
+      "label": "Tahmin Sayısı ≥ 100",
+      "met": true,
+      "value": "201"
+    },
+    {
+      "label": "Gözlem ≥ 30 gün",
+      "met": false,
+      "value": "1 gün"
+    },
+    {
+      "label": "Portföy Katkısı > 0",
+      "met": false,
+      "value": "%0.0"
+    },
+    {
+      "label": "Expected Value > 0",
+      "met": false,
+      "value": "-0.301"
+    },
+    {
+      "label": "Data Quality ≥ 60",
+      "met": true,
+      "value": "%80"
+    },
+    {
+      "label": "Edge Decay > -10",
+      "met": true,
+      "value": "0pp"
+    }
+  ],
+  "autoLocked": false,
+  "autoLockReason": "",
+  "economicEdgeDecay": 0,
+  "emotionalEdgeDecay": 0,
+  "surpriseCount": 0,
+  "surpriseCorrect": 0,
+  "missedOpportunityCount": 0,
+  "missedWouldHaveWon": 0,
+  "updatedAt": 1780729795588,
+  "systemStartTs": 1780633166713,
+  "shadowStartTs": 1780656187375,
+  "shadowPnlUsdt": -563.0307031815848,
+  "shadowPeakPnlUsdt": 4.855132749384717,
+  "shadowMaxDrawdown": 12012.742664703172,
+  "shadowWinCount": 93,
+  "shadowLossCount": 124,
+  "sharpeScore": -0.4,
+  "killSwitchActive": false,
+  "killSwitchReason": "",
+  "killSwitchTs": null,
+  "liveMaxRiskPct": 1.5,
+  "capitalTransitionReady": false
+}

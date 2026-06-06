@@ -1,0 +1,3221 @@
+{
+  "side": "live",
+  "enabled": true,
+  "currentParams": {
+    "tp1": 0.25,
+    "tp2": 0.4,
+    "sl": 0.4,
+    "momTick": 3,
+    "qualMin": 55
+  },
+  "baseline": null,
+  "activeParam": null,
+  "direction": "idle",
+  "stepCount": 0,
+  "phase": "collecting",
+  "tradeWindow": [
+    {
+      "ts": 1780468449795,
+      "coin": "ETH",
+      "pnl": 0.027328000000000685,
+      "pnlPct": 0.26050980915521804,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780468486038,
+      "coin": "BTC",
+      "pnl": 0.02481960000000072,
+      "pnlPct": 0.30763226380192604,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780468808429,
+      "coin": "XRP",
+      "pnl": 0.028560000000000585,
+      "pnlPct": 0.27364185110664546,
+      "reason": "🎯 TP1 +%0.27 (0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780469404322,
+      "coin": "BTC",
+      "pnl": -0.0352800000000002,
+      "pnlPct": -0.43589135333887097,
+      "reason": "🛑 Micro Stop -%0.4 (-0.44%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780469405758,
+      "coin": "ETH",
+      "pnl": -0.047879999999999256,
+      "pnlPct": -0.4540964277747611,
+      "reason": "🛑 Micro Stop -%0.4 (-0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780469441276,
+      "coin": "BNB",
+      "pnl": -2.648580000000001,
+      "pnlPct": -15.773751031799069,
+      "reason": "🛑 Micro Stop -%0.4 (-0.45%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780469487461,
+      "coin": "NEAR",
+      "pnl": -0.1916999999999991,
+      "pnlPct": -1.2238878390111796,
+      "reason": "🎯 TP2 +%0.448 (0.57%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780469852482,
+      "coin": "SOL",
+      "pnl": -0.03762000000000043,
+      "pnlPct": -0.43888815001995446,
+      "reason": "🛑 Micro Stop -%0.4 (-0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780470086540,
+      "coin": "BTC",
+      "pnl": -0.06394000000000055,
+      "pnlPct": -0.413912214877021,
+      "reason": "🛑 Micro Stop -%0.4 (-0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780470322004,
+      "coin": "ETH",
+      "pnl": 0.022677999999999088,
+      "pnlPct": 0.26388472573115884,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780470720512,
+      "coin": "SOL",
+      "pnl": -0.052529999999999966,
+      "pnlPct": -0.680272108843537,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780470731983,
+      "coin": "SOL",
+      "pnl": 0.09680999999999962,
+      "pnlPct": 1.2537053656413972,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780471000191,
+      "coin": "XRP",
+      "pnl": 0.0237999999999996,
+      "pnlPct": 0.28171281390855935,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780471011644,
+      "coin": "XRP",
+      "pnl": 0.03467999999999982,
+      "pnlPct": 0.4104958145524769,
+      "reason": "🎯 TP1 +%0.27 (0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780474904387,
+      "coin": "BNB",
+      "pnl": -2.59912,
+      "pnlPct": -31.057445855115756,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780475255448,
+      "coin": "NEAR",
+      "pnl": -0.2682999999999991,
+      "pnlPct": -3.24508037107366,
+      "reason": "🎯 TP1 +%0.27 (0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780475300478,
+      "coin": "ZEC",
+      "pnl": 0.011789999999999523,
+      "pnlPct": 0.21145744217203064,
+      "reason": "🎯 TP1 +%0.27 (0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780475621240,
+      "coin": "BTC",
+      "pnl": 0.018616999999999884,
+      "pnlPct": 0.2776721300228033,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780475632679,
+      "coin": "BTC",
+      "pnl": 0.014330000000000176,
+      "pnlPct": 0.2137316228837538,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780476645509,
+      "coin": "ETH",
+      "pnl": -0.05933200000000127,
+      "pnlPct": -0.4898585443873108,
+      "reason": "🎯 TP1 +%0.27 (0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780476656968,
+      "coin": "ETH",
+      "pnl": -0.03190600000000021,
+      "pnlPct": -0.5268464476916775,
+      "reason": "🎯 TP1 +%0.27 (0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780477775565,
+      "coin": "ETH",
+      "pnl": -0.030594000000000676,
+      "pnlPct": -0.5051821043276948,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780478313081,
+      "coin": "XRP",
+      "pnl": -0.030089999999999506,
+      "pnlPct": -0.4101326899879305,
+      "reason": "🛑 Micro Stop -%0.4 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780478401805,
+      "coin": "SOL",
+      "pnl": -0.09240000000000137,
+      "pnlPct": -0.39952057530963436,
+      "reason": "🛑 Micro Stop -%0.4 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780478531145,
+      "coin": "BTC",
+      "pnl": -0.029850699999999897,
+      "pnlPct": -0.4044107401549584,
+      "reason": "🛑 Micro Stop -%0.4 (-0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780480112578,
+      "coin": "BNB",
+      "pnl": -2.650019999999998,
+      "pnlPct": -11.795612510376714,
+      "reason": "🛑 Micro Stop -%0.4 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780480124499,
+      "coin": "ETH",
+      "pnl": -0.03188000000000013,
+      "pnlPct": -0.42440572548351535,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780480253848,
+      "coin": "XRP",
+      "pnl": 0.02815999999999974,
+      "pnlPct": 0.3552971576227357,
+      "reason": "🎯 TP1 +%0.27 (0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780481137862,
+      "coin": "BNB",
+      "pnl": -0.3493315216999999,
+      "pnlPct": -2.927737390187223,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780481172044,
+      "coin": "XRP",
+      "pnl": -0.021924999999999528,
+      "pnlPct": -0.21991138348582892,
+      "reason": "🎯 TP1 +%0.27 (0.34%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780481172991,
+      "coin": "NEAR",
+      "pnl": 0.021599999999999397,
+      "pnlPct": 0.28188865398166935,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780481185884,
+      "coin": "XRP",
+      "pnl": 0.09432499999999955,
+      "pnlPct": 0.9460953818609422,
+      "reason": "🎯 TP1 +%0.27 (0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780481190645,
+      "coin": "NEAR",
+      "pnl": 0.016199999999999548,
+      "pnlPct": 0.21141649048625205,
+      "reason": "🎯 TP1 +%0.27 (0.35%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780481237136,
+      "coin": "ETH",
+      "pnl": 0.023902999999998897,
+      "pnlPct": 0.23972020240675848,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780481238080,
+      "coin": "SOL",
+      "pnl": 0.01845000000000141,
+      "pnlPct": 0.1990974250066518,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780481249796,
+      "coin": "ETH",
+      "pnl": 0.019238999999998896,
+      "pnlPct": 0.1929455287664132,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780481360948,
+      "coin": "ZEC",
+      "pnl": -0.29433500000000024,
+      "pnlPct": -3.2889256392277613,
+      "reason": "🎯 TP1 +%0.25 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780481372408,
+      "coin": "ZEC",
+      "pnl": 0.32582500000000003,
+      "pnlPct": 3.64079771825092,
+      "reason": "🎯 TP1 +%0.25 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780481850967,
+      "coin": "ETH",
+      "pnl": -0.2708100000000009,
+      "pnlPct": -1.4916913436624235,
+      "reason": "🛑 Micro Stop -%0.4 (-0.45%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780482237662,
+      "coin": "XRP",
+      "pnl": -0.03675999999999924,
+      "pnlPct": -0.4091627523875163,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780482249136,
+      "coin": "XRP",
+      "pnl": 0.08750999999999998,
+      "pnlPct": 0.9740433204959816,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780482997636,
+      "coin": "BNB",
+      "pnl": -2.646280000000001,
+      "pnlPct": -15.20601510672103,
+      "reason": "🛑 Micro Stop -%0.4 (-0.46%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780483010985,
+      "coin": "NEAR",
+      "pnl": -0.015499999999999403,
+      "pnlPct": -0.17289073305670152,
+      "reason": "🎯 TP1 +%0.25 (0.35%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780484513053,
+      "coin": "XRP",
+      "pnl": 0.023119999999998697,
+      "pnlPct": 0.2739726027397106,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780484524524,
+      "coin": "XRP",
+      "pnl": 0.02175999999999867,
+      "pnlPct": 0.25785656728443224,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780485830762,
+      "coin": "BNB",
+      "pnl": 0.027299999999998548,
+      "pnlPct": 0.32680755703568243,
+      "reason": "🎯 TP1 +%0.27 (0.34%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780486564755,
+      "coin": "BTC",
+      "pnl": -0.04726340000000029,
+      "pnlPct": -0.4123212297085465,
+      "reason": "🛑 Micro Stop -%0.4 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780487327119,
+      "coin": "BNB",
+      "pnl": -2.661674711600001,
+      "pnlPct": -34.244880946702786,
+      "reason": "🛑 Micro Stop -%0.4 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780487339086,
+      "coin": "ETH",
+      "pnl": -0.03548500000000132,
+      "pnlPct": -0.40042216694688865,
+      "reason": "🛑 Micro Stop -%0.4 (-0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780487438235,
+      "coin": "XRP",
+      "pnl": -0.036719999999998976,
+      "pnlPct": -0.4352381719996655,
+      "reason": "🛑 Micro Stop -%0.4 (-0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780487503836,
+      "coin": "NEAR",
+      "pnl": 0.019999999999999574,
+      "pnlPct": 0.17464198393293376,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780488689729,
+      "coin": "BNB",
+      "pnl": -2.594999999999999,
+      "pnlPct": -22.592760913740044,
+      "reason": "🛑 Micro Stop -%0.4 (-0.46%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780488948553,
+      "coin": "XRP",
+      "pnl": -0.0389999999999997,
+      "pnlPct": -0.42050784408862696,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780489228614,
+      "coin": "BTC",
+      "pnl": -0.06913250000000204,
+      "pnlPct": -0.4122759322128021,
+      "reason": "🛑 Micro Stop -%0.4 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780489275102,
+      "coin": "ETH",
+      "pnl": -0.16165499999999966,
+      "pnlPct": -1.7655838123962722,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780489440612,
+      "coin": "XRP",
+      "pnl": -0.006000000000000227,
+      "pnlPct": -0.06482982171799273,
+      "reason": "Manuel satış",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780489441814,
+      "coin": "BNB",
+      "pnl": -2.5372999999999983,
+      "pnlPct": -15.38061459415617,
+      "reason": "Manuel satış",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780489443251,
+      "coin": "USD1",
+      "pnl": 0.0028800000000002157,
+      "pnlPct": 0.03602125253900071,
+      "reason": "Manuel satış",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780490952962,
+      "coin": "BNB",
+      "pnl": -0.5496743313000003,
+      "pnlPct": -7.284097413060964,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780502520079,
+      "coin": "BTC",
+      "pnl": -0.7356905999999981,
+      "pnlPct": -3.968257204606744,
+      "reason": "🛑 Micro Stop -%0.4 (-0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780502589276,
+      "coin": "ETH",
+      "pnl": 0.032300000000001106,
+      "pnlPct": 0.3524930974648992,
+      "reason": "🎯 TP1 +%0.27 (0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780502600738,
+      "coin": "ETH",
+      "pnl": 0.030100000000000904,
+      "pnlPct": 0.3284842796809109,
+      "reason": "🎯 TP1 +%0.27 (0.38%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780502711998,
+      "coin": "BTC",
+      "pnl": -0.639220700000001,
+      "pnlPct": -6.907524789181983,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780502726155,
+      "coin": "SOL",
+      "pnl": 0.023939999999999628,
+      "pnlPct": 0.25942108137629305,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780502887386,
+      "coin": "BTC",
+      "pnl": -0.7012993000000005,
+      "pnlPct": -8.137446044983196,
+      "reason": "🛑 Micro Stop -%0.4 (-0.47%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780503305975,
+      "coin": "XRP",
+      "pnl": -0.08267999999999986,
+      "pnlPct": -0.43226490498327963,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780503361691,
+      "coin": "DOGE",
+      "pnl": 0.017599999999999838,
+      "pnlPct": 0.21616947686986399,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780503621935,
+      "coin": "ETH",
+      "pnl": -0.03355800000000109,
+      "pnlPct": -0.35805626598466633,
+      "reason": "🛑 Micro Stop -%0.4 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780503689113,
+      "coin": "BTC",
+      "pnl": -0.7400494000000002,
+      "pnlPct": -4.143557795704525,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780503854575,
+      "coin": "XRP",
+      "pnl": -0.16066999999999965,
+      "pnlPct": -1.7375515306718308,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780503867719,
+      "coin": "SOL",
+      "pnl": -0.15991999999999962,
+      "pnlPct": -0.929432413897314,
+      "reason": "🛑 Micro Stop -%0.4 (-0.54%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780503881327,
+      "coin": "BNB",
+      "pnl": 0.004060000000000841,
+      "pnlPct": 0.046719938136367455,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780504024939,
+      "coin": "ETH",
+      "pnl": -0.03430999999999962,
+      "pnlPct": -0.40110551272822736,
+      "reason": "🛑 Micro Stop -%0.4 (-0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780504102098,
+      "coin": "BTC",
+      "pnl": -0.6334631999999996,
+      "pnlPct": -7.428673554684306,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780504115043,
+      "coin": "DOGE",
+      "pnl": 0.013299999999999201,
+      "pnlPct": 0.152571926765466,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780504127996,
+      "coin": "DOGE",
+      "pnl": 0.013299999999999201,
+      "pnlPct": 0.152571926765466,
+      "reason": "🎯 TP1 +%0.25 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780504128945,
+      "coin": "NEAR",
+      "pnl": -0.28140000000000054,
+      "pnlPct": -3.504184100418416,
+      "reason": "🎯 TP1 +%0.25 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780504175807,
+      "coin": "ZEC",
+      "pnl": 0.015539999999999665,
+      "pnlPct": 0.18279127212844398,
+      "reason": "🎯 TP1 +%0.25 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780504653991,
+      "coin": "XRP",
+      "pnl": 0.019600000000000506,
+      "pnlPct": 0.23102310231023696,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780504681050,
+      "coin": "SOL",
+      "pnl": 0.022999999999999687,
+      "pnlPct": 0.2760905577029228,
+      "reason": "🎯 TP1 +%0.27 (0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780504695160,
+      "coin": "SOL",
+      "pnl": 0.025299999999999656,
+      "pnlPct": 0.3036996134732151,
+      "reason": "🎯 TP1 +%0.27 (0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780505243932,
+      "coin": "BTC",
+      "pnl": -0.6367220000000007,
+      "pnlPct": -7.434483527799415,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780505246570,
+      "coin": "ETH",
+      "pnl": -0.15488999999999997,
+      "pnlPct": -1.8844372419985327,
+      "reason": "🎯 TP1 +%0.27 (0.35%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780505843073,
+      "coin": "BTC",
+      "pnl": -0.41306376129306877,
+      "pnlPct": -4.590447773395734,
+      "reason": "🎯 TP1 +%0.25 (0.25%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780506007041,
+      "coin": "SOL",
+      "pnl": -0.015519999999998646,
+      "pnlPct": -0.19282329583713698,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780506018948,
+      "coin": "SOL",
+      "pnl": 0.057510000000000616,
+      "pnlPct": 0.714514674200698,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780506030670,
+      "coin": "XRP",
+      "pnl": 0.02207999999999899,
+      "pnlPct": 0.2622305990330126,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780506300905,
+      "coin": "ETH",
+      "pnl": -0.03422400000000003,
+      "pnlPct": -0.4059096960041904,
+      "reason": "🛑 Micro Stop -%0.4 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780506324660,
+      "coin": "BNB",
+      "pnl": -2.5693599999999996,
+      "pnlPct": -16.358317283970266,
+      "reason": "🛑 Micro Stop -%0.4 (-0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780506348086,
+      "coin": "NEAR",
+      "pnl": -0.2648999999999999,
+      "pnlPct": -3.2426278873342875,
+      "reason": "🎯 TP1 +%0.27 (0.35%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780506404371,
+      "coin": "ZEC",
+      "pnl": -0.07743999999999929,
+      "pnlPct": -0.5903860990909342,
+      "reason": "🛑 Micro Stop -%0.4 (-0.57%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780506567677,
+      "coin": "FIL",
+      "pnl": 0.007989999999999498,
+      "pnlPct": 0.09780519750773625,
+      "reason": "🎯 TP1 +%0.25 (0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780507150360,
+      "coin": "DOGE",
+      "pnl": 0.024499999999999744,
+      "pnlPct": 0.27162103433289586,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780507292051,
+      "coin": "NEAR",
+      "pnl": 0.015000000000000568,
+      "pnlPct": 0.17587055926838513,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780507315798,
+      "coin": "ZEC",
+      "pnl": 0.012750000000000483,
+      "pnlPct": 0.14264138278235144,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780507396000,
+      "coin": "FIL",
+      "pnl": -0.04660000000000153,
+      "pnlPct": -0.527983104540672,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780507836082,
+      "coin": "XRP",
+      "pnl": 0.02044000000000068,
+      "pnlPct": 0.2296964725184654,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780507976465,
+      "coin": "BTC",
+      "pnl": -0.3128329000000001,
+      "pnlPct": -5.002219181515458,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780507987959,
+      "coin": "BTC",
+      "pnl": 0.3493157,
+      "pnlPct": 5.585581615439101,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780508025236,
+      "coin": "ETH",
+      "pnl": -0.15436800000000162,
+      "pnlPct": -1.7565611601169036,
+      "reason": "🎯 TP1 +%0.27 (0.36%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780508091982,
+      "coin": "SOL",
+      "pnl": -0.014924999999999855,
+      "pnlPct": -0.20109338210773964,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780508092938,
+      "coin": "BNB",
+      "pnl": 0.014170000000000016,
+      "pnlPct": 0.17368303642563515,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780508106587,
+      "coin": "SOL",
+      "pnl": 0.05611500000000014,
+      "pnlPct": 0.756070695944787,
+      "reason": "🎯 TP1 +%0.27 (0.34%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780508820648,
+      "coin": "XRP",
+      "pnl": -0.06287999999999982,
+      "pnlPct": -0.39081582804103454,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780509218965,
+      "coin": "ETH",
+      "pnl": -0.03259999999999952,
+      "pnlPct": -0.4448568543434884,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780509233773,
+      "coin": "SOL",
+      "pnl": -0.0354050000000008,
+      "pnlPct": -0.4388539101753345,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780509245996,
+      "coin": "BTC",
+      "pnl": -0.02659900000000004,
+      "pnlPct": -0.40257603865117486,
+      "reason": "🛑 Micro Stop -%0.4 (-0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780509612685,
+      "coin": "SOL",
+      "pnl": 0.058704999999999785,
+      "pnlPct": 0.7276632904065058,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780509677726,
+      "coin": "BNB",
+      "pnl": 0.020519999999999428,
+      "pnlPct": 0.2731891235581609,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780510026201,
+      "coin": "XRP",
+      "pnl": 0.020400000000000418,
+      "pnlPct": 0.2785515320334319,
+      "reason": "🎯 TP1 +%0.27 (0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780510521192,
+      "coin": "DOGE",
+      "pnl": -0.05259000000000036,
+      "pnlPct": -0.3458485027041838,
+      "reason": "🛑 Micro Stop -%0.3 (-0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780510534176,
+      "coin": "NEAR",
+      "pnl": 0.007800000000000473,
+      "pnlPct": 0.10771992818672108,
+      "reason": "🎯 TP1 +%0.27 (0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780510590573,
+      "coin": "ETH",
+      "pnl": -0.022836999999999996,
+      "pnlPct": -0.3041953840944589,
+      "reason": "🛑 Micro Stop -%0.3 (-0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780510593681,
+      "coin": "FIL",
+      "pnl": -0.07490999999999914,
+      "pnlPct": -0.4885222381635525,
+      "reason": "🛑 Micro Stop -%0.3 (-0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780510616509,
+      "coin": "SOL",
+      "pnl": -0.012870000000000381,
+      "pnlPct": -0.17815540633137433,
+      "reason": "🛡 Breakeven stop (peak +%0.25 → maliyet)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780511533378,
+      "coin": "BTC",
+      "pnl": 0.030205600000000388,
+      "pnlPct": 0.27000577454943664,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780511534337,
+      "coin": "XRP",
+      "pnl": 0.03348000000000084,
+      "pnlPct": 0.2963206848300346,
+      "reason": "🎯 TP1 +%0.27 (0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780511667944,
+      "coin": "SOL",
+      "pnl": -0.0643199999999986,
+      "pnlPct": -0.3297156202775035,
+      "reason": "🛑 Micro Stop -%0.3 (-0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780511767075,
+      "coin": "ETH",
+      "pnl": -0.02181199999999972,
+      "pnlPct": -0.29100934293153247,
+      "reason": "🛑 Micro Stop -%0.3 (-0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780512015679,
+      "coin": "DOGE",
+      "pnl": 0.026220000000000354,
+      "pnlPct": 0.24929546932582172,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780512092726,
+      "coin": "BNB",
+      "pnl": 0.05331999999999937,
+      "pnlPct": 0.27454548356717257,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780514153275,
+      "coin": "XRP",
+      "pnl": -0.07313999999999865,
+      "pnlPct": -0.37720377203771344,
+      "reason": "🛑 Micro Stop -%0.3 (-0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780514520695,
+      "coin": "ETH",
+      "pnl": -0.061692000000000746,
+      "pnlPct": -0.31877310694235633,
+      "reason": "🛑 Micro Stop -%0.3 (-0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780514534398,
+      "coin": "BTC",
+      "pnl": -0.032864000000000004,
+      "pnlPct": -0.3112592817093499,
+      "reason": "🛑 Micro Stop -%0.3 (-0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780514949344,
+      "coin": "XRP",
+      "pnl": -0.06080000000000041,
+      "pnlPct": -0.31428335125300016,
+      "reason": "🛑 Micro Stop -%0.3 (-0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780515073170,
+      "coin": "SOL",
+      "pnl": -0.0406000000000013,
+      "pnlPct": -0.3879190911609988,
+      "reason": "🛑 Micro Stop -%0.3 (-0.39%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780515462499,
+      "coin": "ETH",
+      "pnl": -0.147729,
+      "pnlPct": -1.3796629781702086,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780515508887,
+      "coin": "BTC",
+      "pnl": -0.6146905000000018,
+      "pnlPct": -3.2292625957096326,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780515533043,
+      "coin": "BTC",
+      "pnl": 0.6574304,
+      "pnlPct": 12.4916719704099,
+      "reason": "🎯 TP2 +%0.448 (12.55%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780515632992,
+      "coin": "XRP",
+      "pnl": -0.09669000000000061,
+      "pnlPct": -0.9202445229318826,
+      "reason": "🎯 TP1 +%0.22 (0.24%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780515794690,
+      "coin": "SOL",
+      "pnl": 0.03110999999999997,
+      "pnlPct": 0.2350663716814157,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780516071754,
+      "coin": "DOGE",
+      "pnl": 0.028750000000000497,
+      "pnlPct": 0.27050421986583456,
+      "reason": "🎯 TP1 +%0.27 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780516096354,
+      "coin": "NEAR",
+      "pnl": -0.058499999999998664,
+      "pnlPct": -0.444596443228444,
+      "reason": "🛑 Micro Stop -%0.3 (-0.38%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780516206316,
+      "coin": "ZEC",
+      "pnl": -0.03366000000000113,
+      "pnlPct": -0.3273268308811484,
+      "reason": "🛑 Micro Stop -%0.3 (-0.35%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780516220186,
+      "coin": "FIL",
+      "pnl": -0.02919999999999945,
+      "pnlPct": -0.213903743315504,
+      "reason": "🛡 Breakeven stop (peak +%0.32 → maliyet)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780516444677,
+      "coin": "BTC",
+      "pnl": -0.7320888000000032,
+      "pnlPct": -3.844487295825788,
+      "reason": "🛑 Micro Stop -%0.3 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780516546225,
+      "coin": "ETH",
+      "pnl": -0.1998829999999998,
+      "pnlPct": -2.838803999205235,
+      "reason": "🛑 Micro Stop -%0.3 (-0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780516610717,
+      "coin": "SOL",
+      "pnl": 0.021119999999999806,
+      "pnlPct": 0.30606566499721477,
+      "reason": "🎯 TP1 +%0.27 (0.38%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780516838671,
+      "coin": "XRP",
+      "pnl": -0.041230000000000544,
+      "pnlPct": -0.25717604114816994,
+      "reason": "🛑 Micro Stop -%0.3 (-0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780517572753,
+      "coin": "BTC",
+      "pnl": 0.043079999999999785,
+      "pnlPct": 0.27448997239961137,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780517798736,
+      "coin": "BTC",
+      "pnl": -0.04381399999999935,
+      "pnlPct": -0.3515953524766227,
+      "reason": "🛑 Micro Stop -%0.3 (-0.35%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780517986009,
+      "coin": "XRP",
+      "pnl": 0.03744000000000014,
+      "pnlPct": 0.3000500083347236,
+      "reason": "🎯 TP1 +%0.27 (0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780518074609,
+      "coin": "ETH",
+      "pnl": 0.04654700000000034,
+      "pnlPct": 0.2903829390306894,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780519399296,
+      "coin": "BTC",
+      "pnl": -0.038742899999999025,
+      "pnlPct": -0.31143702888676555,
+      "reason": "🛑 Micro Stop -%0.3 (-0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780519726446,
+      "coin": "XRP",
+      "pnl": -0.03847999999999985,
+      "pnlPct": -0.3087449933244314,
+      "reason": "🛑 Micro Stop -%0.3 (-0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780520116363,
+      "coin": "BTC",
+      "pnl": -0.04803960000000096,
+      "pnlPct": -0.38844676601629285,
+      "reason": "🛑 Micro Stop -%0.3 (-0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780520543089,
+      "coin": "XRP",
+      "pnl": 0.04934999999999867,
+      "pnlPct": 0.39422915618183807,
+      "reason": "🎯 TP1 +%0.27 (0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780520730376,
+      "coin": "BTC",
+      "pnl": 0.03309229999999985,
+      "pnlPct": 0.2669150538282,
+      "reason": "🎯 TP1 +%0.22 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780520869245,
+      "coin": "ETH",
+      "pnl": 0.05135300000000065,
+      "pnlPct": 0.32132852918409693,
+      "reason": "🎯 TP1 +%0.27 (0.38%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780521406142,
+      "coin": "BNB",
+      "pnl": -0.2845194747999997,
+      "pnlPct": -2.027188005047254,
+      "reason": "🎯 TP1 +%0.27 (0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780522006013,
+      "coin": "XRP",
+      "pnl": 0.028079999999999217,
+      "pnlPct": 0.22406639004148754,
+      "reason": "🎯 TP1 +%0.27 (0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780522235492,
+      "coin": "ETH",
+      "pnl": -0.12217400000000112,
+      "pnlPct": -0.7072848007232346,
+      "reason": "🎯 TP1 +%0.27 (0.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780522580531,
+      "coin": "XRP",
+      "pnl": 0.04432999999999865,
+      "pnlPct": 0.25590226184579046,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780522860611,
+      "coin": "BTC",
+      "pnl": -0.04075310000000165,
+      "pnlPct": -0.3271435498087588,
+      "reason": "🛑 Micro Stop -%0.3 (-0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780522983029,
+      "coin": "ETH",
+      "pnl": 0.05072999999999794,
+      "pnlPct": 0.2939088222181741,
+      "reason": "🎯 TP1 +%0.27 (0.33%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780522997795,
+      "coin": "SOL",
+      "pnl": -0.044169999999999376,
+      "pnlPct": -0.35330629744278375,
+      "reason": "🎯 TP1 +%0.27 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780523266613,
+      "coin": "XRP",
+      "pnl": 0.037799999999998946,
+      "pnlPct": 0.29649151704825394,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780523312745,
+      "coin": "BTC",
+      "pnl": -0.5940302000000024,
+      "pnlPct": -3.4883384022655757,
+      "reason": "🎯 TP1 +%0.27 (0.37%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780523338320,
+      "coin": "ETH",
+      "pnl": -0.007298000000002247,
+      "pnlPct": -0.04457975426770971,
+      "reason": "🛡 Breakeven stop (peak +%0.44 → maliyet)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780523628076,
+      "coin": "BTC",
+      "pnl": -0.0519999999999996,
+      "pnlPct": -0.3161478599221766,
+      "reason": "🛑 Micro Stop -%0.3 (-0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780523737396,
+      "coin": "ETH",
+      "pnl": 0.03942699999999988,
+      "pnlPct": 0.24085904580671397,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780524464742,
+      "coin": "BTC",
+      "pnl": -0.04864750000000129,
+      "pnlPct": -0.2961860058467095,
+      "reason": "🛑 Micro Stop -%0.3 (-0.30%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780524736049,
+      "coin": "XRP",
+      "pnl": -0.050400000000001555,
+      "pnlPct": -0.3940563172153475,
+      "reason": "🛑 Micro Stop -%0.3 (-0.39%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780524737230,
+      "coin": "ETH",
+      "pnl": -0.058256000000000085,
+      "pnlPct": -0.3589729685763094,
+      "reason": "🛑 Micro Stop -%0.3 (-0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780524764107,
+      "coin": "SOL",
+      "pnl": 0.0026200000000002888,
+      "pnlPct": 0.013787398317938925,
+      "reason": "🛡 Breakeven stop (peak +%0.22 → maliyet)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780524936771,
+      "coin": "BTC",
+      "pnl": -0.7050428000000011,
+      "pnlPct": -3.7193373756471573,
+      "reason": "🛑 Micro Stop -%0.3 (-0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780524961264,
+      "coin": "DOGE",
+      "pnl": -0.016159999999999286,
+      "pnlPct": -0.08652390222798666,
+      "reason": "🛡 Breakeven stop (peak +%0.21 → maliyet)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780525017052,
+      "coin": "NEAR",
+      "pnl": 0.03249999999999886,
+      "pnlPct": 0.1741553465691336,
+      "reason": "🎯 TP1 +%0.22 (0.28%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780525083463,
+      "coin": "ZEC",
+      "pnl": 0.04830000000000112,
+      "pnlPct": 0.25907569515963524,
+      "reason": "🎯 TP1 +%0.27 (0.31%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780525298527,
+      "coin": "BTC",
+      "pnl": -0.7250399999999999,
+      "pnlPct": -3.9673784571743744,
+      "reason": "🛑 Micro Stop -%0.3 (-0.36%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780526899393,
+      "coin": "XRP",
+      "pnl": -0.08154000000000039,
+      "pnlPct": -0.44569164740838774,
+      "reason": "🛑 Micro Stop -%0.4 (-0.44%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780527785973,
+      "coin": "BTC",
+      "pnl": -0.7217531999999984,
+      "pnlPct": -3.9709179238259154,
+      "reason": "🛑 Micro Stop -%0.4 (-0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780528108313,
+      "coin": "BNB",
+      "pnl": -2.54441,
+      "pnlPct": -27.011151982250247,
+      "reason": "🛑 Micro Stop -%0.4 (-0.46%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780528375512,
+      "coin": "BTC",
+      "pnl": 0.015439999999999898,
+      "pnlPct": 0.2394419513774642,
+      "reason": "🎯 TP1 +%0.292 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780529070425,
+      "coin": "ETH",
+      "pnl": -0.02925999999999984,
+      "pnlPct": -0.42206350685441874,
+      "reason": "🛑 Micro Stop -%0.4 (-0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780529445273,
+      "coin": "XRP",
+      "pnl": 0.06524999999999892,
+      "pnlPct": 0.374843815077045,
+      "reason": "🎯 TP1 +%0.292 (0.36%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780529458440,
+      "coin": "BTC",
+      "pnl": 0.02207599999999932,
+      "pnlPct": 0.34279912974113697,
+      "reason": "🎯 TP1 +%0.292 (0.34%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780529876367,
+      "coin": "ETH",
+      "pnl": -0.21422700000000017,
+      "pnlPct": -2.796236442507777,
+      "reason": "🛑 Micro Stop -%0.4 (-0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780532692805,
+      "coin": "BTC",
+      "pnl": -0.031329100000000665,
+      "pnlPct": -0.44289333549797005,
+      "reason": "🛑 Micro Stop -%0.4 (-0.47%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780532740141,
+      "coin": "XRP",
+      "pnl": -0.07865999999999929,
+      "pnlPct": -0.47279362972793193,
+      "reason": "🛑 Micro Stop -%0.4 (-0.44%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780532790398,
+      "coin": "ETH",
+      "pnl": -0.031447,
+      "pnlPct": -0.42386697098141507,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780532948710,
+      "coin": "SOL",
+      "pnl": -0.08084999999999809,
+      "pnlPct": -0.490333426730165,
+      "reason": "🛑 Micro Stop -%0.4 (-0.52%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780532972988,
+      "coin": "DOGE",
+      "pnl": -0.0072800000000015075,
+      "pnlPct": -0.044213551453529655,
+      "reason": "🛡 Breakeven stop (peak +%0.19 → maliyet)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780534858529,
+      "coin": "BTC",
+      "pnl": 0.03569800000000001,
+      "pnlPct": 0.28253461519953604,
+      "reason": "🎯 TP1 +%0.292 (0.29%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780535709252,
+      "coin": "BTC",
+      "pnl": -0.05074600000000018,
+      "pnlPct": -0.40043185343623006,
+      "reason": "🛑 Micro Stop -%0.4 (-0.45%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780535952931,
+      "coin": "XRP",
+      "pnl": -0.1853599999999993,
+      "pnlPct": -1.4609010360921946,
+      "reason": "🛑 Micro Stop -%0.4 (-0.54%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780536926621,
+      "coin": "BTC",
+      "pnl": 0.0492240000000006,
+      "pnlPct": 0.3913357887486398,
+      "reason": "🎯 TP1 +%0.292 (0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780537016401,
+      "coin": "XRP",
+      "pnl": -0.12211000000000105,
+      "pnlPct": -0.9681979751175345,
+      "reason": "🛡 Breakeven stop (peak +%0.19 → maliyet)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780537562946,
+      "coin": "ETH",
+      "pnl": -0.07198099999999741,
+      "pnlPct": -0.44289409735829716,
+      "reason": "🛑 Micro Stop -%0.4 (-0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780537859507,
+      "coin": "BTC",
+      "pnl": -0.061374000000000706,
+      "pnlPct": -0.48916167441315345,
+      "reason": "🛑 Micro Stop -%0.4 (-0.48%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780537909176,
+      "coin": "XRP",
+      "pnl": 0.023759999999999337,
+      "pnlPct": 0.18939393939393412,
+      "reason": "🎯 TP1 +%0.27 (0.36%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780538464945,
+      "coin": "ETH",
+      "pnl": -0.0727720000000005,
+      "pnlPct": -0.4490159681658495,
+      "reason": "🛑 Micro Stop -%0.4 (-0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780541977935,
+      "coin": "BTC",
+      "pnl": -0.05326080000000033,
+      "pnlPct": -0.4417991969694418,
+      "reason": "🛑 Micro Stop -%0.4 (-0.44%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780542095437,
+      "coin": "XRP",
+      "pnl": -0.09927000000000064,
+      "pnlPct": -0.79251031053759,
+      "reason": "🎯 TP1 +%0.292 (0.37%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780542211750,
+      "coin": "ETH",
+      "pnl": -0.1302310000000002,
+      "pnlPct": -0.8160818845374895,
+      "reason": "🎯 TP1 +%0.292 (0.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780542251242,
+      "coin": "SOL",
+      "pnl": 0.04071000000000069,
+      "pnlPct": 0.32651902328223154,
+      "reason": "🎯 TP1 +%0.292 (0.35%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780542436001,
+      "coin": "BTC",
+      "pnl": 0.051168900000000406,
+      "pnlPct": 0.4228974861067743,
+      "reason": "🎯 TP1 +%0.292 (0.50%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780543384811,
+      "coin": "BTC",
+      "pnl": 0.0027606999999996162,
+      "pnlPct": 0.022706243560635875,
+      "reason": "Manuel satış",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780543386236,
+      "coin": "USD1",
+      "pnl": -0.0036000000000004917,
+      "pnlPct": -0.040007601444279874,
+      "reason": "Manuel satış",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780582792352,
+      "coin": "BNB",
+      "pnl": -2.563803320800001,
+      "pnlPct": -27.822206272200876,
+      "reason": "Manuel satış",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "CHAOS",
+      "winLoss": "loss"
+    }
+  ],
+  "history": [],
+  "lastTuneAt": null,
+  "pendingPromotion": null
+}

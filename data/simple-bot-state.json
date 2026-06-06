@@ -1,0 +1,269 @@
+{
+  "active": true,
+  "tradeSlotUsdt": 10,
+  "stopLossPct": 1.5,
+  "holdThreshPct": 0.4,
+  "takeProfitPct": 0.4,
+  "autoProfitTarget": true,
+  "pausedCoins": [
+    "TRX",
+    "TON",
+    "U",
+    "WLD"
+  ],
+  "autoPausedCoins": [],
+  "boostMode": false,
+  "cooldownSec": 300,
+  "profitPool": -18.97,
+  "circuitBreaker": {
+    "enabled": false,
+    "drawdownPct": 10,
+    "cooldownMinutes": 120,
+    "triggered": false,
+    "triggeredAt": null
+  },
+  "nightMode": false,
+  "maxDailyTrades": 0,
+  "spreadCheckEnabled": true,
+  "marketCrashProtection": true,
+  "dailyBuyCount": 0,
+  "dailyBuyDate": "2026-06-06",
+  "lotMode": "auto",
+  "manualLotUsdt": 50,
+  "coinTp1Enabled": false,
+  "coinTp1": {},
+  "coinMode": {},
+  "customCoins": {
+    "BNB": {
+      "binanceSym": "BNBUSDT",
+      "minNotional": 5,
+      "asset": "BNB",
+      "minDustQty": 0.001,
+      "role": "master"
+    },
+    "ETH": {
+      "binanceSym": "ETHUSDT",
+      "minNotional": 5,
+      "asset": "ETH",
+      "minDustQty": 0.001,
+      "role": "slave"
+    },
+    "XRP": {
+      "binanceSym": "XRPUSDT",
+      "minNotional": 5,
+      "asset": "XRP",
+      "minDustQty": 0.5,
+      "role": "slave"
+    },
+    "NEAR": {
+      "binanceSym": "NEARUSDT",
+      "minNotional": 6,
+      "asset": "NEAR",
+      "minDustQty": 1,
+      "role": "slave"
+    },
+    "ZEC": {
+      "binanceSym": "ZECUSDT",
+      "minNotional": 5,
+      "asset": "ZEC",
+      "minDustQty": 0.001,
+      "role": "slave"
+    },
+    "USD1": {
+      "binanceSym": "USD1USDT",
+      "minNotional": 5,
+      "asset": "USD1",
+      "minDustQty": 10,
+      "role": "slave"
+    },
+    "DOGE": {
+      "binanceSym": "DOGEUSDT",
+      "minNotional": 5,
+      "asset": "DOGE",
+      "minDustQty": 10,
+      "role": "slave"
+    },
+    "FIL": {
+      "binanceSym": "FILUSDT",
+      "minNotional": 5,
+      "asset": "FIL",
+      "minDustQty": 10,
+      "role": "slave"
+    },
+    "ADA": {
+      "binanceSym": "ADAUSDT",
+      "minNotional": 5,
+      "asset": "ADA",
+      "minDustQty": 10,
+      "role": "slave"
+    },
+    "LINK": {
+      "binanceSym": "LINKUSDT",
+      "minNotional": 5,
+      "asset": "LINK",
+      "minDustQty": 0.5,
+      "role": "slave"
+    },
+    "SOL": {
+      "binanceSym": "SOLUSDT",
+      "minNotional": 5,
+      "asset": "SOL",
+      "minDustQty": 0.5,
+      "role": "slave"
+    },
+    "XLM": {
+      "binanceSym": "XLMUSDT",
+      "minNotional": 5,
+      "asset": "XLM",
+      "minDustQty": 10,
+      "role": "slave"
+    }
+  },
+  "deletedDefaultCoins": [
+    "BTC",
+    "XRP",
+    "BNB",
+    "DOGE",
+    "ETH"
+  ],
+  "lastDustConvertAt": 1780728380102,
+  "dynamicSlotEnabled": true,
+  "phasingOutCoins": [],
+  "pendingSwapCoin": null,
+  "humanBehaviorEnabled": true,
+  "humanConfidenceMin": 85,
+  "coins": {
+    "XRP": {
+      "lastBuyPrice": 1.1805209429136623,
+      "lastSellAt": 1780542107578,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "ETH": {
+      "lastBuyPrice": 1772.1418925209546,
+      "lastSellAt": 1780542224142,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "SOL": {
+      "lastBuyPrice": 70.44,
+      "lastSellAt": 0,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "BNB": {
+      "lastBuyPrice": 622.1908230046371,
+      "lastSellAt": 1780582792349,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "DOGE": {
+      "lastBuyPrice": 0.09047,
+      "lastSellAt": 1780532972985,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "LINK": {
+      "lastBuyPrice": 8.873,
+      "lastSellAt": 0,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "NEAR": {
+      "lastBuyPrice": 2.871,
+      "lastSellAt": 1780525017050,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "ZEC": {
+      "lastBuyPrice": 621.44,
+      "lastSellAt": 1780525083461,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "USD1": {
+      "lastBuyPrice": 0.99981,
+      "lastSellAt": 1780543386233,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "FIL": {
+      "lastBuyPrice": 0.935,
+      "lastSellAt": 1780516220184,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "ADA": {
+      "lastBuyPrice": 0.2314,
+      "lastSellAt": 0,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    },
+    "XLM": {
+      "lastBuyPrice": 0,
+      "lastSellAt": 0,
+      "position": {
+        "qty": 0,
+        "avgEntry": 0,
+        "totalCost": 0,
+        "buyCount": 0,
+        "lots": []
+      }
+    }
+  }
+}

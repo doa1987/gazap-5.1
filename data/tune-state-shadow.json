@@ -1,0 +1,3221 @@
+{
+  "side": "shadow",
+  "enabled": true,
+  "currentParams": {
+    "tp1": 0.25,
+    "tp2": 0.4,
+    "sl": 0.4,
+    "momTick": 3,
+    "qualMin": 55
+  },
+  "baseline": null,
+  "activeParam": null,
+  "direction": "idle",
+  "stepCount": 0,
+  "phase": "collecting",
+  "tradeWindow": [
+    {
+      "ts": 1780658798717,
+      "coin": "XRP",
+      "pnl": -3.7182491081557782,
+      "pnlPct": -0.47675430844012656,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780658798730,
+      "coin": "SOL",
+      "pnl": -3.6443687277750465,
+      "pnlPct": -0.46526817908655577,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780658798740,
+      "coin": "NEAR",
+      "pnl": -9.202171523744665,
+      "pnlPct": -1.175623167155421,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780658798750,
+      "coin": "ZEC",
+      "pnl": -8.045744381558901,
+      "pnlPct": -1.0263130817450858,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780658918716,
+      "coin": "ADA",
+      "pnl": 5.079018299808571,
+      "pnlPct": 0.6498922413793143,
+      "reason": "🎯 SHADOW TP +%0.4 (0.80%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780659371695,
+      "coin": "NEAR",
+      "pnl": -3.4814998969630375,
+      "pnlPct": -0.44519940915806727,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780659491685,
+      "coin": "ZEC",
+      "pnl": -12.075088118474739,
+      "pnlPct": -1.5460692222398216,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780659731695,
+      "coin": "XRP",
+      "pnl": -5.866238129797496,
+      "pnlPct": -0.7511058032555015,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780659731708,
+      "coin": "ADA",
+      "pnl": -2.601925455753854,
+      "pnlPct": -0.33323655256723805,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780659851697,
+      "coin": "FIL",
+      "pnl": -6.15440678960514,
+      "pnlPct": -0.7880906768837752,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660065801,
+      "coin": "NEAR",
+      "pnl": 2.721205204374006,
+      "pnlPct": 0.3488766849725301,
+      "reason": "🎯 SHADOW TP +%0.4 (0.50%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780660185801,
+      "coin": "NEAR",
+      "pnl": 2.3069654304532308,
+      "pnlPct": 0.29675856929954936,
+      "reason": "🎯 SHADOW TP +%0.4 (0.45%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780660545802,
+      "coin": "NEAR",
+      "pnl": -5.784450297040723,
+      "pnlPct": -0.7430267062314472,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660665798,
+      "coin": "XRP",
+      "pnl": -2.6948124088986334,
+      "pnlPct": -0.345931372549046,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660665814,
+      "coin": "FIL",
+      "pnl": -1.1688236691992133,
+      "pnlPct": -0.15,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660905796,
+      "coin": "BTC",
+      "pnl": -9.16522653517618,
+      "pnlPct": -1.1685014689321658,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660905807,
+      "coin": "XRP",
+      "pnl": -4.29132209614785,
+      "pnlPct": -0.55166368914693,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660905818,
+      "coin": "ETH",
+      "pnl": -8.239015089338052,
+      "pnlPct": -1.0498166770171535,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660905830,
+      "coin": "SOL",
+      "pnl": -9.854586553744296,
+      "pnlPct": -1.260277777777762,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660905840,
+      "coin": "DOGE",
+      "pnl": -9.877355699175837,
+      "pnlPct": -1.2605403168597713,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660905851,
+      "coin": "NEAR",
+      "pnl": -5.790710737436264,
+      "pnlPct": -0.744496777392161,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780660905861,
+      "coin": "SUI",
+      "pnl": -6.965796634951239,
+      "pnlPct": -0.8937192809998489,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780661025811,
+      "coin": "BNB",
+      "pnl": -11.667237519545372,
+      "pnlPct": -1.4894952124978753,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780661985812,
+      "coin": "XRP",
+      "pnl": 2.785006967926626,
+      "pnlPct": 0.3590923310689999,
+      "reason": "🎯 SHADOW TP +%0.4 (0.51%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780662225822,
+      "coin": "NEAR",
+      "pnl": 4.561230803702624,
+      "pnlPct": 0.5872725036891324,
+      "reason": "🎯 SHADOW TP +%0.4 (0.74%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780662585810,
+      "coin": "NEAR",
+      "pnl": -12.899861785523592,
+      "pnlPct": -1.6625366210937667,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.51%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780662585822,
+      "coin": "XRP",
+      "pnl": -5.36948010847062,
+      "pnlPct": -0.6920564695420118,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780662585834,
+      "coin": "SOL",
+      "pnl": -3.6296277000117696,
+      "pnlPct": -0.4678468645864799,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780662585845,
+      "coin": "DOGE",
+      "pnl": -4.4873279403268,
+      "pnlPct": -0.5785561115082165,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780662585856,
+      "coin": "ZEC",
+      "pnl": -7.801677610823201,
+      "pnlPct": -1.0040875853103586,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780662705830,
+      "coin": "BTC",
+      "pnl": -3.791862612796518,
+      "pnlPct": -0.4889179931209051,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780662705842,
+      "coin": "ETH",
+      "pnl": -4.497510256790359,
+      "pnlPct": -0.5799528259367241,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780662945815,
+      "coin": "BNB",
+      "pnl": -3.5274743473839587,
+      "pnlPct": -0.45476295367514336,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780663905804,
+      "coin": "XRP",
+      "pnl": -4.064655699676556,
+      "pnlPct": -0.5255570469798587,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780663905816,
+      "coin": "ETH",
+      "pnl": -2.4069697438998947,
+      "pnlPct": -0.31119662018461813,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780663905827,
+      "coin": "SOL",
+      "pnl": -4.922299781175152,
+      "pnlPct": -0.6364009735320806,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780663905838,
+      "coin": "DOGE",
+      "pnl": -3.7552456521351107,
+      "pnlPct": -0.48519827482928213,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780663905849,
+      "coin": "NEAR",
+      "pnl": -2.6895154772675216,
+      "pnlPct": -0.34787128712871107,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780664025818,
+      "coin": "ZEC",
+      "pnl": 13.801497980765232,
+      "pnlPct": 1.7846563407550802,
+      "reason": "🎯 SHADOW TP +%0.4 (1.94%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780664505815,
+      "coin": "XRP",
+      "pnl": 3.6091015189726443,
+      "pnlPct": 0.46737329871059247,
+      "reason": "🎯 SHADOW TP +%0.4 (0.62%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780664505827,
+      "coin": "ETH",
+      "pnl": 2.664976467566788,
+      "pnlPct": 0.3445018640821376,
+      "reason": "🎯 SHADOW TP +%0.4 (0.49%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780664505837,
+      "coin": "SOL",
+      "pnl": 4.257789728401187,
+      "pnlPct": 0.5504800365742093,
+      "reason": "🎯 SHADOW TP +%0.4 (0.70%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780664505848,
+      "coin": "DOGE",
+      "pnl": 2.171616211109124,
+      "pnlPct": 0.28065964324196335,
+      "reason": "🎯 SHADOW TP +%0.4 (0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780664745831,
+      "coin": "BNB",
+      "pnl": 3.8063397077400563,
+      "pnlPct": 0.4920394981569803,
+      "reason": "🎯 SHADOW TP +%0.4 (0.64%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780665311253,
+      "coin": "NEAR",
+      "pnl": 5.630460879521267,
+      "pnlPct": 0.7261081344374156,
+      "reason": "🎯 SHADOW TP +%0.4 (0.88%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780665551245,
+      "coin": "XRP",
+      "pnl": 2.2115304330625536,
+      "pnlPct": 0.2857324018866443,
+      "reason": "🎯 SHADOW TP +%0.4 (0.44%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780665551257,
+      "coin": "DOGE",
+      "pnl": 2.25010877620002,
+      "pnlPct": 0.2900410616519988,
+      "reason": "🎯 SHADOW TP +%0.4 (0.44%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780665551269,
+      "coin": "ZEC",
+      "pnl": 4.021647796959896,
+      "pnlPct": 0.5186384105540209,
+      "reason": "🎯 SHADOW TP +%0.4 (0.67%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780665704626,
+      "coin": "BTC",
+      "pnl": 2.5810300397774713,
+      "pnlPct": 0.33372614868415484,
+      "reason": "🎯 SHADOW TP +%0.4 (0.48%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780665704638,
+      "coin": "XRP",
+      "pnl": 2.3398290722066846,
+      "pnlPct": 0.3015483785220435,
+      "reason": "🎯 SHADOW TP +%0.4 (0.45%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780665704648,
+      "coin": "ETH",
+      "pnl": 2.085152147693468,
+      "pnlPct": 0.26894254737664486,
+      "reason": "🎯 SHADOW TP +%0.4 (0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780665704658,
+      "coin": "SOL",
+      "pnl": 2.2273458509112443,
+      "pnlPct": 0.28727553945979456,
+      "reason": "🎯 SHADOW TP +%0.4 (0.44%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780666184624,
+      "coin": "NEAR",
+      "pnl": -4.908730911341615,
+      "pnlPct": -0.6324963785610904,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780666304623,
+      "coin": "ZEC",
+      "pnl": 0.6792411529820828,
+      "pnlPct": 0.08726137334979657,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780666623977,
+      "coin": "XRP",
+      "pnl": 3.3732829519532297,
+      "pnlPct": 0.433374613003102,
+      "reason": "🎯 SHADOW TP +%0.4 (0.58%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780666743980,
+      "coin": "BTC",
+      "pnl": -5.935924564136644,
+      "pnlPct": -0.7632740118988408,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780666743994,
+      "coin": "XRP",
+      "pnl": -6.708205462629868,
+      "pnlPct": -0.8618041509102,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780666744005,
+      "coin": "ETH",
+      "pnl": -4.363731643201769,
+      "pnlPct": -0.5612336985497061,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780666744016,
+      "coin": "SOL",
+      "pnl": -6.540679789557912,
+      "pnlPct": -0.8400690586998948,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780666744027,
+      "coin": "BNB",
+      "pnl": -3.2654474958104327,
+      "pnlPct": -0.42095452631579966,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780666744038,
+      "coin": "DOGE",
+      "pnl": -3.0965932934358205,
+      "pnlPct": -0.39856965174130926,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780666744049,
+      "coin": "FIL",
+      "pnl": -3.116721769332825,
+      "pnlPct": -0.4007528230865792,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780666863980,
+      "coin": "ZEC",
+      "pnl": -10.026326055660432,
+      "pnlPct": -1.2885577439005025,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780667343987,
+      "coin": "NEAR",
+      "pnl": -10.609281293708968,
+      "pnlPct": -1.3638605442176808,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780667463983,
+      "coin": "BTC",
+      "pnl": -8.431546221663536,
+      "pnlPct": -1.087430883934134,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780667463995,
+      "coin": "BNB",
+      "pnl": -4.809705554593117,
+      "pnlPct": -0.6201954976303259,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780668063990,
+      "coin": "ADA",
+      "pnl": -0.19541027677340672,
+      "pnlPct": -0.02524968789016083,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780668303989,
+      "coin": "ZEC",
+      "pnl": 8.566625891013539,
+      "pnlPct": 1.1069182389937329,
+      "reason": "🎯 SHADOW TP +%0.4 (1.26%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780668304008,
+      "coin": "BTC",
+      "pnl": -3.525480007444106,
+      "pnlPct": -0.455486970777736,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780668543988,
+      "coin": "XRP",
+      "pnl": 6.344618535534346,
+      "pnlPct": 0.8190904559050175,
+      "reason": "🎯 SHADOW TP +%0.4 (0.97%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780668544002,
+      "coin": "ZEC",
+      "pnl": 29.30934809855379,
+      "pnlPct": 3.7872622282608805,
+      "reason": "🎯 SHADOW TP +%0.4 (3.94%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780668985104,
+      "coin": "ETH",
+      "pnl": 2.9975339461907753,
+      "pnlPct": 0.3854718666269827,
+      "reason": "🎯 SHADOW TP +%0.4 (0.54%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780668985117,
+      "coin": "SOL",
+      "pnl": 5.434075796418661,
+      "pnlPct": 0.6989148903305654,
+      "reason": "🎯 SHADOW TP +%0.4 (0.85%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780669345112,
+      "coin": "BTC",
+      "pnl": -4.97842968371755,
+      "pnlPct": -0.6425505592931644,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780669345125,
+      "coin": "XRP",
+      "pnl": -1.236315388188414,
+      "pnlPct": -0.15898444524365848,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780669345137,
+      "coin": "ETH",
+      "pnl": -5.950017778344845,
+      "pnlPct": -0.7652227692231889,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780669465105,
+      "coin": "BNB",
+      "pnl": -5.329012105768248,
+      "pnlPct": -0.6850213319282259,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780669585099,
+      "coin": "BTC",
+      "pnl": -3.150048411829995,
+      "pnlPct": -0.40498473662049334,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780669585116,
+      "coin": "SOL",
+      "pnl": -4.518568048401996,
+      "pnlPct": -0.5803137496155005,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780669585128,
+      "coin": "DOGE",
+      "pnl": -3.883139612028015,
+      "pnlPct": -0.4988833373465085,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780669705114,
+      "coin": "ZEC",
+      "pnl": -1.589088060820684,
+      "pnlPct": -0.20441879462666251,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780670166317,
+      "coin": "BTC",
+      "pnl": 5.314992759266629,
+      "pnlPct": 0.6842310625113663,
+      "reason": "🎯 SHADOW TP +%0.4 (0.83%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780670166329,
+      "coin": "ETH",
+      "pnl": 5.671948267384726,
+      "pnlPct": 0.7303139643861252,
+      "reason": "🎯 SHADOW TP +%0.4 (0.88%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780670286368,
+      "coin": "BTC",
+      "pnl": 2.1292502357001,
+      "pnlPct": 0.27407601681021815,
+      "reason": "🎯 SHADOW TP +%0.4 (0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780670286379,
+      "coin": "XRP",
+      "pnl": 4.78247889160154,
+      "pnlPct": 0.6156742991075402,
+      "reason": "🎯 SHADOW TP +%0.4 (0.77%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780671606455,
+      "coin": "NEAR",
+      "pnl": -9.6851220788287,
+      "pnlPct": -1.245341305430995,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780671726363,
+      "coin": "ZEC",
+      "pnl": -9.113001418242877,
+      "pnlPct": -1.1739664310954008,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780671963006,
+      "coin": "ETH",
+      "pnl": -13.396958701796454,
+      "pnlPct": -1.7212487947190165,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.57%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780671963026,
+      "coin": "FIL",
+      "pnl": -12.013015944974546,
+      "pnlPct": -1.5466645489199442,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780672082982,
+      "coin": "ZEC",
+      "pnl": 13.396950852203014,
+      "pnlPct": 1.7276294630892541,
+      "reason": "🎯 SHADOW TP +%0.4 (1.88%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780672323022,
+      "coin": "BNB",
+      "pnl": -14.002649739738208,
+      "pnlPct": -1.7999378681101728,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.65%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780672443021,
+      "coin": "DOGE",
+      "pnl": -13.451142636033392,
+      "pnlPct": -1.7273195565730752,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.58%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780672940019,
+      "coin": "BNB",
+      "pnl": 2.091689929534817,
+      "pnlPct": 0.2702744219053064,
+      "reason": "🎯 SHADOW TP +%0.4 (0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780673007617,
+      "coin": "NEAR",
+      "pnl": -15.362675272736922,
+      "pnlPct": -1.9806870229007627,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.83%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780673007628,
+      "coin": "FIL",
+      "pnl": -13.160041475437161,
+      "pnlPct": -1.6972258064516244,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.55%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780673236492,
+      "coin": "ETH",
+      "pnl": 2.185697362690195,
+      "pnlPct": 0.28252962542424076,
+      "reason": "🎯 SHADOW TP +%0.4 (0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780673239796,
+      "coin": "DOGE",
+      "pnl": 2.4569665791966147,
+      "pnlPct": 0.3180620102840264,
+      "reason": "🎯 SHADOW TP +%0.4 (0.47%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780673985766,
+      "coin": "BTC",
+      "pnl": -13.14890903067824,
+      "pnlPct": -1.6901152575938316,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.54%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780674105817,
+      "coin": "XRP",
+      "pnl": -13.434460047072548,
+      "pnlPct": -1.7254913606911428,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.58%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780675808789,
+      "coin": "SOL",
+      "pnl": -13.65071863255294,
+      "pnlPct": -1.7532397408207228,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.60%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780695475019,
+      "coin": "NEAR",
+      "pnl": 2.67162596642894,
+      "pnlPct": 0.34689209348582395,
+      "reason": "🎯 SHADOW TP +%0.4 (0.50%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780695475034,
+      "coin": "ZEC",
+      "pnl": 4.501051760546765,
+      "pnlPct": 0.5844919013992134,
+      "reason": "🎯 SHADOW TP +%0.4 (0.74%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780695594979,
+      "coin": "ETH",
+      "pnl": 2.0408026213315926,
+      "pnlPct": 0.26491263511875546,
+      "reason": "🎯 SHADOW TP +%0.4 (0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780695594992,
+      "coin": "SOL",
+      "pnl": 2.637407387013446,
+      "pnlPct": 0.3423929781336781,
+      "reason": "🎯 SHADOW TP +%0.4 (0.49%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780695715044,
+      "coin": "NEAR",
+      "pnl": 4.557824049942244,
+      "pnlPct": 0.5916501731816024,
+      "reason": "🎯 SHADOW TP +%0.4 (0.74%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780695835035,
+      "coin": "DOGE",
+      "pnl": 2.0866882950233827,
+      "pnlPct": 0.27086341756919224,
+      "reason": "🎯 SHADOW TP +%0.4 (0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780695835048,
+      "coin": "LINK",
+      "pnl": 2.433573299052725,
+      "pnlPct": 0.3158818436126355,
+      "reason": "🎯 SHADOW TP +%0.4 (0.47%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780696795035,
+      "coin": "NEAR",
+      "pnl": -14.45941804555053,
+      "pnlPct": -1.8711491141732273,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.72%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780696915039,
+      "coin": "ZEC",
+      "pnl": -5.191234991315371,
+      "pnlPct": -0.6716563758744967,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780697155042,
+      "coin": "SOL",
+      "pnl": -16.059034057935417,
+      "pnlPct": -2.0795862068965443,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.93%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780697275039,
+      "coin": "SOL",
+      "pnl": 3.6426162972798113,
+      "pnlPct": 0.47462884825754514,
+      "reason": "🎯 SHADOW TP +%0.4 (0.63%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780697275052,
+      "coin": "LINK",
+      "pnl": -13.046806054121912,
+      "pnlPct": -1.6879195966564862,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.54%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780697875046,
+      "coin": "NEAR",
+      "pnl": 1.5557752591427467,
+      "pnlPct": 0.40626265182188137,
+      "reason": "🎯 SHADOW TP +%0.4 (0.56%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780698355043,
+      "coin": "ADA",
+      "pnl": -14.01845281858731,
+      "pnlPct": -1.8195389851484989,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.67%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780698475439,
+      "coin": "ZEC",
+      "pnl": -3.367632003284743,
+      "pnlPct": -0.8778587868941199,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780699195035,
+      "coin": "SOL",
+      "pnl": 1.0887568020901746,
+      "pnlPct": 0.28452399440907566,
+      "reason": "🎯 SHADOW TP +%0.4 (0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780699195048,
+      "coin": "ADA",
+      "pnl": 3.0245182832202637,
+      "pnlPct": 0.789733542319755,
+      "reason": "🎯 SHADOW TP +%0.4 (0.94%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780699195060,
+      "coin": "LINK",
+      "pnl": 2.2026071823180926,
+      "pnlPct": 0.5754571121269194,
+      "reason": "🎯 SHADOW TP +%0.4 (0.73%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780699315444,
+      "coin": "NEAR",
+      "pnl": -2.694458652996212,
+      "pnlPct": -0.7031831907398175,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780699555000,
+      "coin": "FIL",
+      "pnl": -1.1555802191511348,
+      "pnlPct": -0.15,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780699675027,
+      "coin": "ZEC",
+      "pnl": 2.8100289186842873,
+      "pnlPct": 0.7322460973858641,
+      "reason": "🎯 SHADOW TP +%0.4 (0.88%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780699795022,
+      "coin": "NEAR",
+      "pnl": 0.9630562151560195,
+      "pnlPct": 0.25110386352230374,
+      "reason": "🎯 SHADOW TP +%0.4 (0.40%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780699795034,
+      "coin": "ZEC",
+      "pnl": 4.292317319041507,
+      "pnlPct": 1.1196414920258297,
+      "reason": "🎯 SHADOW TP +%0.4 (1.27%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780700035457,
+      "coin": "ZEC",
+      "pnl": 1.5694520876923095,
+      "pnlPct": 0.4085595247380576,
+      "reason": "🎯 SHADOW TP +%0.4 (0.56%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780700155018,
+      "coin": "NEAR",
+      "pnl": -1.724651752700801,
+      "pnlPct": -0.44962518740628377,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780700155031,
+      "coin": "ZEC",
+      "pnl": -4.5147969322339545,
+      "pnlPct": -1.175653472258121,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780700515445,
+      "coin": "ZEC",
+      "pnl": -0.8114056892244074,
+      "pnlPct": -0.21131185807657307,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780701355016,
+      "coin": "ETH",
+      "pnl": -13.689353427078924,
+      "pnlPct": -1.7730969698845567,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.62%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780701355029,
+      "coin": "DOGE",
+      "pnl": -14.670187926800828,
+      "pnlPct": -1.8982384661473968,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.75%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780701355041,
+      "coin": "FIL",
+      "pnl": -5.712354740311986,
+      "pnlPct": -1.4858957219251203,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780701595009,
+      "coin": "ADA",
+      "pnl": -6.567712430155621,
+      "pnlPct": -1.7113281250000092,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.56%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780701835020,
+      "coin": "XRP",
+      "pnl": -15.773361611672996,
+      "pnlPct": -2.0475367251881136,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.90%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780701835038,
+      "coin": "SOL",
+      "pnl": -6.67214891273214,
+      "pnlPct": -1.7415068810886176,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.59%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780701835054,
+      "coin": "ZEC",
+      "pnl": -6.84319851530751,
+      "pnlPct": -1.7901111082300505,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.64%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780701955004,
+      "coin": "NEAR",
+      "pnl": -5.575907523686263,
+      "pnlPct": -1.4522807017543882,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780702315033,
+      "coin": "FIL",
+      "pnl": -6.777078319426146,
+      "pnlPct": -1.7725981055480555,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.62%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780702315046,
+      "coin": "LINK",
+      "pnl": -7.4680173931847715,
+      "pnlPct": -1.943937566988219,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.80%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780702435436,
+      "coin": "ETH",
+      "pnl": -7.237221741662653,
+      "pnlPct": -1.888553274897597,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.74%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780702435449,
+      "coin": "BNB",
+      "pnl": -13.760874053358563,
+      "pnlPct": -1.7862961421038142,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.64%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780702435462,
+      "coin": "DOGE",
+      "pnl": -7.148395982533056,
+      "pnlPct": -1.8692708968883347,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.72%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780702555501,
+      "coin": "ETH",
+      "pnl": 1.5447923063780038,
+      "pnlPct": 0.40607741617357285,
+      "reason": "🎯 SHADOW TP +%0.4 (0.56%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780702555514,
+      "coin": "NEAR",
+      "pnl": -5.406620844267721,
+      "pnlPct": -1.4187277805992948,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780703515070,
+      "coin": "ETH",
+      "pnl": 1.653943046427211,
+      "pnlPct": 0.4354545454545509,
+      "reason": "🎯 SHADOW TP +%0.4 (0.59%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780703515083,
+      "coin": "DOGE",
+      "pnl": 1.7303892189488046,
+      "pnlPct": 0.4550074138144209,
+      "reason": "🎯 SHADOW TP +%0.4 (0.61%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780703995461,
+      "coin": "LINK",
+      "pnl": 1.298781779778377,
+      "pnlPct": 0.3407639836289149,
+      "reason": "🎯 SHADOW TP +%0.4 (0.49%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780704115038,
+      "coin": "XRP",
+      "pnl": 1.9031383815071194,
+      "pnlPct": 0.4977972059897728,
+      "reason": "🎯 SHADOW TP +%0.4 (0.65%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780704115051,
+      "coin": "ETH",
+      "pnl": 2.0540569086239833,
+      "pnlPct": 0.5402287188578191,
+      "reason": "🎯 SHADOW TP +%0.4 (0.69%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780704115064,
+      "coin": "SOL",
+      "pnl": 2.309187670546997,
+      "pnlPct": 0.6054575523704444,
+      "reason": "🎯 SHADOW TP +%0.4 (0.76%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780704115076,
+      "coin": "BNB",
+      "pnl": 2.188238508597914,
+      "pnlPct": 0.5755673845938063,
+      "reason": "🎯 SHADOW TP +%0.4 (0.73%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780704115088,
+      "coin": "DOGE",
+      "pnl": 2.04573366294966,
+      "pnlPct": 0.5375291804889927,
+      "reason": "🎯 SHADOW TP +%0.4 (0.69%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780704115101,
+      "coin": "LINK",
+      "pnl": 1.1328018837128655,
+      "pnlPct": 0.29766834102633866,
+      "reason": "🎯 SHADOW TP +%0.4 (0.45%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780704595040,
+      "coin": "XRP",
+      "pnl": 1.1200810718706902,
+      "pnlPct": 0.29419169010249724,
+      "reason": "🎯 SHADOW TP +%0.4 (0.44%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780704835041,
+      "coin": "SOL",
+      "pnl": 1.0308781629535981,
+      "pnlPct": 0.270441795231417,
+      "reason": "🎯 SHADOW TP +%0.4 (0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780706875046,
+      "coin": "SOL",
+      "pnl": 1.3200423576809288,
+      "pnlPct": 0.34621353196773946,
+      "reason": "🎯 SHADOW TP +%0.4 (0.50%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780706875066,
+      "coin": "DOGE",
+      "pnl": 0.9976643574796341,
+      "pnlPct": 0.2616125514901741,
+      "reason": "🎯 SHADOW TP +%0.4 (0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780707355023,
+      "coin": "XRP",
+      "pnl": 1.0108721394595936,
+      "pnlPct": 0.26515083092483704,
+      "reason": "🎯 SHADOW TP +%0.4 (0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780709395056,
+      "coin": "FIL",
+      "pnl": 1.5061552911320648,
+      "pnlPct": 0.3952933151432326,
+      "reason": "🎯 SHADOW TP +%0.4 (0.55%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780709635033,
+      "coin": "BNB",
+      "pnl": 0.9865314111062657,
+      "pnlPct": 0.2588187365647388,
+      "reason": "🎯 SHADOW TP +%0.4 (0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780711315090,
+      "coin": "SOL",
+      "pnl": -6.455456826556578,
+      "pnlPct": -1.6930049413218031,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.54%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780712275086,
+      "coin": "XRP",
+      "pnl": -6.502383431685781,
+      "pnlPct": -1.70486823169634,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.56%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780712275098,
+      "coin": "ETH",
+      "pnl": -6.361935999459446,
+      "pnlPct": -1.6691216021365183,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.52%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780712275110,
+      "coin": "DOGE",
+      "pnl": -7.159977708317306,
+      "pnlPct": -1.876800604229611,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.73%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780712395078,
+      "coin": "LINK",
+      "pnl": -6.564830582652039,
+      "pnlPct": -1.7216124479096724,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.57%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780712635091,
+      "coin": "ETH",
+      "pnl": 1.8281582604875117,
+      "pnlPct": 0.480753483236434,
+      "reason": "🎯 SHADOW TP +%0.4 (0.63%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780713595094,
+      "coin": "XRP",
+      "pnl": 0.9926365533027861,
+      "pnlPct": 0.2608382823206922,
+      "reason": "🎯 SHADOW TP +%0.4 (0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780713595110,
+      "coin": "DOGE",
+      "pnl": 1.345461904440147,
+      "pnlPct": 0.3539268142681415,
+      "reason": "🎯 SHADOW TP +%0.4 (0.50%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780714195099,
+      "coin": "ETH",
+      "pnl": 1.1479626052574439,
+      "pnlPct": 0.30187688687621117,
+      "reason": "🎯 SHADOW TP +%0.4 (0.45%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780714195113,
+      "coin": "LINK",
+      "pnl": 1.292538544260809,
+      "pnlPct": 0.33969507214810457,
+      "reason": "🎯 SHADOW TP +%0.4 (0.49%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780716715090,
+      "coin": "LINK",
+      "pnl": -6.441788875750785,
+      "pnlPct": -1.691468200270633,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.54%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780716835108,
+      "coin": "ETH",
+      "pnl": -6.620487810688665,
+      "pnlPct": -1.7392757022622738,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.59%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780716835122,
+      "coin": "SOL",
+      "pnl": -6.480239321039685,
+      "pnlPct": -1.7015330928481738,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.55%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780717075101,
+      "coin": "ETH",
+      "pnl": 0.9833291139291152,
+      "pnlPct": 0.25902946195994947,
+      "reason": "🎯 SHADOW TP +%0.4 (0.41%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780718635100,
+      "coin": "LINK",
+      "pnl": -0.5176315257359221,
+      "pnlPct": -0.13626649257834078,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780718755101,
+      "coin": "XRP",
+      "pnl": -7.142285216181674,
+      "pnlPct": -1.8775477707006278,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.73%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780718755114,
+      "coin": "FIL",
+      "pnl": -4.7781945452938,
+      "pnlPct": -1.2587378640776747,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780718875106,
+      "coin": "BNB",
+      "pnl": -6.935732202010066,
+      "pnlPct": -1.8182920407458736,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.67%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780718875119,
+      "coin": "DOGE",
+      "pnl": -7.503742978031461,
+      "pnlPct": -1.9712629969418975,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.82%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780718995062,
+      "coin": "SOL",
+      "pnl": -6.7156720753057835,
+      "pnlPct": -1.7696329254727423,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.62%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780719235103,
+      "coin": "ETH",
+      "pnl": -6.848385763490358,
+      "pnlPct": -1.8037108626198193,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.65%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780719475102,
+      "coin": "ETH",
+      "pnl": 1.0814187139554052,
+      "pnlPct": 0.2856420960301428,
+      "reason": "🎯 SHADOW TP +%0.4 (0.44%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780719595576,
+      "coin": "SOL",
+      "pnl": -4.175275822030909,
+      "pnlPct": -1.1022815377160389,
+      "reason": "📉 SHADOW SELL: RMSE RED: DOWNTREND",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780719955112,
+      "coin": "SOL",
+      "pnl": 1.3440755665971467,
+      "pnlPct": 0.3555777705239029,
+      "reason": "🎯 SHADOW TP +%0.4 (0.51%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780720075112,
+      "coin": "XRP",
+      "pnl": -6.505127732507814,
+      "pnlPct": -1.7136412037037276,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.56%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780720315582,
+      "coin": "DOGE",
+      "pnl": -7.987749465114466,
+      "pnlPct": -2.1095584561578735,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.96%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780720315596,
+      "coin": "LINK",
+      "pnl": -7.058441134918064,
+      "pnlPct": -1.865630234505846,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.72%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780720435092,
+      "coin": "ETH",
+      "pnl": -6.823676402759647,
+      "pnlPct": -1.8029083457863562,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.65%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780720435110,
+      "coin": "SOL",
+      "pnl": -6.393551689843867,
+      "pnlPct": -1.6915516401428874,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.54%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780720435127,
+      "coin": "BNB",
+      "pnl": -6.621481043199684,
+      "pnlPct": -1.7466103629308376,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.60%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780721635070,
+      "coin": "ETH",
+      "pnl": 1.3631390267233998,
+      "pnlPct": 0.36137747987159685,
+      "reason": "🎯 SHADOW TP +%0.4 (0.51%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780721635092,
+      "coin": "DOGE",
+      "pnl": 1.7414349752485467,
+      "pnlPct": 0.46108421454962534,
+      "reason": "🎯 SHADOW TP +%0.4 (0.61%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780723315074,
+      "coin": "XRP",
+      "pnl": 3.592733445078036,
+      "pnlPct": 0.9497295644812412,
+      "reason": "🎯 SHADOW TP +%0.4 (1.10%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780723315089,
+      "coin": "ETH",
+      "pnl": 2.416562104966925,
+      "pnlPct": 0.6406265952016277,
+      "reason": "🎯 SHADOW TP +%0.4 (0.79%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780723435130,
+      "coin": "XRP",
+      "pnl": 3.994712586703756,
+      "pnlPct": 1.0586202084108665,
+      "reason": "🎯 SHADOW TP +%0.4 (1.21%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780724995534,
+      "coin": "ETH",
+      "pnl": 1.4280632225066152,
+      "pnlPct": 0.3779900107991359,
+      "reason": "🎯 SHADOW TP +%0.4 (0.53%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780725715134,
+      "coin": "XRP",
+      "pnl": 1.0292236685738487,
+      "pnlPct": 0.2725546975546963,
+      "reason": "🎯 SHADOW TP +%0.4 (0.42%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780725835126,
+      "coin": "ETH",
+      "pnl": 1.9610082949242476,
+      "pnlPct": 0.5189780356800229,
+      "reason": "🎯 SHADOW TP +%0.4 (0.67%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780726915133,
+      "coin": "XRP",
+      "pnl": 1.5419369628012167,
+      "pnlPct": 0.4079847125595044,
+      "reason": "🎯 SHADOW TP +%0.4 (0.56%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780729075360,
+      "coin": "XRP",
+      "pnl": -6.276536425130882,
+      "pnlPct": -1.6600182066454168,
+      "reason": "🛑 SHADOW SL -%1.5 (-1.51%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780729555143,
+      "coin": "XRP",
+      "pnl": 1.038355013286195,
+      "pnlPct": 0.27485904427395735,
+      "reason": "🎯 SHADOW TP +%0.4 (0.43%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    },
+    {
+      "ts": 1780729795567,
+      "coin": "XRP",
+      "pnl": 1.5181344066627458,
+      "pnlPct": 0.40181776346065673,
+      "reason": "🎯 SHADOW TP +%0.4 (0.55%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "win"
+    }
+  ],
+  "history": [],
+  "lastTuneAt": null,
+  "pendingPromotion": null
+}

@@ -1,0 +1,3588 @@
+================================================================
+DOSYA: artifacts/api-server/src/lib/simple-bot.ts
+================================================================
+/**
+ * RMSE — Realized Micro Scalper Engine
+ * BTC · XRP · ETH (master) + SOL · BNB · DOGE · LINK · NEAR (slave, test)
+ * Master: %100 verimle çalışan çekirdek üçlü — öncelikli slot hakkı
+ * Slave: boş slot varsa girer, eşit kurallar uygulanır
+ *
+ * Felsefe: fiyat mikro hareketlerinden sürekli realize edilen kâr akışı
+ * - 15s döngü  (swing bekleme YOK)
+ * - TP1 +0.35% → %50 sat  |  TP2 +0.5% → tamamını sat
+ * - Micro stop -0.3% → anında çık
+ * - Re-entry: satıştan 60s sonra tekrar gir
+ * - Hold Lock YOK · Rotasyon YOK · SMA filtresi YOK
+ */
+
+import { logger } from "./logger";
+import { manualOrder } from "./autotrade-engine";
+import { recordBuy, recordSell, getStats } from "./trade-stats";
+import { createHmac } from "node:crypto";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+// ── Tipler ────────────────────────────────────────────────────────────────────
+type CoinKey  = "BTC" | "XRP" | "ETH" | "SOL" | "BNB" | "DOGE" | "LINK" | "NEAR";
+type Signal4h = "GREEN" | "AMBER" | "RED" | "UNKNOWN";
+
+const COIN_CFG: Record<CoinKey, {
+  binanceSym:  string;
+  minNotional: number;  // Binance minimum emir değeri ($)
+  role:        "master" | "slave"; // master: öncelikli slot; slave: boş slota girer
+  asset:       string;  // Binance cüzdan varlık adı
+  minDustQty:  number;  // bu miktar altı = dust → işlem yapma, ekranda gösterme
+}> = {
+  // ── MASTER (çekirdek üçlü — önce işlenir, slot önceliği) ────────────────
+  BTC:  { binanceSym: "BTCUSDT",  minNotional: 5, role: "master", asset: "BTC",  minDustQty: 0.000002 },
+  XRP:  { binanceSym: "XRPUSDT",  minNotional: 5, role: "master", asset: "XRP",  minDustQty: 0.5      },
+  ETH:  { binanceSym: "ETHUSDT",  minNotional: 5, role: "master", asset: "ETH",  minDustQty: 0.0003   },
+  // ── SLAVE (test modu — boş slot varsa girer) ─────────────────────────────
+  SOL:  { binanceSym: "SOLUSDT",  minNotional: 5, role: "slave",  asset: "SOL",  minDustQty: 0.02     },
+  BNB:  { binanceSym: "BNBUSDT",  minNotional: 5, role: "slave",  asset: "BNB",  minDustQty: 0.002    },
+  DOGE: { binanceSym: "DOGEUSDT", minNotional: 5, role: "slave",  asset: "DOGE", minDustQty: 10       },
+  LINK: { binanceSym: "LINKUSDT", minNotional: 5, role: "slave",  asset: "LINK", minDustQty: 0.1      },
+  NEAR: { binanceSym: "NEARUSDT", minNotional: 5, role: "slave",  asset: "NEAR", minDustQty: 1        },
+};
+
+// Global maks eşzamanlı pozisyon sayısı (master + slave birleşik)
+// Master coinler önce işlendiği için slot doluysa slave'ler otomatik engellenir.
+const MAX_OPEN_POSITIONS = 3;
+
+export interface CoinBotState {
+  signal:       Signal4h;
+  prevSignal:   Signal4h;
+  rsi:          number;
+  sma:          number;
+  close:        number;
+  lastBuyPrice: number;
+  // RMSE-specific
+  lastSellAt:   number;   // ms — re-entry cooldown başlangıcı
+  lastEvent:    string;   // "DIP_EVENT" | "MOMENTUM_SPIKE" | "STABLE" | "FLASH_CRASH"
+  negTicks:     number;   // kaç tick zararda (diagnostic)
+  posTicks:     number;   // kaç tick kârda (diagnostic)
+  // Ardı ardına zarar koruması
+  consecutiveLosses: number;   // son kaç satış stop-loss ile bitti
+  coinPausedUntil:   number;   // ms — bu zamana kadar coin'e giriş yok (0 = serbest)
+  // compat stubs (UI backward compat)
+  holdLock:          boolean;
+  holdLockAt:        number;
+  holdLockPartialAt: number;
+  position: {
+    qty:        number;
+    avgEntry:   number;
+    totalCost:  number;
+    buyCount:   number;
+  };
+}
+
+export interface CircuitBreakerCfg {
+  enabled:         boolean;
+  drawdownPct:     number;
+  cooldownMinutes: number;
+}
+
+export interface SimpleBotConfig {
+  tradeSlotUsdt:        number;
+  stopLossPct:          number;
+  holdThreshPct:        number;
+  takeProfitPct:        number;
+  autoProfitTarget:     boolean;
+  pausedCoins:          CoinKey[];
+  boostMode:            boolean;
+  trendRotation:        boolean;
+  cooldownSec:          number;
+  circuitBreaker:       CircuitBreakerCfg;
+  // ── Güvenlik özellikleri ──────────────────────────────────────────────────
+  nightMode:            boolean; // 00:00-06:00 (TR) arası yeni giriş engeli
+  maxDailyTrades:       number;  // günlük maks alım sayısı (0 = sınırsız)
+  spreadCheckEnabled:   boolean; // spread > 0.15% → giriş engeli
+  marketCrashProtection:boolean; // BTC 1s'de -%5 → acil kapat + durdur
+}
+
+export interface SimpleBotState {
+  active:               boolean;
+  tradeSlotUsdt:        number;
+  stopLossPct:          number;
+  holdThreshPct:        number;
+  takeProfitPct:        number;
+  autoProfitTarget:     boolean;
+  pausedCoins:          CoinKey[];
+  autoPausedCoins:      CoinKey[];
+  boostMode:            boolean;
+  trendRotation:        boolean;
+  cooldownSec:          number;
+  profitPool:           number;
+  circuitBreaker:       CircuitBreakerCfg & { triggered: boolean; triggeredAt: string | null };
+  coins:                Record<CoinKey, CoinBotState>;
+  lastCheckAt:          number;
+  status:               string;
+  lastError?:           string;
+  nightMode:            boolean;
+  maxDailyTrades:       number;
+  spreadCheckEnabled:   boolean;
+  marketCrashProtection:boolean;
+  dailyBuyCount:        number;
+  dailyBuyDate:         string;
+}
+
+// ── Başlangıç durumu ──────────────────────────────────────────────────────────
+const emptyPos  = () => ({ qty: 0, avgEntry: 0, totalCost: 0, buyCount: 0 });
+const emptyCoin = (): CoinBotState => ({
+  signal: "UNKNOWN", prevSignal: "UNKNOWN",
+  rsi: 0, sma: 0, close: 0,
+  lastBuyPrice: 0,
+  lastSellAt: 0,
+  lastEvent: "STABLE",
+  negTicks: 0, posTicks: 0,
+  consecutiveLosses: 0,
+  coinPausedUntil:   0,
+  holdLock: false, holdLockAt: 0, holdLockPartialAt: 0,
+  position: emptyPos(),
+});
+
+let state: SimpleBotState = {
+  active:           false,
+  tradeSlotUsdt:    25,
+  stopLossPct:      0,      // 0 → 0.3 default kullan
+  holdThreshPct:    0,      // 0 → 0.35 TP1 default
+  takeProfitPct:    0,      // 0 → 0.5  TP2 default
+  autoProfitTarget: false,
+  pausedCoins:      [],
+  autoPausedCoins:  [],
+  boostMode:        false,
+  trendRotation:    false,
+  cooldownSec:      20,
+  profitPool:       0,
+  circuitBreaker: {
+    enabled:         true,
+    drawdownPct:     10,
+    cooldownMinutes: 120,
+    triggered:       false,
+    triggeredAt:     null,
+  },
+  coins: Object.fromEntries(
+    (Object.keys(COIN_CFG) as CoinKey[]).map(c => [c, emptyCoin()])
+  ) as Record<CoinKey, CoinBotState>,
+  lastCheckAt:          0,
+  status:               "Bekleniyor",
+  nightMode:            true,
+  maxDailyTrades:       50,
+  spreadCheckEnabled:   true,
+  marketCrashProtection:true,
+  dailyBuyCount:        0,
+  dailyBuyDate:         "",
+};
+
+let checkTimer: ReturnType<typeof setTimeout> | null = null;
+
+// ── Güvenlik: BTC 1-saatlik fiyat geçmişi (market crash tespiti) ─────────────
+const btcHourlyPrices: Array<{ ts: number; price: number }> = [];
+const BTC_CRASH_WINDOW_MS  = 60 * 60 * 1_000; // 1 saat
+const BTC_CRASH_THRESHOLD  = 5;                // %5 düşüş → acil kapat
+
+/** Türkiye saatiyle gece 00:00-06:00 arası mı? (UTC+3) */
+function isNightHour(): boolean {
+  const trHour = (new Date().getUTCHours() + 3) % 24;
+  return trHour >= 0 && trHour < 6;
+}
+
+/** Bugünün TR tarihini YYYY-MM-DD döner */
+function todayTR(): string {
+  const d = new Date(Date.now() + 3 * 3600_000);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Günlük alım sayacını kontrol et / sıfırla */
+function checkAndResetDailyCount(): void {
+  const today = todayTR();
+  if (state.dailyBuyDate !== today) {
+    state.dailyBuyCount = 0;
+    state.dailyBuyDate  = today;
+  }
+}
+
+/** Binance bookTicker → bid/ask spread yüzdesi */
+async function fetchSpread(sym: string): Promise<number> {
+  try {
+    const r = await fetch(`https://api.binance.com/api/v3/ticker/bookTicker?symbol=${sym}`, {
+      signal: AbortSignal.timeout(4_000),
+    });
+    if (!r.ok) return 0;
+    const d = (await r.json()) as { bidPrice: string; askPrice: string };
+    const bid = parseFloat(d.bidPrice);
+    const ask = parseFloat(d.askPrice);
+    if (!bid || !ask) return 0;
+    return ((ask - bid) / ask) * 100;
+  } catch {
+    return 0; // hata → spread kontrolünü atla
+  }
+}
+
+/** BTC'nin son 1 saatte %5+ düştüğünü kontrol et.
+ *  Düştüyse tüm pozisyonları kapat ve botu durdur. */
+async function checkMarketCrash(btcPrice: number): Promise<boolean> {
+  if (!state.marketCrashProtection) return false;
+
+  // Geçmişe ekle, 65 dakikadan eski kayıtları temizle
+  btcHourlyPrices.push({ ts: Date.now(), price: btcPrice });
+  const cutoff = Date.now() - BTC_CRASH_WINDOW_MS - 5 * 60_000;
+  while (btcHourlyPrices.length > 0 && btcHourlyPrices[0]!.ts < cutoff) btcHourlyPrices.shift();
+
+  // En az 30 dakikalık veri yoksa henüz karar verme
+  const oldest = btcHourlyPrices[0];
+  if (!oldest || (Date.now() - oldest.ts) < 30 * 60_000) return false;
+
+  const dropPct = ((oldest.price - btcPrice) / oldest.price) * 100;
+  if (dropPct < BTC_CRASH_THRESHOLD) return false;
+
+  logger.warn({ dropPct: dropPct.toFixed(2), btcNow: btcPrice, btcWas: oldest.price }, "🚨 RMSE: Piyasa çöküşü tespit edildi — acil kapatma");
+  state.status = `🚨 MARKET CRASH: BTC -%${dropPct.toFixed(1)} (1s) — tüm pozisyonlar kapatılıyor`;
+
+  const coins = Object.keys(COIN_CFG) as CoinKey[];
+  for (const coin of coins) {
+    if (state.coins[coin].position.qty > 0.00001) {
+      try {
+        await executeSell(coin, `🚨 MarketCrash: BTC -%${dropPct.toFixed(1)}`);
+      } catch (err) {
+        logger.warn({ coin, err }, "RMSE: crash satış hatası");
+      }
+    }
+  }
+
+  state.active = false;
+  if (checkTimer) { clearTimeout(checkTimer); checkTimer = null; }
+  state.status = `🚨 MARKET CRASH ile durduruldu (BTC -%${dropPct.toFixed(1)} / 1s) — manuel yeniden başlat`;
+  persistSimpleBot();
+  return true;
+}
+
+// ── Efektif eşikler ───────────────────────────────────────────────────────────
+function tp1(): number { return state.holdThreshPct > 0 ? state.holdThreshPct : (state.boostMode ? 0.45 : 0.25); }
+function tp2(): number { return state.takeProfitPct  > 0 ? state.takeProfitPct  : 0.4;  }
+function microStop(): number { return state.stopLossPct > 0 ? state.stopLossPct : 0.5; }
+
+// ── Fiyat geçmişi (her coin için son 12 tick = ~3dk) ──────────────────────────
+const priceHistory = Object.fromEntries(
+  (Object.keys(COIN_CFG) as CoinKey[]).map(c => [c, [] as Array<{ ts: number; price: number }>])
+) as Record<CoinKey, Array<{ ts: number; price: number }>>;
+const HISTORY_MAX = 12;
+
+function pushPrice(coin: CoinKey, price: number): void {
+  const h = priceHistory[coin];
+  h.push({ ts: Date.now(), price });
+  if (h.length > HISTORY_MAX) h.shift();
+}
+
+// ── RMSE Sinyal: flash-crash, trend ve cooldown kontrolü ──────────────────────
+function rmseSignal(coin: CoinKey, price: number): Signal4h {
+  const now = Date.now();
+  const cs  = state.coins[coin];
+
+  // Re-entry cooldown
+  if (cs.lastSellAt > 0 && (now - cs.lastSellAt) < state.cooldownSec * 1_000) {
+    cs.lastEvent = "COOLDOWN";
+    return "AMBER";
+  }
+
+  const h = priceHistory[coin];
+
+  // Gerçek flash crash: son 2 tick (~30s) içinde %1.5+ ani düşüş
+  if (h.length >= 2) {
+    const prev30s   = h[h.length - 2]!.price;
+    const rapidDrop = ((price - prev30s) / prev30s) * 100;
+    if (rapidDrop < -1.5) {
+      cs.lastEvent = "FLASH_CRASH";
+      return "RED";
+    }
+  }
+
+  // Sürekli düşüş trendi: son 6 tick (~90s) boyunca net -%0.4'ü aşan düşüş → giriş engeli
+  // Bu, 15s'de %6 flash crash değil, 1.5 dakikada %0.4 trend düşüşü — scalper için tehlikeli
+  if (h.length >= 6) {
+    const base6     = h[h.length - 6]!.price;
+    const trendPct  = (price - base6) / base6 * 100;
+    if (trendPct < -0.4) {
+      cs.lastEvent = "DOWNTREND";
+      return "RED";
+    }
+  }
+
+  // 4 tick (~60s) trend daha hafif kontrol: -%0.25 düşüş
+  if (h.length >= 4) {
+    const base4    = h[h.length - 4]!.price;
+    const trend4   = (price - base4) / base4 * 100;
+    if (trend4 < -0.25) {
+      cs.lastEvent = "DOWNTREND";
+      return "RED";
+    }
+  }
+
+  // Dip / momentum sınıflandırması (giriş kararını etkilemez, sadece bilgi amaçlı)
+  if (h.length >= 4) {
+    const last6 = h.slice(-6).map(p => p.price);
+    const avg   = last6.reduce((a, b) => a + b, 0) / last6.length;
+    if (price <= avg * 0.9992) {
+      cs.lastEvent = "DIP_EVENT";
+    } else if (price >= avg * 1.0008) {
+      cs.lastEvent = "MOMENTUM_SPIKE";
+    } else {
+      cs.lastEvent = "STABLE";
+    }
+  }
+
+  return "GREEN";
+}
+
+// ── Trade Debug Engine (TDE) ──────────────────────────────────────────────────
+type TraceAction = "BUY" | "SELL" | "PARTIAL_SELL" | "HOLD" | "BLOCKED" | "SKIPPED";
+
+export const TDE_REASONS = {
+  CIRCUIT_BREAKER:   "CIRCUIT_BREAKER",
+  COIN_PAUSED:       "COIN_PAUSED",
+  HOLD_LOCK_WAITING: "HOLD_LOCK_WAITING",   // compat stub
+  HOLD_LOCK_BEARISH: "HOLD_LOCK_BEARISH",
+  HOLD_LOCK_NEUTRAL: "HOLD_LOCK_NEUTRAL",
+  HOLD_LOCK_PHASE2B: "HOLD_LOCK_PHASE2B",
+  HOLD_LOCK_PHASE2N: "HOLD_LOCK_PHASE2N",
+  HOLD_LOCK_RECOVERED:"HOLD_LOCK_RECOVERED",
+  HOLD_LOCK_FORCED:  "HOLD_LOCK_FORCED",
+  TAKE_PROFIT:       "TAKE_PROFIT",
+  SIGNAL_BUY:        "SIGNAL_BUY",
+  SIGNAL_DCA:        "SIGNAL_DCA",
+  MAX_SLOTS_WAIT:    "MAX_SLOTS_WAIT",
+  MAX_SLOTS_TP_SELL: "MAX_SLOTS_TP_SELL",
+  INSUF_USDT:        "INSUF_USDT",
+  SELL_SIGNAL_PROFIT:"SELL_SIGNAL_PROFIT",
+  HOLD_SIGNAL_LOSS:  "HOLD_SIGNAL_LOSS",
+  STOP_LOSS:         "STOP_LOSS",
+  NO_POSITION:       "NO_POSITION",
+  MICRO_STOP:        "MICRO_STOP",
+  TP1_PARTIAL:       "TP1_PARTIAL",
+  TP2_FULL:          "TP2_FULL",
+  FLASH_CRASH:        "FLASH_CRASH",
+  COOLDOWN:           "COOLDOWN",
+  NIGHT_MODE:         "NIGHT_MODE",
+  MAX_DAILY_TRADES:   "MAX_DAILY_TRADES",
+  SPREAD_TOO_WIDE:    "SPREAD_TOO_WIDE",
+  MARKET_CRASH:       "MARKET_CRASH",
+  BOOST_EXPOSURE_CAP: "BOOST_EXPOSURE_CAP",
+} as const;
+type ReasonCode = (typeof TDE_REASONS)[keyof typeof TDE_REASONS];
+
+export interface CoinDecision {
+  id:     string;
+  ts:     number;
+  coin:   string;
+  action: TraceAction;
+  signal: string;
+  reasons: ReasonCode[];
+  price?:  number;
+  profitPct?: number;
+  holdLockRemainMin?: number;
+  why:    string;
+  missed?: boolean;
+}
+
+export interface TDEHealth {
+  ts:      number;
+  perCoin: Record<string, {
+    signal:             string;
+    action:             TraceAction;
+    reasons:            ReasonCode[];
+    holdLockRemainMin?: number;
+    why:                string;
+    missed?:            boolean;
+  }>;
+  stats:       { executed: number; blocked: number; missed: number };
+  idleReason:  string | null;
+  suggestions: string[];
+}
+
+const TDE_MAX = 200;
+const tdeBuffer: CoinDecision[] = [];
+const tdeStats  = { executed: 0, blocked: 0, missed: 0 };
+let   tdeHealth: TDEHealth | null = null;
+let   _tdeId    = 0;
+const _tickDecs: Record<string, Omit<CoinDecision,"id">> = {};
+
+function tdeRec(d: Omit<CoinDecision,"id">): void {
+  _tickDecs[d.coin] = d;
+  const entry: CoinDecision = { id: String(++_tdeId), ...d };
+  tdeBuffer.push(entry);
+  if (tdeBuffer.length > TDE_MAX) tdeBuffer.shift();
+  if (d.action === "BUY" || d.action === "SELL" || d.action === "PARTIAL_SELL") tdeStats.executed++;
+  else if (d.action === "BLOCKED" || d.action === "SKIPPED") tdeStats.blocked++;
+  if (d.missed) tdeStats.missed++;
+}
+
+function tdeFlushHealth(coins: CoinKey[], tickUsdt: number): void {
+  const perCoin: TDEHealth["perCoin"] = {};
+  for (const c of coins) {
+    const d = _tickDecs[c];
+    if (d) perCoin[c] = { signal: d.signal, action: d.action, reasons: d.reasons, holdLockRemainMin: d.holdLockRemainMin, why: d.why, missed: d.missed };
+    delete _tickDecs[c];
+  }
+
+  const recentExec = tdeBuffer.slice(-20).filter(d => d.action === "BUY" || d.action === "SELL" || d.action === "PARTIAL_SELL").length;
+  let idleReason: string | null = null;
+  const suggestions: string[] = [];
+
+  if (recentExec === 0) {
+    const reasons = Object.values(perCoin).flatMap(p => p.reasons);
+    const insuCount  = reasons.filter(r => r === TDE_REASONS.INSUF_USDT).length;
+    const cbCount    = reasons.filter(r => r === TDE_REASONS.CIRCUIT_BREAKER).length;
+    const pauseCount = reasons.filter(r => r === TDE_REASONS.COIN_PAUSED).length;
+    const cdCount    = reasons.filter(r => r === TDE_REASONS.COOLDOWN).length;
+    const crashCount = reasons.filter(r => r === TDE_REASONS.FLASH_CRASH).length;
+
+    if (cbCount > 0)    { idleReason = "Circuit Breaker aktif — tüm işlemler durduruldu"; suggestions.push("Circuit Breaker'ı sıfırla"); }
+    else if (insuCount > 0) { idleReason = `USDT yetersiz ($${tickUsdt.toFixed(2)}) — alım yapılamıyor`; suggestions.push("USDT ekle veya tradeSlotUsdt değerini düşür"); }
+    else if (crashCount > 0){ idleReason = "Flash crash tespit edildi — piyasa stabilleşmesi bekleniyor"; suggestions.push("1-2 dakika bekle"); }
+    else if (cdCount > 0)   { idleReason = "Re-entry cooldown aktif — son satıştan beri bekleniyor"; suggestions.push("cooldownSec değerini düşür"); }
+    else if (pauseCount > 0){ idleReason = "Tüm coinler duraklatılmış"; suggestions.push("Duraklatılmış coinleri aktif et"); }
+    else { idleReason = "Açık pozisyon yok — fırsat bekleniyor"; }
+  }
+
+  tdeHealth = { ts: Date.now(), perCoin, stats: { ...tdeStats }, idleReason, suggestions };
+}
+
+export function getDecisionTrace(): { buffer: CoinDecision[]; health: TDEHealth | null; stats: typeof tdeStats } {
+  return { buffer: [...tdeBuffer].reverse(), health: tdeHealth, stats: { ...tdeStats } };
+}
+
+// ── Disk kalıcılığı ───────────────────────────────────────────────────────────
+const DATA_DIR        = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
+const SIMPLE_BOT_FILE = join(DATA_DIR, "simple-bot-state.json");
+
+interface PersistedCoinEntry {
+  lastBuyPrice:       number;
+  lastSellAt?:        number;
+  position:           { qty: number; avgEntry: number; totalCost: number; buyCount: number };
+  holdLock?:          boolean;
+  holdLockAt?:        number;
+  holdLockPartialAt?: number;
+}
+
+interface PersistedSimpleBot {
+  active:           boolean;
+  tradeSlotUsdt:    number;
+  stopLossPct:      number;
+  pausedCoins?:     string[];   // string[] — yeni coin'ler eski dosyadan yüklenebilsin
+  autoPausedCoins?: string[];
+  boostMode?:       boolean;
+  holdThreshPct:    number;
+  takeProfitPct:    number;
+  autoProfitTarget: boolean;
+  cooldownSec?:     number;
+  profitPool:       number;
+  circuitBreaker?:  Partial<SimpleBotState["circuitBreaker"]>;
+  coins:            Partial<Record<string, PersistedCoinEntry>>; // Partial — yeni coinler eski dosyayla uyumlu
+}
+
+function persistSimpleBot(): void {
+  try {
+    mkdirSync(DATA_DIR, { recursive: true });
+    const payload: PersistedSimpleBot = {
+      active:           state.active,
+      tradeSlotUsdt:    state.tradeSlotUsdt,
+      stopLossPct:      state.stopLossPct,
+      holdThreshPct:    state.holdThreshPct,
+      takeProfitPct:    state.takeProfitPct,
+      autoProfitTarget: state.autoProfitTarget,
+      pausedCoins:      state.pausedCoins,
+      autoPausedCoins:  state.autoPausedCoins,
+      boostMode:        state.boostMode,
+      cooldownSec:      state.cooldownSec,
+      profitPool:       state.profitPool,
+      circuitBreaker:        state.circuitBreaker,
+      nightMode:             state.nightMode,
+      maxDailyTrades:        state.maxDailyTrades,
+      spreadCheckEnabled:    state.spreadCheckEnabled,
+      marketCrashProtection: state.marketCrashProtection,
+      dailyBuyCount:         state.dailyBuyCount,
+      dailyBuyDate:          state.dailyBuyDate,
+      coins: Object.fromEntries(
+        (Object.keys(COIN_CFG) as CoinKey[]).map(c => [c, {
+          lastBuyPrice: state.coins[c].lastBuyPrice,
+          lastSellAt:   state.coins[c].lastSellAt,
+          position:     { ...state.coins[c].position },
+        }])
+      ) as Partial<Record<string, PersistedCoinEntry>>,
+    };
+    writeFileSync(SIMPLE_BOT_FILE, JSON.stringify(payload, null, 2));
+  } catch (err) {
+    logger.warn({ err }, "RMSE: state diske yazılamadı");
+  }
+}
+
+function loadSimpleBotState(): void {
+  try {
+    const raw = JSON.parse(readFileSync(SIMPLE_BOT_FILE, "utf8")) as PersistedSimpleBot;
+    state.active           = raw.active           ?? state.active;
+    state.tradeSlotUsdt    = raw.tradeSlotUsdt    ?? state.tradeSlotUsdt;
+    state.stopLossPct      = raw.stopLossPct      ?? state.stopLossPct;
+    state.holdThreshPct    = raw.holdThreshPct    ?? state.holdThreshPct;
+    state.takeProfitPct    = raw.takeProfitPct    ?? state.takeProfitPct;
+    state.autoProfitTarget = raw.autoProfitTarget ?? state.autoProfitTarget;
+    state.pausedCoins      = raw.pausedCoins      ?? state.pausedCoins;
+    state.autoPausedCoins  = raw.autoPausedCoins  ?? state.autoPausedCoins;
+    state.boostMode        = raw.boostMode        ?? state.boostMode;
+    state.cooldownSec      = raw.cooldownSec      ?? state.cooldownSec;
+    state.profitPool       = raw.profitPool       ?? state.profitPool;
+    if (raw.circuitBreaker) {
+      state.circuitBreaker = { ...state.circuitBreaker, ...raw.circuitBreaker };
+    }
+    if ((raw as Record<string, unknown>)["nightMode"]            !== undefined) state.nightMode            = (raw as Record<string, unknown>)["nightMode"] as boolean;
+    if ((raw as Record<string, unknown>)["maxDailyTrades"]       !== undefined) state.maxDailyTrades       = (raw as Record<string, unknown>)["maxDailyTrades"] as number;
+    if ((raw as Record<string, unknown>)["spreadCheckEnabled"]   !== undefined) state.spreadCheckEnabled   = (raw as Record<string, unknown>)["spreadCheckEnabled"] as boolean;
+    if ((raw as Record<string, unknown>)["marketCrashProtection"]!== undefined) state.marketCrashProtection= (raw as Record<string, unknown>)["marketCrashProtection"] as boolean;
+    if ((raw as Record<string, unknown>)["dailyBuyCount"]        !== undefined) state.dailyBuyCount        = (raw as Record<string, unknown>)["dailyBuyCount"] as number;
+    if ((raw as Record<string, unknown>)["dailyBuyDate"]         !== undefined) state.dailyBuyDate         = (raw as Record<string, unknown>)["dailyBuyDate"] as string;
+    for (const coin of Object.keys(COIN_CFG) as CoinKey[]) {
+      if (!state.coins[coin]) state.coins[coin] = emptyCoin(); // yeni coin eklendiyse init et
+      const saved = raw.coins?.[coin];
+      if (!saved) continue;
+      state.coins[coin].lastBuyPrice = saved.lastBuyPrice ?? 0;
+      state.coins[coin].lastSellAt   = saved.lastSellAt   ?? 0;
+      if (saved.position?.qty > 0) {
+        state.coins[coin].position = { ...saved.position };
+      }
+    }
+    // ── Migration: eski yavaş varsayılanları yeni agresif değerlere getir ──────
+    // holdThreshPct/takeProfitPct/stopLossPct = 0 ise tp1/tp2/microStop() fonksiyonları
+    // zaten yeni varsayılanları (0.25/0.4/0.25) döndürür — disk'te 0 ise dokunma.
+    // cooldownSec: eski default 60 → yeni 20 (kullanıcı manual değiştirmediyse)
+    if (state.cooldownSec === 60) {
+      state.cooldownSec = 20;
+      logger.info("RMSE migration: cooldownSec 60→20 (hız optimizasyonu)");
+    }
+    logger.info({ takeProfitPct: state.takeProfitPct, tradeSlotUsdt: state.tradeSlotUsdt, cooldownSec: state.cooldownSec }, "RMSE: state diskten yüklendi");
+  } catch {
+    // Dosya yoksa varsayılan
+  }
+}
+
+loadSimpleBotState();
+
+if (state.active) {
+  state.status = "Sunucu yeniden başladı — RMSE başlatılıyor…";
+  setTimeout(() => {
+    if (!state.active) return;
+    void initLastBuyPrices().then(() => {
+      if (!state.active) return;
+      state.status = "RMSE aktif — piyasa taranıyor";
+      void runCheck();
+    });
+  }, 5_000);
+}
+
+// ── Binance yardımcıları ──────────────────────────────────────────────────────
+async function getPrice(sym: string): Promise<number> {
+  const r = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${sym}`, {
+    signal: AbortSignal.timeout(5_000),
+  });
+  if (!r.ok) throw new Error(`price ${sym} ${r.status}`);
+  const d = (await r.json()) as { price: string };
+  return parseFloat(d.price);
+}
+
+async function getBinanceBalances(): Promise<Record<string, number>> {
+  const key = process.env.EXCHANGE_API_KEY ?? "";
+  const sec = process.env.EXCHANGE_SECRET  ?? "";
+  if (!key || !sec) return {};
+  const ts  = Date.now();
+  const qs  = `timestamp=${ts}`;
+  const sig = createHmac("sha256", sec).update(qs).digest("hex");
+  const r   = await fetch(`https://api.binance.com/api/v3/account?${qs}&signature=${sig}`, {
+    headers: { "X-MBX-APIKEY": key },
+    signal:  AbortSignal.timeout(8_000),
+  });
+  if (!r.ok) return {};
+  const d = (await r.json()) as { balances?: Array<{ asset: string; free: string }> };
+  const out: Record<string, number> = {};
+  for (const b of d.balances ?? []) out[b.asset] = parseFloat(b.free);
+  return out;
+}
+
+/** Binance'da BNB ile işlem ücreti ödemesini aktif eder (%25 indirim).
+ *  Bot başlarken bir kez çağrılır — sessiz / fire-and-forget. */
+async function enableBnbFeePayment(): Promise<void> {
+  const key = process.env.EXCHANGE_API_KEY ?? "";
+  const sec = process.env.EXCHANGE_SECRET  ?? "";
+  if (!key || !sec) return;
+  const ts  = Date.now();
+  const qs  = `spotBNBBurn=true&timestamp=${ts}`;
+  const sig = createHmac("sha256", sec).update(qs).digest("hex");
+  try {
+    const r = await fetch(`https://api.binance.com/sapi/v1/bnbBurn?${qs}&signature=${sig}`, {
+      method:  "POST",
+      headers: { "X-MBX-APIKEY": key },
+      signal:  AbortSignal.timeout(8_000),
+    });
+    const body = await r.json() as Record<string, unknown>;
+    if (r.ok) {
+      logger.info({ bnbBurn: body }, "BNB komisyon ödeme: AKTİF ✓");
+    } else {
+      logger.warn({ bnbBurn: body }, "BNB komisyon ödeme aktifleştirme hatası");
+    }
+  } catch (err) {
+    logger.warn({ err }, "BNB komisyon ödeme çağrısı başarısız (devam)");
+  }
+}
+
+async function getUsdtBalance(): Promise<number> {
+  const bal = await getBinanceBalances();
+  return bal["USDT"] ?? 0;
+}
+
+type RawBinanceTrade = {
+  id: number; isBuyer: boolean;
+  price: string; qty: string; quoteQty: string; time: number;
+};
+
+async function fetchBinanceTrades(sym: string, limit = 20): Promise<RawBinanceTrade[]> {
+  const key = process.env.EXCHANGE_API_KEY ?? "";
+  const sec = process.env.EXCHANGE_SECRET  ?? "";
+  if (!key || !sec) return [];
+  const ts  = Date.now();
+  const qs  = `symbol=${sym}&limit=${limit}&timestamp=${ts}`;
+  const sig = createHmac("sha256", sec).update(qs).digest("hex");
+  const r   = await fetch(`https://api.binance.com/api/v3/myTrades?${qs}&signature=${sig}`, {
+    headers: { "X-MBX-APIKEY": key },
+    signal:  AbortSignal.timeout(8_000),
+  });
+  if (!r.ok) {
+    logger.warn({ sym, status: r.status }, "RMSE: myTrades alınamadı");
+    return [];
+  }
+  return (await r.json()) as RawBinanceTrade[];
+}
+
+async function initLastBuyPrices(): Promise<void> {
+  const coins = Object.keys(COIN_CFG) as CoinKey[];
+  await Promise.allSettled(coins.map(async coin => {
+    try {
+      const raw  = await fetchBinanceTrades(COIN_CFG[coin].binanceSym, 30);
+      const buys = raw.filter(t => t.isBuyer).sort((a, b) => b.time - a.time);
+      if (buys.length > 0 && state.coins[coin].lastBuyPrice === 0) {
+        state.coins[coin].lastBuyPrice = parseFloat(buys[0].price);
+      }
+    } catch (err) {
+      logger.warn({ coin, err }, "RMSE: initLastBuyPrice başarısız");
+    }
+  }));
+}
+
+export interface BinanceTrade {
+  id: string; coin: CoinKey; symbol: string; side: "buy" | "sell";
+  price: number; qty: number; cost: number; timestamp: string;
+  pnl?: number; pnlPct?: number; commission?: number; commissionAsset?: string;
+}
+
+export interface BinanceTradeHistory {
+  trades:           BinanceTrade[];
+  summary: {
+    totalRealizedPnl: number;
+    totalCommission:  number;
+    netPnl:           number;
+    byСoin: Array<{
+      coin: string;
+      realizedPnl: number;
+      commission:  number;
+      buys:        number;
+      sells:       number;
+    }>;
+  };
+}
+
+export async function getSimpleBotTradeHistory(): Promise<BinanceTradeHistory> {
+  const coins = Object.keys(COIN_CFG) as CoinKey[];
+  const all: BinanceTrade[] = [];
+
+  type RawFull = RawBinanceTrade & { commission: string; commissionAsset: string };
+
+  await Promise.allSettled(coins.map(async coin => {
+    try {
+      const raw = await fetchBinanceTrades(COIN_CFG[coin].binanceSym, 200) as RawFull[];
+      // FIFO cost basis per coin
+      const buyQueue: Array<{ price: number; qty: number }> = [];
+      const sorted = [...raw].sort((a, b) => a.time - b.time);
+      for (const t of sorted) {
+        const price = parseFloat(t.price);
+        const qty   = parseFloat(t.qty);
+        const cost  = parseFloat(t.quoteQty);
+        const comm  = parseFloat(t.commission ?? "0");
+        if (t.isBuyer) {
+          buyQueue.push({ price, qty });
+          all.push({
+            id: `${coin}-${t.id}`, coin, symbol: `${coin}/USDT`, side: "buy",
+            price, qty, cost, commission: comm,
+            commissionAsset: t.commissionAsset ?? "USDT",
+            timestamp: new Date(t.time).toISOString(),
+          });
+        } else {
+          // FIFO P&L
+          let remaining = qty;
+          let costBasis = 0;
+          while (remaining > 0 && buyQueue.length > 0) {
+            const head = buyQueue[0];
+            const take = Math.min(remaining, head.qty);
+            costBasis += take * head.price;
+            head.qty  -= take;
+            remaining -= take;
+            if (head.qty < 1e-10) buyQueue.shift();
+          }
+          const proceeds = qty * price;
+          const pnl    = costBasis > 0 ? proceeds - costBasis - comm : undefined;
+          const pnlPct = costBasis > 0 ? ((proceeds - costBasis) / costBasis) * 100 : undefined;
+          all.push({
+            id: `${coin}-${t.id}`, coin, symbol: `${coin}/USDT`, side: "sell",
+            price, qty, cost, pnl, pnlPct, commission: comm,
+            commissionAsset: t.commissionAsset ?? "USDT",
+            timestamp: new Date(t.time).toISOString(),
+          });
+        }
+      }
+    } catch { /* skip */ }
+  }));
+
+  const sorted = all.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+  const sells  = sorted.filter(t => t.side === "sell");
+  const totalRealizedPnl = sells.reduce((s, t) => s + (t.pnl ?? 0), 0);
+  const totalCommission  = sorted.reduce((s, t) => s + (t.commission ?? 0), 0);
+
+  const coinMap: Record<string, { realizedPnl: number; commission: number; buys: number; sells: number }> = {};
+  for (const t of sorted) {
+    coinMap[t.coin] ??= { realizedPnl: 0, commission: 0, buys: 0, sells: 0 };
+    coinMap[t.coin].commission += (t.commission ?? 0);
+    if (t.side === "buy")  coinMap[t.coin].buys++;
+    if (t.side === "sell") { coinMap[t.coin].sells++; coinMap[t.coin].realizedPnl += (t.pnl ?? 0); }
+  }
+
+  return {
+    trades: sorted,
+    summary: {
+      totalRealizedPnl: Math.round(totalRealizedPnl * 100) / 100,
+      totalCommission:  Math.round(totalCommission  * 100) / 100,
+      netPnl:           Math.round((totalRealizedPnl - totalCommission) * 100) / 100,
+      byСoin: Object.entries(coinMap).map(([coin, v]) => ({
+        coin,
+        realizedPnl: Math.round(v.realizedPnl * 100) / 100,
+        commission:  Math.round(v.commission  * 100) / 100,
+        buys:  v.buys,
+        sells: v.sells,
+      })).sort((a, b) => a.realizedPnl - b.realizedPnl),
+    },
+  };
+}
+
+// ── Alım yap ──────────────────────────────────────────────────────────────────
+async function executeBuy(coin: CoinKey, amountUsdt: number): Promise<void> {
+  const sym = `${coin}/USDT`;
+  logger.info({ sym, amountUsdt }, "RMSE: alım emri");
+  const res = await manualOrder({ side: "BUY", symbol: sym, amountUsdt });
+  if (!res.ok) throw new Error(res.message);
+
+  const qty   = res.filled ?? 0;
+  const price = res.price  ?? 0;
+  const cost  = res.cost   ?? amountUsdt;
+
+  const cs  = state.coins[coin];
+  const pos = cs.position;
+  const newCost = pos.totalCost + cost;
+  const newQty  = pos.qty + qty;
+  pos.avgEntry  = newQty > 0 ? newCost / newQty : price;
+  pos.qty       = newQty;
+  pos.totalCost = newCost;
+  pos.buyCount += 1;
+  cs.lastBuyPrice = price;
+  cs.holdLock     = false;
+
+  state.status = `✅ ${coin} alındı ${qty.toFixed(coin === "XRP" ? 1 : 6)} @ $${price.toFixed(coin === "BTC" ? 0 : 4)} · #${pos.buyCount}`;
+  logger.info({ coin, qty, price, avgEntry: pos.avgEntry }, "RMSE: alım tamam");
+  recordBuy(coin, price, qty, cost);
+  // Günlük alım sayacı
+  checkAndResetDailyCount();
+  state.dailyBuyCount++;
+  persistSimpleBot();
+}
+
+// ── Satış yap ─────────────────────────────────────────────────────────────────
+async function executeSell(coin: CoinKey, reason: string): Promise<void> {
+  const cs  = state.coins[coin];
+  const pos = cs.position;
+  if (pos.qty < 0.00001) { cs.position = emptyPos(); return; }
+
+  // ── Gerçek Binance bakiyesini kontrol et ─────────────────────────────────
+  // Bot iç kaydı ile gerçek bakiye arasındaki farkı önlemek için.
+  // -2010 "insufficient balance" hatasını engeller.
+  let sellQty = pos.qty;
+  try {
+    const balances  = await getBinanceBalances();
+    const realFree  = balances[coin] ?? 0;
+    if (realFree < 0.00001) {
+      // Binance'da bu coin yok — pozisyonu senkronize et ve çık
+      logger.warn({ coin, posQty: pos.qty, realFree, reason }, "RMSE: Binance bakiyesi sıfır, pozisyon temizleniyor");
+      state.status = `⚠️ ${coin} Binance'da yok (bakiye sıfır) — pozisyon senkronize edildi`;
+      cs.position  = emptyPos();
+      persistSimpleBot();
+      return;
+    }
+    if (realFree < pos.qty * 0.999) {
+      // Binance'daki miktar bot kaydından az — gerçek miktarı kullan
+      logger.warn({ coin, posQty: pos.qty, realFree, reason }, "RMSE: Binance bakiyesi bot kaydından az — gerçek bakiye kullanılıyor");
+      sellQty = realFree;
+      pos.qty = realFree; // kaydı güncelle
+    }
+  } catch (balErr) {
+    logger.warn({ coin, err: String(balErr) }, "RMSE: Binance bakiye sorgulanamadı, iç kayıt kullanılıyor");
+  }
+
+  // Dust guard — sadece gerçek dust ($1 altı) engelle; geri kalanı Binance'a gönder
+  const estValue = sellQty * (cs.close > 0 ? cs.close : pos.avgEntry);
+  const DUST_USD = 1.0;
+  if (estValue < DUST_USD) {
+    logger.warn({ coin, estValue, reason }, "RMSE: gerçek dust (<$1) — pozisyon temizlendi");
+    state.status = `⚠️ ${coin} dust pozisyon ($${estValue.toFixed(3)}) — temizlendi`;
+    cs.position  = emptyPos();
+    persistSimpleBot();
+    return;
+  }
+
+  const sym = `${coin}/USDT`;
+  logger.info({ sym, qty: sellQty, reason }, "RMSE: satış emri");
+  const res = await manualOrder({ side: "SELL", symbol: sym, amountBase: sellQty });
+  if (!res.ok) {
+    // -2010 insufficient balance → pozisyonu senkronize et, döngüyü kır
+    if (res.message.includes("-2010") || res.message.includes("insufficient balance")) {
+      logger.warn({ coin, sellQty, msg: res.message }, "RMSE: -2010 yetersiz bakiye — pozisyon temizleniyor");
+      state.status = `⚠️ ${coin} yetersiz bakiye (Binance -2010) — pozisyon senkronize edildi`;
+      cs.position  = emptyPos();
+      persistSimpleBot();
+      return;
+    }
+    // -1013 MIN_NOTIONAL → miktar çok küçük, Binance reddetti — pozisyonu temizle
+    if (res.message.includes("-1013") || res.message.includes("MIN_NOTIONAL") || res.message.includes("notional")) {
+      logger.warn({ coin, sellQty, estValue, msg: res.message }, "RMSE: MIN_NOTIONAL hatası — pozisyon temizlendi, Binance uygulamasından manuel sat");
+      state.status = `⚠️ ${coin} satış reddedildi (MIN_NOTIONAL $${estValue.toFixed(2)}) — Binance uygulamasından manuel sat`;
+      cs.position  = emptyPos();
+      persistSimpleBot();
+      return;
+    }
+    throw new Error(res.message);
+  }
+
+  const qty      = res.filled ?? pos.qty;
+  const price    = res.price  ?? 0;
+  const proceeds = res.cost   ?? 0;
+  const pnl      = proceeds - pos.totalCost;
+  const pnlPct   = pos.totalCost > 0 ? (pnl / pos.totalCost) * 100 : 0;
+
+  if (pnl > 0) {
+    state.profitPool = Math.round((state.profitPool + pnl) * 100) / 100;
+    if (state.boostMode) {
+      const slotBoost = Math.round(pnl * 0.5 * 100) / 100;
+      state.tradeSlotUsdt = Math.min(Math.round((state.tradeSlotUsdt + slotBoost) * 100) / 100, 500);
+    }
+  }
+
+  state.status = `💰 ${coin} satıldı @ $${price.toFixed(coin === "BTC" ? 0 : 4)} · PnL: ${pnl >= 0 ? "+" : ""}${pnl.toFixed(2)}$ (${pnlPct >= 0 ? "+" : ""}${pnlPct.toFixed(2)}%) · ${reason}`;
+  cs.position     = emptyPos();
+  cs.lastBuyPrice = 0;
+  cs.holdLock     = false;
+  cs.lastSellAt   = Date.now();
+  logger.info({ coin, qty, price, pnl, reason }, "RMSE: satış tamam");
+  recordSell(coin, price, qty, proceeds, pnl, pnlPct, reason);
+
+  // ── Ardı ardına zarar koruması ────────────────────────────────────────────
+  if (pnl < 0) {
+    cs.consecutiveLosses = (cs.consecutiveLosses ?? 0) + 1;
+    const maxConsec = 3; // 3 ard arda zarar → coin'i otomatik durdur
+    if (cs.consecutiveLosses >= maxConsec && state.circuitBreaker.enabled) {
+      const pauseMs = state.circuitBreaker.cooldownMinutes * 60_000;
+      cs.coinPausedUntil = Date.now() + pauseMs;
+      logger.warn({ coin, consecutiveLosses: cs.consecutiveLosses, pauseMinutes: state.circuitBreaker.cooldownMinutes },
+        "RMSE: ardı ardına zarar — coin otomatik durduruldu");
+    }
+  } else {
+    cs.consecutiveLosses = 0; // kârlı satış → sıfırla
+  }
+
+  // ── Global Circuit Breaker tetikle ────────────────────────────────────────
+  // Günlük zarar, (tradeSlotUsdt * drawdownPct%) aşarsa tüm botu durdur
+  if (state.circuitBreaker.enabled && !state.circuitBreaker.triggered) {
+    const openCount = (Object.keys(COIN_CFG) as CoinKey[]).filter(c => state.coins[c].position.qty > COIN_CFG[c].minDustQty).length;
+    const stats = getStats(openCount);
+    const dailyLoss = stats.daily.netPnl; // negatif = zarar
+    const threshold = -(state.circuitBreaker.drawdownPct / 100) * state.tradeSlotUsdt * 3; // 3 slot = maks risk
+    if (dailyLoss <= threshold) {
+      state.circuitBreaker.triggered   = true;
+      state.circuitBreaker.triggeredAt = new Date().toISOString();
+      logger.warn({ dailyLoss, threshold }, "RMSE: Global Circuit Breaker tetiklendi — tüm işlemler durduruldu");
+    }
+  }
+
+  persistSimpleBot();
+}
+
+// ── Likidite oluştur ──────────────────────────────────────────────────────────
+// Faz 1: Bot-takipli kârlı pozisyonları sat (pnlPct > 0).
+// Faz 2: Hâlâ yetmezse → Binance cüzdanını direkt kontrol et.
+//         Bot'un haberi olmayan (qty≈0 ama gerçekte mevcut) coin bakiyelerini sat.
+async function liquidateForUsdt(
+  targetCoin: CoinKey,
+  needed: number,
+): Promise<number> {
+  const coins = Object.keys(COIN_CFG) as CoinKey[];
+  let generated = 0;
+
+  // ── Faz 1: bot-takipli kârlı pozisyonlar ────────────────────────────────────
+  const candidates = coins
+    .filter(c => c !== targetCoin)
+    .map(c => {
+      const cs  = state.coins[c];
+      const pos = cs.position;
+      if (pos.qty < 0.00001 || pos.avgEntry <= 0) return null;
+      const livePrice = cs.close > 0 ? cs.close : pos.avgEntry;
+      const pnlPct    = ((livePrice - pos.avgEntry) / pos.avgEntry) * 100;
+      if (pnlPct <= 0) return null; // sadece kârlı pozisyon
+      const estValue = pos.qty * livePrice;
+      if (estValue < 1.0) return null;
+      return { coin: c, pnlPct, estValue };
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null)
+    .sort((a, b) => b.pnlPct - a.pnlPct);
+
+  for (const cand of candidates) {
+    if (generated >= needed) break;
+    logger.info({ coin: cand.coin, pnlPct: cand.pnlPct.toFixed(2), estValue: cand.estValue.toFixed(2), targetCoin }, "RMSE: likidite satışı (Faz1)");
+    try {
+      await executeSell(cand.coin, `💧 Likidite: ${targetCoin} alımı için (${cand.pnlPct.toFixed(2)}% kâr)`);
+      generated += cand.estValue;
+    } catch (liqErr) {
+      logger.warn({ liqErr, coin: cand.coin }, "RMSE: Faz1 satışı başarısız");
+    }
+  }
+
+  if (generated >= needed) return generated;
+
+  // ── Faz 2: Binance cüzdanındaki takip edilmeyen bakiyeler ───────────────────
+  // Bot state'inde qty≈0 ama gerçekte cüzdanda coin var → sat, USDT'ye çevir
+  const key = process.env.EXCHANGE_API_KEY ?? "";
+  const sec = process.env.EXCHANGE_SECRET  ?? "";
+  if (!key || !sec) return generated;
+
+  try {
+    const ts  = Date.now();
+    const qs  = `timestamp=${ts}`;
+    const sig = createHmac("sha256", sec).update(qs).digest("hex");
+    const r   = await fetch(`https://api.binance.com/api/v3/account?${qs}&signature=${sig}`, {
+      headers: { "X-MBX-APIKEY": key },
+      signal:  AbortSignal.timeout(8_000),
+    });
+    if (!r.ok) return generated;
+
+    const d    = (await r.json()) as { balances?: Array<{ asset: string; free: string }> };
+    const bals = d.balances ?? [];
+
+    for (const c of coins) {
+      if (generated >= needed) break;
+      if (c === targetCoin) continue;
+      const cs = state.coins[c];
+      if (cs.position.qty >= 0.00001) continue; // Faz1'de zaten ele alındı
+
+      const free = parseFloat(bals.find(b => b.asset === c)?.free ?? "0");
+      if (free < 0.00001) continue;
+
+      const livePrice = cs.close > 0 ? cs.close : 0;
+      if (livePrice <= 0) continue;
+
+      const walletValue = free * livePrice;
+      if (walletValue < 1.0) {
+        logger.info({ coin: c, free, walletValue }, "RMSE: Faz2 bakiye dust (<$1) — atlandı");
+        continue;
+      }
+
+      logger.info({ coin: c, free, walletValue: walletValue.toFixed(2), targetCoin }, "RMSE: Faz2 cüzdan satışı başlatıldı");
+      try {
+        const res = await manualOrder({ side: "SELL", symbol: `${c}/USDT`, amountBase: free });
+        if (res.ok) {
+          const proceeds = res.cost ?? walletValue;
+          generated += proceeds;
+          // Bot state'ini güncelle — bu coin artık satıldı
+          cs.position   = emptyPos();
+          cs.lastSellAt = Date.now();
+          cs.holdLock   = false;
+          state.status  = `💧 Faz2: ${free.toFixed(6)} ${c} → $${proceeds.toFixed(2)} USDT (${targetCoin} için)`;
+          logger.info({ coin: c, proceeds: proceeds.toFixed(2) }, "RMSE: Faz2 satış tamam");
+        } else {
+          logger.warn({ coin: c, msg: res.message }, "RMSE: Faz2 satışı reddedildi");
+        }
+      } catch (sellErr) {
+        logger.warn({ sellErr, coin: c }, "RMSE: Faz2 satışı başarısız");
+      }
+    }
+  } catch (walletErr) {
+    logger.warn({ walletErr }, "RMSE: Faz2 cüzdan sorgusu başarısız");
+  }
+
+  return generated;
+}
+
+// ── Kısmi satış ───────────────────────────────────────────────────────────────
+async function executePartialSell(coin: CoinKey, fraction: number, reason: string): Promise<void> {
+  const cs  = state.coins[coin];
+  const pos = cs.position;
+  if (pos.qty < 0.00001) return;
+
+  const sellQty = Math.floor(pos.qty * fraction * 1e8) / 1e8;
+  if (sellQty < 0.00001) return;
+
+  const sym = `${coin}/USDT`;
+  logger.info({ sym, sellQty, fraction, reason }, "RMSE: kısmi satış emri");
+  const res = await manualOrder({ side: "SELL", symbol: sym, amountBase: sellQty });
+  if (!res.ok) throw new Error(res.message);
+
+  const filledQty = res.filled   ?? sellQty;
+  const price     = res.price    ?? 0;
+  const proceeds  = res.cost     ?? 0;
+  const costBasis = pos.totalCost * fraction;
+  const pnl       = proceeds - costBasis;
+  const pnlPct    = costBasis > 0 ? (pnl / costBasis) * 100 : 0;
+
+  if (pnl > 0) state.profitPool = Math.round((state.profitPool + pnl) * 100) / 100;
+
+  const remainQty = pos.qty - filledQty;
+  if (remainQty < 0.00001) {
+    cs.position     = emptyPos();
+    cs.lastBuyPrice = 0;
+    cs.holdLock     = false;
+    cs.lastSellAt   = Date.now();
+  } else {
+    pos.qty       = remainQty;
+    pos.totalCost = pos.totalCost * (1 - fraction);
+  }
+
+  state.status = `🔄 ${coin} %${Math.round(fraction * 100)} satıldı @ $${price.toFixed(coin === "BTC" ? 0 : 4)} · PnL: ${pnl >= 0 ? "+" : ""}${pnl.toFixed(2)}$ · ${reason}`;
+  logger.info({ coin, filledQty, price, pnl, reason }, "RMSE: kısmi satış tamam");
+  recordSell(coin, price, filledQty, proceeds, pnl, pnlPct, reason);
+  persistSimpleBot();
+}
+
+// ── Cüzdan satışı ─────────────────────────────────────────────────────────────
+export async function walletSellCoin(coin: CoinKey): Promise<{ ok: boolean; message: string }> {
+  const key = process.env.EXCHANGE_API_KEY ?? "";
+  const sec = process.env.EXCHANGE_SECRET  ?? "";
+  if (!key || !sec) return { ok: false, message: "API anahtarları eksik" };
+
+  const ts  = Date.now();
+  const qs  = `timestamp=${ts}`;
+  const sig = createHmac("sha256", sec).update(qs).digest("hex");
+  let qty = 0;
+  try {
+    const r = await fetch(`https://api.binance.com/api/v3/account?${qs}&signature=${sig}`, {
+      headers: { "X-MBX-APIKEY": key }, signal: AbortSignal.timeout(8_000),
+    });
+    if (!r.ok) return { ok: false, message: `Binance hesap hatası: ${r.status}` };
+    const d = (await r.json()) as { balances?: Array<{ asset: string; free: string }> };
+    qty = parseFloat((d.balances ?? []).find(x => x.asset === coin)?.free ?? "0");
+  } catch (err) {
+    return { ok: false, message: `Binance bağlantı hatası: ${String(err)}` };
+  }
+
+  if (qty < 0.00001) return { ok: false, message: `Binance'da ${coin} yok (bakiye: ${qty})` };
+
+  logger.info({ coin, qty }, "RMSE: cüzdan satışı");
+  const res = await manualOrder({ side: "SELL", symbol: `${coin}/USDT`, amountBase: qty });
+  if (!res.ok) return { ok: false, message: res.message };
+
+  const price    = res.price ?? 0;
+  const proceeds = res.cost  ?? 0;
+  const cs       = state.coins[coin];
+  const pnl      = cs.position.totalCost > 0 ? proceeds - cs.position.totalCost : 0;
+  if (pnl > 0) state.profitPool = Math.round((state.profitPool + pnl) * 100) / 100;
+
+  state.status  = `💰 ${coin} cüzdandan satıldı @ $${price.toFixed(coin === "BTC" ? 0 : 4)}`;
+  cs.position   = emptyPos();
+  cs.lastBuyPrice = 0;
+  cs.holdLock   = false;
+  cs.lastSellAt = Date.now();
+  persistSimpleBot();
+  return { ok: true, message: state.status };
+}
+
+// ── Manuel satış ──────────────────────────────────────────────────────────────
+export async function forceSellCoin(coin: CoinKey): Promise<{ ok: boolean; message: string }> {
+  const pos = state.coins[coin].position;
+  if (pos.qty < 0.00001) return { ok: false, message: `${coin} pozisyonu yok` };
+  try {
+    await executeSell(coin, "Manuel satış (kullanıcı isteği)");
+    return { ok: true, message: state.status };
+  } catch (err) {
+    return { ok: false, message: String(err) };
+  }
+}
+
+// ── Ana döngü: RMSE 15s scalp loop ───────────────────────────────────────────
+let checkInProgress = false; // forceCheck() yarış koruması (autotrade-engine buyInProgress muadili)
+
+async function runCheck(): Promise<void> {
+  if (!state.active) return;
+  if (checkInProgress) {
+    logger.warn("RMSE: önceki döngü bitmedi, atlandı");
+    return;
+  }
+  checkInProgress = true;
+  const coins = Object.keys(COIN_CFG) as CoinKey[];
+  const now   = Date.now();
+
+  try {
+    // 1. Tüm coinlerin anlık fiyatını paralel çek
+    const priceResults = await Promise.allSettled(
+      coins.map(c => getPrice(COIN_CFG[c].binanceSym)),
+    );
+
+    // 2. USDT bakiyesini çek
+    let usdt = await getUsdtBalance();
+
+    // 3. Circuit Breaker kontrolü
+    const cb = state.circuitBreaker;
+    if (cb.triggered && cb.triggeredAt) {
+      const elapsed = (now - new Date(cb.triggeredAt).getTime()) / 60_000;
+      if (elapsed < cb.cooldownMinutes) {
+        const remaining = Math.ceil(cb.cooldownMinutes - elapsed);
+        state.status = `🔴 Circuit Breaker aktif — ${remaining}dk kaldı`;
+        for (const c of coins) tdeRec({ ts: now, coin: c, action: "BLOCKED", signal: "RED", reasons: [TDE_REASONS.CIRCUIT_BREAKER], why: "Circuit Breaker aktif" });
+        tdeFlushHealth(coins, usdt);
+        scheduleNext();
+        return;
+      }
+      cb.triggered   = false;
+      cb.triggeredAt = null;
+      persistSimpleBot();
+    }
+
+    state.lastCheckAt = now;
+    state.lastError   = undefined;
+
+    // 4. Piyasa çöküşü kontrolü (BTC %5+ 1s düşüş → acil kapat + durdur)
+    const btcPriceResult = priceResults[0];
+    if (btcPriceResult?.status === "fulfilled") {
+      const crashed = await checkMarketCrash(btcPriceResult.value);
+      if (crashed) { scheduleNext(); return; }
+    }
+
+    // 5. Her coin için karar döngüsü
+    for (let i = 0; i < coins.length; i++) {
+      const coin = coins[i]!;
+      const pr   = priceResults[i]!;
+      if (pr.status === "rejected") {
+        logger.warn({ coin, err: pr.reason }, "RMSE: fiyat alınamadı");
+        continue;
+      }
+      const price = pr.value;
+      pushPrice(coin, price);
+
+      const cs  = state.coins[coin];
+      const pos = cs.position;
+      const hasPos = pos.qty > 0.00001;
+
+      cs.close      = price;
+      cs.prevSignal = cs.signal;
+
+      // Coin paused kontrolü (manuel)
+      const isPaused = (state.pausedCoins ?? []).includes(coin);
+      if (isPaused && !hasPos) {
+        tdeRec({ ts: now, coin, action: "SKIPPED", signal: "AMBER", reasons: [TDE_REASONS.COIN_PAUSED], why: `${coin} duraklatıldı — pozisyon yok` });
+        cs.signal = "AMBER";
+        continue;
+      }
+
+      // Ardı ardına zarar otomatik duraklatma
+      cs.consecutiveLosses = cs.consecutiveLosses ?? 0;
+      cs.coinPausedUntil   = cs.coinPausedUntil   ?? 0;
+      if (cs.coinPausedUntil > now && !hasPos) {
+        const remainMin = Math.ceil((cs.coinPausedUntil - now) / 60_000);
+        tdeRec({ ts: now, coin, action: "SKIPPED", signal: "RED", reasons: [TDE_REASONS.COIN_PAUSED], why: `${coin} ard arda zarar — ${remainMin}dk daha bekle` });
+        cs.signal = "RED";
+        continue;
+      } else if (cs.coinPausedUntil > 0 && cs.coinPausedUntil <= now) {
+        cs.coinPausedUntil   = 0;
+        cs.consecutiveLosses = 0;
+        logger.info({ coin }, "RMSE: coin otomatik duraklatma sona erdi — yeniden aktif");
+      }
+
+      // ── ÇIKIŞ: açık pozisyon kontrolü ───────────────────────────────────
+      if (hasPos && pos.avgEntry > 0) {
+        const pnlPct   = ((price - pos.avgEntry) / pos.avgEntry) * 100;
+        const t1       = tp1();
+        const t2       = tp2();
+        const mStop    = microStop();
+
+        if (pnlPct <= -mStop) {
+          // Micro stop: anında çık
+          logger.info({ coin, pnlPct, mStop }, "RMSE: micro stop tetiklendi");
+          try {
+            await executeSell(coin, `🛑 Micro Stop -%${mStop} (${pnlPct.toFixed(2)}%)`);
+            tdeRec({ ts: now, coin, action: "SELL", signal: cs.signal, reasons: [TDE_REASONS.MICRO_STOP], price, profitPct: pnlPct, why: `${coin} micro stop -%${mStop}` });
+            cs.signal  = "RED";
+            cs.negTicks = 0; cs.posTicks = 0;
+          } catch (sellErr) {
+            logger.warn({ coin, sellErr }, "RMSE: micro stop satış hatası");
+            state.status = `⚠️ ${coin} satış hatası: ${sellErr instanceof Error ? sellErr.message : String(sellErr)}`;
+          }
+          continue;
+        }
+
+        if (pnlPct >= t2 && pos.qty > 0.00001) {
+          // TP2: tam çıkış
+          logger.info({ coin, pnlPct, t2 }, "RMSE: TP2 tam çıkış");
+          try {
+            await executeSell(coin, `🎯 TP2 +%${t2} (${pnlPct.toFixed(2)}%)`);
+            tdeRec({ ts: now, coin, action: "SELL", signal: cs.signal, reasons: [TDE_REASONS.TP2_FULL], price, profitPct: pnlPct, why: `${coin} TP2 tam çıkış +%${pnlPct.toFixed(2)}` });
+            cs.signal  = "AMBER";
+            cs.negTicks = 0; cs.posTicks = 0;
+          } catch (sellErr) {
+            logger.warn({ coin, sellErr }, "RMSE: TP2 satış hatası");
+            state.status = `⚠️ ${coin} TP2 satış hatası: ${sellErr instanceof Error ? sellErr.message : String(sellErr)}`;
+          }
+          continue;
+        }
+
+        if (pnlPct >= t1 && pos.buyCount > 0) {
+          // TP1: %50 kısmi satış — daha önce kısmi satış yapılmadıysa
+          // BUG FIX: isStillFull (%85) yerine partialAlreadyDone (%60) kullan.
+          // Önceki kısmi satış yapıldıysa qty, başlangıç miktarının ~%50'sine düşer.
+          // %60 eşiği: qty bu değerin ALTINA düştüyse kısmi satış zaten yapılmış demektir.
+          const expectedFullQty    = pos.totalCost / pos.avgEntry;
+          const partialAlreadyDone = pos.qty < expectedFullQty * 0.6;
+          if (!partialAlreadyDone) {
+            logger.info({ coin, pnlPct, t1 }, "RMSE: TP1 %50 kısmi satış");
+            await executePartialSell(coin, 0.5, `🎯 TP1 +%${t1} (${pnlPct.toFixed(2)}%)`);
+            tdeRec({ ts: now, coin, action: "PARTIAL_SELL", signal: cs.signal, reasons: [TDE_REASONS.TP1_PARTIAL], price, profitPct: pnlPct, why: `${coin} TP1 %50 satış +%${pnlPct.toFixed(2)}` });
+            cs.signal = "GREEN";
+            cs.posTicks++;
+            continue;
+          }
+        }
+
+        // Pozisyon açık, TP/stop yok — izlemeye devam
+        if (price >= pos.avgEntry) {
+          cs.posTicks++; cs.negTicks = 0;
+          cs.signal = "GREEN";
+        } else {
+          cs.negTicks++; cs.posTicks = 0;
+          cs.signal = "AMBER";
+        }
+
+        tdeRec({ ts: now, coin, action: "HOLD", signal: cs.signal, reasons: [], price, profitPct: pnlPct, why: `${coin} bekliyor ${pnlPct >= 0 ? "+" : ""}${pnlPct.toFixed(2)}% (TP1:+${t1}% TP2:+${t2}% Stop:-${mStop}%)` });
+        continue;
+      }
+
+      // ── GİRİŞ: pozisyon yok — entry kararı ──────────────────────────────
+      cs.negTicks = 0; cs.posTicks = 0;
+      const sig = rmseSignal(coin, price);
+      cs.signal  = sig;
+
+      if (isPaused) {
+        tdeRec({ ts: now, coin, action: "SKIPPED", signal: sig, reasons: [TDE_REASONS.COIN_PAUSED], why: `${coin} duraklatıldı` });
+        continue;
+      }
+
+      if (sig === "RED") {
+        tdeRec({ ts: now, coin, action: "BLOCKED", signal: sig, reasons: [TDE_REASONS.FLASH_CRASH], why: `${coin} flash crash — giriş engellendi`, missed: false });
+        continue;
+      }
+
+      if (sig === "AMBER") {
+        const remaining = Math.ceil((state.cooldownSec * 1_000 - (now - cs.lastSellAt)) / 1_000);
+        tdeRec({ ts: now, coin, action: "BLOCKED", signal: sig, reasons: [TDE_REASONS.COOLDOWN], why: `${coin} cooldown — ${remaining}s kaldı` });
+        continue;
+      }
+
+      // GREEN → entry — Güvenlik kontrolleri
+
+      // Gece modu (TR 00:00-06:00) — yeni giriş engeli
+      if (state.nightMode && isNightHour()) {
+        tdeRec({ ts: now, coin, action: "BLOCKED", signal: sig, reasons: [TDE_REASONS.NIGHT_MODE], why: `${coin} gece modu (00-06 TR) — yeni giriş engellendi` });
+        continue;
+      }
+
+      // Günlük maks alım sayısı
+      checkAndResetDailyCount();
+      if (state.maxDailyTrades > 0 && state.dailyBuyCount >= state.maxDailyTrades) {
+        tdeRec({ ts: now, coin, action: "BLOCKED", signal: sig, reasons: [TDE_REASONS.MAX_DAILY_TRADES], why: `${coin} günlük maks alım (${state.dailyBuyCount}/${state.maxDailyTrades}) doldu` });
+        continue;
+      }
+
+      // Global maks pozisyon sınırı: master önce işlendiği için slave'ler otomatik beklemeye girer
+      const openCount = (Object.keys(COIN_CFG) as CoinKey[]).filter(c =>
+        state.coins[c].position.qty > COIN_CFG[c].minDustQty
+      ).length;
+      if (openCount >= MAX_OPEN_POSITIONS) {
+        tdeRec({ ts: now, coin, action: "BLOCKED", signal: sig, reasons: [TDE_REASONS.BOOST_EXPOSURE_CAP], why: `${coin} maks slot dolu: ${openCount}/${MAX_OPEN_POSITIONS} açık pozisyon` });
+        continue;
+      }
+
+      // Spread kontrolü (likidite riski)
+      if (state.spreadCheckEnabled) {
+        const spread = await fetchSpread(COIN_CFG[coin].binanceSym);
+        if (spread > 0.15) {
+          tdeRec({ ts: now, coin, action: "BLOCKED", signal: sig, reasons: [TDE_REASONS.SPREAD_TOO_WIDE], why: `${coin} spread %${spread.toFixed(3)} > 0.15% — giriş engellendi` });
+          continue;
+        }
+      }
+
+      // BUG FIX: Boost modunda coin başına max 2 alım limiti.
+      // liquidateForUsdt() + boost kombinasyonu sonsuz DCA döngüsü yaratabiliyordu.
+      // pos.buyCount, pozisyon kapanınca (emptyPos) sıfırlanır — sadece AKTİF pozisyon alımlarını sayar.
+      if (state.boostMode && pos.buyCount >= 2) {
+        tdeRec({ ts: now, coin, action: "BLOCKED", signal: sig, reasons: [TDE_REASONS.MAX_SLOTS_WAIT], why: `${coin} boost maks 2 alım doldu (buyCount=${pos.buyCount}) — TP bekleniyor` });
+        continue;
+      }
+
+      const min  = COIN_CFG[coin].minNotional;
+      const slot = state.boostMode
+        ? Math.max(min + 0.01, usdt * 0.20)   // boost: bakiyenin %20'si
+        : Math.max(min + 0.01, Math.min(state.tradeSlotUsdt, usdt));
+
+      if (usdt < min + 0.01) {
+        // USDT yetersiz — diğer coindeki kârlı pozisyonu sat, USDT üret, sonra tekrar dene
+        const generated = await liquidateForUsdt(coin, min + 0.01 - usdt);
+        if (generated > 0) {
+          // Tahmini değil — satış sonrası gerçek Binance bakiyesini çek
+          const realUsdt = await getUsdtBalance();
+          logger.info({ coin, estimated: generated.toFixed(2), before: usdt.toFixed(2), after: realUsdt.toFixed(2) }, "RMSE: likidite oluşturuldu");
+          usdt = realUsdt;
+          state.status = `💧 ${coin} için likidite sağlandı — USDT: $${realUsdt.toFixed(2)} (tahmini kazanılan: $${generated.toFixed(2)})`;
+        }
+        if (usdt < min + 0.01) {
+          tdeRec({ ts: now, coin, action: "BLOCKED", signal: sig, reasons: [TDE_REASONS.INSUF_USDT], why: `${coin} USDT yetersiz: $${usdt.toFixed(2)}, min $${(min + 0.01).toFixed(2)} — kârlı pozisyon yok`, missed: true });
+          continue;
+        }
+      }
+
+      const buyAmt = Math.min(slot, usdt - 0.01);
+      if (buyAmt < min) {
+        tdeRec({ ts: now, coin, action: "BLOCKED", signal: sig, reasons: [TDE_REASONS.INSUF_USDT], why: `${coin} slot ($${buyAmt.toFixed(2)}) min'den küçük`, missed: true });
+        continue;
+      }
+
+      const event = cs.lastEvent;
+      await executeBuy(coin, buyAmt);
+      usdt -= buyAmt;
+      tdeRec({ ts: now, coin, action: "BUY", signal: sig, reasons: [TDE_REASONS.SIGNAL_BUY], price, why: `${coin} ${event} alım — $${buyAmt.toFixed(2)}` });
+    }
+
+    tdeFlushHealth(coins, usdt);
+
+    // Özet status (işlem mesajını geçersiz kılmadan)
+    const isTradeStatus = ["✅", "💰", "🔒", "⏳", "📈", "⚠️", "🔄", "🎯", "🛑"].some(e => state.status.startsWith(e));
+    if (!isTradeStatus) {
+      const parts = coins.map(c => {
+        const cs = state.coins[c];
+        const pos = cs.position;
+        if (pos.qty > 0.00001 && pos.avgEntry > 0) {
+          const pnlPct = ((cs.close - pos.avgEntry) / pos.avgEntry) * 100;
+          return `${c}:${pnlPct >= 0 ? "+" : ""}${pnlPct.toFixed(2)}%`;
+        }
+        return `${c}:${cs.signal[0]}`;
+      });
+      state.status = `${parts.join(" ")} · USDT:$${usdt.toFixed(2)} · Havuz:$${state.profitPool.toFixed(2)}`;
+    }
+
+  } catch (err) {
+    state.lastError = String(err);
+    state.status    = `Hata: ${String(err).slice(0, 100)}`;
+    logger.error({ err }, "RMSE: check hatası");
+  } finally {
+    checkInProgress = false;
+  }
+
+  scheduleNext();
+}
+
+function scheduleNext(): void {
+  if (!state.active) return;
+  if (checkTimer) clearTimeout(checkTimer);
+  checkTimer = setTimeout(() => void runCheck(), 10_000); // 10 saniye (ETH hızlı hareketleri için)
+}
+
+// ── Public API ────────────────────────────────────────────────────────────────
+export function getSimpleBotState(): SimpleBotState {
+  const copy = (c: CoinKey): CoinBotState => ({ ...state.coins[c], position: { ...state.coins[c].position } });
+  const coins = Object.fromEntries(
+    (Object.keys(COIN_CFG) as CoinKey[]).map(c => [c, copy(c)])
+  ) as Record<CoinKey, CoinBotState>;
+  return { ...state, coins };
+}
+
+export function startSimpleBot(): void {
+  if (state.active) return;
+  state.active = true;
+  state.status = "RMSE başlatıldı — cüzdan senkronizasyonu…";
+  logger.info("RMSE: başlatıldı");
+  void enableBnbFeePayment();
+  // ÖNEMLİ: syncPositionsFromWallet tamamlanmadan runCheck başlamaz.
+  // Paralel çalıştırılırsa sync bitmeden XRP/ETH pozisyon kontrolü 0 görür → çift alım!
+  void syncPositionsFromWallet()
+    .then(r => { logger.info(r, "RMSE: startup cüzdan sync tamamlandı"); })
+    .catch(err => { logger.warn({ err }, "RMSE: startup sync hatası (devam)"); })
+    .finally(() => {
+      void initLastBuyPrices().then(() => {
+        state.status = "RMSE aktif — piyasa taranıyor (15s döngü)";
+        void runCheck();
+      });
+    });
+}
+
+export function stopSimpleBot(): void {
+  state.active = false;
+  if (checkTimer) { clearTimeout(checkTimer); checkTimer = null; }
+  state.status = "Durduruldu";
+  logger.info("RMSE: durduruldu");
+}
+
+export function forceCheck(): void {
+  if (!state.active) { state.status = "Bot aktif değil — önce başlat"; return; }
+  if (checkTimer) { clearTimeout(checkTimer); checkTimer = null; }
+  state.status = "Manuel kontrol tetiklendi…";
+  void runCheck();
+}
+
+export function updateSimpleBotConfig(cfg: Partial<SimpleBotConfig>): void {
+  if (cfg.tradeSlotUsdt    !== undefined) state.tradeSlotUsdt    = Math.max(5, Math.min(10_000, cfg.tradeSlotUsdt));
+  if (cfg.stopLossPct      !== undefined) state.stopLossPct      = Math.max(0, Math.min(20,     cfg.stopLossPct));
+  if (cfg.holdThreshPct    !== undefined) state.holdThreshPct    = Math.max(0, Math.min(20,     cfg.holdThreshPct));
+  if (cfg.takeProfitPct    !== undefined) state.takeProfitPct    = Math.max(0, Math.min(50,     cfg.takeProfitPct));
+  if (cfg.autoProfitTarget !== undefined) state.autoProfitTarget = cfg.autoProfitTarget;
+  if (cfg.pausedCoins      !== undefined) state.pausedCoins      = cfg.pausedCoins;
+  if (cfg.trendRotation    !== undefined) state.trendRotation    = cfg.trendRotation;
+  if (cfg.cooldownSec      !== undefined) state.cooldownSec      = Math.max(10, Math.min(600, cfg.cooldownSec));
+  if (cfg.circuitBreaker   !== undefined) {
+    state.circuitBreaker.enabled         = cfg.circuitBreaker.enabled         ?? state.circuitBreaker.enabled;
+    state.circuitBreaker.drawdownPct     = Math.max(1, Math.min(50, cfg.circuitBreaker.drawdownPct     ?? state.circuitBreaker.drawdownPct));
+    state.circuitBreaker.cooldownMinutes = Math.max(5, Math.min(1440, cfg.circuitBreaker.cooldownMinutes ?? state.circuitBreaker.cooldownMinutes));
+  }
+  if (cfg.boostMode !== undefined) {
+    state.boostMode = cfg.boostMode;
+    if (state.active && checkTimer) {
+      clearTimeout(checkTimer);
+      void runCheck();
+    }
+  }
+  if (cfg.nightMode            !== undefined) state.nightMode            = cfg.nightMode;
+  if (cfg.maxDailyTrades       !== undefined) state.maxDailyTrades       = Math.max(0, Math.min(500, cfg.maxDailyTrades));
+  if (cfg.spreadCheckEnabled   !== undefined) state.spreadCheckEnabled   = cfg.spreadCheckEnabled;
+  if (cfg.marketCrashProtection!== undefined) state.marketCrashProtection= cfg.marketCrashProtection;
+  persistSimpleBot();
+}
+
+export function resetCoinPosition(coin: CoinKey | "ALL"): void {
+  const reset = (c: CoinKey) => {
+    state.coins[c].position     = emptyPos();
+    state.coins[c].lastBuyPrice = 0;
+    state.coins[c].holdLock     = false;
+    state.coins[c].holdLockAt   = 0;
+  };
+  if (coin === "ALL") {
+    (Object.keys(COIN_CFG) as CoinKey[]).forEach(reset);
+    state.status = "Tüm pozisyonlar sıfırlandı";
+  } else {
+    reset(coin);
+    state.status = `${coin} pozisyonu sıfırlandı`;
+  }
+  persistSimpleBot();
+}
+
+export function resetCircuitBreaker(): void {
+  state.circuitBreaker.triggered   = false;
+  state.circuitBreaker.triggeredAt = null;
+  state.autoPausedCoins = [];
+  state.status = "🟢 Circuit Breaker manuel sıfırlandı";
+  persistSimpleBot();
+}
+
+export function getSimpleBotStats() {
+  const coins = Object.keys(COIN_CFG) as CoinKey[];
+  const openPositions = coins.filter(c => state.coins[c].position.qty > 0.00001).length;
+  return getStats(openPositions);
+}
+
+export function getRmseOpenSymbols(): string[] {
+  return (Object.keys(COIN_CFG) as CoinKey[])
+    .filter(c => state.coins[c].position.qty > COIN_CFG[c].minDustQty)
+    .map(c => `${COIN_CFG[c].asset}/USDT`);
+}
+
+export async function syncPositionsFromWallet(): Promise<Record<CoinKey, { synced: boolean; qty: number; avgEntry: number }>> {
+  const key = process.env.EXCHANGE_API_KEY ?? "";
+  const sec = process.env.EXCHANGE_SECRET  ?? "";
+  if (!key || !sec) throw new Error("API anahtarları eksik");
+
+  const ts  = Date.now();
+  const qs  = `timestamp=${ts}`;
+  const sig = createHmac("sha256", sec).update(qs).digest("hex");
+  const r   = await fetch(`https://api.binance.com/api/v3/account?${qs}&signature=${sig}`, {
+    headers: { "X-MBX-APIKEY": key }, signal: AbortSignal.timeout(8_000),
+  });
+  if (!r.ok) throw new Error(`Binance hesap hatası: ${r.status}`);
+  const d    = (await r.json()) as { balances?: Array<{ asset: string; free: string; locked: string }> };
+  const bals = d.balances ?? [];
+  const getAmt = (asset: string) => {
+    const b = bals.find(x => x.asset === asset);
+    return parseFloat(b?.free ?? "0") + parseFloat(b?.locked ?? "0");
+  };
+
+  const result = {} as Record<CoinKey, { synced: boolean; qty: number; avgEntry: number }>;
+  for (const coin of Object.keys(COIN_CFG) as CoinKey[]) {
+    const { asset, minDustQty } = COIN_CFG[coin];
+    const qty = getAmt(asset);
+    const cs  = state.coins[coin];
+    if (qty > minDustQty && cs.position.qty < minDustQty) {
+      const livePrice = await getPrice(COIN_CFG[coin].binanceSym);
+      const avgEntry  = cs.lastBuyPrice > 0 ? cs.lastBuyPrice : livePrice;
+      cs.position.qty       = qty;
+      cs.position.avgEntry  = avgEntry;
+      cs.position.totalCost = qty * avgEntry;
+      cs.position.buyCount  = Math.max(cs.position.buyCount, 1);
+      result[coin] = { synced: true, qty, avgEntry };
+    } else {
+      result[coin] = { synced: false, qty, avgEntry: cs.position.avgEntry };
+    }
+  }
+  persistSimpleBot();
+  return result as Record<CoinKey, { synced: boolean; qty: number; avgEntry: number }>;
+}
+
+export function setPosition(coin: CoinKey, qty: number, avgEntry: number): void {
+  const cs = state.coins[coin];
+  cs.position.qty       = qty;
+  cs.position.avgEntry  = avgEntry;
+  cs.position.totalCost = qty * avgEntry;
+  cs.position.buyCount  = Math.max(cs.position.buyCount, 1);
+  if (avgEntry > 0) cs.lastBuyPrice = avgEntry;
+  persistSimpleBot();
+}
+
+// ── Stub: holdLockDiag (UI compat — artık HOLD LOCK yok) ─────────────────────
+export async function holdLockDiag(): Promise<Record<string, unknown>> {
+  const coins = Object.keys(COIN_CFG) as CoinKey[];
+  const results: Record<string, unknown> = {};
+  for (const coin of coins) {
+    const cs  = state.coins[coin];
+    const pos = cs.position;
+    let livePrice = cs.close;
+    try { livePrice = await getPrice(COIN_CFG[coin].binanceSym); } catch { /* silent */ }
+    results[coin] = {
+      hasPosition: pos.qty > 0.00001, qty: pos.qty, avgEntry: pos.avgEntry,
+      livePrice, lastEvent: cs.lastEvent, lastSellAt: cs.lastSellAt,
+      cooldownRemainSec: cs.lastSellAt > 0 ? Math.max(0, Math.ceil((state.cooldownSec * 1_000 - (Date.now() - cs.lastSellAt)) / 1_000)) : 0,
+      holdLock: false, faz: "RMSE — Hold Lock yok",
+      nextAction: "Her 15 saniyede kontrol edilir",
+    };
+  }
+  return { timestamp: new Date().toISOString(), botActive: state.active, engine: "RMSE", coins: results };
+}
+
+// ── Anlık Teşhis ──────────────────────────────────────────────────────────────
+export interface CoinDiag {
+  coin:             string;
+  ts:               number;
+  livePrice:        number;
+  avgEntry:         number;
+  qty:              number;
+  buyCount:         number;
+  profitPct:        number;
+  inProfit:         boolean;
+  signal:           string;
+  rsi:              number;
+  sma20:            number;
+  sma50:            number;
+  rsi15m:           number;
+  holdLock:         boolean;
+  holdLockPhase:    string | null;
+  holdLockRemainMin:number;
+  isManualPaused:   boolean;
+  isAutoPaused:     boolean;
+  cbBlocked:        boolean;
+  sellBlockers:     string[];
+  buyBlockers:      string[];
+  sellTriggerAt:    string | null;
+  verdict:          string;
+  negTicks:         number;
+  posTicks:         number;
+  lastEvent:        string;
+  cooldownRemainSec:number;
+  raw:              Record<string, unknown>;
+}
+
+export interface DiagReport {
+  ts:             number;
+  iso:            string;
+  active:         boolean;
+  usdt:           number;
+  boostMode:      boolean;
+  takeProfitPct:  number;
+  autoProfitTarget:boolean;
+  stopLossPct:    number;
+  holdThreshPct:  number;
+  tradeSlotUsdt:  number;
+  trendRotation:  boolean;
+  cooldownSec:    number;
+  pausedCoins:    string[];
+  autoPausedCoins:string[];
+  lastCheckAt:    number;
+  circuitBreaker: {
+    enabled: boolean; triggered: boolean; triggeredAt: string | null;
+    drawdownPct: number; cooldownMinutes: number; blocked: boolean;
+  };
+  coins:          CoinDiag[];
+  systemVerdict:  string;
+  engine:         string;
+  tp1Pct:         number;
+  tp2Pct:         number;
+  microStopPct:   number;
+}
+
+export async function diagnose(): Promise<DiagReport> {
+  const now = Date.now();
+  const allCoins = Object.keys(COIN_CFG) as CoinKey[];
+
+  let usdt = 0;
+  try { usdt = await getUsdtBalance(); } catch { /* silent */ }
+
+  const cb        = state.circuitBreaker;
+  const cbBlocked = cb.triggered && cb.triggeredAt
+    ? (now - new Date(cb.triggeredAt).getTime()) < cb.cooldownMinutes * 60_000
+    : false;
+
+  const t1 = tp1(), t2 = tp2(), mStop = microStop();
+  const coinDiags: CoinDiag[] = [];
+
+  for (const coin of allCoins) {
+    const cs  = state.coins[coin];
+    const pos = cs.position;
+    const hasPos = pos.qty > 0.00001;
+
+    let livePrice  = cs.close ?? 0;
+    let fetchError: string | null = null;
+    try { livePrice = await getPrice(COIN_CFG[coin].binanceSym); } catch (e) { fetchError = String(e); }
+
+    const profitPct      = hasPos && pos.avgEntry > 0 ? ((livePrice - pos.avgEntry) / pos.avgEntry) * 100 : 0;
+    const inProfit       = hasPos && pos.avgEntry > 0 && livePrice > pos.avgEntry * 1.002;
+    const isManualPaused = (state.pausedCoins ?? []).includes(coin);
+    const cooldownRemain = cs.lastSellAt > 0 ? Math.max(0, Math.ceil((state.cooldownSec * 1_000 - (now - cs.lastSellAt)) / 1_000)) : 0;
+
+    // Satış bloklarıı
+    const sellBlockers: string[] = [];
+    if (!hasPos) {
+      sellBlockers.push("Pozisyon yok — satacak coin yok");
+    } else {
+      if (!state.active)  sellBlockers.push("Bot aktif değil");
+      if (cbBlocked)      sellBlockers.push("Circuit Breaker aktif");
+      if (isManualPaused) sellBlockers.push("Coin duraklatıldı");
+      if (profitPct < t2 && profitPct >= t1) {
+        sellBlockers.push(`TP1 yarısı satıldı — TP2 +%${t2} bekleniyor (şu an +%${profitPct.toFixed(2)})`);
+      } else if (profitPct < t1 && profitPct > -mStop) {
+        sellBlockers.push(`TP1 eşiği dolmadı (+%${t1} gerekli, şu an ${profitPct >= 0 ? "+" : ""}%${profitPct.toFixed(2)}). Micro stop: -%${mStop}`);
+      }
+    }
+
+    // Alım blokları
+    const buyBlockers: string[] = [];
+    if (!state.active)  buyBlockers.push("Bot aktif değil");
+    if (cbBlocked)      buyBlockers.push("Circuit Breaker aktif");
+    if (isManualPaused) buyBlockers.push("Coin duraklatıldı");
+    if (hasPos)         buyBlockers.push("Pozisyon açık — re-entry 15s döngüde değerlendirilir");
+    if (cooldownRemain > 0) buyBlockers.push(`Cooldown: ${cooldownRemain}s kaldı`);
+    if (cs.lastEvent === "FLASH_CRASH") buyBlockers.push("Flash crash tespit edildi — giriş engellendi");
+    if (usdt < COIN_CFG[coin].minNotional + 0.01) {
+      buyBlockers.push(`USDT yetersiz: $${usdt.toFixed(2)} var, min $${(COIN_CFG[coin].minNotional + 0.01).toFixed(2)} gerekli`);
+    }
+
+    const verdict = !hasPos
+      ? (buyBlockers.length === 0 ? "✅ Alım yapılabilir" : `⛔ ALMIYOR — ${buyBlockers[0]}`)
+      : sellBlockers.length === 0
+        ? "✅ TP bekleniyor"
+        : sellBlockers[0].startsWith("Pozisyon yok")
+          ? "✅ Satım yapılabilir"
+          : `🚫 SATMIYOR — ${sellBlockers[0]}`;
+
+    coinDiags.push({
+      coin, ts: now, livePrice, avgEntry: pos.avgEntry, qty: pos.qty,
+      buyCount: pos.buyCount,
+      profitPct:  Math.round(profitPct * 100) / 100,
+      inProfit,
+      signal:     cs.signal,
+      rsi: cs.rsi, sma20: cs.sma, sma50: 0, rsi15m: 0,
+      holdLock: false, holdLockPhase: null, holdLockRemainMin: 0,
+      isManualPaused, isAutoPaused: false,
+      cbBlocked,
+      sellBlockers, buyBlockers,
+      sellTriggerAt: hasPos && pos.avgEntry > 0
+        ? `$${(pos.avgEntry * (1 + t1 / 100)).toFixed(coin === "BTC" ? 1 : 4)} (TP1 +%${t1}) / $${(pos.avgEntry * (1 + t2 / 100)).toFixed(coin === "BTC" ? 1 : 4)} (TP2 +%${t2})`
+        : null,
+      verdict,
+      negTicks: cs.negTicks ?? 0,
+      posTicks: cs.posTicks ?? 0,
+      lastEvent: cs.lastEvent,
+      cooldownRemainSec: cooldownRemain,
+      raw: {
+        livePrice, avgEntry: pos.avgEntry, profitPct: `${profitPct.toFixed(3)}%`,
+        signal: cs.signal, lastEvent: cs.lastEvent, cooldownRemain,
+        fetchError, priceHistory: priceHistory[coin].slice(-5),
+      },
+    });
+  }
+
+  const posCoins     = coinDiags.filter(d => d.qty > 0.00001);
+  const blockedSells = posCoins.filter(d => d.sellBlockers.length > 1 || (d.sellBlockers.length === 1 && !d.sellBlockers[0].startsWith("Pozisyon yok")));
+  let systemVerdict: string;
+  if (!state.active) {
+    systemVerdict = "⛔ Bot aktif değil — lütfen başlat";
+  } else if (cbBlocked) {
+    systemVerdict = "⛔ Circuit Breaker aktif";
+  } else if (posCoins.length === 0) {
+    systemVerdict = `💤 Pozisyon yok — RMSE 15s döngüde fırsat tarıyor (TP1:+%${t1} TP2:+%${t2} Stop:-%${mStop})`;
+  } else if (blockedSells.length > 0) {
+    const reasons = blockedSells.map(d => `${d.coin}: ${d.sellBlockers[0]}`).join(" | ");
+    systemVerdict = `🚫 ${blockedSells.length} coin satamıyor → ${reasons}`;
+  } else {
+    systemVerdict = "✅ Tüm pozisyonlar satılabilir — TP bekleniyor";
+  }
+
+  return {
+    ts: now, iso: new Date(now).toISOString(),
+    active: state.active, usdt: Math.round(usdt * 100) / 100,
+    boostMode: state.boostMode,
+    takeProfitPct: state.takeProfitPct, autoProfitTarget: state.autoProfitTarget,
+    stopLossPct: state.stopLossPct, holdThreshPct: state.holdThreshPct,
+    tradeSlotUsdt: state.tradeSlotUsdt,
+    trendRotation: state.trendRotation,
+    cooldownSec: state.cooldownSec,
+    pausedCoins: state.pausedCoins ?? [],
+    autoPausedCoins: state.autoPausedCoins ?? [],
+    lastCheckAt: state.lastCheckAt,
+    circuitBreaker: {
+      enabled: cb.enabled, triggered: cb.triggered, triggeredAt: cb.triggeredAt,
+      drawdownPct: cb.drawdownPct, cooldownMinutes: cb.cooldownMinutes, blocked: cbBlocked,
+    },
+    coins: coinDiags, systemVerdict,
+    engine: "RMSE v1",
+    tp1Pct: t1, tp2Pct: t2, microStopPct: mStop,
+  };
+}
+
+================================================================
+DOSYA: artifacts/api-server/src/lib/trade-stats.ts
+================================================================
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
+import { join, dirname } from "path";
+import { fileURLToPath } from "url";
+import { logger } from "./logger.js";
+
+const DATA_DIR   = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
+const STATS_FILE = join(DATA_DIR, "trade-stats.json");
+
+export type ExitType =
+  | "TP"
+  | "STOP_LOSS"
+  | "SIGNAL"
+  | "ROTATION"
+  | "CIRCUIT_BREAKER"
+  | "PAUSE_BREAKEVEN"
+  | "WALLET_SELL"
+  | "MANUAL_SELL";
+
+export interface TradeRecord {
+  timestamp:  number;
+  coin:       string;
+  side:       "buy" | "sell";
+  price:      number;
+  qty:        number;
+  cost:       number;    // USDT
+  pnl?:       number;
+  pnlPct?:    number;
+  exitType?:  ExitType;
+  reason?:    string;
+  // ── Gerçek USDT akışı bazlı alanlar ──────────────────────────────────────
+  realBuyCost?:      number;   // bu satışla eşleşen alış maliyeti (FIFO)
+  realSellProceeds?: number;   // satıştan gelen USDT (komisyon dahil)
+  realNetPnl?:       number;   // realSellProceeds - realBuyCost - komisyon
+  commissionUsdt?:   number;   // ödenen komisyon ($)
+}
+
+export interface HoldLockRecord {
+  timestamp: number;
+  coin:      string;
+  dropPct:   number;
+}
+
+interface StatsFile {
+  weeklyTarget: number;
+  trades:       TradeRecord[];
+  holdLocks:    HoldLockRecord[];
+  statsResetAt: number;
+  // FIFO maliyet kuyruğu — her coin için bekleyen alımlar
+  fifoCostQueues: Record<string, Array<{ qty: number; cost: number; ts: number }>>;
+}
+
+// ── PeriodStats — gerçek USDT akışı bazlı yeni alanlar ───────────────────────
+interface PeriodStats {
+  totalTrades:    number;
+  buys:           number;
+  sells:          number;
+  tpExits:        number;
+  stopLossExits:  number;
+  signalExits:    number;
+  rotationExits:  number;
+  circuitBreaker: number;
+  pauseBreakeven: number;
+  holdLockEvents: number;
+  netPnl:         number;        // eski (bot hesabı) — geriye dönük uyumluluk
+  realNetPnl:     number;        // YENİ: gerçek USDT akışı = satış - alış - komisyon
+  totalBuyCost:   number;        // YENİ: dönemde harcanan USDT
+  totalSellProc:  number;        // YENİ: dönemde gelen USDT
+  totalCommission:number;        // YENİ: ödenen toplam komisyon
+  winCount:       number;
+  lossCount:      number;
+  neutralCount:   number;        // YENİ: komisyon yedi, sıfır PnL
+  winRate:        number;
+}
+
+export interface StatsResult {
+  daily:        PeriodStats;
+  weekly:       PeriodStats;
+  monthly:      PeriodStats;
+  yearly:       PeriodStats;
+  all:          PeriodStats;
+  weeklyTarget: number;
+  openPositions: number;
+}
+
+const COMMISSION_RATE = 0.001; // %0.1 Binance spot (BNB'siz)
+// BNB ile ödüyorsan 0.00075 yap
+
+let data: StatsFile = {
+  weeklyTarget:   50,
+  trades:         [],
+  holdLocks:      [],
+  statsResetAt:   0,
+  fifoCostQueues: {},
+};
+
+function load() {
+  try {
+    mkdirSync(DATA_DIR, { recursive: true });
+    if (existsSync(STATS_FILE)) {
+      const raw = JSON.parse(readFileSync(STATS_FILE, "utf-8")) as StatsFile;
+      data.weeklyTarget   = raw.weeklyTarget   ?? 50;
+      data.trades         = raw.trades         ?? [];
+      data.holdLocks      = raw.holdLocks      ?? [];
+      data.statsResetAt   = raw.statsResetAt   ?? 0;
+      data.fifoCostQueues = raw.fifoCostQueues ?? {};
+    }
+  } catch (e) {
+    logger.warn({ e }, "trade-stats: yükleme hatası, sıfırdan başlıyor");
+  }
+}
+
+function save() {
+  try {
+    writeFileSync(STATS_FILE, JSON.stringify(data), "utf-8");
+  } catch (e) {
+    logger.error({ e }, "trade-stats: kayıt hatası");
+  }
+}
+
+load();
+
+// ── FIFO Maliyet Kuyruğu ──────────────────────────────────────────────────────
+// Her alımı kuyruğa ekle. Satışta FIFO ile eşleştir, gerçek maliyet hesapla.
+
+function fifoPush(coin: string, qty: number, cost: number, ts: number) {
+  data.fifoCostQueues[coin] ??= [];
+  data.fifoCostQueues[coin].push({ qty, cost, ts });
+}
+
+function fifoMatch(coin: string, sellQty: number): {
+  matchedCost: number;
+  commission: number;
+  netPnl: number;
+  sellProceeds: number;
+} {
+  const queue = data.fifoCostQueues[coin] ?? [];
+  let remaining   = sellQty;
+  let matchedCost = 0;
+
+  while (remaining > 0.000001 && queue.length > 0) {
+    const head     = queue[0]!;
+    const unitCost = head.qty > 0 ? head.cost / head.qty : 0;
+    const take     = Math.min(remaining, head.qty);
+    matchedCost   += take * unitCost;
+    head.qty      -= take;
+    head.cost      = head.qty * unitCost;
+    remaining     -= take;
+    if (head.qty < 0.000001) queue.shift();
+  }
+
+  data.fifoCostQueues[coin] = queue;
+  return { matchedCost, commission: 0, netPnl: 0, sellProceeds: 0 };
+}
+
+function exitTypeFromReason(reason: string): ExitType {
+  if (/🎯|TP|kâr hedef/i.test(reason))               return "TP";
+  if (/🛑|Stop Loss/i.test(reason))                   return "STOP_LOSS";
+  if (/🔄.*Rotasyon|rotasyon.*→/i.test(reason))      return "ROTATION";
+  if (/Circuit Breaker/i.test(reason))                return "CIRCUIT_BREAKER";
+  if (/Kâra döndü|breakeven|duraklatı/i.test(reason)) return "PAUSE_BREAKEVEN";
+  if (/cüzdan/i.test(reason))                         return "WALLET_SELL";
+  if (/manuel/i.test(reason))                         return "MANUAL_SELL";
+  return "SIGNAL";
+}
+
+// ── Public Kayıt Fonksiyonları ────────────────────────────────────────────────
+
+export function recordBuy(coin: string, price: number, qty: number, cost: number) {
+  fifoPush(coin, qty, cost, Date.now());
+  data.trades.push({ timestamp: Date.now(), coin, side: "buy", price, qty, cost });
+  save();
+}
+
+export function recordSell(
+  coin: string, price: number, qty: number, proceeds: number,
+  pnl: number, pnlPct: number, reason: string,
+) {
+  // ── Gerçek USDT akışı hesabı ──────────────────────────────────────────────
+  const { matchedCost } = fifoMatch(coin, qty);
+
+  // Satış komisyonu proceeds'den kesilir
+  const sellCommission  = proceeds * COMMISSION_RATE;
+  const realSellNet     = proceeds - sellCommission; // elime geçen gerçek USDT
+  const realNetPnl      = realSellNet - matchedCost; // gerçek kâr/zarar
+
+  // Komisyon tahmini (alış + satış toplam)
+  const buyCommission   = matchedCost > 0 ? matchedCost * COMMISSION_RATE : 0;
+  const totalCommission = Math.round((buyCommission + sellCommission) * 10000) / 10000;
+
+  data.trades.push({
+    timestamp:         Date.now(),
+    coin,
+    side:              "sell",
+    price,
+    qty,
+    cost:              proceeds,
+    pnl,               // bot hesabı (geriye dönük uyumluluk)
+    pnlPct,
+    exitType:          exitTypeFromReason(reason),
+    reason,
+    // Gerçek alanlar
+    realBuyCost:       Math.round(matchedCost   * 10000) / 10000,
+    realSellProceeds:  Math.round(realSellNet   * 10000) / 10000,
+    realNetPnl:        Math.round(realNetPnl    * 10000) / 10000,
+    commissionUsdt:    totalCommission,
+  });
+  save();
+}
+
+export function recordHoldLock(coin: string, dropPct: number) {
+  data.holdLocks.push({ timestamp: Date.now(), coin, dropPct });
+  save();
+}
+
+export function setWeeklyTarget(target: number) {
+  data.weeklyTarget = Math.max(0, target);
+  save();
+}
+
+export function resetStats(): { resetAt: number } {
+  data.statsResetAt   = Date.now();
+  data.fifoCostQueues = {}; // FIFO kuyruğunu da sıfırla
+  save();
+  return { resetAt: data.statsResetAt };
+}
+
+export function getStatsResetAt(): number { return data.statsResetAt ?? 0; }
+
+function periodStart(period: "daily" | "weekly" | "monthly" | "yearly"): number {
+  const now = new Date();
+  switch (period) {
+    case "daily": {
+      const d = new Date(now); d.setHours(0, 0, 0, 0); return d.getTime();
+    }
+    case "weekly": {
+      const d = new Date(now);
+      const day = d.getDay();
+      d.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
+      d.setHours(0, 0, 0, 0);
+      return d.getTime();
+    }
+    case "monthly": {
+      return new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+    }
+    case "yearly": {
+      return new Date(now.getFullYear(), 0, 1).getTime();
+    }
+  }
+}
+
+function computePeriod(since: number): PeriodStats {
+  const resetFloor = data.statsResetAt ?? 0;
+  const trades     = data.trades.filter(t => t.timestamp >= since && t.timestamp >= resetFloor);
+  const holdEvts   = data.holdLocks.filter(h => h.timestamp >= since);
+
+  const buys  = trades.filter(t => t.side === "buy");
+  const sells = trades.filter(t => t.side === "sell");
+
+  const tp  = sells.filter(t => t.exitType === "TP").length;
+  const sl  = sells.filter(t => t.exitType === "STOP_LOSS").length;
+  const sig = sells.filter(t => t.exitType === "SIGNAL").length;
+  const rot = sells.filter(t => t.exitType === "ROTATION").length;
+  const cb  = sells.filter(t => t.exitType === "CIRCUIT_BREAKER").length;
+  const pb  = sells.filter(t => t.exitType === "PAUSE_BREAKEVEN").length;
+
+  // Eski bot PnL (geriye dönük uyumluluk)
+  const netPnl = sells.reduce((s, t) => s + (t.pnl ?? 0), 0);
+
+  // ── Gerçek USDT akışı bazlı hesap ────────────────────────────────────────
+  const totalBuyCost    = buys.reduce((s, t)  => s + (t.cost ?? 0), 0);
+  const totalSellProc   = sells.reduce((s, t) => s + (t.cost ?? 0), 0);
+  const totalCommission = sells.reduce((s, t) => s + (t.commissionUsdt ?? 0), 0);
+
+  // realNetPnl: kaydedilmişse kullan, yoksa fallback hesapla
+  const realNetPnl = sells.reduce((s, t) => {
+    if (t.realNetPnl !== undefined) return s + t.realNetPnl;
+    // Eski kayıtlar için fallback: pnl - tahmini komisyon
+    const estComm = (t.cost ?? 0) * COMMISSION_RATE * 2;
+    return s + (t.pnl ?? 0) - estComm;
+  }, 0);
+
+  // Kazanan / kaybeden / nötr (gerçek PnL bazlı)
+  const wins    = sells.filter(t => (t.realNetPnl ?? t.pnl ?? 0) > 0.001).length;
+  const losses  = sells.filter(t => (t.realNetPnl ?? t.pnl ?? 0) < -0.001).length;
+  const neutral = sells.length - wins - losses;
+  const winRate = sells.length > 0 ? Math.round((wins / sells.length) * 100) : 0;
+
+  return {
+    totalTrades:     trades.length,
+    buys:            buys.length,
+    sells:           sells.length,
+    tpExits:         tp,
+    stopLossExits:   sl,
+    signalExits:     sig,
+    rotationExits:   rot,
+    circuitBreaker:  cb,
+    pauseBreakeven:  pb,
+    holdLockEvents:  holdEvts.length,
+    netPnl:          Math.round(netPnl         * 100) / 100,
+    realNetPnl:      Math.round(realNetPnl     * 100) / 100,
+    totalBuyCost:    Math.round(totalBuyCost   * 100) / 100,
+    totalSellProc:   Math.round(totalSellProc  * 100) / 100,
+    totalCommission: Math.round(totalCommission* 100) / 100,
+    winCount:        wins,
+    lossCount:       losses,
+    neutralCount:    neutral,
+    winRate,
+  };
+}
+
+export function getStats(openPositions: number): StatsResult {
+  return {
+    daily:         computePeriod(periodStart("daily")),
+    weekly:        computePeriod(periodStart("weekly")),
+    monthly:       computePeriod(periodStart("monthly")),
+    yearly:        computePeriod(periodStart("yearly")),
+    all:           computePeriod(0),
+    weeklyTarget:  data.weeklyTarget,
+    openPositions,
+  };
+}
+
+// ── Zarar Teşhisi ─────────────────────────────────────────────────────────────
+export interface LossTradeDetail {
+  timestamp:      number;
+  coin:           string;
+  pnl:            number;
+  realNetPnl:     number;        // YENİ: gerçek PnL
+  commissionUsdt: number;        // YENİ: ödenen komisyon
+  pnlPct:         number;
+  exitType:       ExitType;
+  cause:          string;
+  severity:       "minor" | "medium" | "major";
+  motorDetail:    string;
+  price:          number;
+}
+
+export interface LossDiagnosis {
+  totalLoss:       number;
+  totalRealLoss:   number;       // YENİ: gerçek zarar
+  totalCommission: number;       // YENİ: toplam komisyon
+  lossCount:       number;
+  avgLoss:         number;
+  worstTrade:      LossTradeDetail | null;
+  byExitType:      Array<{ type: string; label: string; count: number; totalLoss: number }>;
+  byCoin:          Array<{ coin: string; count: number; totalLoss: number; realLoss: number }>;
+  recentLosses:    LossTradeDetail[];
+  suggestions:     string[];
+  feeEstimate:     number;
+  generatedAt:     number;
+}
+
+function causeFromTrade(t: TradeRecord): string {
+  const pct = t.pnlPct ?? 0;
+  const abs = Math.abs(pct);
+  switch (t.exitType) {
+    case "STOP_LOSS":        return `Stop Loss: fiyat -%${abs.toFixed(2)} düştü`;
+    case "CIRCUIT_BREAKER":  return "Circuit Breaker: drawdown limiti aşıldı";
+    case "ROTATION":         return "Rotasyon: sermaye başka coinde kullanıldı";
+    case "WALLET_SELL":      return "Cüzdan satışı (takip edilmeyen bakiye)";
+    case "MANUAL_SELL":      return "Kullanıcı manuel sattı";
+    case "PAUSE_BREAKEVEN":  return "Duraklatma / breakeven çıkışı";
+    case "SIGNAL":
+      if (abs < 0.22) return `Komisyon yedi kârı (net -%${abs.toFixed(2)}%)`;
+      return `Micro Stop: fiyat -%${abs.toFixed(2)} düştü`;
+    default:
+      return abs < 0.22
+        ? `Komisyon yedi kârı (net -%${abs.toFixed(2)}%)`
+        : `Sinyal çıkışı -%${abs.toFixed(2)}`;
+  }
+}
+
+function severityOf(realNetPnl: number): "minor" | "medium" | "major" {
+  const a = Math.abs(realNetPnl);
+  if (a < 0.05) return "minor";
+  if (a < 0.5)  return "medium";
+  return "major";
+}
+
+export function getLossDiagnosis(sinceDays = 30): LossDiagnosis {
+  const since  = Date.now() - sinceDays * 86_400_000;
+  const sells  = data.trades.filter(t => t.side === "sell" && t.timestamp >= since);
+
+  // Gerçek zarara bak (realNetPnl varsa onu kullan, yoksa eski pnl)
+  const losses = sells.filter(t => (t.realNetPnl ?? t.pnl ?? 0) < -0.001);
+
+  const details: LossTradeDetail[] = losses.map(t => {
+    const realNetPnl = t.realNetPnl ?? t.pnl ?? 0;
+    return {
+      timestamp:      t.timestamp,
+      coin:           t.coin,
+      pnl:            Math.round((t.pnl ?? 0)  * 10000) / 10000,
+      realNetPnl:     Math.round(realNetPnl     * 10000) / 10000,
+      commissionUsdt: t.commissionUsdt ?? 0,
+      pnlPct:         Math.round((t.pnlPct ?? 0)* 10000) / 10000,
+      exitType:       t.exitType ?? "SIGNAL",
+      cause:          causeFromTrade(t),
+      severity:       severityOf(realNetPnl),
+      motorDetail:    t.reason ?? causeFromTrade(t),
+      price:          t.price,
+    };
+  });
+
+  const totalLoss       = Math.round(details.reduce((s, d) => s + d.pnl,           0) * 100) / 100;
+  const totalRealLoss   = Math.round(details.reduce((s, d) => s + d.realNetPnl,    0) * 100) / 100;
+  const totalCommission = Math.round(details.reduce((s, d) => s + d.commissionUsdt,0) * 100) / 100;
+  const avgLoss         = details.length > 0 ? Math.round((totalRealLoss / details.length) * 100) / 100 : 0;
+  const worst           = details.reduce<LossTradeDetail | null>(
+    (min, d) => (!min || d.realNetPnl < min.realNetPnl) ? d : min, null,
+  );
+
+  // Çıkış tiplerine göre
+  const exitMap: Record<string, { label: string; count: number; totalLoss: number }> = {
+    SIGNAL:          { label: "Micro Stop / Sinyal", count: 0, totalLoss: 0 },
+    STOP_LOSS:       { label: "Stop Loss",            count: 0, totalLoss: 0 },
+    ROTATION:        { label: "Rotasyon",             count: 0, totalLoss: 0 },
+    CIRCUIT_BREAKER: { label: "Circuit Breaker",      count: 0, totalLoss: 0 },
+    WALLET_SELL:     { label: "Cüzdan Satış",         count: 0, totalLoss: 0 },
+    MANUAL_SELL:     { label: "Manuel Satış",         count: 0, totalLoss: 0 },
+    PAUSE_BREAKEVEN: { label: "Breakeven",            count: 0, totalLoss: 0 },
+  };
+  for (const d of details) {
+    const k = d.exitType in exitMap ? d.exitType : "SIGNAL";
+    exitMap[k].count++;
+    exitMap[k].totalLoss = Math.round((exitMap[k].totalLoss + d.realNetPnl) * 100) / 100;
+  }
+  const byExitType = Object.entries(exitMap)
+    .filter(([, v]) => v.count > 0)
+    .map(([type, v]) => ({ type, ...v }))
+    .sort((a, b) => a.totalLoss - b.totalLoss);
+
+  // Coine göre
+  const coinMap: Record<string, { count: number; totalLoss: number; realLoss: number }> = {};
+  for (const d of details) {
+    coinMap[d.coin] ??= { count: 0, totalLoss: 0, realLoss: 0 };
+    coinMap[d.coin].count++;
+    coinMap[d.coin].totalLoss = Math.round((coinMap[d.coin].totalLoss + d.pnl)        * 100) / 100;
+    coinMap[d.coin].realLoss  = Math.round((coinMap[d.coin].realLoss  + d.realNetPnl) * 100) / 100;
+  }
+  const byCoin = Object.entries(coinMap)
+    .map(([coin, v]) => ({ coin, ...v }))
+    .sort((a, b) => a.realLoss - b.realLoss);
+
+  // Öneriler
+  const suggestions: string[] = [];
+  const feeLosses   = details.filter(d => Math.abs(d.realNetPnl) < 0.05).length;
+  const majorLosses = details.filter(d => d.severity === "major").length;
+
+  if (feeLosses > details.length * 0.4)
+    suggestions.push("💸 Kayıpların %40'ı komisyon yiyor — TP1'i en az %0.35'e yükseltin");
+  if (majorLosses > 0)
+    suggestions.push(`⚠️ ${majorLosses} büyük kayıp var — Circuit Breaker'ı aktive edin`);
+  if (byCoin[0] && Math.abs(byCoin[0].realLoss) > Math.abs(totalRealLoss) * 0.6)
+    suggestions.push(`📌 Kayıpların %60'ı ${byCoin[0].coin}'den — bu coin'in slot'unu küçültün`);
+  if (suggestions.length === 0 && details.length > 0)
+    suggestions.push("✅ Kayıp dağılımı normal görünüyor — parametreleri koruyun");
+  if (details.length === 0)
+    suggestions.push("🎉 Seçilen dönemde kayıp yok!");
+
+  const feeEstimate = Math.round(
+    losses.reduce((s, t) => s + (t.commissionUsdt ?? (t.cost ?? 0) * COMMISSION_RATE * 2), 0) * 100,
+  ) / 100;
+
+  return {
+    totalLoss,
+    totalRealLoss,
+    totalCommission,
+    lossCount:    details.length,
+    avgLoss,
+    worstTrade:   worst,
+    byExitType,
+    byCoin,
+    recentLosses: [...details].sort((a, b) => b.timestamp - a.timestamp).slice(0, 15),
+    suggestions,
+    feeEstimate,
+    generatedAt:  Date.now(),
+  };
+}
+
+// ── PnL Muhasebe Denetimi ──────────────────────────────────────────────────────
+export interface PnlAudit {
+  totalBuyCount:     number;
+  totalSellCount:    number;
+  totalBuyCost:      number;
+  totalSellProceeds: number;
+  totalCommission:   number;   // YENİ: toplam komisyon
+  netRealizedFlow:   number;   // proceeds - cost - komisyon = gerçek net
+  reportedNetPnl:    number;   // eski bot hesabı
+  realNetPnl:        number;   // YENİ: FIFO bazlı gerçek PnL
+  avgBuyCost:        number;
+  avgSellProceeds:   number;
+  byCoin: Array<{
+    coin:         string;
+    buys:         number;
+    sells:        number;
+    buyCost:      number;
+    sellProceeds: number;
+    commission:   number;
+    netFlow:      number;
+    realNetPnl:   number;
+  }>;
+  firstTradeAt: number | null;
+  lastTradeAt:  number | null;
+}
+
+export function getPnlAudit(): PnlAudit {
+  const resetFloor   = data.statsResetAt ?? 0;
+  const activeTrades = data.trades.filter(t => t.timestamp >= resetFloor);
+  const buys  = activeTrades.filter(t => t.side === "buy");
+  const sells = activeTrades.filter(t => t.side === "sell");
+
+  const totalBuyCost      = buys.reduce((s, t)  => s + (t.cost ?? 0), 0);
+  const totalSellProceeds = sells.reduce((s, t) => s + (t.cost ?? 0), 0);
+  const totalCommission   = sells.reduce((s, t) => s + (t.commissionUsdt ?? 0), 0);
+  const netRealizedFlow   = totalSellProceeds - totalBuyCost - totalCommission;
+  const reportedNetPnl    = sells.reduce((s, t) => s + (t.pnl        ?? 0), 0);
+  const realNetPnl        = sells.reduce((s, t) => s + (t.realNetPnl ?? t.pnl ?? 0), 0);
+
+  // Coin bazlı breakdown
+  const coinMap: Record<string, {
+    buys: number; sells: number;
+    buyCost: number; sellProceeds: number;
+    commission: number; realNetPnl: number;
+  }> = {};
+
+  for (const t of buys) {
+    coinMap[t.coin] ??= { buys: 0, sells: 0, buyCost: 0, sellProceeds: 0, commission: 0, realNetPnl: 0 };
+    coinMap[t.coin].buys++;
+    coinMap[t.coin].buyCost += (t.cost ?? 0);
+  }
+  for (const t of sells) {
+    coinMap[t.coin] ??= { buys: 0, sells: 0, buyCost: 0, sellProceeds: 0, commission: 0, realNetPnl: 0 };
+    coinMap[t.coin].sells++;
+    coinMap[t.coin].sellProceeds += (t.cost ?? 0);
+    coinMap[t.coin].commission   += (t.commissionUsdt ?? 0);
+    coinMap[t.coin].realNetPnl   += (t.realNetPnl ?? t.pnl ?? 0);
+  }
+
+  const byCoin = Object.entries(coinMap).map(([coin, v]) => ({
+    coin,
+    buys:         v.buys,
+    sells:        v.sells,
+    buyCost:      Math.round(v.buyCost      * 100) / 100,
+    sellProceeds: Math.round(v.sellProceeds * 100) / 100,
+    commission:   Math.round(v.commission   * 100) / 100,
+    netFlow:      Math.round((v.sellProceeds - v.buyCost - v.commission) * 100) / 100,
+    realNetPnl:   Math.round(v.realNetPnl   * 100) / 100,
+  })).sort((a, b) => a.realNetPnl - b.realNetPnl);
+
+  const allTs = activeTrades.map(t => t.timestamp);
+
+  return {
+    totalBuyCount:     buys.length,
+    totalSellCount:    sells.length,
+    totalBuyCost:      Math.round(totalBuyCost      * 100) / 100,
+    totalSellProceeds: Math.round(totalSellProceeds * 100) / 100,
+    totalCommission:   Math.round(totalCommission   * 100) / 100,
+    netRealizedFlow:   Math.round(netRealizedFlow   * 100) / 100,
+    reportedNetPnl:    Math.round(reportedNetPnl    * 100) / 100,
+    realNetPnl:        Math.round(realNetPnl        * 100) / 100,
+    avgBuyCost:        buys.length  > 0 ? Math.round((totalBuyCost      / buys.length)  * 100) / 100 : 0,
+    avgSellProceeds:   sells.length > 0 ? Math.round((totalSellProceeds / sells.length) * 100) / 100 : 0,
+    byCoin,
+    firstTradeAt: allTs.length > 0 ? Math.min(...allTs) : null,
+    lastTradeAt:  allTs.length > 0 ? Math.max(...allTs) : null,
+  };
+}
+
+================================================================
+DOSYA: artifacts/api-server/src/routes/index.ts
+================================================================
+import { Router, type IRouter } from "express";
+import path from "path";
+import { fileURLToPath } from "url";
+import { readFileSync, existsSync } from "fs";
+import healthRouter from "./health";
+import tradingRouter from "./trading";
+import autotradeRouter from "./autotrade";
+import performanceRouter from "./performance";
+import smokeTestRouter from "./smoke-test";
+import simpleBotRouter from "./simple-bot";
+import statsRouter from "./stats";
+
+// __dirname = dist/ klasörü (hem Replit hem VPS'te doğru çalışır)
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const publicDir = path.join(__dirname, "..", "public");   // dist/../public
+const dataDir   = path.join(__dirname, "..", "data");     // dist/../data
+
+const router: IRouter = Router();
+
+router.use(healthRouter);
+router.use(tradingRouter);
+router.use(autotradeRouter);
+router.use(performanceRouter);
+router.use(smokeTestRouter);
+router.use(simpleBotRouter);
+router.use(statsRouter);
+
+router.get("/server-ip", async (req, res) => {
+  try {
+    const r = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(5000) });
+    const data = await r.json() as { ip: string };
+    res.json({ ip: data.ip });
+  } catch {
+    res.status(500).json({ error: "Could not determine server IP" });
+  }
+});
+
+router.get("/version", (_req, res) => {
+  try {
+    const snapshotFile = path.join(dataDir, "source-snapshot.json");
+    const builtAt = existsSync(snapshotFile)
+      ? (JSON.parse(readFileSync(snapshotFile, "utf8")) as Record<string, string>)["_builtAt"] ?? "bilinmiyor"
+      : "bilinmiyor";
+    res.json({ status: "ok", builtAt, uptime: Math.floor(process.uptime()) + "s" });
+  } catch {
+    res.json({ status: "ok", builtAt: "okunamadı", uptime: Math.floor(process.uptime()) + "s" });
+  }
+});
+
+router.get("/download-bot", (_req, res) => {
+  res.download(path.join(dataDir, "trading-bot.tar.gz"), "trading-bot.tar.gz");
+});
+
+router.get("/download-update", (_req, res) => {
+  res.download(path.join(dataDir, "vps-update.tar.gz"), "vps-update.tar.gz");
+});
+
+router.get("/checksum", (_req, res) => {
+  try {
+    const hash = readFileSync(path.join(dataDir, "vps-update.sha256"), "utf8").trim();
+    res.json({ sha256: hash });
+  } catch {
+    res.status(404).json({ error: "Checksum not found" });
+  }
+});
+
+// restore.sh — self-updating bootstrap script
+router.get("/restore", (_req, res) => {
+  try {
+    const script = readFileSync(path.join(publicDir, "restore.sh"), "utf8");
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.send(script);
+  } catch {
+    res.status(404).send("# restore.sh not found");
+  }
+});
+
+// setup-https.sh
+router.get("/setup-https", (_req, res) => {
+  try {
+    const script = readFileSync(path.join(publicDir, "setup-https.sh"), "utf8");
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.send(script);
+  } catch {
+    res.status(404).send("# setup-https.sh not found");
+  }
+});
+
+// ── Kaynak kod context (AI hata ayıklama için) ─────────────────────────────
+router.get("/code-context", (_req, res) => {
+  const snapshotFile = path.join(dataDir, "source-snapshot.json");
+  if (!existsSync(snapshotFile)) {
+    res.status(404).json({ error: "Kaynak snapshot bulunamadı — önce build alın" });
+    return;
+  }
+  try {
+    const snapshot = JSON.parse(readFileSync(snapshotFile, "utf8")) as Record<string, string>;
+    const builtAt  = snapshot["_builtAt"] ?? "bilinmiyor";
+
+    // Düz metin olarak döndür — AI'a kopyalamak için ideal
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    let output = `# KriptoBot — Kaynak Kod Snapshot\n`;
+    output    += `# Build tarihi: ${builtAt}\n`;
+    output    += `# Toplam dosya: ${Object.keys(snapshot).filter(k => k !== "_builtAt").length}\n\n`;
+
+    for (const [file, content] of Object.entries(snapshot)) {
+      if (file === "_builtAt") continue;
+      output += `${"=".repeat(80)}\n`;
+      output += `## FILE: ${file}\n`;
+      output += `${"=".repeat(80)}\n`;
+      output += content + "\n\n";
+    }
+    res.send(output);
+  } catch {
+    res.status(500).json({ error: "Snapshot okunamadı" });
+  }
+});
+
+export default router;
+
+================================================================
+DOSYA: artifacts/trading-dashboard/src/components/dashboard/BasicModeCard.tsx
+================================================================
+/**
+ * Basit Mod — Sermaye koruma odaklı adaptif scalp paneli
+ * Her coin bağımsız slot · HOLD LOCK · Last Buy Price · Profit Pool
+ * + Coin bazlı Duraklat + Boost Modu
+ */
+import { useState, useEffect, useCallback, useRef } from "react";
+import { Play, Square, Lock, TrendingUp, TrendingDown, Minus, AlertTriangle, RefreshCw, HelpCircle, X, Pause, Zap, ArrowLeftRight, ChevronDown, ChevronUp } from "lucide-react";
+
+function HelpTip({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <span className="relative inline-flex items-center align-middle">
+      <button
+        type="button"
+        onClick={e => { e.stopPropagation(); setOpen(o => !o); }}
+        className="w-4 h-4 flex items-center justify-center rounded-full hover:bg-black/[0.08] transition-colors"
+      >
+        <HelpCircle className="w-3 h-3 text-[#8e8e93]" />
+      </button>
+      {open && (
+        <div className="absolute left-5 top-0 z-20 w-64 bg-white rounded-2xl border border-black/[0.10] shadow-lg p-3 text-[11px] text-[#3c3c43] leading-relaxed">
+          <button
+            type="button"
+            onClick={e => { e.stopPropagation(); setOpen(false); }}
+            className="absolute top-2 right-2 text-[#c7c7cc] hover:text-[#8e8e93]"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+          <p className="pr-4 whitespace-pre-line">{text}</p>
+        </div>
+      )}
+    </span>
+  );
+}
+
+type Signal4h = "GREEN" | "AMBER" | "RED" | "UNKNOWN";
+type CoinKey  = "BTC" | "XRP" | "ETH" | "SOL" | "BNB" | "DOGE" | "LINK" | "NEAR";
+
+const MASTER_COINS: CoinKey[] = ["BTC", "XRP", "ETH"];
+const SLAVE_COINS:  CoinKey[] = ["SOL", "BNB", "DOGE", "LINK", "NEAR"];
+const ALL_COINS:    CoinKey[] = [...MASTER_COINS, ...SLAVE_COINS];
+
+const COIN_SYM: Record<CoinKey, string> = {
+  BTC: "BTCUSDT", XRP: "XRPUSDT", ETH: "ETHUSDT",
+  SOL: "SOLUSDT", BNB: "BNBUSDT", DOGE: "DOGEUSDT", LINK: "LINKUSDT", NEAR: "NEARUSDT",
+};
+
+interface CoinBotState {
+  signal:       Signal4h;
+  prevSignal:   Signal4h;
+  rsi:          number;
+  sma:          number;
+  close:        number;
+  lastBuyPrice: number;
+  holdLock:     boolean;
+  holdLockAt:   number;
+  position: {
+    qty:        number;
+    avgEntry:   number;
+    totalCost:  number;
+    buyCount:   number;
+  };
+}
+
+interface CircuitBreakerState {
+  enabled:         boolean;
+  drawdownPct:     number;
+  cooldownMinutes: number;
+  triggered:       boolean;
+  triggeredAt:     string | null;
+}
+
+interface SimpleBotState {
+  active:           boolean;
+  tradeSlotUsdt:    number;
+  stopLossPct:      number;
+  holdThreshPct:    number;
+  takeProfitPct:    number;
+  autoProfitTarget: boolean;
+  pausedCoins:      CoinKey[];
+  boostMode:        boolean;
+  trendRotation:    boolean;
+  profitPool:       number;
+  circuitBreaker:   CircuitBreakerState;
+  coins:            Partial<Record<CoinKey, CoinBotState>>;
+  lastCheckAt:      number;
+  status:           string;
+  lastError?:       string;
+}
+
+async function apiFetch<T>(path: string, opts?: RequestInit): Promise<T> {
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error(`${r.status}`);
+  return r.json() as Promise<T>;
+}
+
+// ── Sinyal renk / label ───────────────────────────────────────────────────────
+const SIG: Record<Signal4h, { color: string; label: string; bg: string; border: string }> = {
+  GREEN:   { color: "#30d158", label: "AL",     bg: "bg-[#30d158]/10", border: "border-[#30d158]/25" },
+  AMBER:   { color: "#ff9f0a", label: "BEKLE",  bg: "bg-[#ff9f0a]/08", border: "border-[#ff9f0a]/25" },
+  RED:     { color: "#ff453a", label: "YOK",    bg: "bg-[#ff453a]/07", border: "border-[#ff453a]/25" },
+  UNKNOWN: { color: "#8e8e93", label: "⏳",     bg: "bg-[#f2f2f7]",    border: "border-black/[0.07]" },
+};
+
+function fmtP(val: number, coin: CoinKey): string {
+  if (val <= 0) return "—";
+  if (coin === "BTC")  return `$${Math.round(val).toLocaleString("en-US")}`;
+  if (coin === "DOGE") return `$${val.toFixed(5)}`;
+  if (coin === "XRP" || coin === "NEAR") return `$${val.toFixed(4)}`;
+  return `$${val.toFixed(2)}`;
+}
+
+function fmtQty(qty: number, coin: CoinKey): string {
+  if (coin === "BTC")                    return qty.toFixed(6);
+  if (coin === "DOGE")                   return Math.round(qty).toString();
+  if (coin === "XRP")                    return qty.toFixed(1);
+  if (coin === "ETH")                    return qty.toFixed(4);
+  return qty.toFixed(3);
+}
+
+function coinIcon(c: CoinKey) {
+  const icons: Record<CoinKey, string> = {
+    BTC: "₿", XRP: "✕", ETH: "Ξ",
+    SOL: "◎", BNB: "◈", DOGE: "Ð", LINK: "⬡", NEAR: "Ⓝ",
+  };
+  return icons[c] ?? c[0];
+}
+
+// ── Coin Kartı ────────────────────────────────────────────────────────────────
+interface CoinCardProps {
+  coin:          CoinKey;
+  cs:            CoinBotState;
+  livePrice:     number;
+  paused:        boolean;
+  onPause:       (c: CoinKey) => void;
+  onReset:       (c: CoinKey) => void;
+  onForceSell:   (c: CoinKey) => void;
+  confirming:    CoinKey | null;
+  sellConfirm:   CoinKey | null;
+  busy:          boolean;
+}
+
+function CoinCard({ coin, cs, livePrice, paused, onPause, onReset, onForceSell, confirming, sellConfirm, busy }: CoinCardProps) {
+  const pos       = cs.position;
+  const hasPos    = pos.qty > 0.00001;
+  const hasBuy    = cs.lastBuyPrice > 0;
+  const sig       = paused ? SIG["UNKNOWN"] : SIG[cs.holdLock ? "AMBER" : cs.signal];
+
+  const curPrice  = livePrice > 0 ? livePrice : cs.close;
+  const pnl       = hasPos && curPrice > 0 ? curPrice * pos.qty - pos.totalCost : 0;
+  const pnlPct    = hasPos && pos.totalCost > 0 ? (pnl / pos.totalCost) * 100 : 0;
+  const inProfit  = pnl >= 0;
+
+  const buyDiff   = hasBuy && curPrice > 0 ? ((curPrice - cs.lastBuyPrice) / cs.lastBuyPrice) * 100 : 0;
+
+  const holdMins  = cs.holdLock && cs.holdLockAt > 0
+    ? Math.max(0, Math.round((4 * 60 * 60 * 1000 - (Date.now() - cs.holdLockAt)) / 60000))
+    : 0;
+
+  return (
+    <div className={`rounded-2xl border p-3 transition-all duration-300 ${
+      paused
+        ? "bg-[#f2f2f7] border-black/[0.07] opacity-60"
+        : `${sig.bg} ${sig.border}`
+    }`}>
+
+      {/* ── Satır 1: Coin adı + sinyal + RSI + Pause ── */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-[13px] font-bold text-[#1c1c1e]">{coinIcon(coin)} {coin}</span>
+          {paused ? (
+            <span className="flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full
+              bg-[#8e8e93]/15 text-[#8e8e93]">
+              <Pause className="w-2.5 h-2.5" /> DURAKLATILDI
+            </span>
+          ) : cs.holdLock ? (
+            <span className="flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full
+              bg-[#ff9f0a]/20 text-[#ff9f0a]">
+              <Lock className="w-2.5 h-2.5" /> KİLİTLİ
+            </span>
+          ) : (
+            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+              style={{ background: `${sig.color}22`, color: sig.color }}>
+              {sig.label}
+            </span>
+          )}
+          <span className="text-[9px] text-[#8e8e93]">1H+15m</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          {!paused && (
+            <span className={`text-[11px] font-semibold tabular-nums ${
+              cs.rsi > 70 ? "text-[#ff453a]" : cs.rsi < 35 ? "text-[#ff9f0a]" : "text-[#30d158]"
+            }`}>
+              RSI {cs.rsi > 0 ? cs.rsi.toFixed(1) : "—"}
+            </span>
+          )}
+          <button
+            onClick={() => onPause(coin)}
+            title={paused ? "Devam et" : "Duraklat"}
+            className={`w-6 h-6 flex items-center justify-center rounded-full border transition-all ${
+              paused
+                ? "bg-[#30d158]/10 border-[#30d158]/30 text-[#30d158] hover:bg-[#30d158]/20"
+                : "bg-[#8e8e93]/08 border-[#8e8e93]/20 text-[#8e8e93] hover:bg-[#ff453a]/08 hover:border-[#ff453a]/25 hover:text-[#ff453a]"
+            }`}
+          >
+            {paused
+              ? <Play className="w-3 h-3 fill-current" />
+              : <Pause className="w-3 h-3" />}
+          </button>
+        </div>
+      </div>
+
+      {paused ? (
+        <p className="text-[10px] text-[#8e8e93] mt-2">Bu coin duraklatıldı — alım/satım yapılmıyor</p>
+      ) : (
+        <>
+          {/* ── Satır 2: Son Alış ↔ Şuanki Fiyat ─── */}
+          <div className="flex items-center justify-between mt-2 gap-2">
+            <div className="min-w-0">
+              <p className="text-[8px] text-[#8e8e93] uppercase tracking-wide">Son Alış (Sınır)</p>
+              <p className="text-[12px] font-bold text-[#1c1c1e] tabular-nums truncate">
+                {hasBuy ? fmtP(cs.lastBuyPrice, coin) : "—"}
+              </p>
+            </div>
+            <div className="text-center px-1">
+              {hasBuy && curPrice > 0 && (
+                <span className={`text-[10px] font-bold ${buyDiff >= 0 ? "text-[#30d158]" : "text-[#ff453a]"}`}>
+                  {buyDiff >= 0 ? "▲" : "▼"} {Math.abs(buyDiff).toFixed(2)}%
+                </span>
+              )}
+            </div>
+            <div className="min-w-0 text-right">
+              <p className="text-[8px] text-[#8e8e93] uppercase tracking-wide">Şu An</p>
+              <p className="text-[12px] font-bold text-[#1c1c1e] tabular-nums truncate">
+                {curPrice > 0 ? fmtP(curPrice, coin) : "—"}
+              </p>
+            </div>
+          </div>
+
+          {/* ── HOLD LOCK banner ─────────────────────── */}
+          {cs.holdLock && (
+            <div className="mt-2 rounded-xl px-2.5 py-1.5 bg-[#ff9f0a]/15 border border-[#ff9f0a]/25
+              flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <Lock className="w-3 h-3 text-[#ff9f0a] shrink-0" />
+                <span className="text-[10px] text-[#ff9f0a] font-semibold truncate">
+                  Zarar realize etme — elde tut
+                </span>
+              </div>
+              <span className="text-[10px] font-bold text-[#ff9f0a] shrink-0 tabular-nums">
+                {holdMins > 0 ? `${holdMins}dk` : "4H"}
+              </span>
+            </div>
+          )}
+
+          {/* ── Pozisyon (varsa) ─────────────────────── */}
+          {hasPos && (
+            <div className={`mt-2 rounded-xl px-2.5 py-1.5 border flex items-center justify-between gap-2 ${
+              inProfit
+                ? "bg-[#30d158]/08 border-[#30d158]/20"
+                : "bg-[#ff453a]/06 border-[#ff453a]/15"
+            }`}>
+              <div className="min-w-0">
+                <p className="text-[9px] text-[#8e8e93]">
+                  {pos.buyCount}× alım · ort: {fmtP(pos.avgEntry, coin)}
+                </p>
+                <p className="text-[9px] text-[#8e8e93] mt-0.5">
+                  {fmtQty(pos.qty, coin)} {coin}
+                </p>
+              </div>
+              <div className="text-right shrink-0">
+                <p className={`text-[13px] font-bold tabular-nums ${inProfit ? "text-[#30d158]" : "text-[#ff453a]"}`}>
+                  {inProfit ? "+" : ""}{pnl.toFixed(2)}$
+                </p>
+                <p className={`text-[10px] font-semibold tabular-nums ${inProfit ? "text-[#30d158]" : "text-[#ff453a]"}`}>
+                  {pnlPct >= 0 ? "+" : ""}{pnlPct.toFixed(2)}%
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* ── Butonlar (pozisyon varsa) ───────────── */}
+          {hasPos && (
+            <div className="mt-2 flex gap-1.5">
+              {/* Manuel Sat — piyasa emriyle anında sat */}
+              <button onClick={() => onForceSell(coin)} disabled={busy}
+                className={`flex-1 text-[10px] py-1.5 rounded-xl border font-semibold transition-all ${
+                  sellConfirm === coin
+                    ? "bg-[#ff453a] text-white border-[#ff453a]"
+                    : "text-[#ff453a] border-[#ff453a]/30 bg-[#ff453a]/06 hover:bg-[#ff453a]/12"
+                }`}>
+                {sellConfirm === coin ? "⚠️ Satılsın mı?" : "🔴 Manuel Sat"}
+              </button>
+              {/* Sıfırla (kayıt sil, gerçek satış yok) */}
+              <button onClick={() => onReset(coin)} disabled={busy}
+                className={`px-2.5 text-[10px] py-1.5 rounded-xl border transition-all ${
+                  confirming === coin
+                    ? "bg-[#ff9f0a] text-white border-[#ff9f0a]"
+                    : "text-[#8e8e93] border-[#e5e5ea] hover:text-[#8e8e93] hover:border-[#8e8e93]/30"
+                }`}>
+                {confirming === coin ? "⚠️?" : "Sıfırla"}
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+// ── Ana Panel ─────────────────────────────────────────────────────────────────
+export function BasicModeCard() {
+  const [collapsed, setCollapsed]   = useState(false);
+  const [bot, setBot]               = useState<SimpleBotState | null>(null);
+  const [busy, setBusy]             = useState(false);
+  const [slot, setSlot]             = useState(25);
+  const [sl, setSl]                 = useState(0);
+  const [hold, setHold]             = useState(0.45);
+  const [tp1Input, setTp1Input]     = useState("0.45");
+  const [tp, setTp]                 = useState(1.5);
+  const [autoTp, setAutoTp]         = useState(false);
+  const [pausedCoins, setPausedCoins] = useState<CoinKey[]>([]);
+  const [boostMode, setBoostMode]       = useState(false);
+  const [trendRotation, setTrendRotation] = useState(false);
+  const serverTrendRot = useRef(false);
+  // Boost hedef hesaplayıcısı
+  const [boostTarget, setBoostTarget] = useState(50);
+  const [boostHours, setBoostHours]   = useState(24);
+  const [livePrices, setLivePrices]   = useState<Partial<Record<CoinKey, number>>>({});
+  const [confirming, setConfirming]   = useState<CoinKey | null>(null);
+  const [sellConfirm, setSellConfirm] = useState<CoinKey | null>(null);
+  const confirmTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sellTimer    = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saveTimer    = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const serverSlot   = useRef(25);
+  const serverSl     = useRef(0);
+  const serverHold   = useRef(3);
+  const serverTp     = useRef(1.5);
+  const serverAutoTp = useRef(false);
+  const serverPaused = useRef<CoinKey[]>([]);
+  const serverBoost  = useRef(false);
+
+  // Boost slot hesabı: kaç $ slot gerekir?
+  // Günde boostHours saat × her 5dk bir check → 12×boostHours işlem şansı
+  // Her işlem TP ~0.3% net → hedef$ = slot × fırsatSayısı × 0.003
+  // slot = hedef$ / (fırsatSayısı × 0.003)
+  const activeCoinCount = Math.max(1, ALL_COINS.length - pausedCoins.length);
+  const tradeOps = (boostHours * 12) * activeCoinCount; // 5dk'da 1 check, 3 coin
+  const boostSlotNeeded = Math.max(5, Math.ceil(boostTarget / (tradeOps * 0.003)));
+
+  const load = useCallback(async () => {
+    try {
+      const s = await apiFetch<SimpleBotState>("/api/simple-bot/state");
+      setBot(s);
+      if (s.tradeSlotUsdt    !== serverSlot.current)   { serverSlot.current   = s.tradeSlotUsdt;    setSlot(s.tradeSlotUsdt);    }
+      if (s.stopLossPct      !== serverSl.current)     { serverSl.current     = s.stopLossPct;      setSl(s.stopLossPct);        }
+      if (s.holdThreshPct    !== serverHold.current)   { serverHold.current   = s.holdThreshPct;    setHold(s.holdThreshPct);    setTp1Input(String(s.holdThreshPct)); }
+      if (s.takeProfitPct    !== serverTp.current)     { serverTp.current     = s.takeProfitPct;    setTp(s.takeProfitPct);      }
+      if (s.autoProfitTarget !== serverAutoTp.current) { serverAutoTp.current = s.autoProfitTarget; setAutoTp(s.autoProfitTarget); }
+      const sp = (s.pausedCoins ?? []).join(",");
+      if (sp !== serverPaused.current.join(",")) {
+        serverPaused.current = s.pausedCoins ?? [];
+        setPausedCoins(s.pausedCoins ?? []);
+      }
+      const sb = s.boostMode ?? false;
+      if (sb !== serverBoost.current) {
+        serverBoost.current = sb;
+        setBoostMode(sb);
+      }
+      const tr = s.trendRotation ?? false;
+      if (tr !== serverTrendRot.current) {
+        serverTrendRot.current = tr;
+        setTrendRotation(tr);
+      }
+    } catch { /* silent */ }
+  }, []);
+
+  useEffect(() => {
+    void load();
+    const t = setInterval(() => void load(), 10_000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  // Canlı fiyatlar — tüm coinler paralel
+  useEffect(() => {
+    const f = async () => {
+      try {
+        const results = await Promise.allSettled(
+          ALL_COINS.map(c =>
+            fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${COIN_SYM[c]}`)
+              .then(r => r.json()) as Promise<{ price: string }>
+          )
+        );
+        const prices: Partial<Record<CoinKey, number>> = {};
+        results.forEach((r, i) => {
+          if (r.status === "fulfilled") prices[ALL_COINS[i]!] = parseFloat(r.value.price);
+        });
+        setLivePrices(prev => ({ ...prev, ...prices }));
+      } catch { /* silent */ }
+    };
+    void f();
+    const t = setInterval(() => void f(), 15_000);
+    return () => clearInterval(t);
+  }, []);
+
+  // Debounced config kaydet
+  const debounceSave = useCallback((
+    newSlot: number, newSl: number, newHold: number, newTp: number, newAutoTp: boolean,
+    newPaused: CoinKey[], newBoost: boolean,
+  ) => {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(async () => {
+      try {
+        const s = await apiFetch<SimpleBotState>("/api/simple-bot/config", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tradeSlotUsdt:    newSlot,
+            stopLossPct:      newSl,
+            holdThreshPct:    newHold,
+            takeProfitPct:    newTp,
+            autoProfitTarget: newAutoTp,
+            pausedCoins:      newPaused,
+            boostMode:        newBoost,
+          }),
+        });
+        setBot(s);
+        serverSlot.current   = s.tradeSlotUsdt;
+        serverSl.current     = s.stopLossPct;
+        serverHold.current   = s.holdThreshPct;
+        serverTp.current     = s.takeProfitPct;
+        serverAutoTp.current = s.autoProfitTarget;
+        serverPaused.current = s.pausedCoins ?? [];
+        serverBoost.current  = s.boostMode  ?? false;
+      } catch { /* silent */ }
+    }, 600);
+  }, []);
+
+  const start = async () => {
+    setBusy(true);
+    try {
+      await apiFetch("/api/simple-bot/config", {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tradeSlotUsdt: slot, stopLossPct: sl, holdThreshPct: hold,
+          takeProfitPct: tp, autoProfitTarget: autoTp,
+          pausedCoins, boostMode,
+        }),
+      });
+      const s = await apiFetch<SimpleBotState>("/api/simple-bot/start", { method: "POST" });
+      setBot(s);
+    } catch { /* silent */ } finally { setBusy(false); }
+  };
+
+  const stop = async () => {
+    setBusy(true);
+    try { setBot(await apiFetch<SimpleBotState>("/api/simple-bot/stop", { method: "POST" })); }
+    catch { /* silent */ } finally { setBusy(false); }
+  };
+
+  const handleReset = (coin: CoinKey) => {
+    if (confirming !== coin) {
+      setConfirming(coin);
+      if (confirmTimer.current) clearTimeout(confirmTimer.current);
+      confirmTimer.current = setTimeout(() => setConfirming(null), 3000);
+      return;
+    }
+    setConfirming(null);
+    void apiFetch<SimpleBotState>("/api/simple-bot/reset-position", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ coin }),
+    }).then(s => setBot(s));
+  };
+
+  const handleForceSell = (coin: CoinKey) => {
+    if (sellConfirm !== coin) {
+      setSellConfirm(coin);
+      if (sellTimer.current) clearTimeout(sellTimer.current);
+      sellTimer.current = setTimeout(() => setSellConfirm(null), 4000);
+      return;
+    }
+    setSellConfirm(null);
+    setBusy(true);
+    void apiFetch<{ ok: boolean; message: string; state: SimpleBotState }>(
+      "/api/simple-bot/force-sell",
+      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ coin }) },
+    ).then(r => { if (r.state) setBot(r.state); })
+      .catch(() => {})
+      .finally(() => setBusy(false));
+  };
+
+  const handlePause = (coin: CoinKey) => {
+    const next = pausedCoins.includes(coin)
+      ? pausedCoins.filter(c => c !== coin)
+      : [...pausedCoins, coin];
+    setPausedCoins(next);
+    debounceSave(slot, sl, hold, tp, autoTp, next, boostMode);
+  };
+
+  const handleTrendToggle = async () => {
+    const next = !trendRotation;
+    setTrendRotation(next);
+    serverTrendRot.current = next;
+    try {
+      const s = await apiFetch<SimpleBotState>("/api/simple-bot/config", {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ trendRotation: next }),
+      });
+      setBot(s);
+    } catch { /* silent */ }
+  };
+
+  const handleBoostToggle = () => {
+    const next = !boostMode;
+    setBoostMode(next);
+    debounceSave(slot, sl, hold, tp, autoTp, pausedCoins, next);
+  };
+
+  const applyBoostSlot = () => {
+    setSlot(boostSlotNeeded);
+    debounceSave(boostSlotNeeded, sl, hold, tp, autoTp, pausedCoins, boostMode);
+  };
+
+  const active  = bot?.active ?? false;
+
+  const anyLock  = bot && ALL_COINS.some(c => bot.coins[c]?.holdLock);
+  const anyGreen = bot && ALL_COINS.some(c => !bot.coins[c]?.holdLock && bot.coins[c]?.signal === "GREEN");
+  const allRed   = bot && ALL_COINS.every(c => !bot.coins[c]?.holdLock && bot.coins[c]?.signal === "RED");
+  const headerColor = boostMode ? "#ff9f0a" : anyLock ? "#ff9f0a" : anyGreen ? "#30d158" : allRed ? "#ff453a" : "#8e8e93";
+
+  const lastCheck = bot?.lastCheckAt
+    ? new Date(bot.lastCheckAt).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+    : "—";
+
+  const emptyCoin = (): CoinBotState => ({
+    signal: "UNKNOWN", prevSignal: "UNKNOWN",
+    rsi: 0, sma: 0, close: 0,
+    lastBuyPrice: 0, holdLock: false, holdLockAt: 0,
+    position: { qty: 0, avgEntry: 0, totalCost: 0, buyCount: 0 },
+  });
+
+  return (
+    <div className="rounded-2xl border border-black/[0.08] shadow-sm bg-white overflow-hidden">
+
+      {/* ── Header ─────────────────────────────────── */}
+      <div className="flex items-center justify-between px-4 py-3 bg-[#f9f9f9] border-b border-black/[0.05]">
+        <div className="flex items-center gap-2">
+          {boostMode
+            ? <Zap className="w-4 h-4 text-[#ff9f0a]" />
+            : active && anyLock ? <Lock className="w-4 h-4" style={{ color: headerColor }} />
+            : active && anyGreen ? <TrendingUp className="w-4 h-4" style={{ color: headerColor }} />
+            : active && allRed  ? <TrendingDown className="w-4 h-4" style={{ color: headerColor }} />
+            : <Minus className="w-4 h-4 text-[#8e8e93]" />}
+          <span className="text-[12px] font-bold text-[#1c1c1e]">Basit Mod · 1H+15m</span>
+          {boostMode && (
+            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#ff9f0a]/15 text-[#ff9f0a]">
+              ⚡ BOOST
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-2">
+          {active && (
+            <span className="flex items-center gap-1 text-[10px] font-bold" style={{ color: headerColor }}>
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: headerColor }} />
+              AKTİF
+            </span>
+          )}
+          <span className="text-[10px] text-[#8e8e93]">Son: {lastCheck}</span>
+          <button
+            onClick={() => setCollapsed(c => !c)}
+            className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-black/[0.07] transition-colors"
+            title={collapsed ? "Genişlet" : "Küçült"}
+          >
+            {collapsed
+              ? <ChevronDown className="w-3.5 h-3.5 text-[#8e8e93]" />
+              : <ChevronUp   className="w-3.5 h-3.5 text-[#8e8e93]" />}
+          </button>
+        </div>
+      </div>
+
+      {!collapsed && <div className="p-4 space-y-4">
+
+        {/* ── Coin Kartları — Master ───────────────── */}
+        <div className="space-y-2.5">
+          {MASTER_COINS.map(c => (
+            <CoinCard key={c} coin={c}
+              cs={bot?.coins[c] ?? emptyCoin()}
+              livePrice={livePrices[c] ?? 0}
+              paused={pausedCoins.includes(c)}
+              onPause={handlePause}
+              onReset={handleReset}
+              onForceSell={handleForceSell}
+              confirming={confirming}
+              sellConfirm={sellConfirm}
+              busy={busy}
+            />
+          ))}
+        </div>
+
+        {/* ── Slave Coinler (Test Modu) ───────────── */}
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <div className="flex-1 h-px bg-black/[0.06]" />
+            <span className="text-[9px] font-semibold text-[#8e8e93] uppercase tracking-wider px-1">
+              Test Coinler · Boş Slota Girer
+            </span>
+            <div className="flex-1 h-px bg-black/[0.06]" />
+          </div>
+          <div className="space-y-2.5">
+            {SLAVE_COINS.map(c => (
+              <CoinCard key={c} coin={c}
+                cs={bot?.coins[c] ?? emptyCoin()}
+                livePrice={livePrices[c] ?? 0}
+                paused={pausedCoins.includes(c)}
+                onPause={handlePause}
+                onReset={handleReset}
+                onForceSell={handleForceSell}
+                confirming={confirming}
+                sellConfirm={sellConfirm}
+                busy={busy}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* ── Boost Modu ──────────────────────────── */}
+        <div className={`rounded-2xl border p-3 transition-all duration-300 ${
+          boostMode
+            ? "bg-[#ff9f0a]/06 border-[#ff9f0a]/25"
+            : "bg-[#f9f9f9] border-black/[0.06]"
+        }`}>
+          {/* Toggle satırı */}
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Zap className={`w-4 h-4 ${boostMode ? "text-[#ff9f0a]" : "text-[#8e8e93]"}`} />
+              <div>
+                <p className="text-[11px] font-bold text-[#1c1c1e]">Boost Modu</p>
+                <p className="text-[9px] text-[#8e8e93]">
+                  {boostMode ? "5dk check · Max frekans" : "Normal: 30dk check"}
+                </p>
+              </div>
+            </div>
+            <div
+              onClick={handleBoostToggle}
+              className="cursor-pointer"
+              style={{ width: 40, height: 22, borderRadius: 11, position: "relative",
+                transition: "background 0.2s", background: boostMode ? "#ff9f0a" : "#e5e5ea", flexShrink: 0 }}
+            >
+              <span style={{
+                position: "absolute", top: 3, width: 16, height: 16, borderRadius: "50%",
+                background: "white", boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
+                left: boostMode ? 21 : 3, transition: "left 0.2s",
+              }} />
+            </div>
+          </div>
+
+          {/* Boost aktifken: Hedef Hesaplayıcı */}
+          {boostMode && (
+            <div className="mt-3 space-y-3">
+              <div className="h-px bg-[#ff9f0a]/15" />
+
+              <p className="text-[9px] font-semibold text-[#ff9f0a] uppercase tracking-wide">Hedef Hesaplayıcı</p>
+
+              {/* Hedef $ */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-[10px] text-[#8e8e93]">Hedef Kâr</span>
+                  <span className="text-[11px] font-bold text-[#1c1c1e]">${boostTarget}</span>
+                </div>
+                <input type="range" min={10} max={500} step={10} value={boostTarget}
+                  onChange={e => setBoostTarget(Number(e.target.value))}
+                  className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
+                  style={{ background: `linear-gradient(to right, #ff9f0a ${(boostTarget / 500) * 100}%, #e5e5ea ${(boostTarget / 500) * 100}%)` }}
+                />
+                <div className="flex justify-between text-[9px] text-[#8e8e93] mt-0.5">
+                  <span>$10</span><span>$125</span><span>$250</span><span>$375</span><span>$500</span>
+                </div>
+              </div>
+
+              {/* Süre (saat) */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-[10px] text-[#8e8e93]">Süre</span>
+                  <span className="text-[11px] font-bold text-[#1c1c1e]">{boostHours} saat</span>
+                </div>
+                <input type="range" min={1} max={72} step={1} value={boostHours}
+                  onChange={e => setBoostHours(Number(e.target.value))}
+                  className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
+                  style={{ background: `linear-gradient(to right, #ff9f0a ${(boostHours / 72) * 100}%, #e5e5ea ${(boostHours / 72) * 100}%)` }}
+                />
+                <div className="flex justify-between text-[9px] text-[#8e8e93] mt-0.5">
+                  <span>1s</span><span>18s</span><span>36s</span><span>54s</span><span>72s</span>
+                </div>
+              </div>
+
+              {/* Sonuç */}
+              <div className="rounded-xl bg-[#ff9f0a]/10 border border-[#ff9f0a]/20 px-3 py-2 flex items-center justify-between gap-2">
+                <div>
+                  <p className="text-[9px] text-[#8e8e93]">
+                    {activeCoinCount} coin × {boostHours}s × 12 fırsat × %0.3 net TP
+                  </p>
+                  <p className="text-[10px] text-[#8e8e93] mt-0.5">
+                    Önerilen Trade Slot:
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-[15px] font-bold text-[#ff9f0a]">${boostSlotNeeded}</span>
+                  <button
+                    onClick={applyBoostSlot}
+                    className="text-[10px] font-bold px-2 py-1 rounded-lg bg-[#ff9f0a] text-white hover:bg-[#e08c00] transition-colors"
+                  >
+                    Uygula
+                  </button>
+                </div>
+              </div>
+
+              <p className="text-[9px] text-[#8e8e93] leading-relaxed">
+                ⚡ Boost: Her 5dk kontrol · Fırsat çıkınca anında al/sat · Sermaye daha çok devir yapar
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* ── Trend Rotasyonu ──────────────────────── */}
+        <div className={`rounded-2xl border p-3 transition-all duration-300 ${
+          trendRotation
+            ? "bg-[#5e5ce6]/06 border-[#5e5ce6]/25"
+            : "bg-[#f9f9f9] border-black/[0.06]"
+        }`}>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <ArrowLeftRight className={`w-4 h-4 ${trendRotation ? "text-[#5e5ce6]" : "text-[#8e8e93]"}`} />
+              <div>
+                <p className="text-[11px] font-bold text-[#1c1c1e]">Trend Rotasyonu</p>
+                <p className="text-[9px] text-[#8e8e93]">
+                  {trendRotation ? "Kaybedeni sat · Kazananı al" : "Kapalı"}
+                </p>
+              </div>
+            </div>
+            <div
+              onClick={() => void handleTrendToggle()}
+              className="cursor-pointer"
+              style={{ width: 40, height: 22, borderRadius: 11, position: "relative",
+                transition: "background 0.2s", background: trendRotation ? "#5e5ce6" : "#e5e5ea", flexShrink: 0 }}
+            >
+              <span style={{
+                position: "absolute", top: 3, width: 16, height: 16, borderRadius: "50%",
+                background: "white", boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
+                left: trendRotation ? 21 : 3, transition: "left 0.2s",
+              }} />
+            </div>
+          </div>
+          {trendRotation && (
+            <p className="text-[9px] text-[#8e8e93] mt-2 leading-relaxed">
+              3 çevredir zararda olan coin satılır · GREEN + yükselen coine geçilir · ≤$7 stabil pozisyon korunur
+            </p>
+          )}
+        </div>
+
+        {/* ── Çöküş Koruması — sadece tetiklenince banner göster ── */}
+        {bot?.circuitBreaker?.triggered && (
+          <div className="rounded-2xl border border-[#ff453a]/40 bg-[#ff453a]/08 px-3 py-2.5 flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-[#ff453a] shrink-0" />
+            <div className="flex-1 min-w-0">
+              <p className="text-[11px] font-bold text-[#ff453a]">Çöküş Koruması Aktif</p>
+              <p className="text-[9px] text-[#8e8e93] mt-0.5">
+                Tüm pozisyonlar kapatıldı · GREEN sinyal bekleniyor
+                {bot.circuitBreaker.triggeredAt && ` · ${new Date(bot.circuitBreaker.triggeredAt).toLocaleTimeString("tr-TR")}`}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ── Profit Pool ─────────────────────────── */}
+        {(bot?.profitPool ?? 0) > 0 && (
+          <div className="rounded-xl px-3 py-2 bg-[#30d158]/08 border border-[#30d158]/20 flex items-center justify-between">
+            <span className="text-[11px] text-[#1a7a3a] font-semibold">💰 Kâr Havuzu</span>
+            <span className="text-[13px] font-bold text-[#30d158] tabular-nums">
+              +${(bot?.profitPool ?? 0).toFixed(2)}
+            </span>
+          </div>
+        )}
+
+        {/* ── Aktif Filtreler Özeti ────────────────── */}
+        <div className="rounded-xl bg-[#f2f2f7] border border-black/[0.06] px-3 py-2 space-y-1.5">
+          <div className="flex items-center gap-1">
+            <span className="text-[10px] font-semibold text-[#8e8e93] uppercase tracking-wide">Aktif Filtreler</span>
+            <HelpTip text={"📊 Sinyal: 1H + 15m Hibrit\n• 1H RSI 35–68 bandı + SMA20/50 trend yönü\n• 15m momentum onayı (RSI >50 = alıcı baskısı)\n• Her ikisi uyumluysa → YEŞİL AL sinyali\n• RSI >68 → KİRMIZI (aşırı alım)\n• RSI <35 → AMBER (aşırı satım, bekleme)\n\n🔒 Hold Lock (HOLD > STOPLOSS)\n• Son alışın X% altına düşerse sat değil, 4 saat beklet\n• 4 saat sonra toparlanmadıysa 4 saat daha uzatır\n• Kilitli coinde işlem yok, diğer coinler çalışır\n\n⏸ Coin Duraklat\n• Sadece o coinde alım/satım durur\n• Diğer coinler normal çalışır\n\n⚡ Boost Modu\n• 5dk'da bir kontrol (normal: 30dk)\n• Fırsat çıkınca anında devreye girer\n• Hedef hesaplayıcısıyla slot otomatik ayarlanır\n\n🔴 Çıkış kriteri:\n• RSI >68 + pozisyon kârda → sat\n• GREEN→AMBER dönüşü + kârda → sat\n• TP hedefi varsa → direkt sat"} />
+          </div>
+          <div className="flex gap-1.5 flex-wrap">
+            <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#007aff]/10 text-[#007aff] border border-[#007aff]/20 font-medium">1H RSI 35–68</span>
+            <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#5856d6]/10 text-[#5856d6] border border-[#5856d6]/20 font-medium">15m momentum</span>
+            <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#ff9f0a]/10 text-[#ff9f0a] border border-[#ff9f0a]/20 font-medium">🔒 Hold Lock</span>
+            {boostMode && (
+              <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#ff9f0a]/20 text-[#ff9f0a] border border-[#ff9f0a]/30 font-bold">⚡ Boost 5dk</span>
+            )}
+            {pausedCoins.length > 0 && (
+              <span className="text-[9px] px-2 py-0.5 rounded-full bg-[#8e8e93]/10 text-[#8e8e93] border border-[#8e8e93]/20 font-medium">
+                ⏸ {pausedCoins.join("+")}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* ── Trade Slot ──────────────────────────── */}
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <p className="text-[10px] font-semibold text-[#8e8e93] uppercase tracking-wide">Trade Slot (her coin)</p>
+            <span className="text-xs font-bold text-[#1c1c1e]">${slot}</span>
+          </div>
+          <input type="range" min={5} max={500} step={5} value={slot}
+            onChange={e => { const v = Number(e.target.value); setSlot(v); debounceSave(v, sl, hold, tp, autoTp, pausedCoins, boostMode); }}
+            className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
+            style={{ background: `linear-gradient(to right, #30d158 ${(slot / 500) * 100}%, #e5e5ea ${(slot / 500) * 100}%)` }}
+          />
+          <div className="flex justify-between text-[9px] text-[#8e8e93] mt-0.5 px-0.5">
+            <span>$5</span><span>$125</span><span>$250</span><span>$375</span><span>$500</span>
+          </div>
+          <p className="text-[10px] text-[#8e8e93] mt-1">
+            GREEN sinyalinde her coin için $<strong>{slot}</strong> kullanılır · Ana sermaye korunur
+          </p>
+        </div>
+
+        {/* ── TP1 Scalp Eşiği (text input) ─────────── */}
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <p className="text-[10px] font-semibold text-[#8e8e93] uppercase tracking-wide">TP1 Scalp Eşiği</p>
+            <span className={`text-xs font-bold ${hold === 0 ? "text-[#8e8e93]" : "text-[#30d158]"}`}>
+              {hold === 0 ? "Varsayılan" : `+%${hold}`}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] text-[#8e8e93] font-medium">+%</span>
+            <input
+              type="number"
+              min={0.1} max={20} step={0.05}
+              value={tp1Input}
+              onChange={e => {
+                const raw = e.target.value;
+                setTp1Input(raw);
+                const v = parseFloat(raw);
+                if (!isNaN(v) && v > 0) {
+                  const newSl = Math.round(v * 100) / 100;
+                  setHold(v);
+                  setSl(newSl);
+                  debounceSave(slot, newSl, v, tp, autoTp, pausedCoins, boostMode);
+                }
+              }}
+              onBlur={e => {
+                const v = parseFloat(e.target.value);
+                if (isNaN(v) || v <= 0) { setTp1Input(String(hold)); return; }
+                const rounded = Math.round(v * 100) / 100;
+                setTp1Input(String(rounded));
+                setHold(rounded);
+                setSl(rounded);
+                debounceSave(slot, rounded, rounded, tp, autoTp, pausedCoins, boostMode);
+              }}
+              className="w-24 px-2 py-1 text-sm font-bold text-[#1c1c1e] bg-[#f2f2f7] border border-[#e5e5ea] rounded-lg text-center focus:outline-none focus:border-[#007aff]"
+              placeholder="0.45"
+            />
+            <span className="text-[9px] text-[#8e8e93]">Micro stop otomatik: <strong>-%{Math.round((parseFloat(tp1Input) || hold) * 100) / 100}</strong></span>
+          </div>
+          <p className="text-[10px] text-[#8e8e93] mt-1.5">
+            Pozisyon bu kâra ulaşınca %50 sat · Micro stop aynı değere ayarlanır (1:1)
+          </p>
+        </div>
+
+        {/* ── Stop Loss (TP1'den otomatik) ─────────── */}
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <div className="flex items-center gap-1.5">
+              <p className="text-[10px] font-semibold text-[#8e8e93] uppercase tracking-wide">Micro Stop</p>
+              <span className="text-[9px] text-[#007aff] bg-[#007aff18] px-1.5 py-0.5 rounded-full">TP1'den otomatik</span>
+            </div>
+            <span className={`text-xs font-bold ${sl === 0 ? "text-[#8e8e93]" : "text-[#ff453a]"}`}>
+              {sl === 0 ? "Kapalı" : `-%${sl}`}
+            </span>
+          </div>
+          <input type="range" min={0} max={10} step={0.1} value={sl}
+            onChange={e => { const v = Number(e.target.value); setSl(v); debounceSave(slot, v, hold, tp, autoTp, pausedCoins, boostMode); }}
+            className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
+            style={{
+              background: sl === 0
+                ? "#e5e5ea"
+                : `linear-gradient(to right, #ff453a ${sl * 10}%, #e5e5ea ${sl * 10}%)`
+            }}
+          />
+          <div className="flex justify-between text-[9px] text-[#8e8e93] mt-0.5 px-0.5">
+            <span>Kapalı</span><span>%2.5</span><span>%5</span><span>%7.5</span><span>%10</span>
+          </div>
+          <p className="text-[10px] text-[#8e8e93] mt-1">TP1 girilince otomatik güncellenir · İstersen sliderdan düzenle</p>
+        </div>
+
+        {/* ── Kâr Hedefi (TP %) ───────────────────── */}
+        <div>
+          <div className="flex items-center justify-between mb-1.5">
+            <p className="text-[10px] font-semibold text-[#8e8e93] uppercase tracking-wide">Kâr Hedefi</p>
+            <div className="flex items-center gap-2">
+              <label className="flex items-center gap-1.5 cursor-pointer select-none">
+                <div
+                  onClick={() => { const v = !autoTp; setAutoTp(v); debounceSave(slot, sl, hold, tp, v, pausedCoins, boostMode); }}
+                  style={{ width: 32, height: 18, borderRadius: 9, position: "relative", transition: "background 0.2s",
+                    background: autoTp ? "#007aff" : "#e5e5ea", flexShrink: 0 }}>
+                  <span style={{
+                    position: "absolute", top: 2, width: 14, height: 14, borderRadius: "50%",
+                    background: "white", boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
+                    left: autoTp ? 16 : 2, transition: "left 0.2s",
+                  }} />
+                </div>
+                <span className="text-[9px] text-[#8e8e93]">Bot karar versin</span>
+              </label>
+              <span className={`text-xs font-bold ${autoTp ? "text-[#007aff]" : tp === 0 ? "text-[#8e8e93]" : "text-[#30d158]"}`}>
+                {autoTp ? "Otomatik" : tp === 0 ? "Kapalı" : `+%${tp}`}
+              </span>
+            </div>
+          </div>
+          <input type="range" min={0} max={10} step={0.5} value={tp} disabled={autoTp}
+            onChange={e => { const v = Number(e.target.value); setTp(v); debounceSave(slot, sl, hold, v, autoTp, pausedCoins, boostMode); }}
+            className="w-full h-1.5 rounded-full appearance-none cursor-pointer disabled:opacity-40"
+            style={{
+              background: autoTp ? "#e5e5ea"
+                : tp === 0 ? "#e5e5ea"
+                : `linear-gradient(to right, #30d158 ${tp * 10}%, #e5e5ea ${tp * 10}%)`
+            }}
+          />
+          <div className="flex justify-between text-[9px] text-[#8e8e93] mt-0.5 px-0.5">
+            <span>Kapalı</span><span>%2.5</span><span>%5</span><span>%7.5</span><span>%10</span>
+          </div>
+          <p className="text-[10px] text-[#8e8e93] mt-1">
+            {autoTp
+              ? "Bot sinyal dönüşüne göre karar verir — bar devre dışı"
+              : tp === 0 ? "Kâr hedefi kapalı — yalnızca sinyal değişiminde satar"
+              : `⚡ Eşik aşılınca beklemeden sat — 60sn'de bir kontrol · Boost: 30sn`}
+          </p>
+        </div>
+
+        {/* ── Durum mesajı ────────────────────────── */}
+        {bot?.status && (
+          <div className={`rounded-xl px-3 py-2 text-[11px] leading-snug border ${
+            bot.lastError
+              ? "bg-[#ff453a]/08 text-[#ff453a] border-[#ff453a]/20"
+              : "bg-[#f2f2f7] text-[#3a3a3c] border-transparent"
+          }`}>
+            {bot.lastError && <AlertTriangle className="w-3 h-3 inline mr-1 -mt-0.5" />}
+            {bot.status}
+          </div>
+        )}
+
+        {/* ── Başlat / Durdur ──────────────────────── */}
+        {!active ? (
+          <button onClick={() => void start()} disabled={busy}
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold
+              bg-[#30d158] text-white hover:bg-[#28b84e] active:scale-[0.98] transition-all disabled:opacity-50">
+            {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-white" />}
+            Başlat · BTC · XRP · ETH
+          </button>
+        ) : (
+          <button onClick={() => void stop()} disabled={busy}
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-bold
+              bg-[#ff453a] text-white hover:bg-[#e03e34] active:scale-[0.98] transition-all disabled:opacity-50">
+            {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Square className="w-4 h-4 fill-white" />}
+            Durdur
+          </button>
+        )}
+
+        {/* ── Kural özeti ─────────────────────────── */}
+        <div className="grid grid-cols-3 gap-1.5 text-center">
+          {[
+            { icon: "📗", label: "GREEN", rule: "Slot ile Al",     cls: "bg-[#30d158]/10 text-[#1a7a3a]" },
+            { icon: "🔒", label: "HOLD",  rule: "4H Tut · Bekle", cls: "bg-[#ff9f0a]/10 text-[#7a4a00]" },
+            { icon: "🔴", label: "RED",   rule: "Alım Yok",       cls: "bg-[#ff453a]/10 text-[#7a1a1a]" },
+          ].map(r => (
+            <div key={r.label} className={`rounded-xl p-2 ${r.cls}`}>
+              <p className="text-[11px] font-bold">{r.icon} {r.label}</p>
+              <p className="text-[9px] mt-0.5 opacity-80">{r.rule}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="text-[9px] text-[#8e8e93] text-center leading-relaxed">
+          Her coin bağımsız slot · Zarar realize etme · Ana sermaye korunur · Sadece kâr büyür
+        </p>
+
+      </div>}
+    </div>
+  );
+}
+
+================================================================
+DOSYA: artifacts/trading-dashboard/src/components/dashboard/SimpleHistoryStats.tsx
+================================================================
+import { useState, useEffect, useCallback } from "react";
+import { RefreshCw } from "lucide-react";
+
+type Period = "daily" | "weekly" | "monthly";
+
+interface PeriodStats {
+  totalTrades: number;
+  sells: number;
+  winCount: number;
+  lossCount: number;
+  netPnl: number;
+}
+interface StatsResp {
+  basicMod?: {
+    stats?: {
+      daily: PeriodStats;
+      weekly: PeriodStats;
+      monthly: PeriodStats;
+    };
+  };
+}
+
+export function SimpleHistoryStats() {
+  const [period, setPeriod]       = useState<Period>("daily");
+  const [data, setData]           = useState<StatsResp | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const load = useCallback(async (quiet = false) => {
+    if (quiet) setRefreshing(true);
+    try {
+      const r = await fetch("/api/stats/all");
+      if (r.ok) setData(await r.json() as StatsResp);
+    } catch { /* silent */ }
+    finally { setRefreshing(false); }
+  }, []);
+
+  useEffect(() => {
+    void load();
+    const t = setInterval(() => void load(true), 30_000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  const ps      = data?.basicMod?.stats?.[period];
+  const pos     = ps?.winCount  ?? 0;
+  const neg     = ps?.lossCount ?? 0;
+  const total   = ps?.totalTrades ?? 0;
+  const sells   = ps?.sells ?? 0;
+  const neutral = Math.max(0, sells - pos - neg);
+  const pnl     = ps?.netPnl ?? 0;
+
+  const PERIODS: { key: Period; label: string }[] = [
+    { key: "daily",   label: "Günlük" },
+    { key: "weekly",  label: "Haftalık" },
+    { key: "monthly", label: "Aylık" },
+  ];
+
+  return (
+    <div className="px-1 pt-3 pb-1 space-y-3">
+
+      {/* Period selector */}
+      <div className="flex items-center justify-between">
+        <div className="bg-[#e5e5ea] p-0.5 rounded-xl flex gap-0.5">
+          {PERIODS.map(({ key, label }) => (
+            <button
+              key={key}
+              onClick={() => setPeriod(key)}
+              className={`px-3 py-1 rounded-[9px] text-[11px] font-semibold transition-all ${
+                period === key
+                  ? "bg-white shadow-sm text-[#007aff]"
+                  : "text-[#8e8e93] hover:text-[#1c1c1e]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <button
+          onClick={() => void load(true)}
+          disabled={refreshing}
+          className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-black/[0.06] transition-colors"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 text-[#8e8e93] ${refreshing ? "animate-spin" : ""}`} />
+        </button>
+      </div>
+
+      {/* Stats row */}
+      {!data ? (
+        <div className="h-14 bg-black/[0.04] rounded-2xl animate-pulse" />
+      ) : (
+        <div className="grid grid-cols-4 gap-2">
+
+          {/* Toplam */}
+          <div className="bg-[#f9f9f9] border border-black/[0.05] rounded-2xl px-2 py-3 text-center">
+            <p className="text-[18px] font-black tabular-nums text-[#1c1c1e]">{total}</p>
+            <p className="text-[9px] text-[#8e8e93] mt-0.5 leading-tight">işlem</p>
+          </div>
+
+          {/* Pozitif */}
+          <div className="bg-[#30d158]/08 border border-[#30d158]/20 rounded-2xl px-2 py-3 text-center">
+            <p className="text-[18px] font-black tabular-nums text-[#30d158]">{pos}</p>
+            <p className="text-[9px] text-[#30d158]/80 mt-0.5 leading-tight font-semibold">
+              {pnl >= 0 ? "+" : ""}{pnl.toFixed(2)}$
+            </p>
+          </div>
+
+          {/* Nötr */}
+          <div className="bg-[#f9f9f9] border border-black/[0.05] rounded-2xl px-2 py-3 text-center">
+            <p className="text-[18px] font-black tabular-nums text-[#8e8e93]">{neutral}</p>
+            <p className="text-[9px] text-[#8e8e93] mt-0.5 leading-tight">nötr</p>
+          </div>
+
+          {/* Zarar */}
+          <div className="bg-[#ff453a]/08 border border-[#ff453a]/20 rounded-2xl px-2 py-3 text-center">
+            <p className="text-[18px] font-black tabular-nums text-[#ff453a]">{neg}</p>
+            <p className="text-[9px] text-[#ff453a]/80 mt-0.5 leading-tight">zarar</p>
+          </div>
+
+        </div>
+      )}
+    </div>
+  );
+}
