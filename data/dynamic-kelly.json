@@ -1,1635 +1,6 @@
 {
   "trades": [
     {
-      "ts": 1780604798301,
-      "mode": "KAOS",
-      "pnlUsdt": -7.969034905885639,
-      "pnlPct": -1.0022388059701544,
-      "portfolioAt": 3574.9623481879203,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780604798310,
-      "mode": "KAOS",
-      "pnlUsdt": -6.516791383575177,
-      "pnlPct": -0.8220599193687004,
-      "portfolioAt": 4362.3698857573045,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780605234630,
-      "mode": "KAOS",
-      "pnlUsdt": 2.508247310713128,
-      "pnlPct": 0.31551171931867966,
-      "portfolioAt": 3571.0958350780766,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780605594639,
-      "mode": "KAOS",
-      "pnlUsdt": -5.285457169549107,
-      "pnlPct": -0.6648561614426902,
-      "portfolioAt": 2773.1310079754307,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780605594650,
-      "mode": "KAOS",
-      "pnlUsdt": -3.0127447232979305,
-      "pnlPct": -0.3795016077170507,
-      "portfolioAt": 3565.1764631154374,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780605594661,
-      "mode": "KAOS",
-      "pnlUsdt": -2.0811356584250404,
-      "pnlPct": -0.26214927048260744,
-      "portfolioAt": 4358.159760128499,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780605834649,
-      "mode": "KAOS",
-      "pnlUsdt": -2.8909355025874692,
-      "pnlPct": -0.36489247311829176,
-      "portfolioAt": 4356.455952553672,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780606074642,
-      "mode": "KAOS",
-      "pnlUsdt": -7.585039514574549,
-      "pnlPct": -0.9524408284023816,
-      "portfolioAt": 3560.6265394882494,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780606074653,
-      "mode": "KAOS",
-      "pnlUsdt": -5.681796995656446,
-      "pnlPct": -0.7147116359947747,
-      "portfolioAt": 4351.111381201574,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780606074662,
-      "mode": "KAOS",
-      "pnlUsdt": -7.253817324496277,
-      "pnlPct": -0.9114186463469361,
-      "portfolioAt": 5140.9288795201155,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780606074672,
-      "mode": "KAOS",
-      "pnlUsdt": -5.27886891643172,
-      "pnlPct": -0.6659638554216848,
-      "portfolioAt": 5929.501919178329,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780606074681,
-      "mode": "KAOS",
-      "pnlUsdt": -4.673467625986012,
-      "pnlPct": -0.5892307692307535,
-      "portfolioAt": 6719.162804882067,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780606314628,
-      "mode": "KAOS",
-      "pnlUsdt": -1.9947064485660422,
-      "pnlPct": -0.25217280163597694,
-      "portfolioAt": 6718.354003483763,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780606914629,
-      "mode": "KAOS",
-      "pnlUsdt": -6.338926708852083,
-      "pnlPct": -0.801118592528245,
-      "portfolioAt": 4339.694015268885,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780607034643,
-      "mode": "KAOS",
-      "pnlUsdt": 1.9837416716798235,
-      "pnlPct": 0.2507573171772382,
-      "portfolioAt": 4342.087389928352,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780607274627,
-      "mode": "KAOS",
-      "pnlUsdt": 2.612566861102086,
-      "pnlPct": 0.330268715409252,
-      "portfolioAt": 3553.5299287864027,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780607274638,
-      "mode": "KAOS",
-      "pnlUsdt": 2.2041294953542763,
-      "pnlPct": 0.2785238686378645,
-      "portfolioAt": 4348.284725348671,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780607841047,
-      "mode": "KAOS",
-      "pnlUsdt": -9.418891487602046,
-      "pnlPct": -1.1890814558059013,
-      "portfolioAt": 3547.473893191075,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780607841057,
-      "mode": "KAOS",
-      "pnlUsdt": -12.575421567851466,
-      "pnlPct": -1.5880471477901843,
-      "portfolioAt": 4327.9573543875595,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780608448868,
-      "mode": "KAOS",
-      "pnlUsdt": -8.289825741251688,
-      "pnlPct": -1.0491593653800635,
-      "portfolioAt": 3529.43560585222,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780608568865,
-      "mode": "KAOS",
-      "pnlUsdt": -8.323901797844488,
-      "pnlPct": -1.0563492063492033,
-      "portfolioAt": 3522.288325141395,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780608688865,
-      "mode": "KAOS",
-      "pnlUsdt": -10.481154417691611,
-      "pnlPct": -1.323202638063466,
-      "portfolioAt": 4305.0933654652345,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780608688875,
-      "mode": "KAOS",
-      "pnlUsdt": -10.61837993267937,
-      "pnlPct": -1.3397169493429049,
-      "portfolioAt": 5088.240615666713,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780608808880,
-      "mode": "KAOS",
-      "pnlUsdt": -8.444702263789342,
-      "pnlPct": -1.0672106068332559,
-      "portfolioAt": 5872.264722057318,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780608928866,
-      "mode": "KAOS",
-      "pnlUsdt": -11.930047356846098,
-      "pnlPct": -1.5074386503067552,
-      "portfolioAt": 6652.9255291928475,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780609048865,
-      "mode": "KAOS",
-      "pnlUsdt": -13.702706096486287,
-      "pnlPct": -1.7195969765039762,
-      "portfolioAt": 7437.264394122703,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780609168868,
-      "mode": "KAOS",
-      "pnlUsdt": -9.619838278386812,
-      "pnlPct": -1.2079502608988386,
-      "portfolioAt": 8225.209816645462,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780609289333,
-      "mode": "KAOS",
-      "pnlUsdt": -12.48531464464879,
-      "pnlPct": -1.5683263899815878,
-      "portfolioAt": 9010.001764241775,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780610368880,
-      "mode": "KAOS",
-      "pnlUsdt": -4.30633006490978,
-      "pnlPct": -0.5488794479926916,
-      "portfolioAt": 5082.989521832149,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780610608875,
-      "mode": "KAOS",
-      "pnlUsdt": 2.9495542630205107,
-      "pnlPct": 0.37634260849650836,
-      "portfolioAt": 5087.117784964229,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780610848874,
-      "mode": "KAOS",
-      "pnlUsdt": -4.318841586887976,
-      "pnlPct": -0.550055604982228,
-      "portfolioAt": 4300.131596681212,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780610968870,
-      "mode": "KAOS",
-      "pnlUsdt": -3.9271407078517466,
-      "pnlPct": -0.5003419672391173,
-      "portfolioAt": 5082.2710563935625,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780610968883,
-      "mode": "KAOS",
-      "pnlUsdt": -2.561488346794439,
-      "pnlPct": -0.3264160659114449,
-      "portfolioAt": 5865.616714023182,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780610968895,
-      "mode": "KAOS",
-      "pnlUsdt": -5.279844668656034,
-      "pnlPct": -0.6735846907392626,
-      "portfolioAt": 6645.352289011737,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780611208873,
-      "mode": "KAOS",
-      "pnlUsdt": -1.2332835363916295,
-      "pnlPct": -0.15739022961040838,
-      "portfolioAt": 6645.294336943503,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780611808875,
-      "mode": "KAOS",
-      "pnlUsdt": -16.068628530213633,
-      "pnlPct": -2.050404940487642,
-      "portfolioAt": 3495.634478941801,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780612408875,
-      "mode": "KAOS",
-      "pnlUsdt": -4.329333092265465,
-      "pnlPct": -0.5522025939177282,
-      "portfolioAt": 3492.293299750474,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780612408886,
-      "mode": "KAOS",
-      "pnlUsdt": -8.499745142729259,
-      "pnlPct": -1.0838785046728932,
-      "portfolioAt": 4269.161577508012,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780612648882,
-      "mode": "KAOS",
-      "pnlUsdt": -6.042234383605976,
-      "pnlPct": -0.7734451086956554,
-      "portfolioAt": 4264.287503315413,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613368882,
-      "mode": "KAOS",
-      "pnlUsdt": 2.8638810000874626,
-      "pnlPct": 0.3655328714622554,
-      "portfolioAt": 4271.0449809791935,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613368893,
-      "mode": "KAOS",
-      "pnlUsdt": 4.342492286959306,
-      "pnlPct": 0.5561837455830393,
-      "portfolioAt": 5057.3285272202365,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613608887,
-      "mode": "KAOS",
-      "pnlUsdt": 5.354131651742204,
-      "pnlPct": 0.683942190359972,
-      "portfolioAt": 4282.786876584612,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613848885,
-      "mode": "KAOS",
-      "pnlUsdt": 3.003753343759791,
-      "pnlPct": 0.3827568825725403,
-      "portfolioAt": 3505.993359630908,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613848896,
-      "mode": "KAOS",
-      "pnlUsdt": 3.5030803011340326,
-      "pnlPct": 0.44710476791521736,
-      "portfolioAt": 4294.178436841615,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613848908,
-      "mode": "KAOS",
-      "pnlUsdt": 2.491043717428822,
-      "pnlPct": 0.31892506232586637,
-      "portfolioAt": 5078.918775184146,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613848921,
-      "mode": "KAOS",
-      "pnlUsdt": 1.9958517387747028,
-      "pnlPct": 0.25433908380930925,
-      "portfolioAt": 5866.814907561962,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613848931,
-      "mode": "KAOS",
-      "pnlUsdt": 4.015076972388542,
-      "pnlPct": 0.5122843103645167,
-      "portfolioAt": 6655.769024219815,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613848940,
-      "mode": "KAOS",
-      "pnlUsdt": 9.23446207437396,
-      "pnlPct": 1.1801739600216063,
-      "portfolioAt": 7448.651175171328,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613848949,
-      "mode": "KAOS",
-      "pnlUsdt": 4.311238994448868,
-      "pnlPct": 0.5504088785046809,
-      "portfolioAt": 8237.42078425864,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780613968880,
-      "mode": "KAOS",
-      "pnlUsdt": 2.189006239648383,
-      "pnlPct": 0.27893629807690923,
-      "portfolioAt": 8242.172040076279,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780614448886,
-      "mode": "KAOS",
-      "pnlUsdt": 2.1444848365376177,
-      "pnlPct": 0.2728549540347073,
-      "portfolioAt": 5887.692952965112,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780614688895,
-      "mode": "KAOS",
-      "pnlUsdt": -2.991304966727835,
-      "pnlPct": -0.38063557873140774,
-      "portfolioAt": 5098.456062000058,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780615168891,
-      "mode": "KAOS",
-      "pnlUsdt": -22.43268172479275,
-      "pnlPct": -2.8550335463597927,
-      "portfolioAt": 3505.230376477928,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780615168906,
-      "mode": "KAOS",
-      "pnlUsdt": -5.613692974843339,
-      "pnlPct": -0.7145963530519568,
-      "portfolioAt": 4286.367091817277,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780615168921,
-      "mode": "KAOS",
-      "pnlUsdt": -5.001358242589269,
-      "pnlPct": -0.6362764021319417,
-      "portfolioAt": 5068.5773933441,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780615168930,
-      "mode": "KAOS",
-      "pnlUsdt": -8.717551057946418,
-      "pnlPct": -1.108304272013945,
-      "portfolioAt": 5847.600619116655,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780615168939,
-      "mode": "KAOS",
-      "pnlUsdt": -6.133027285179641,
-      "pnlPct": -0.7803842269099721,
-      "portfolioAt": 6628.541137953394,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780615168949,
-      "mode": "KAOS",
-      "pnlUsdt": -7.405161933725447,
-      "pnlPct": -0.9412613122172148,
-      "portfolioAt": 7409.038931526939,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780615168962,
-      "mode": "KAOS",
-      "pnlUsdt": -7.53856847986373,
-      "pnlPct": -0.9586416184971046,
-      "portfolioAt": 8189.055423519236,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780616008889,
-      "mode": "KAOS",
-      "pnlUsdt": 1.990845784518018,
-      "pnlPct": 0.25475696354453514,
-      "portfolioAt": 5065.571902586991,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780616128892,
-      "mode": "KAOS",
-      "pnlUsdt": 2.029892799597172,
-      "pnlPct": 0.2596486090776079,
-      "portfolioAt": 5068.6071019295705,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780616488890,
-      "mode": "KAOS",
-      "pnlUsdt": 1.9878592066676386,
-      "pnlPct": 0.25438048906492505,
-      "portfolioAt": 3505.2062797968224,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780616488901,
-      "mode": "KAOS",
-      "pnlUsdt": 2.1345084896214663,
-      "pnlPct": 0.2731034032602304,
-      "portfolioAt": 4290.0908402095765,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780616488910,
-      "mode": "KAOS",
-      "pnlUsdt": 2.1124243295825655,
-      "pnlPct": 0.27018695306284385,
-      "portfolioAt": 5075.216509327483,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780616608897,
-      "mode": "KAOS",
-      "pnlUsdt": -8.60030943600669,
-      "pnlPct": -1.0986827968777448,
-      "portfolioAt": 5067.830177771115,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780616968892,
-      "mode": "KAOS",
-      "pnlUsdt": -4.79354525732548,
-      "pnlPct": -0.6126157407407437,
-      "portfolioAt": 3498.2794119575674,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780617088895,
-      "mode": "KAOS",
-      "pnlUsdt": 2.485230725414004,
-      "pnlPct": 0.31782299033767514,
-      "portfolioAt": 4283.894678450066,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780617088912,
-      "mode": "KAOS",
-      "pnlUsdt": 5.231677845322082,
-      "pnlPct": 0.6683121019108389,
-      "portfolioAt": 5073.124952130827,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780617209352,
-      "mode": "KAOS",
-      "pnlUsdt": 2.2464372315733376,
-      "pnlPct": 0.28711723534557865,
-      "portfolioAt": 5077.096356385017,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780617209362,
-      "mode": "KAOS",
-      "pnlUsdt": 2.193553624463725,
-      "pnlPct": 0.28022320416948826,
-      "portfolioAt": 5863.254622926905,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780618168904,
-      "mode": "KAOS",
-      "pnlUsdt": 2.71978127597807,
-      "pnlPct": 0.34713930348259237,
-      "portfolioAt": 3516.173857068294,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780618408904,
-      "mode": "KAOS",
-      "pnlUsdt": -3.886839312779072,
-      "pnlPct": -0.49616050808314294,
-      "portfolioAt": 3513.157889711464,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780618528900,
-      "mode": "KAOS",
-      "pnlUsdt": -2.58266380397112,
-      "pnlPct": -0.3299524054540664,
-      "portfolioAt": 4294.4865624007525,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780618528911,
-      "mode": "KAOS",
-      "pnlUsdt": -5.950548077525502,
-      "pnlPct": -0.7591612102054835,
-      "portfolioAt": 5073.540123173925,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780618648901,
-      "mode": "KAOS",
-      "pnlUsdt": 2.3487643481719003,
-      "pnlPct": 0.29970747074708987,
-      "portfolioAt": 5860.7526804409,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619008914,
-      "mode": "KAOS",
-      "pnlUsdt": 2.788794411936554,
-      "pnlPct": 0.35653621445141326,
-      "portfolioAt": 4299.6608158865665,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619008924,
-      "mode": "KAOS",
-      "pnlUsdt": 3.537543650455478,
-      "pnlPct": 0.45209470213733677,
-      "portfolioAt": 5086.85407054046,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619008933,
-      "mode": "KAOS",
-      "pnlUsdt": 3.746528439847661,
-      "pnlPct": 0.4787415730337009,
-      "portfolioAt": 5874.35662187533,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619368903,
-      "mode": "KAOS",
-      "pnlUsdt": 14.682979547158434,
-      "pnlPct": 1.8718637589928047,
-      "portfolioAt": 4321.679968359436,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619488913,
-      "mode": "KAOS",
-      "pnlUsdt": 2.373805579314947,
-      "pnlPct": 0.3024564183835238,
-      "portfolioAt": 4325.894331361627,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619848905,
-      "mode": "KAOS",
-      "pnlUsdt": -1.1766766889701112,
-      "pnlPct": -0.15020381981419773,
-      "portfolioAt": 4322.697112547142,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619848915,
-      "mode": "KAOS",
-      "pnlUsdt": -2.6483405847192847,
-      "pnlPct": -0.3379252863737451,
-      "portfolioAt": 5104.9291780960675,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619848926,
-      "mode": "KAOS",
-      "pnlUsdt": -2.3126592919887257,
-      "pnlPct": -0.2950711382113631,
-      "portfolioAt": 5887.554610962779,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619848936,
-      "mode": "KAOS",
-      "pnlUsdt": -4.191338347871623,
-      "pnlPct": -0.5328544061302457,
-      "portfolioAt": 6671.123167818194,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780619968905,
-      "mode": "KAOS",
-      "pnlUsdt": -2.5576622507743836,
-      "pnlPct": -0.32615689731159264,
-      "portfolioAt": 7453.922302742044,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780620689363,
-      "mode": "KAOS",
-      "pnlUsdt": -4.650485501759576,
-      "pnlPct": -0.5919504643963066,
-      "portfolioAt": 3522.021706462622,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780620689377,
-      "mode": "KAOS",
-      "pnlUsdt": -3.003532767071823,
-      "pnlPct": -0.3821138211382114,
-      "portfolioAt": 4306.226766315113,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780620808912,
-      "mode": "KAOS",
-      "pnlUsdt": -4.221408216832333,
-      "pnlPct": -0.5373331664919908,
-      "portfolioAt": 5088.803627851227,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780620808924,
-      "mode": "KAOS",
-      "pnlUsdt": -3.8628641872222493,
-      "pnlPct": -0.4916531327463956,
-      "portfolioAt": 5871.806201959098,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780620808936,
-      "mode": "KAOS",
-      "pnlUsdt": -4.172641333817442,
-      "pnlPct": -0.5328089773362957,
-      "portfolioAt": 6651.946228888497,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780620808946,
-      "mode": "KAOS",
-      "pnlUsdt": -3.2336876596433854,
-      "pnlPct": -0.41154573215064616,
-      "portfolioAt": 7435.631610045095,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780620808958,
-      "mode": "KAOS",
-      "pnlUsdt": -2.4896378031320534,
-      "pnlPct": -0.31842405314295913,
-      "portfolioAt": 8216.1761331366,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780620808969,
-      "mode": "KAOS",
-      "pnlUsdt": -4.371671926907988,
-      "pnlPct": -0.5566583766674242,
-      "portfolioAt": 8998.322058892238,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780620928917,
-      "mode": "KAOS",
-      "pnlUsdt": -3.61322464705498,
-      "pnlPct": -0.46032608695653005,
-      "portfolioAt": 8995.88439679269,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780621408917,
-      "mode": "KAOS",
-      "pnlUsdt": -4.516973509614722,
-      "pnlPct": -0.5764112574522505,
-      "portfolioAt": 8992.5403711865,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780622008924,
-      "mode": "KAOS",
-      "pnlUsdt": -0.9711753656435875,
-      "pnlPct": -0.12399592297016168,
-      "portfolioAt": 7426.005316625697,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780622368920,
-      "mode": "KAOS",
-      "pnlUsdt": 2.9656636748818377,
-      "pnlPct": 0.3786260102865546,
-      "portfolioAt": 5863.185420940536,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780622728932,
-      "mode": "KAOS",
-      "pnlUsdt": -0.13605702736242464,
-      "pnlPct": -0.017356194690263387,
-      "portfolioAt": 4296.0728034092945,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780623088926,
-      "mode": "KAOS",
-      "pnlUsdt": 2.96105239469704,
-      "pnlPct": 0.3779709831095704,
-      "portfolioAt": 4300.834957582556,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780623088937,
-      "mode": "KAOS",
-      "pnlUsdt": 3.5453451544648193,
-      "pnlPct": 0.45257657781127386,
-      "portfolioAt": 5088.928019271245,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780623088946,
-      "mode": "KAOS",
-      "pnlUsdt": 2.487950317360956,
-      "pnlPct": 0.3174170442917817,
-      "portfolioAt": 5876.405627837928,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780623088956,
-      "mode": "KAOS",
-      "pnlUsdt": 1.957114213416646,
-      "pnlPct": 0.24977329177014912,
-      "portfolioAt": 6663.096667470296,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780623088966,
-      "mode": "KAOS",
-      "pnlUsdt": 2.3056465333326264,
-      "pnlPct": 0.2939593301435282,
-      "portfolioAt": 7450.923455607471,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780623088975,
-      "mode": "KAOS",
-      "pnlUsdt": 7.0116096296347745,
-      "pnlPct": 0.8957267441860592,
-      "portfolioAt": 8241.89983157249,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780623568922,
-      "mode": "KAOS",
-      "pnlUsdt": -5.900324367568789,
-      "pnlPct": -0.7526839565741971,
-      "portfolioAt": 5878.799935439282,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780623568935,
-      "mode": "KAOS",
-      "pnlUsdt": -3.8100629952064544,
-      "pnlPct": -0.484635264997101,
-      "portfolioAt": 6662.338378786085,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780623808926,
-      "mode": "KAOS",
-      "pnlUsdt": -2.32363621614396,
-      "pnlPct": -0.2959611451942743,
-      "portfolioAt": 6661.191555393866,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780625368930,
-      "mode": "KAOS",
-      "pnlUsdt": -7.356537711891471,
-      "pnlPct": -0.9357113638687994,
-      "portfolioAt": 7441.207002200291,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780626088936,
-      "mode": "KAOS",
-      "pnlUsdt": -6.1856879391949935,
-      "pnlPct": -0.789625571139172,
-      "portfolioAt": 8219.562367809172,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780626088947,
-      "mode": "KAOS",
-      "pnlUsdt": -5.513907531496697,
-      "pnlPct": -0.7015119777899687,
-      "portfolioAt": 9001.227545327243,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780626568934,
-      "mode": "KAOS",
-      "pnlUsdt": -6.844138646564457,
-      "pnlPct": -0.8724582015363787,
-      "portfolioAt": 8211.661908999196,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780627408937,
-      "mode": "KAOS",
-      "pnlUsdt": -4.034136472591571,
-      "pnlPct": -0.5146278407250446,
-      "portfolioAt": 8209.151576056789,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780627408948,
-      "mode": "KAOS",
-      "pnlUsdt": -5.428945076314461,
-      "pnlPct": -0.6928706261509987,
-      "portfolioAt": 8988.438589200703,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780632448959,
-      "mode": "KAOS",
-      "pnlUsdt": 5.744959120320546,
-      "pnlPct": 0.7336746567372582,
-      "portfolioAt": 8995.363300441337,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633166671,
-      "mode": "KAOS",
-      "pnlUsdt": -5.691450803065305,
-      "pnlPct": -0.7263392467010458,
-      "portfolioAt": 4290.146545279956,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633166681,
-      "mode": "KAOS",
-      "pnlUsdt": -5.963719612900583,
-      "pnlPct": -0.761040327749585,
-      "portfolioAt": 5068.981951742144,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633166691,
-      "mode": "KAOS",
-      "pnlUsdt": -3.847563930695941,
-      "pnlPct": -0.4910409556314036,
-      "portfolioAt": 5849.860261221348,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633166701,
-      "mode": "KAOS",
-      "pnlUsdt": -5.92371305121894,
-      "pnlPct": -0.755980403621904,
-      "portfolioAt": 6628.688593297311,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633406677,
-      "mode": "KAOS",
-      "pnlUsdt": 3.5413322583569933,
-      "pnlPct": 0.45223690310617487,
-      "portfolioAt": 5852.177188136093,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633526678,
-      "mode": "KAOS",
-      "pnlUsdt": 3.4279526097631345,
-      "pnlPct": 0.4384140446475832,
-      "portfolioAt": 5856.503529017168,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633526694,
-      "mode": "KAOS",
-      "pnlUsdt": 5.349293093277904,
-      "pnlPct": 0.6837008343265732,
-      "portfolioAt": 6645.433920285531,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633646678,
-      "mode": "KAOS",
-      "pnlUsdt": 2.0860399647377514,
-      "pnlPct": 0.26621906241548327,
-      "portfolioAt": 6649.675592931054,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633646689,
-      "mode": "KAOS",
-      "pnlUsdt": 4.1906888625787895,
-      "pnlPct": 0.5357728864141843,
-      "portfolioAt": 7437.219932646675,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780633646700,
-      "mode": "KAOS",
-      "pnlUsdt": 2.165694524727779,
-      "pnlPct": 0.2764880609066767,
-      "portfolioAt": 8223.849879234636,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780634006678,
-      "mode": "KAOS",
-      "pnlUsdt": -3.8387007902383052,
-      "pnlPct": -0.49050458715597034,
-      "portfolioAt": 6650.697629432602,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780634006689,
-      "mode": "KAOS",
-      "pnlUsdt": -1.9899297735791281,
-      "pnlPct": -0.2536259259259094,
-      "portfolioAt": 7434.476391578366,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780634696420,
-      "mode": "KAOS",
-      "pnlUsdt": -3.7319974469852646,
-      "pnlPct": -0.4759712336891943,
-      "portfolioAt": 4295.561317478688,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780634696431,
-      "mode": "KAOS",
-      "pnlUsdt": -2.5661443083106237,
-      "pnlPct": -0.32735888548416847,
-      "portfolioAt": 5078.063250655523,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780634696440,
-      "mode": "KAOS",
-      "pnlUsdt": -2.809613599793975,
-      "pnlPct": -0.35822528363047146,
-      "portfolioAt": 5860.743594838436,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780634696449,
-      "mode": "KAOS",
-      "pnlUsdt": -1.536941647886365,
-      "pnlPct": -0.19604838709677985,
-      "portfolioAt": 6644.342686162508,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780634816424,
-      "mode": "KAOS",
-      "pnlUsdt": -5.636357884441119,
-      "pnlPct": -0.7187499999999981,
-      "portfolioAt": 7424.068187148775,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780634816435,
-      "mode": "KAOS",
-      "pnlUsdt": -5.4446342085619195,
-      "pnlPct": -0.693883913143653,
-      "portfolioAt": 8204.45801754599,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780634936431,
-      "mode": "KAOS",
-      "pnlUsdt": -1.811106998379066,
-      "pnlPct": -0.23125871282527313,
-      "portfolioAt": 8203.821160751755,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780635231986,
-      "mode": "KAOS",
-      "pnlUsdt": 2.7287485351529943,
-      "pnlPct": 0.3485942244836524,
-      "portfolioAt": 6641.916507964451,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780635351986,
-      "mode": "KAOS",
-      "pnlUsdt": 2.890384502746566,
-      "pnlPct": 0.36915947516731173,
-      "portfolioAt": 6645.627086513323,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780635591997,
-      "mode": "KAOS",
-      "pnlUsdt": 4.1735414759462035,
-      "pnlPct": 0.5324516782773916,
-      "portfolioAt": 5867.2361042102875,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780635592009,
-      "mode": "KAOS",
-      "pnlUsdt": 2.734571051044086,
-      "pnlPct": 0.3489684625492894,
-      "portfolioAt": 6654.764558576806,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780635592019,
-      "mode": "KAOS",
-      "pnlUsdt": 3.230283677377145,
-      "pnlPct": 0.41238315736058007,
-      "portfolioAt": 7442.494082900748,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780635592028,
-      "mode": "KAOS",
-      "pnlUsdt": 5.6825598641247685,
-      "pnlPct": 0.7258839696924627,
-      "portfolioAt": 8232.202919557214,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780635951990,
-      "mode": "KAOS",
-      "pnlUsdt": -2.9595007797001287,
-      "pnlPct": -0.3767850907821167,
-      "portfolioAt": 6661.083120759718,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780636071994,
-      "mode": "KAOS",
-      "pnlUsdt": -2.3965313311253515,
-      "pnlPct": -0.30514341410679285,
-      "portfolioAt": 6660.341097540691,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780636191994,
-      "mode": "KAOS",
-      "pnlUsdt": -3.042772662876175,
-      "pnlPct": -0.38812680187312115,
-      "portfolioAt": 6657.401612075846,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780636707896,
-      "mode": "KAOS",
-      "pnlUsdt": -4.409152507365098,
-      "pnlPct": -0.5621295981171953,
-      "portfolioAt": 5084.873844025918,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637307894,
-      "mode": "KAOS",
-      "pnlUsdt": 4.917833996049528,
-      "pnlPct": 0.6274485125858161,
-      "portfolioAt": 3523.6681311279594,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637307905,
-      "mode": "KAOS",
-      "pnlUsdt": 4.380098109248052,
-      "pnlPct": 0.5586879432624116,
-      "portfolioAt": 4313.225644949886,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637547902,
-      "mode": "KAOS",
-      "pnlUsdt": 8.078615872934883,
-      "pnlPct": 1.0298592188919309,
-      "portfolioAt": 3536.3414226364252,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637547913,
-      "mode": "KAOS",
-      "pnlUsdt": 2.6098016725215984,
-      "pnlPct": 0.331973984657603,
-      "portfolioAt": 4326.279731008277,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637667901,
-      "mode": "KAOS",
-      "pnlUsdt": -1.5505491245865104,
-      "pnlPct": -0.19794921084581632,
-      "portfolioAt": 4323.3976206277,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637667914,
-      "mode": "KAOS",
-      "pnlUsdt": -3.482597570970698,
-      "pnlPct": -0.44396092065455384,
-      "portfolioAt": 5105.527814902255,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637787903,
-      "mode": "KAOS",
-      "pnlUsdt": -5.84095154291404,
-      "pnlPct": -0.7450587980820136,
-      "portfolioAt": 5098.136864978848,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637787920,
-      "mode": "KAOS",
-      "pnlUsdt": -3.3810511346468806,
-      "pnlPct": -0.43078679311558293,
-      "portfolioAt": 5880.7863143051145,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637787931,
-      "mode": "KAOS",
-      "pnlUsdt": -6.957106259494747,
-      "pnlPct": -0.8863669859985303,
-      "portfolioAt": 6659.903551712779,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637787941,
-      "mode": "KAOS",
-      "pnlUsdt": -4.1647111208685335,
-      "pnlPct": -0.5305129240710704,
-      "portfolioAt": 7441.948959880587,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637787952,
-      "mode": "KAOS",
-      "pnlUsdt": -5.804085428484355,
-      "pnlPct": -0.7377941176470637,
-      "portfolioAt": 8224.00232835884,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780637907898,
-      "mode": "KAOS",
-      "pnlUsdt": -4.703061298132486,
-      "pnlPct": -0.5984964093357442,
-      "portfolioAt": 9006.288125295925,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780638147896,
-      "mode": "KAOS",
-      "pnlUsdt": -3.952632028197752,
-      "pnlPct": -0.5038612810839967,
-      "portfolioAt": 9003.510112208543,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780638507036,
-      "mode": "KAOS",
-      "pnlUsdt": -15.300677978297225,
-      "pnlPct": -1.9504504504504447,
-      "portfolioAt": 7421.405058800614,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780638867035,
-      "mode": "KAOS",
-      "pnlUsdt": -4.657440994869567,
-      "pnlPct": -0.5947675110001115,
-      "portfolioAt": 5851.752834406464,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780638987032,
-      "mode": "KAOS",
-      "pnlUsdt": -5.808037194397964,
-      "pnlPct": -0.7415266829006603,
-      "portfolioAt": 5846.67793685889,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780638987042,
-      "mode": "KAOS",
-      "pnlUsdt": -5.522581283185291,
-      "pnlPct": -0.7053890641429903,
-      "portfolioAt": 6625.239262618483,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780638987052,
-      "mode": "KAOS",
-      "pnlUsdt": -3.7427933649573224,
-      "pnlPct": -0.47758459196815106,
-      "portfolioAt": 7406.362316169723,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780639542161,
-      "mode": "KAOS",
-      "pnlUsdt": 1.9620026490246278,
-      "pnlPct": 0.25121043930088083,
-      "portfolioAt": 4282.045664671659,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780639662162,
-      "mode": "KAOS",
-      "pnlUsdt": 2.011950299948595,
-      "pnlPct": 0.25748753964658383,
-      "portfolioAt": 4287.467394931422,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780639662174,
-      "mode": "KAOS",
-      "pnlUsdt": -4.754236475781073,
-      "pnlPct": -0.6077416399450128,
-      "portfolioAt": 5066.163095683103,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780639902168,
-      "mode": "KAOS",
-      "pnlUsdt": -4.416173827808081,
-      "pnlPct": -0.5646265560165904,
-      "portfolioAt": 4281.689117741957,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780640113921,
-      "mode": "KAOS",
-      "pnlUsdt": 4.285557433160396,
-      "pnlPct": 0.5481252911038743,
-      "portfolioAt": 4287.151557909136,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780640353925,
-      "mode": "KAOS",
-      "pnlUsdt": -13.918339365365162,
-      "pnlPct": -1.7747732374743184,
-      "portfolioAt": 3499.4431179032913,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780640353942,
-      "mode": "KAOS",
-      "pnlUsdt": -15.404615233329638,
-      "pnlPct": -1.9655300008863115,
-      "portfolioAt": 4268.941924913791,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780640353955,
-      "mode": "KAOS",
-      "pnlUsdt": -14.910590039760882,
-      "pnlPct": -1.908607851985553,
-      "portfolioAt": 5036.421446995362,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780640353972,
-      "mode": "KAOS",
-      "pnlUsdt": -17.0241919831011,
-      "pnlPct": -2.1836262719704016,
-      "portfolioAt": 5800.184179895343,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780640353988,
-      "mode": "KAOS",
-      "pnlUsdt": -12.154371499481398,
-      "pnlPct": -1.5544706133738584,
-      "portfolioAt": 6571.0922109578405,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780640353999,
-      "mode": "KAOS",
-      "pnlUsdt": -11.192750486013306,
-      "pnlPct": -1.431485100984121,
-      "portfolioAt": 7342.962584790884,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780640354010,
-      "mode": "KAOS",
-      "pnlUsdt": -11.974388773681316,
-      "pnlPct": -1.5368677958127386,
-      "portfolioAt": 8111.291208698256,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780640354022,
-      "mode": "KAOS",
-      "pnlUsdt": -7.185184362160356,
-      "pnlPct": -0.921698019801995,
-      "portfolioAt": 8884.8303360898,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780641250142,
-      "mode": "KAOS",
-      "pnlUsdt": 2.1288868780577315,
-      "pnlPct": 0.2747897069464727,
-      "portfolioAt": 7338.633314347384,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780641850138,
-      "mode": "KAOS",
-      "pnlUsdt": 2.0458732681789806,
-      "pnlPct": 0.26399171395118204,
-      "portfolioAt": 4241.256596919386,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780641850148,
-      "mode": "KAOS",
-      "pnlUsdt": 2.9602462430490726,
-      "pnlPct": 0.38208909337630625,
-      "portfolioAt": 5020.1349434263,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780641850158,
-      "mode": "KAOS",
-      "pnlUsdt": 3.6062363460315003,
-      "pnlPct": 0.4652376946824284,
-      "portfolioAt": 5800.04593635475,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780641850168,
-      "mode": "KAOS",
-      "pnlUsdt": 3.278977994458855,
-      "pnlPct": 0.4231150675110293,
-      "portfolioAt": 6579.451982001146,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780641850178,
-      "mode": "KAOS",
-      "pnlUsdt": 2.520418693432336,
-      "pnlPct": 0.32515454113171677,
-      "portfolioAt": 7358.282736494056,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
-      "ts": 1780642090138,
-      "mode": "KAOS",
-      "pnlUsdt": 2.598848507377862,
-      "pnlPct": 0.33544886709708227,
-      "portfolioAt": 6583.89582064556,
-      "sniperScore": 0,
-      "confidence": 55
-    },
-    {
       "ts": 1780642090149,
       "mode": "KAOS",
       "pnlUsdt": 2.5371246212859724,
@@ -4499,22 +2870,1651 @@
       "portfolioAt": 8646.144075922752,
       "sniperScore": 0,
       "confidence": 55
+    },
+    {
+      "ts": 1780758064791,
+      "mode": "KAOS",
+      "pnlUsdt": -0.510018848927382,
+      "pnlPct": -0.15,
+      "portfolioAt": 1940.5702602100664,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780758304792,
+      "mode": "KAOS",
+      "pnlUsdt": -3.403662546727178,
+      "pnlPct": -1.0013620424841274,
+      "portfolioAt": 1938.3914378297775,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780758664753,
+      "mode": "KAOS",
+      "pnlUsdt": -5.841496212121224,
+      "pnlPct": -1.7180871212121247,
+      "portfolioAt": 1934.6550188335386,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780758664763,
+      "mode": "KAOS",
+      "pnlUsdt": -5.810588358913855,
+      "pnlPct": -1.7090909090909212,
+      "portfolioAt": 2269.331657645292,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780759144796,
+      "mode": "KAOS",
+      "pnlUsdt": -6.3659122385791855,
+      "pnlPct": -1.8728448275862155,
+      "portfolioAt": 2206.079773142827,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780759144808,
+      "mode": "KAOS",
+      "pnlUsdt": -6.82460519972784,
+      "pnlPct": -2.00719191919193,
+      "portfolioAt": 2539.768046224248,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780759144818,
+      "mode": "KAOS",
+      "pnlUsdt": -6.571342573333969,
+      "pnlPct": -1.934375000000008,
+      "portfolioAt": 2873.4157189991074,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780759144830,
+      "mode": "KAOS",
+      "pnlUsdt": -6.8558156278395,
+      "pnlPct": -2.0212546816479318,
+      "portfolioAt": 3206.2500534585424,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780759144840,
+      "mode": "KAOS",
+      "pnlUsdt": -3.987988862200255,
+      "pnlPct": -1.1784804983748705,
+      "portfolioAt": 3541.1679748890265,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780759624782,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5851355993054743,
+      "pnlPct": 0.2944403261675299,
+      "portfolioAt": 2947.822613034044,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780759624795,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5963096140114377,
+      "pnlPct": 0.3012212643678253,
+      "portfolioAt": 3146.680522541174,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780759624804,
+      "mode": "KAOS",
+      "pnlUsdt": 1.7494197491703019,
+      "pnlPct": 0.8829570184983602,
+      "portfolioAt": 3346.860602597203,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780759624815,
+      "mode": "KAOS",
+      "pnlUsdt": 1.0601766241671318,
+      "pnlPct": 0.5350823892893924,
+      "portfolioAt": 3546.352340744917,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780760104816,
+      "mode": "KAOS",
+      "pnlUsdt": 1.6229821713453358,
+      "pnlPct": 0.8180570505920177,
+      "portfolioAt": 2953.304551865866,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780760104833,
+      "mode": "KAOS",
+      "pnlUsdt": 0.6057448601022897,
+      "pnlPct": 0.3052457850903952,
+      "portfolioAt": 3152.6535969769698,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780760224795,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5023945980472284,
+      "pnlPct": 0.2528495510353762,
+      "portfolioAt": 3153.8039892292663,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780760224806,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5064217649293505,
+      "pnlPct": 0.2555996309963054,
+      "portfolioAt": 3352.739077455749,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780760224816,
+      "mode": "KAOS",
+      "pnlUsdt": -0.4031632500674055,
+      "pnlPct": -0.20326492537312896,
+      "portfolioAt": 3550.9770880441984,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780760345087,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5396843404134487,
+      "pnlPct": 0.2720265667575083,
+      "portfolioAt": 3551.5522405099105,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780760465223,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8588930982990911,
+      "pnlPct": 0.4324643782383307,
+      "portfolioAt": 3552.6446398563394,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780761064813,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5139381272925203,
+      "pnlPct": 0.258478052493599,
+      "portfolioAt": 2758.252422362851,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780761862394,
+      "mode": "KAOS",
+      "pnlUsdt": 0.979565217391309,
+      "pnlPct": 0.2881074168797968,
+      "portfolioAt": 3641.4526708074536,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780762847970,
+      "mode": "KAOS",
+      "pnlUsdt": -7.638378416163049,
+      "pnlPct": -2.2459622443628624,
+      "portfolioAt": 1933.5018741562621,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780763250757,
+      "mode": "KAOS",
+      "pnlUsdt": -3.2535666218035035,
+      "pnlPct": -0.9569313593539717,
+      "portfolioAt": 1931.071815211858,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780763250768,
+      "mode": "KAOS",
+      "pnlUsdt": -0.6822454843326441,
+      "pnlPct": -0.20060063016936802,
+      "portfolioAt": 2271.000959069891,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780763250779,
+      "mode": "KAOS",
+      "pnlUsdt": -1.9144755638827764,
+      "pnlPct": -0.5629132231405013,
+      "portfolioAt": 2609.6969479821646,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780763250788,
+      "mode": "KAOS",
+      "pnlUsdt": -1.7895882578699647,
+      "pnlPct": -0.5268384663733364,
+      "portfolioAt": 2948.100358710388,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780764090751,
+      "mode": "KAOS",
+      "pnlUsdt": 1.3044176582707712,
+      "pnlPct": 0.38521692554901366,
+      "portfolioAt": 1933.9850107413924,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780764330752,
+      "mode": "KAOS",
+      "pnlUsdt": 2.9138977185025605,
+      "pnlPct": 0.8614944059669625,
+      "portfolioAt": 1937.4088326768324,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780764330762,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8984080105722899,
+      "pnlPct": 0.2652008310249374,
+      "portfolioAt": 2277.5816007483268,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780764450748,
+      "mode": "KAOS",
+      "pnlUsdt": 1.2463815857455112,
+      "pnlPct": 0.3680656709048371,
+      "portfolioAt": 2279.182821415044,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780764450759,
+      "mode": "KAOS",
+      "pnlUsdt": -0.15107722278607216,
+      "pnlPct": -0.04459388185653286,
+      "portfolioAt": 2618.324830697139,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780764450769,
+      "mode": "KAOS",
+      "pnlUsdt": -0.04305232253676172,
+      "pnlPct": -0.012717293781212651,
+      "portfolioAt": 2957.323606951996,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780764930760,
+      "mode": "KAOS",
+      "pnlUsdt": -3.371103496609477,
+      "pnlPct": -0.9919167983149136,
+      "portfolioAt": 2215.3030531853437,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780764930772,
+      "mode": "KAOS",
+      "pnlUsdt": -0.7348673547829215,
+      "pnlPct": -0.36765289025413356,
+      "portfolioAt": 2414.74843052032,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780765290747,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8654820418820075,
+      "pnlPct": 0.43373605947954474,
+      "portfolioAt": 2216.0265622795696,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780765530744,
+      "mode": "KAOS",
+      "pnlUsdt": -1.5636180352922509,
+      "pnlPct": -0.7831045406547061,
+      "portfolioAt": 2214.7614991442197,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780768553361,
+      "mode": "KAOS",
+      "pnlUsdt": -5.980940138179073,
+      "pnlPct": -1.7584689887231428,
+      "portfolioAt": 2349.7137661000434,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780768553374,
+      "mode": "KAOS",
+      "pnlUsdt": -3.3034045472813296,
+      "pnlPct": -1.65263157894735,
+      "portfolioAt": 2546.5954747869673,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780769693086,
+      "mode": "KAOS",
+      "pnlUsdt": 0.9492167704828297,
+      "pnlPct": 0.28094339622642234,
+      "portfolioAt": 2208.421291172691,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780770413112,
+      "mode": "KAOS",
+      "pnlUsdt": 4.753713392236451,
+      "pnlPct": 1.405461621041333,
+      "portfolioAt": 2213.686300515312,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780770413130,
+      "mode": "KAOS",
+      "pnlUsdt": 1.0741455097507102,
+      "pnlPct": 0.5372420907840542,
+      "portfolioAt": 2414.998343820056,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780770533100,
+      "mode": "KAOS",
+      "pnlUsdt": 0.9021387593894403,
+      "pnlPct": 0.2656229780940872,
+      "portfolioAt": 2417.448000358396,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780770533111,
+      "mode": "KAOS",
+      "pnlUsdt": 1.1015499272012597,
+      "pnlPct": 0.32533033826639207,
+      "portfolioAt": 2757.6529329946898,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780771253101,
+      "mode": "KAOS",
+      "pnlUsdt": -1.4069642737256063,
+      "pnlPct": -0.4140724101479927,
+      "portfolioAt": 2077.979887618565,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780772902878,
+      "mode": "KAOS",
+      "pnlUsdt": 1.3494997404210496,
+      "pnlPct": 0.3975342465753432,
+      "portfolioAt": 2079.8399837459547,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780773652561,
+      "mode": "KAOS",
+      "pnlUsdt": -1.851502880474957,
+      "pnlPct": -0.5455329765289648,
+      "portfolioAt": 2078.4554761205704,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780778894702,
+      "mode": "KAOS",
+      "pnlUsdt": -2.3190765056832054,
+      "pnlPct": -0.6832177161152636,
+      "portfolioAt": 2076.4384490809634,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780779134746,
+      "mode": "KAOS",
+      "pnlUsdt": 1.0059722862341007,
+      "pnlPct": 0.29666347381865754,
+      "portfolioAt": 2077.954201328424,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780779734716,
+      "mode": "KAOS",
+      "pnlUsdt": 0.9411003880156475,
+      "pnlPct": 0.27771535580525275,
+      "portfolioAt": 2079.4046980251055,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780779974707,
+      "mode": "KAOS",
+      "pnlUsdt": -1.4115781816386093,
+      "pnlPct": -0.41618273841236275,
+      "portfolioAt": 2078.5012012531665,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780780454716,
+      "mode": "KAOS",
+      "pnlUsdt": -1.9041952440466918,
+      "pnlPct": -0.5606506849315099,
+      "portfolioAt": 2077.353987165371,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780780574710,
+      "mode": "KAOS",
+      "pnlUsdt": 1.3326526378971386,
+      "pnlPct": 0.39267074742268876,
+      "portfolioAt": 2078.8244918464675,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780780694710,
+      "mode": "KAOS",
+      "pnlUsdt": -3.959959726306517,
+      "pnlPct": -1.1667816955301717,
+      "portfolioAt": 2215.1109670672267,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780781534734,
+      "mode": "KAOS",
+      "pnlUsdt": 1.1156320310268997,
+      "pnlPct": 0.328364361702135,
+      "portfolioAt": 2356.6214321084603,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780783454732,
+      "mode": "KAOS",
+      "pnlUsdt": -2.834923527888174,
+      "pnlPct": -1.4195606140815227,
+      "portfolioAt": 2354.0841620717533,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780788974759,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5220892308058662,
+      "pnlPct": 0.2612139917695387,
+      "portfolioAt": 2355.179121262001,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780789334742,
+      "mode": "KAOS",
+      "pnlUsdt": 0.9611344128724731,
+      "pnlPct": 0.28268659202131563,
+      "portfolioAt": 2496.974717785505,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780789334754,
+      "mode": "KAOS",
+      "pnlUsdt": 1.3232068761487672,
+      "pnlPct": 0.38993614147121364,
+      "portfolioAt": 2838.1476866865255,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780789334764,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8849403690369853,
+      "pnlPct": 0.443186724230987,
+      "portfolioAt": 3039.0096730952323,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780789334774,
+      "mode": "KAOS",
+      "pnlUsdt": 0.9758472511288121,
+      "pnlPct": 0.488906649616362,
+      "portfolioAt": 3239.883742705743,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780790534742,
+      "mode": "KAOS",
+      "pnlUsdt": 0.968450727644024,
+      "pnlPct": 0.28480660757454196,
+      "portfolioAt": 2781.5458487086094,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780790534755,
+      "mode": "KAOS",
+      "pnlUsdt": 4.921231470351128,
+      "pnlPct": 2.4604544827586285,
+      "portfolioAt": 2986.784126248756,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780792214748,
+      "mode": "KAOS",
+      "pnlUsdt": 0.6546758684212962,
+      "pnlPct": 0.3267674082556196,
+      "portfolioAt": 2787.7232754244674,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780792334759,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5658930742900914,
+      "pnlPct": 0.2829228177150255,
+      "portfolioAt": 2788.555773815879,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780792334770,
+      "mode": "KAOS",
+      "pnlUsdt": 1.0937748838793002,
+      "pnlPct": 0.5469018240343283,
+      "portfolioAt": 2989.9453274408606,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780792334781,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8227486269793907,
+      "pnlPct": 0.4112697745095433,
+      "portfolioAt": 3191.119832255492,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780792694772,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5041557761309624,
+      "pnlPct": 0.25251762336353617,
+      "portfolioAt": 2790.1749657940545,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780792694783,
+      "mode": "KAOS",
+      "pnlUsdt": 1.1461692523755118,
+      "pnlPct": 0.33684531059682454,
+      "portfolioAt": 3132.098535929589,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780793774763,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8419924986430436,
+      "pnlPct": 0.41987867538266777,
+      "portfolioAt": 2932.751733449669,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794254778,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5343737356399016,
+      "pnlPct": 0.2674375924791905,
+      "portfolioAt": 2933.0105495147927,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794254791,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7501746886221343,
+      "pnlPct": 0.37502138318670325,
+      "portfolioAt": 3134.0967424915484,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794254803,
+      "mode": "KAOS",
+      "pnlUsdt": 1.509410259374515,
+      "pnlPct": 0.7526168969181799,
+      "portfolioAt": 3336.4632696675144,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794254815,
+      "mode": "KAOS",
+      "pnlUsdt": 2.5595792439178497,
+      "pnlPct": 1.2773090811822776,
+      "portfolioAt": 3539.7139792685844,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794494762,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5845167917636989,
+      "pnlPct": 0.2917219762840822,
+      "portfolioAt": 3339.748766771521,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794494774,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8439116882589346,
+      "pnlPct": 0.42016814374165046,
+      "portfolioAt": 3541.745759642995,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794494785,
+      "mode": "KAOS",
+      "pnlUsdt": 1.4544280466762063,
+      "pnlPct": 0.7253537735849109,
+      "portfolioAt": 3744.0151965173027,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794614783,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7223163429589632,
+      "pnlPct": 0.3602398103401054,
+      "portfolioAt": 3744.7224158137574,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794614796,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8827926639024923,
+      "pnlPct": 0.44070538424667915,
+      "portfolioAt": 3946.220131386519,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780794614808,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8764253216872226,
+      "pnlPct": 0.2577721534374184,
+      "portfolioAt": 4287.607597307647,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780795094774,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8102808911127668,
+      "pnlPct": 0.40297332849496637,
+      "portfolioAt": 3685.248223366619,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780795094786,
+      "mode": "KAOS",
+      "pnlUsdt": 1.018470309165495,
+      "pnlPct": 0.5071394244449557,
+      "portfolioAt": 3887.395414656322,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780795094799,
+      "mode": "KAOS",
+      "pnlUsdt": 0.941318661894031,
+      "pnlPct": 0.4679947668886766,
+      "portfolioAt": 4089.7780896829686,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780795454762,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5455275790693719,
+      "pnlPct": 0.27116750963391706,
+      "portfolioAt": 3687.9214648040825,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780795574793,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5498502448761111,
+      "pnlPct": 0.273345120960078,
+      "portfolioAt": 3688.5609669864534,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780795694790,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5507498888308006,
+      "pnlPct": 0.27371661854924517,
+      "portfolioAt": 3689.2502694110476,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780796174767,
+      "mode": "KAOS",
+      "pnlUsdt": 0.9092037685582957,
+      "pnlPct": 0.4514711167010959,
+      "portfolioAt": 3086.162814849876,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780796174779,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8391493196086637,
+      "pnlPct": 0.4167717031668486,
+      "portfolioAt": 3288.649918415215,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780796534789,
+      "mode": "KAOS",
+      "pnlUsdt": 0.54175346536743,
+      "pnlPct": 0.26897274633123824,
+      "portfolioAt": 3087.9899079531433,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780796774741,
+      "mode": "KAOS",
+      "pnlUsdt": -3.4492990375892827,
+      "pnlPct": -1.7121767827099839,
+      "portfolioAt": 3084.9245946716796,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780796894770,
+      "mode": "KAOS",
+      "pnlUsdt": 3.478725326815092,
+      "pnlPct": 1.7275052192066784,
+      "portfolioAt": 3088.7440228064966,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780797494778,
+      "mode": "KAOS",
+      "pnlUsdt": 2.263669834068867,
+      "pnlPct": 1.1243189766243327,
+      "portfolioAt": 3091.3756868396513,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780797734802,
+      "mode": "KAOS",
+      "pnlUsdt": -1.6413486451010137,
+      "pnlPct": -0.815484118852451,
+      "portfolioAt": 3089.967707746029,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780797974769,
+      "mode": "KAOS",
+      "pnlUsdt": -2.156363464020936,
+      "pnlPct": -1.0710036088898163,
+      "portfolioAt": 3087.9189637457325,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780798214786,
+      "mode": "KAOS",
+      "pnlUsdt": 1.047461079734183,
+      "pnlPct": 0.5199458483754392,
+      "portfolioAt": 3089.2696215220653,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780799294750,
+      "mode": "KAOS",
+      "pnlUsdt": -3.809272737568943,
+      "pnlPct": -1.8904969262295186,
+      "portfolioAt": 3085.7599603046046,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780799774796,
+      "mode": "KAOS",
+      "pnlUsdt": -2.1818682791496826,
+      "pnlPct": -1.0826333333333389,
+      "portfolioAt": 3084.24617423376,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780800254902,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7043603487536662,
+      "pnlPct": 0.350250312891104,
+      "portfolioAt": 3085.2529426436276,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780800374817,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8024962431316662,
+      "pnlPct": 0.3989218990499434,
+      "portfolioAt": 3086.4023096497526,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780800494809,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5458494578428428,
+      "pnlPct": 0.27140221402213754,
+      "portfolioAt": 3087.240000920625,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780800854756,
+      "mode": "KAOS",
+      "pnlUsdt": -2.9422190065323486,
+      "pnlPct": -1.4613517060367593,
+      "portfolioAt": 3084.5978034382197,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780801815302,
+      "mode": "KAOS",
+      "pnlUsdt": 1.475303442906399,
+      "pnlPct": 0.7334985088020228,
+      "portfolioAt": 3086.167327875348,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780802414806,
+      "mode": "KAOS",
+      "pnlUsdt": 0.714694624148916,
+      "pnlPct": 0.35499528568733435,
+      "portfolioAt": 3087.17708543052,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780802414818,
+      "mode": "KAOS",
+      "pnlUsdt": 0.6468492326518211,
+      "pnlPct": 0.32097407698350267,
+      "portfolioAt": 3289.6538765616215,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780802414830,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5049008703371427,
+      "pnlPct": 0.2507687165775463,
+      "portfolioAt": 3491.802645653017,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780803014828,
+      "mode": "KAOS",
+      "pnlUsdt": -2.454827341201123,
+      "pnlPct": -1.2192883895131157,
+      "portfolioAt": 3086.324953063802,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780803134817,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7936456009801593,
+      "pnlPct": 0.39374488205615266,
+      "portfolioAt": 3087.447383186021,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780803374834,
+      "mode": "KAOS",
+      "pnlUsdt": -4.209848164223021,
+      "pnlPct": -2.089245283018878,
+      "portfolioAt": 3083.5368534828294,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780803974828,
+      "mode": "KAOS",
+      "pnlUsdt": -0.9084328660732288,
+      "pnlPct": -0.45098686817978856,
+      "portfolioAt": 3082.9301138939236,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780807814829,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5183573592474298,
+      "pnlPct": 0.2574169564695925,
+      "portfolioAt": 3285.119910268603,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780809254820,
+      "mode": "KAOS",
+      "pnlUsdt": 1.1171387925053518,
+      "pnlPct": 0.5540277125410942,
+      "portfolioAt": 3286.864033745876,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780809254832,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7062424240185681,
+      "pnlPct": 0.35070900919516224,
+      "portfolioAt": 3489.2487113583657,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780809254842,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8922964471716275,
+      "pnlPct": 0.4429876038507267,
+      "portfolioAt": 3691.87100102845,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780809495249,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8301000287540519,
+      "pnlPct": 0.41217851402038747,
+      "portfolioAt": 3491.5293764599037,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780809495270,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8397076906766254,
+      "pnlPct": 0.4168253655546731,
+      "portfolioAt": 3694.125237721038,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780809495287,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5300548525785682,
+      "pnlPct": 0.26298403416107136,
+      "portfolioAt": 3896.512253040653,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780809495304,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8512473751452538,
+      "pnlPct": 0.42284127552847767,
+      "portfolioAt": 4098.982395144009,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780811294831,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7703252038555595,
+      "pnlPct": 0.3822237017310336,
+      "portfolioAt": 3293.646417645339,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780813454822,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7052772137545322,
+      "pnlPct": 0.3499225729600909,
+      "portfolioAt": 3496.207142469926,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780813694841,
+      "mode": "KAOS",
+      "pnlUsdt": 0.6907559208177831,
+      "pnlPct": 0.3424772400575072,
+      "portfolioAt": 3497.171442886528,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780813694854,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7926660037131914,
+      "pnlPct": 0.3937461131840961,
+      "portfolioAt": 3699.5808896359035,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780813694865,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7265015811577151,
+      "pnlPct": 0.3602887259395243,
+      "portfolioAt": 3902.254902663818,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780813934800,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5308805883293504,
+      "pnlPct": 0.2632801818430287,
+      "portfolioAt": 3701.099599833867,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780814415300,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5392183221060252,
+      "pnlPct": 0.26706214252589205,
+      "portfolioAt": 3499.9647396288715,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780814415313,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8203139806718736,
+      "pnlPct": 0.4066522460590286,
+      "portfolioAt": 3702.812187824916,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780815614853,
+      "mode": "KAOS",
+      "pnlUsdt": -1.0028187779481506,
+      "pnlPct": -0.4971272392888819,
+      "portfolioAt": 3297.758002619417,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780815614866,
+      "mode": "KAOS",
+      "pnlUsdt": -1.1032062819213562,
+      "pnlPct": -0.5460039630118972,
+      "portfolioAt": 3499.008238285948,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780817141785,
+      "mode": "KAOS",
+      "pnlUsdt": 1.789631441598662,
+      "pnlPct": 0.5213307493539985,
+      "portfolioAt": 2956.2502230787904,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780817381801,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5200212738082763,
+      "pnlPct": 0.2581831098481458,
+      "portfolioAt": 2815.2072780844696,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780817741757,
+      "mode": "KAOS",
+      "pnlUsdt": 0.9463357725316672,
+      "pnlPct": 0.2757318865856131,
+      "portfolioAt": 2816.5546686967105,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780818440668,
+      "mode": "KAOS",
+      "pnlUsdt": -5.797631459045203,
+      "pnlPct": -1.6888860369609917,
+      "portfolioAt": 2811.1489586641346,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780818680697,
+      "mode": "KAOS",
+      "pnlUsdt": -5.997622571183534,
+      "pnlPct": -1.746539062693821,
+      "portfolioAt": 2805.7633985928173,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780819160672,
+      "mode": "KAOS",
+      "pnlUsdt": 1.244794525379631,
+      "pnlPct": 0.36257185814098214,
+      "portfolioAt": 2807.476225303869,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780819160684,
+      "mode": "KAOS",
+      "pnlUsdt": 0.623811188974021,
+      "pnlPct": 0.3090383109132872,
+      "portfolioAt": 3010.2591322930994,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780819160695,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5104755910671165,
+      "pnlPct": 0.2527662202574425,
+      "portfolioAt": 3213.02877333271,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780819520717,
+      "mode": "KAOS",
+      "pnlUsdt": -7.625965599101187,
+      "pnlPct": -2.2209061341804657,
+      "portfolioAt": 2520.1499271038283,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780820960723,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7857740371092858,
+      "pnlPct": 0.3891330803009232,
+      "portfolioAt": 2380.1387557181197,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821560705,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7919662801751928,
+      "pnlPct": 0.3930062975063762,
+      "portfolioAt": 2381.233815655752,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821560717,
+      "mode": "KAOS",
+      "pnlUsdt": 1.2735904664910378,
+      "pnlPct": 0.3709854014598497,
+      "portfolioAt": 2726.3230461237094,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821680734,
+      "mode": "KAOS",
+      "pnlUsdt": 1.2966716842563923,
+      "pnlPct": 0.3780052840158492,
+      "portfolioAt": 2869.4079044582018,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821920710,
+      "mode": "KAOS",
+      "pnlUsdt": 1.0534876466945033,
+      "pnlPct": 0.3072019357677045,
+      "portfolioAt": 2810.0840677846163,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821920729,
+      "mode": "KAOS",
+      "pnlUsdt": 1.401865725775163,
+      "pnlPct": 0.4086238438393862,
+      "portfolioAt": 3155.071953588837,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821920742,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8776913049571007,
+      "pnlPct": 0.434536637931051,
+      "portfolioAt": 3358.236774653029,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821920756,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7691746270434832,
+      "pnlPct": 0.3807004602856333,
+      "portfolioAt": 3561.3517652567334,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821920773,
+      "mode": "KAOS",
+      "pnlUsdt": 1.484711105880005,
+      "pnlPct": 0.4326908124919096,
+      "portfolioAt": 3906.4870977617047,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821920785,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5339891947947859,
+      "pnlPct": 0.2644116122343204,
+      "portfolioAt": 4109.278406519178,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780821920796,
+      "mode": "KAOS",
+      "pnlUsdt": 1.2362872582880438,
+      "pnlPct": 0.6124201005532977,
+      "portfolioAt": 4312.687803810875,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780822188252,
+      "mode": "KAOS",
+      "pnlUsdt": 0.7346222630985426,
+      "pnlPct": 0.3637599632127543,
+      "portfolioAt": 4111.537859801362,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780822548245,
+      "mode": "KAOS",
+      "pnlUsdt": 0.6614027827039544,
+      "pnlPct": 0.3278202451508752,
+      "portfolioAt": 4314.260382570557,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780822732027,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8416889068846658,
+      "pnlPct": 0.41628967462970856,
+      "portfolioAt": 4517.594486999385,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780834623020,
+      "mode": "KAOS",
+      "pnlUsdt": 0.8696487865242114,
+      "pnlPct": 0.253319374478469,
+      "portfolioAt": 2800.789516191886,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780834623038,
+      "mode": "KAOS",
+      "pnlUsdt": -0.4156796165478529,
+      "pnlPct": -0.12109537178832251,
+      "portfolioAt": 3144.1551223547845,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780834914971,
+      "mode": "KAOS",
+      "pnlUsdt": -0.45344455503389913,
+      "pnlPct": -0.13198062429255836,
+      "portfolioAt": 2457.8809160096544,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780834914984,
+      "mode": "KAOS",
+      "pnlUsdt": 0.15643127755466069,
+      "pnlPct": 0.0455745698384803,
+      "portfolioAt": 2801.795181213669,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780834914996,
+      "mode": "KAOS",
+      "pnlUsdt": 1.5257948359401565,
+      "pnlPct": 0.44471666377689106,
+      "portfolioAt": 3146.9308434967716,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780835274990,
+      "mode": "KAOS",
+      "pnlUsdt": -0.21234459733855227,
+      "pnlPct": -0.061821933046230244,
+      "portfolioAt": 2460.1858935086852,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780835275003,
+      "mode": "KAOS",
+      "pnlUsdt": -0.23887504257633418,
+      "pnlPct": -0.06954392991009611,
+      "portfolioAt": 2803.950441481982,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780835515407,
+      "mode": "KAOS",
+      "pnlUsdt": -0.4023447653644925,
+      "pnlPct": -0.11710625201858833,
+      "portfolioAt": 2460.531220574166,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780835754990,
+      "mode": "KAOS",
+      "pnlUsdt": 0.414515847111559,
+      "pnlPct": 0.12069345809490252,
+      "portfolioAt": 2117.963454187736,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780836475032,
+      "mode": "KAOS",
+      "pnlUsdt": -0.01877911843995883,
+      "pnlPct": -0.0054670217472722596,
+      "portfolioAt": 2118.4318060293494,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780842235054,
+      "mode": "KAOS",
+      "pnlUsdt": 2.18797883191173,
+      "pnlPct": 0.6366233301526707,
+      "portfolioAt": 2121.2171363180696,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780842715066,
+      "mode": "KAOS",
+      "pnlUsdt": 5.812743323960342,
+      "pnlPct": 1.6920793625995838,
+      "portfolioAt": 2471.0765558444077,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780844035397,
+      "mode": "KAOS",
+      "pnlUsdt": 0.07841047785100974,
+      "pnlPct": 0.038566359704994786,
+      "portfolioAt": 2268.2088079169,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780844275009,
+      "mode": "KAOS",
+      "pnlUsdt": 0.004392918052679384,
+      "pnlPct": 0.0021615153626631384,
+      "portfolioAt": 2268.5182828252864,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780845835068,
+      "mode": "KAOS",
+      "pnlUsdt": 0.041371891953264184,
+      "pnlPct": 0.020366192935268583,
+      "portfolioAt": 2268.864624529674,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780859995140,
+      "mode": "KAOS",
+      "pnlUsdt": -9.307826102148683,
+      "pnlPct": -2.7064628885914064,
+      "portfolioAt": 2400.8545483050016,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780861429564,
+      "mode": "KAOS",
+      "pnlUsdt": -9.550150098448054,
+      "pnlPct": -2.7790604930598906,
+      "portfolioAt": 2533.772330714947,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780870607907,
+      "mode": "KAOS",
+      "pnlUsdt": 7.380830289743183,
+      "pnlPct": 4.952877286585366,
+      "portfolioAt": 856.0938517793295,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780876106870,
+      "mode": "KAOS",
+      "pnlUsdt": 4.35081557459735,
+      "pnlPct": 2.915112834590797,
+      "portfolioAt": 857.4554179765804,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780877866855,
+      "mode": "KAOS",
+      "pnlUsdt": -149.1310610055655,
+      "pnlPct": -49.648366340012466,
+      "portfolioAt": 2226.0872360312987,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780878226873,
+      "mode": "KAOS",
+      "pnlUsdt": -149.8462650339283,
+      "pnlPct": -45.782106399737835,
+      "portfolioAt": 1857.7678842793616,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780878424963,
+      "mode": "KAOS",
+      "pnlUsdt": 0.3345877533342594,
+      "pnlPct": 0.18787884180741238,
+      "portfolioAt": 1858.3451679330742,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780878543897,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5771350624386099,
+      "pnlPct": 0.303770730224904,
+      "portfolioAt": 1870.9797947136803,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780878543912,
+      "mode": "KAOS",
+      "pnlUsdt": 0.5940608425962868,
+      "pnlPct": 0.33353243611068695,
+      "portfolioAt": 2049.9535348380145,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780878543926,
+      "mode": "KAOS",
+      "pnlUsdt": -149.63033368001825,
+      "pnlPct": -45.692899219513365,
+      "portfolioAt": 2228.172022056672,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780878783931,
+      "mode": "KAOS",
+      "pnlUsdt": -149.93767369035177,
+      "pnlPct": -45.793857308670994,
+      "portfolioAt": 2049.468889291708,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780879023915,
+      "mode": "KAOS",
+      "pnlUsdt": -151.90620617104062,
+      "pnlPct": -45.93259120330461,
+      "portfolioAt": 1872.1766206682637,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780882007234,
+      "mode": "KAOS",
+      "pnlUsdt": -10.599184690934269,
+      "pnlPct": -2.6499524506218095,
+      "portfolioAt": 4190.0587212455775,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780897132071,
+      "mode": "KAOS",
+      "pnlUsdt": -10.736578382247703,
+      "pnlPct": -2.684144595561926,
+      "portfolioAt": 4181.654485500736,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780904037856,
+      "mode": "KAOS",
+      "pnlUsdt": -3.377966157258143,
+      "pnlPct": -10.964657872353763,
+      "portfolioAt": 35.38775495,
+      "sniperScore": 0,
+      "confidence": 55
+    },
+    {
+      "ts": 1780904227603,
+      "mode": "KAOS",
+      "pnlUsdt": -150.77659332292396,
+      "pnlPct": -27.531772370888945,
+      "portfolioAt": 4381.4544881376705,
+      "sniperScore": 0,
+      "confidence": 55
     }
   ],
   "peakEquity": 9163.120513430831,
-  "currentDrawdown": 0.056419255509116355,
-  "consecutiveLoss": 2,
-  "lastLossAt": 1780740115177,
-  "learnedWinRate": 0.5,
-  "learnedAvgWin": 0.4410111750439372,
-  "learnedAvgLoss": 1.5591282680226646,
+  "currentDrawdown": 0.5218381683711832,
+  "consecutiveLoss": 7,
+  "lastLossAt": 1780904227603,
+  "learnedWinRate": 0.69,
+  "learnedAvgWin": 0.5024494026567511,
+  "learnedAvgLoss": 9.715000507355475,
   "modeStats": {
     "KAOS": {
-      "trades": 700,
-      "wins": 312,
-      "avgWin": 0.4435616206671078,
-      "avgLoss": 1.7016749325659655
+      "trades": 881,
+      "wins": 433,
+      "avgWin": 0.8279587199517509,
+      "avgLoss": 17.04873045563822
     }
   },
-  "updatedAt": 1780740115177
+  "updatedAt": 1780904227603
 }

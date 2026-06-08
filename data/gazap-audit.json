@@ -973,5 +973,405 @@
     "newParams": {
       "tp1": 0.259
     }
+  },
+  {
+    "ts": 1780758656479,
+    "side": "shadow",
+    "version": 39,
+    "phase": "stable",
+    "cause": "NO_EDGE",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "tp1: 0.25 → 0.24",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780759256482,
+    "side": "shadow",
+    "version": 40,
+    "phase": "experiment",
+    "cause": "NO_EDGE",
+    "causeShare": 100,
+    "wilsonLower": 0.7961107336956521,
+    "action": "tp1: 0.250 → 0.240",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780765282441,
+    "side": "shadow",
+    "version": 41,
+    "phase": "stable",
+    "cause": "NO_EDGE",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "tp1: 0.25 → 0.24",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780765882443,
+    "side": "shadow",
+    "version": 42,
+    "phase": "experiment",
+    "cause": "NO_EDGE",
+    "causeShare": 100,
+    "wilsonLower": 0.7411599827511859,
+    "action": "tp1: 0.250 → 0.240",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780770164767,
+    "side": "live",
+    "version": 14,
+    "phase": "observe",
+    "cause": "DRIFT",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "Drift score 100 — gözlem moduna geçildi",
+    "verdict": "DRIFT",
+    "prevParams": {},
+    "newParams": {}
+  },
+  {
+    "ts": 1780790766404,
+    "side": "shadow",
+    "version": 43,
+    "phase": "stable",
+    "cause": "NO_EDGE",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "tp1: 0.25 → 0.24",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780791366405,
+    "side": "shadow",
+    "version": 44,
+    "phase": "experiment",
+    "cause": "NO_EDGE",
+    "causeShare": 100,
+    "wilsonLower": 0.7574992425007574,
+    "action": "tp1: 0.250 → 0.240",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780796766406,
+    "side": "shadow",
+    "version": 45,
+    "phase": "stable",
+    "cause": "NO_EDGE",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "tp1: 0.25 → 0.24",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780797966407,
+    "side": "shadow",
+    "version": 46,
+    "phase": "experiment",
+    "cause": "NO_EDGE",
+    "causeShare": 100,
+    "wilsonLower": 0.3423719528896193,
+    "action": "tp1: 0.250 → 0.240",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780811766418,
+    "side": "shadow",
+    "version": 47,
+    "phase": "stable",
+    "cause": "NO_EDGE",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "tp1: 0.25 → 0.24",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780812366417,
+    "side": "shadow",
+    "version": 48,
+    "phase": "experiment",
+    "cause": "NO_EDGE",
+    "causeShare": 100,
+    "wilsonLower": 0.7008472464490406,
+    "action": "tp1: 0.250 → 0.240",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780822152386,
+    "side": "shadow",
+    "version": 49,
+    "phase": "stable",
+    "cause": "NO_EDGE",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "tp1: 0.25 → 0.24",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780823212196,
+    "side": "shadow",
+    "version": 50,
+    "phase": "experiment",
+    "cause": "NO_EDGE",
+    "causeShare": 100,
+    "wilsonLower": 0.565508505247919,
+    "action": "tp1: 0.250 → 0.240",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780838395197,
+    "side": "live",
+    "version": 15,
+    "phase": "experiment",
+    "cause": "REGIME_MISMATCH",
+    "causeShare": 100,
+    "wilsonLower": 0.7224598312333834,
+    "action": "qualMin: 55.000 → 56.000",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "qualMin": 55
+    },
+    "newParams": {
+      "qualMin": 56
+    }
+  },
+  {
+    "ts": 1780838395200,
+    "side": "shadow",
+    "version": 51,
+    "phase": "stable",
+    "cause": "NO_EDGE",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "tp1: 0.25 → 0.24",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780838995199,
+    "side": "shadow",
+    "version": 52,
+    "phase": "experiment",
+    "cause": "REGIME_MISMATCH",
+    "causeShare": 100,
+    "wilsonLower": 0.7574992425007574,
+    "action": "qualMin: 55.000 → 56.000",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "qualMin": 55
+    },
+    "newParams": {
+      "qualMin": 56
+    }
+  },
+  {
+    "ts": 1780844395204,
+    "side": "live",
+    "version": 16,
+    "phase": "stable",
+    "cause": "REGIME_MISMATCH",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "qualMin: 55 → 56",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "qualMin": 55
+    },
+    "newParams": {
+      "qualMin": 56
+    }
+  },
+  {
+    "ts": 1780844395206,
+    "side": "shadow",
+    "version": 53,
+    "phase": "stable",
+    "cause": "REGIME_MISMATCH",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "qualMin: 55 → 56",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "qualMin": 55
+    },
+    "newParams": {
+      "qualMin": 56
+    }
+  },
+  {
+    "ts": 1780844995206,
+    "side": "live",
+    "version": 17,
+    "phase": "experiment",
+    "cause": "REGIME_MISMATCH",
+    "causeShare": 100,
+    "wilsonLower": 0.8156763396284354,
+    "action": "qualMin: 55.000 → 56.000",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "qualMin": 55
+    },
+    "newParams": {
+      "qualMin": 56
+    }
+  },
+  {
+    "ts": 1780844995209,
+    "side": "shadow",
+    "version": 54,
+    "phase": "experiment",
+    "cause": "REGIME_MISMATCH",
+    "causeShare": 100,
+    "wilsonLower": 0.8156763396284354,
+    "action": "qualMin: 55.000 → 56.000",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "qualMin": 55
+    },
+    "newParams": {
+      "qualMin": 56
+    }
+  },
+  {
+    "ts": 1780869528095,
+    "side": "live",
+    "version": 18,
+    "phase": "stable",
+    "cause": "REGIME_MISMATCH",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "qualMin: 55 → 56",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "qualMin": 55
+    },
+    "newParams": {
+      "qualMin": 56
+    }
+  },
+  {
+    "ts": 1780869528101,
+    "side": "shadow",
+    "version": 55,
+    "phase": "stable",
+    "cause": "REGIME_MISMATCH",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "qualMin: 55 → 56",
+    "verdict": "COMMITTED",
+    "prevParams": {
+      "qualMin": 55
+    },
+    "newParams": {
+      "qualMin": 56
+    }
+  },
+  {
+    "ts": 1780879024170,
+    "side": "shadow",
+    "version": 56,
+    "phase": "experiment",
+    "cause": "NO_EDGE",
+    "causeShare": 100,
+    "wilsonLower": 0.565508505247919,
+    "action": "tp1: 0.250 → 0.240",
+    "verdict": "EXPERIMENT_START",
+    "prevParams": {
+      "tp1": 0.25
+    },
+    "newParams": {
+      "tp1": 0.24
+    }
+  },
+  {
+    "ts": 1780887154419,
+    "side": "live",
+    "version": 18,
+    "phase": "observe",
+    "cause": "DRIFT",
+    "causeShare": 0,
+    "wilsonLower": 0,
+    "action": "Drift score 86 — gözlem moduna geçildi",
+    "verdict": "DRIFT",
+    "prevParams": {},
+    "newParams": {}
   }
 ]

@@ -1,16 +1,16 @@
 {
   "FIL": {
     "SIDEWAYS": {
-      "samples": 16,
-      "wins": 4,
-      "totalPnl": -49.630122885548374,
-      "fearLowWinRate": 0.10350625000000001,
+      "samples": 28,
+      "wins": 11,
+      "totalPnl": -56.88917057788384,
+      "fearLowWinRate": 0.2532927777777778,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0.06666666666666667,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 29,
-      "lastUpdated": 1780718755132
+      "weightedWinRate": 40,
+      "lastUpdated": 1780821680753
     },
     "CHAOS": {
       "samples": 1,
@@ -27,16 +27,16 @@
   },
   "NEAR": {
     "SIDEWAYS": {
-      "samples": 37,
-      "wins": 15,
-      "totalPnl": -95.91764821675997,
-      "fearLowWinRate": 0.3243243243243244,
-      "fearHighWinRate": 0,
+      "samples": 74,
+      "wins": 35,
+      "totalPnl": -112.35414839834422,
+      "fearLowWinRate": 0.4190476190476191,
+      "fearHighWinRate": 0.014084507042253521,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0.08788947677836566,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 40,
-      "lastUpdated": 1780702555530
+      "weightedWinRate": 46,
+      "lastUpdated": 1780821920828
     },
     "CHAOS": {
       "samples": 1,
@@ -53,16 +53,16 @@
   },
   "SOL": {
     "SIDEWAYS": {
-      "samples": 33,
-      "wins": 16,
-      "totalPnl": -65.68750569750367,
-      "fearLowWinRate": 0.35542424242424253,
+      "samples": 48,
+      "wins": 29,
+      "totalPnl": -205.9074937222173,
+      "fearLowWinRate": 0.4938409090909092,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 45,
-      "lastUpdated": 1780720435142
+      "weightedWinRate": 53,
+      "lastUpdated": 1780878543953
     },
     "CHAOS": {
       "samples": 1,
@@ -79,16 +79,16 @@
   },
   "DOGE": {
     "SIDEWAYS": {
-      "samples": 27,
-      "wins": 12,
-      "totalPnl": -69.77368860644677,
-      "fearLowWinRate": 0.2962962962962964,
+      "samples": 44,
+      "wins": 27,
+      "totalPnl": -67.65725490107191,
+      "fearLowWinRate": 0.4750000000000002,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 41,
-      "lastUpdated": 1780721635124
+      "weightedWinRate": 56,
+      "lastUpdated": 1780844275026
     },
     "CHAOS": {
       "samples": 1,
@@ -105,16 +105,16 @@
   },
   "XRP": {
     "SIDEWAYS": {
-      "samples": 42,
-      "wins": 24,
-      "totalPnl": -48.35390816017946,
-      "fearLowWinRate": 0.4735952380952382,
-      "fearHighWinRate": 0,
+      "samples": 60,
+      "wins": 39,
+      "totalPnl": -197.13378683555473,
+      "fearLowWinRate": 0.543811026936027,
+      "fearHighWinRate": 0.01818181818181818,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 55,
-      "lastUpdated": 1780740115193
+      "weightedWinRate": 60,
+      "lastUpdated": 1780878543949
     },
     "CHAOS": {
       "samples": 1,
@@ -131,30 +131,30 @@
   },
   "BNB": {
     "SIDEWAYS": {
-      "samples": 19,
-      "wins": 8,
-      "totalPnl": -60.43101118688523,
-      "fearLowWinRate": 0.23979473684210525,
+      "samples": 31,
+      "wins": 17,
+      "totalPnl": -58.65440827009827,
+      "fearLowWinRate": 0.39817083333333336,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
-      "highNarrativeWinRate": 0.20526315789473687,
+      "highNarrativeWinRate": 0.43034647550776595,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 33,
-      "lastUpdated": 1780720435145
+      "weightedWinRate": 50,
+      "lastUpdated": 1780904038150
     }
   },
   "ETH": {
     "SIDEWAYS": {
-      "samples": 34,
-      "wins": 18,
-      "totalPnl": -60.33615739775978,
-      "fearLowWinRate": 0.4914705882352942,
+      "samples": 51,
+      "wins": 32,
+      "totalPnl": -48.60135516469579,
+      "fearLowWinRate": 0.5645238095238096,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 50,
-      "lastUpdated": 1780740115197
+      "weightedWinRate": 56,
+      "lastUpdated": 1780878425288
     },
     "CHAOS": {
       "samples": 1,
@@ -171,30 +171,30 @@
   },
   "ZEC": {
     "SIDEWAYS": {
-      "samples": 29,
-      "wins": 15,
-      "totalPnl": 35.414071597215894,
-      "fearLowWinRate": 0.3758620689655173,
-      "fearHighWinRate": 0,
+      "samples": 54,
+      "wins": 29,
+      "totalPnl": 24.098923215868204,
+      "fearLowWinRate": 0.46572222222222215,
+      "fearHighWinRate": 0.0196078431372549,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 53,
-      "lastUpdated": 1780701835086
+      "weightedWinRate": 54,
+      "lastUpdated": 1780821920829
     }
   },
   "BTC": {
     "SIDEWAYS": {
-      "samples": 14,
+      "samples": 16,
       "wins": 4,
-      "totalPnl": -39.81660547665156,
+      "totalPnl": -190.20772372203723,
       "fearLowWinRate": 0.19492857142857145,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 41,
-      "lastUpdated": 1780670286392
+      "weightedWinRate": 38,
+      "lastUpdated": 1780878783965
     },
     "CHAOS": {
       "samples": 1,
@@ -211,16 +211,16 @@
   },
   "ADA": {
     "SIDEWAYS": {
-      "samples": 9,
-      "wins": 4,
-      "totalPnl": -14.51509579864998,
-      "fearLowWinRate": 0.2678031,
+      "samples": 16,
+      "wins": 8,
+      "totalPnl": -22.908075558999982,
+      "fearLowWinRate": 0.36068185999999997,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 44,
-      "lastUpdated": 1780701595026
+      "weightedWinRate": 50,
+      "lastUpdated": 1780834623375
     }
   },
   "SUI": {
@@ -239,16 +239,58 @@
   },
   "LINK": {
     "SIDEWAYS": {
-      "samples": 11,
-      "wins": 5,
-      "totalPnl": -32.73721287724063,
-      "fearLowWinRate": 0.26566430809090913,
+      "samples": 22,
+      "wins": 14,
+      "totalPnl": -30.924322304851586,
+      "fearLowWinRate": 0.49568374383333336,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0.0625,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 64,
+      "lastUpdated": 1780835275035
+    }
+  },
+  "AVAX": {
+    "SIDEWAYS": {
+      "samples": 4,
+      "wins": 1,
+      "totalPnl": -164.43238667438038,
+      "fearLowWinRate": 0,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0.08100000000000002,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 20,
+      "lastUpdated": 1780882007560
+    }
+  },
+  "DOT": {
+    "SIDEWAYS": {
+      "samples": 3,
+      "wins": 0,
+      "totalPnl": -169.917062160714,
+      "fearLowWinRate": 0,
       "fearHighWinRate": 0,
       "panicRecoveryRate": 0,
       "highNarrativeWinRate": 0,
       "fundingHighLossRate": 0,
-      "weightedWinRate": 45,
-      "lastUpdated": 1780720315616
+      "weightedWinRate": 0,
+      "lastUpdated": 1780897132101
+    }
+  },
+  "ATOM": {
+    "SIDEWAYS": {
+      "samples": 1,
+      "wins": 0,
+      "totalPnl": -150.77659332292396,
+      "fearLowWinRate": 0,
+      "fearHighWinRate": 0,
+      "panicRecoveryRate": 0,
+      "highNarrativeWinRate": 0,
+      "fundingHighLossRate": 0,
+      "weightedWinRate": 0,
+      "lastUpdated": 1780904227630
     }
   }
 }

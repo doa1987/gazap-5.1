@@ -15,22 +15,6 @@
   "phase": "collecting",
   "tradeWindow": [
     {
-      "ts": 1780468449795,
-      "coin": "ETH",
-      "pnl": 0.027328000000000685,
-      "pnlPct": 0.26050980915521804,
-      "reason": "🎯 TP1 +%0.27 (0.28%)",
-      "params": {
-        "tp1": 0.25,
-        "tp2": 0.4,
-        "sl": 0.4,
-        "momTick": 3,
-        "qualMin": 55
-      },
-      "regime": "SIDEWAYS",
-      "winLoss": "win"
-    },
-    {
       "ts": 1780468486038,
       "coin": "BTC",
       "pnl": 0.02481960000000072,
@@ -3212,6 +3196,22 @@
         "qualMin": 55
       },
       "regime": "CHAOS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780904037588,
+      "coin": "BNB",
+      "pnl": -3.377966157258143,
+      "pnlPct": -10.964657872353763,
+      "reason": "🛑 Micro Stop -%0.4 (-4.16%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
       "winLoss": "loss"
     }
   ],

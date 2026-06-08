@@ -1,0 +1,100 @@
+{
+  "active": true,
+  "strategyBias": "BALANCED",
+  "lastDecision": {
+    "id": "ORC-MQ4XW984",
+    "ts": 1780906747830,
+    "type": "BUY",
+    "confidence": 100,
+    "reasons": [
+      "Breadth güçlü %63",
+      "Rejim: SIDEWAYS",
+      "Circuit Breaker pasif",
+      "Narrative edge: UNKNOWN (1400%)",
+      "Narrative hafıza doğruluk: %6000"
+    ],
+    "blockers": [],
+    "contributions": {
+      "market": 11,
+      "apex": 0,
+      "gazap": 5,
+      "hil": 0,
+      "news": 288,
+      "regimeLearning": 0,
+      "coinLearning": 0,
+      "thompson": 0,
+      "adversarial": 0,
+      "metaLearning": 0
+    },
+    "selectedStrategy": "SCALP",
+    "strategyBias": "BALANCED",
+    "slotMultiplier": 1,
+    "learningData": {
+      "regimeParams": {},
+      "coinStrategy": null,
+      "thompsonResult": {
+        "mode": "MEAN_REVERSION",
+        "isExploration": false,
+        "confidence": 50
+      },
+      "cfrAction": "HOLD",
+      "robustness": 100,
+      "distributionShift": false
+    }
+  },
+  "lastDecisionAt": 1780906747830,
+  "totalDecisions": 1257,
+  "correctDecisions": 0,
+  "accuracy": 0,
+  "opportunityCapture": 0,
+  "health": {
+    "oracle": {
+      "ok": true,
+      "lastRun": 1780906747828
+    },
+    "apex": {
+      "ok": false,
+      "lastRun": 0,
+      "active": false
+    },
+    "gazap": {
+      "ok": true,
+      "lastRun": 1780906387814
+    },
+    "shadow": {
+      "ok": true,
+      "enabled": true
+    },
+    "live": {
+      "ok": true,
+      "enabled": true
+    },
+    "hil": {
+      "ok": true,
+      "phase": 2,
+      "weight": 0
+    },
+    "breadth": {
+      "ok": true,
+      "regime": "strong",
+      "pct": 63.38028169014085
+    },
+    "circuitBreaker": {
+      "active": false,
+      "reason": "",
+      "tier": 0
+    },
+    "dataFreshness": {
+      "binance": 0,
+      "news": 928095,
+      "breadth": 0
+    }
+  },
+  "integrityScore": 77,
+  "integrityIssues": [
+    "🔴 APEX çalışmıyor",
+    "🟡 HIL aktif ama ağırlık sıfır"
+  ],
+  "updatedAt": 1780906747830,
+  "previousRegime": "SIDEWAYS"
+}

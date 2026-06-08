@@ -1,50 +1,50 @@
 {
-  "phase": 1,
-  "status": "LEARNING",
+  "phase": 2,
+  "status": "VALIDATING",
   "manualInfluence": false,
-  "totalRecords": 386,
-  "liveCount": 0,
-  "shadowCount": 386,
-  "totalPredictions": 248,
-  "resolvedPredictions": 246,
-  "correctPredictions": 49,
-  "economicCorrect": 9,
-  "economicTotal": 12,
-  "emotionalCorrect": 40,
-  "emotionalTotal": 234,
-  "observationDays": 1,
+  "totalRecords": 3366,
+  "liveCount": 1,
+  "shadowCount": 3365,
+  "totalPredictions": 3222,
+  "resolvedPredictions": 3221,
+  "correctPredictions": 1558,
+  "economicCorrect": 22,
+  "economicTotal": 61,
+  "emotionalCorrect": 1536,
+  "emotionalTotal": 3158,
+  "observationDays": 3,
   "firstRecordAt": 1780633166713,
-  "economicAccuracy": 57,
-  "emotionalAccuracy": 42,
-  "consistencyScore": 61,
-  "combinedReliability": 52,
-  "featureContributionScore": 45,
+  "economicAccuracy": 53,
+  "emotionalAccuracy": 51,
+  "consistencyScore": 64,
+  "combinedReliability": 55,
+  "featureContributionScore": 53,
   "calibrationScore": 50,
   "surpriseHandlingScore": 50,
-  "dataQualityScore": 80,
-  "emotionalModelWeight": 50,
+  "dataQualityScore": 70,
+  "emotionalModelWeight": 51.96000000000001,
   "economicModelWeight": 50,
-  "narrativeModelWeight": 50,
+  "narrativeModelWeight": 50.98000000000002,
   "portfolioContribution": 0,
-  "expectedValue": -0.3027815970900978,
-  "profitFactor": 0.43709605885352465,
+  "expectedValue": 0.26855146821650344,
+  "profitFactor": 3.4812953662479678,
   "currentWeight": 0,
   "activationReady": false,
   "activationChecks": [
     {
       "label": "Combined Reliability ≥ 60",
       "met": false,
-      "value": "%52"
+      "value": "%55"
     },
     {
       "label": "Tahmin Sayısı ≥ 100",
       "met": true,
-      "value": "246"
+      "value": "3221"
     },
     {
       "label": "Gözlem ≥ 30 gün",
       "met": false,
-      "value": "1 gün"
+      "value": "3 gün"
     },
     {
       "label": "Portföy Katkısı > 0",
@@ -53,13 +53,13 @@
     },
     {
       "label": "Expected Value > 0",
-      "met": false,
-      "value": "-0.303"
+      "met": true,
+      "value": "0.269"
     },
     {
       "label": "Data Quality ≥ 60",
       "met": true,
-      "value": "%80"
+      "value": "%70"
     },
     {
       "label": "Edge Decay > -10",
@@ -75,14 +75,14 @@
   "surpriseCorrect": 0,
   "missedOpportunityCount": 0,
   "missedWouldHaveWon": 0,
-  "updatedAt": 1780740115198,
+  "updatedAt": 1780904227633,
   "systemStartTs": 1780633166713,
   "shadowStartTs": 1780656187375,
-  "shadowPnlUsdt": -571.6528725151906,
+  "shadowPnlUsdt": -1518.7548800494285,
   "shadowPeakPnlUsdt": 4.855132749384717,
-  "shadowMaxDrawdown": 12012.742664703172,
-  "shadowWinCount": 96,
-  "shadowLossCount": 126,
+  "shadowMaxDrawdown": 31381.42850969209,
+  "shadowWinCount": 1651,
+  "shadowLossCount": 1550,
   "sharpeScore": -0.4,
   "killSwitchActive": false,
   "killSwitchReason": "",

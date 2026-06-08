@@ -1,22 +1,22 @@
 {
   "FED": {
-    "samples": 14,
+    "samples": 15,
     "correct": 10,
-    "accuracy": 71,
+    "accuracy": 67,
     "avgPnlWhenUp": 0.387866117610364,
-    "avgPnlWhenDown": -0.6118839096956262,
-    "lastUpdated": 1780670286392,
+    "avgPnlWhenDown": -3.6240154696273175,
+    "lastUpdated": 1780878783965,
     "accuracy30d": 0,
     "accuracy90d": 0,
     "edgeDecay": 0
   },
   "ETF": {
-    "samples": 16,
-    "correct": 10,
-    "accuracy": 63,
-    "avgPnlWhenUp": 0.2878366497449477,
-    "avgPnlWhenDown": -1.8243224345118239,
-    "lastUpdated": 1780740115194,
+    "samples": 33,
+    "correct": 24,
+    "accuracy": 73,
+    "avgPnlWhenUp": 0.31166776343069297,
+    "avgPnlWhenDown": -1.809584642498367,
+    "lastUpdated": 1780822188269,
     "accuracy30d": 0,
     "accuracy90d": 0,
     "edgeDecay": 0

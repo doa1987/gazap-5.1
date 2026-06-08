@@ -1,0 +1,14 @@
+[
+  {
+    "id": "shd_1780876179408",
+    "ts": 1780876179408,
+    "status": "open",
+    "coin": "AVAX",
+    "direction": "LONG",
+    "narrativeType": "NEUTRAL",
+    "confidence": 41,
+    "entryPrice": 6.8,
+    "sanal_usdt": 410,
+    "reasoning": "AVAX: 76 olumlu / 15 olumsuz haber\nNarrative: NEUTRAL (+67)\nDominant duygu: Açgözlülük (panik: %5)\nFiyat tepkisi: güçlü ✅\nGeçmiş doğruluk: %50 (0 olay)\nNarrative Edge: 41 | Canlı: 🔒 Kilitli (%65 gerekli)"
+  }
+]

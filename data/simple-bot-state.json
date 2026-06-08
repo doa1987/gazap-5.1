@@ -14,7 +14,7 @@
   "autoPausedCoins": [],
   "boostMode": false,
   "cooldownSec": 300,
-  "profitPool": -18.97,
+  "profitPool": -22.35,
   "circuitBreaker": {
     "enabled": false,
     "drawdownPct": 10,
@@ -27,7 +27,7 @@
   "spreadCheckEnabled": true,
   "marketCrashProtection": true,
   "dailyBuyCount": 0,
-  "dailyBuyDate": "2026-06-06",
+  "dailyBuyDate": "2026-06-08",
   "lotMode": "auto",
   "manualLotUsdt": 50,
   "coinTp1Enabled": false,
@@ -111,10 +111,10 @@
       "minDustQty": 0.5,
       "role": "slave"
     },
-    "SUI": {
-      "binanceSym": "SUIUSDT",
+    "XLM": {
+      "binanceSym": "XLMUSDT",
       "minNotional": 5,
-      "asset": "SUI",
+      "asset": "XLM",
       "minDustQty": 10,
       "role": "slave"
     }
@@ -126,7 +126,7 @@
     "DOGE",
     "ETH"
   ],
-  "lastDustConvertAt": 1780756890324,
+  "lastDustConvertAt": 1780904022357,
   "dynamicSlotEnabled": true,
   "phasingOutCoins": [],
   "pendingSwapCoin": null,
@@ -167,8 +167,8 @@
       }
     },
     "BNB": {
-      "lastBuyPrice": 622.1908230046371,
-      "lastSellAt": 1780582792349,
+      "lastBuyPrice": 0,
+      "lastSellAt": 1780904037586,
       "position": {
         "qty": 0,
         "avgEntry": 0,
@@ -254,7 +254,7 @@
         "lots": []
       }
     },
-    "SUI": {
+    "XLM": {
       "lastBuyPrice": 0,
       "lastSellAt": 0,
       "position": {

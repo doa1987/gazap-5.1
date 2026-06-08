@@ -82,5 +82,19 @@
     "event": "frozen",
     "phase": "collecting",
     "reason": "Volatilite aşırı (σ=18.7 > 12)"
+  },
+  {
+    "ts": 1780783454730,
+    "side": "shadow",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=14.2 > 12)"
+  },
+  {
+    "ts": 1780870607906,
+    "side": "shadow",
+    "event": "frozen",
+    "phase": "collecting",
+    "reason": "Volatilite aşırı (σ=28.5 > 12)"
   }
 ]
