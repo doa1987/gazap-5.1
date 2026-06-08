@@ -2,28 +2,30 @@
   "active": true,
   "strategyBias": "BALANCED",
   "lastDecision": {
-    "id": "ORC-MQ4XW984",
-    "ts": 1780906747830,
+    "id": "ORC-MQ57M1W9",
+    "ts": 1780923067932,
     "type": "BUY",
     "confidence": 100,
     "reasons": [
-      "Breadth güçlü %63",
+      "Breadth güçlü %79",
       "Rejim: SIDEWAYS",
       "Circuit Breaker pasif",
       "Narrative edge: UNKNOWN (1400%)",
       "Narrative hafıza doğruluk: %6000"
     ],
-    "blockers": [],
+    "blockers": [
+      "Dağılım kayması: CAUTION"
+    ],
     "contributions": {
       "market": 11,
       "apex": 0,
       "gazap": 5,
       "hil": 0,
-      "news": 288,
+      "news": 289,
       "regimeLearning": 0,
       "coinLearning": 0,
       "thompson": 0,
-      "adversarial": 0,
+      "adversarial": -5,
       "metaLearning": 0
     },
     "selectedStrategy": "SCALP",
@@ -33,24 +35,24 @@
       "regimeParams": {},
       "coinStrategy": null,
       "thompsonResult": {
-        "mode": "MEAN_REVERSION",
+        "mode": "MOMENTUM",
         "isExploration": false,
         "confidence": 50
       },
       "cfrAction": "HOLD",
       "robustness": 100,
-      "distributionShift": false
+      "distributionShift": true
     }
   },
-  "lastDecisionAt": 1780906747830,
-  "totalDecisions": 1257,
+  "lastDecisionAt": 1780923067932,
+  "totalDecisions": 1393,
   "correctDecisions": 0,
   "accuracy": 0,
   "opportunityCapture": 0,
   "health": {
     "oracle": {
       "ok": true,
-      "lastRun": 1780906747828
+      "lastRun": 1780923067929
     },
     "apex": {
       "ok": false,
@@ -59,7 +61,7 @@
     },
     "gazap": {
       "ok": true,
-      "lastRun": 1780906387814
+      "lastRun": 1780922587845
     },
     "shadow": {
       "ok": true,
@@ -77,7 +79,7 @@
     "breadth": {
       "ok": true,
       "regime": "strong",
-      "pct": 63.38028169014085
+      "pct": 78.57142857142857
     },
     "circuitBreaker": {
       "active": false,
@@ -86,7 +88,7 @@
     },
     "dataFreshness": {
       "binance": 0,
-      "news": 928095,
+      "news": 1053195,
       "breadth": 0
     }
   },
@@ -95,6 +97,6 @@
     "🔴 APEX çalışmıyor",
     "🟡 HIL aktif ama ağırlık sıfır"
   ],
-  "updatedAt": 1780906747830,
+  "updatedAt": 1780923067932,
   "previousRegime": "SIDEWAYS"
 }

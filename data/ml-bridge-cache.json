@@ -1,6 +1,6 @@
 {
-  "updatedAt": 1780905787865,
-  "totalTrades": 3888,
+  "updatedAt": 1780960528705,
+  "totalTrades": 3900,
   "combinations": [
     {
       "coin": "NEAR",
@@ -311,20 +311,6 @@
       "banReason": "236 işlem, %33 win, $-0.040 avg PnL"
     },
     {
-      "coin": "ADA",
-      "regime": "SIDEWAYS",
-      "mode": "UNKNOWN",
-      "trades": 16,
-      "wins": 9,
-      "winRate": 56.3,
-      "totalPnl": -10.63,
-      "avgPnl": -0.6644,
-      "avgPnlPct": -0.17,
-      "expectancy": -0.17,
-      "banned": false,
-      "banReason": ""
-    },
-    {
       "coin": "BNB",
       "regime": "LIVE",
       "mode": "live",
@@ -395,30 +381,16 @@
       "banReason": ""
     },
     {
-      "coin": "BNB",
-      "regime": "SIDEWAYS",
-      "mode": "UNKNOWN",
-      "trades": 68,
-      "wins": 35,
-      "winRate": 51.5,
-      "totalPnl": -49.48,
-      "avgPnl": -0.7277,
-      "avgPnlPct": -0.13,
-      "expectancy": -0.13,
-      "banned": false,
-      "banReason": ""
-    },
-    {
       "coin": "DOGE",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
-      "trades": 92,
+      "trades": 93,
       "wins": 47,
-      "winRate": 51.1,
-      "totalPnl": -58.34,
-      "avgPnl": -0.6341,
-      "avgPnlPct": -0.07,
-      "expectancy": -0.07,
+      "winRate": 50.5,
+      "totalPnl": -58.69,
+      "avgPnl": -0.6311,
+      "avgPnlPct": -0.11,
+      "expectancy": -0.11,
       "banned": false,
       "banReason": ""
     },
@@ -454,13 +426,27 @@
       "coin": "AVAX",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
-      "trades": 4,
-      "wins": 1,
-      "winRate": 25,
-      "totalPnl": -162.72,
-      "avgPnl": -40.6797,
-      "avgPnlPct": -11.44,
-      "expectancy": -11.44,
+      "trades": 5,
+      "wins": 2,
+      "winRate": 40,
+      "totalPnl": -158.3,
+      "avgPnl": -31.6598,
+      "avgPnlPct": -8.71,
+      "expectancy": -8.71,
+      "banned": false,
+      "banReason": ""
+    },
+    {
+      "coin": "ADA",
+      "regime": "SIDEWAYS",
+      "mode": "UNKNOWN",
+      "trades": 17,
+      "wins": 9,
+      "winRate": 52.9,
+      "totalPnl": -160.15,
+      "avgPnl": -9.4204,
+      "avgPnlPct": -2.69,
+      "expectancy": -2.69,
       "banned": false,
       "banReason": ""
     },
@@ -496,13 +482,27 @@
       "coin": "SOL",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
-      "trades": 108,
-      "wins": 56,
-      "winRate": 51.9,
-      "totalPnl": -189.67,
-      "avgPnl": -1.7562,
-      "avgPnlPct": -0.45,
-      "expectancy": -0.45,
+      "trades": 109,
+      "wins": 57,
+      "winRate": 52.3,
+      "totalPnl": -187.61,
+      "avgPnl": -1.7212,
+      "avgPnlPct": -0.44,
+      "expectancy": -0.44,
+      "banned": false,
+      "banReason": ""
+    },
+    {
+      "coin": "BNB",
+      "regime": "SIDEWAYS",
+      "mode": "UNKNOWN",
+      "trades": 72,
+      "wins": 37,
+      "winRate": 51.4,
+      "totalPnl": -196.92,
+      "avgPnl": -2.735,
+      "avgPnlPct": -0.67,
+      "expectancy": -0.67,
       "banned": false,
       "banReason": ""
     }
@@ -522,10 +522,10 @@
     {
       "coin": "DOGE",
       "score": 42,
-      "trades": 406,
-      "winRate": 49.8,
-      "totalPnl": -55.56,
-      "avgPnl": -0.1369,
+      "trades": 407,
+      "winRate": 49.6,
+      "totalPnl": -55.91,
+      "avgPnl": -0.1374,
       "bestRegime": "CHAOS",
       "worstRegime": "SIDEWAYS",
       "recommendation": "WATCH"
@@ -538,17 +538,6 @@
       "totalPnl": -28.12,
       "avgPnl": -0.1981,
       "bestRegime": "LIVE",
-      "worstRegime": "SIDEWAYS",
-      "recommendation": "AVOID"
-    },
-    {
-      "coin": "ADA",
-      "score": 37,
-      "trades": 24,
-      "winRate": 54.2,
-      "totalPnl": -10.35,
-      "avgPnl": -0.4312,
-      "bestRegime": "CAUTION",
       "worstRegime": "SIDEWAYS",
       "recommendation": "AVOID"
     },
@@ -571,17 +560,6 @@
       "totalPnl": -93.41,
       "avgPnl": -0.2814,
       "bestRegime": "LIVE",
-      "worstRegime": "SIDEWAYS",
-      "recommendation": "AVOID"
-    },
-    {
-      "coin": "BNB",
-      "score": 31,
-      "trades": 388,
-      "winRate": 40.2,
-      "totalPnl": -65.14,
-      "avgPnl": -0.1679,
-      "bestRegime": "CAUTION",
       "worstRegime": "SIDEWAYS",
       "recommendation": "AVOID"
     },
@@ -610,10 +588,10 @@
     {
       "coin": "SOL",
       "score": 28,
-      "trades": 404,
-      "winRate": 49.3,
-      "totalPnl": -204.69,
-      "avgPnl": -0.5066,
+      "trades": 405,
+      "winRate": 49.4,
+      "totalPnl": -202.62,
+      "avgPnl": -0.5003,
       "bestRegime": "LIVE",
       "worstRegime": "SIDEWAYS",
       "recommendation": "AVOID"
@@ -621,21 +599,43 @@
     {
       "coin": "BTC",
       "score": 27,
-      "trades": 651,
-      "winRate": 42.7,
-      "totalPnl": -209.46,
-      "avgPnl": -0.3217,
+      "trades": 652,
+      "winRate": 42.6,
+      "totalPnl": -209.63,
+      "avgPnl": -0.3215,
+      "bestRegime": "CAUTION",
+      "worstRegime": "SIDEWAYS",
+      "recommendation": "AVOID"
+    },
+    {
+      "coin": "BNB",
+      "score": 23,
+      "trades": 392,
+      "winRate": 40.3,
+      "totalPnl": -212.58,
+      "avgPnl": -0.5423,
+      "bestRegime": "CAUTION",
+      "worstRegime": "SIDEWAYS",
+      "recommendation": "AVOID"
+    },
+    {
+      "coin": "ADA",
+      "score": 21,
+      "trades": 25,
+      "winRate": 52,
+      "totalPnl": -159.86,
+      "avgPnl": -6.3946,
       "bestRegime": "CAUTION",
       "worstRegime": "SIDEWAYS",
       "recommendation": "AVOID"
     },
     {
       "coin": "AVAX",
-      "score": 20,
-      "trades": 16,
-      "winRate": 50,
-      "totalPnl": -162.65,
-      "avgPnl": -10.1657,
+      "score": 21,
+      "trades": 17,
+      "winRate": 52.9,
+      "totalPnl": -158.23,
+      "avgPnl": -9.3077,
       "bestRegime": "LIVE",
       "worstRegime": "SIDEWAYS",
       "recommendation": "AVOID"
@@ -645,8 +645,8 @@
     "UNKNOWN": {
       "coin": "ALL",
       "winRate": 51.2,
-      "winLossRatio": 0.58,
-      "kellyFraction": -0.3346,
+      "winLossRatio": 0.54,
+      "kellyFraction": -0.3929,
       "safeFraction": 0,
       "suggestedUsdt": 0,
       "confidence": "HIGH"
@@ -727,10 +727,10 @@
     },
     {
       "hour": 9,
-      "trades": 114,
-      "winRate": 57.9,
-      "avgPnl": 0.981,
-      "bestMode": "UNKNOWN"
+      "trades": 120,
+      "winRate": 56.7,
+      "avgPnl": -1.5187,
+      "bestMode": "live"
     },
     {
       "hour": 10,
@@ -741,16 +741,16 @@
     },
     {
       "hour": 11,
-      "trades": 121,
-      "winRate": 33.9,
-      "avgPnl": -0.5239,
+      "trades": 122,
+      "winRate": 34.4,
+      "avgPnl": -0.4834,
       "bestMode": "live"
     },
     {
       "hour": 12,
-      "trades": 196,
-      "winRate": 46.4,
-      "avgPnl": -0.146,
+      "trades": 198,
+      "winRate": 46.5,
+      "avgPnl": -0.1442,
       "bestMode": "live"
     },
     {
@@ -776,9 +776,9 @@
     },
     {
       "hour": 16,
-      "trades": 363,
-      "winRate": 47.9,
-      "avgPnl": -0.1663,
+      "trades": 364,
+      "winRate": 48.1,
+      "avgPnl": -0.157,
       "bestMode": "live"
     },
     {
@@ -790,9 +790,9 @@
     },
     {
       "hour": 18,
-      "trades": 153,
-      "winRate": 51.6,
-      "avgPnl": 0.4013,
+      "trades": 154,
+      "winRate": 51.9,
+      "avgPnl": 0.4121,
       "bestMode": "UNKNOWN"
     },
     {
@@ -811,9 +811,9 @@
     },
     {
       "hour": 21,
-      "trades": 140,
-      "winRate": 64.3,
-      "avgPnl": -0.5892,
+      "trades": 141,
+      "winRate": 64.5,
+      "avgPnl": -0.5593,
       "bestMode": "live"
     },
     {
@@ -979,6 +979,34 @@
   ],
   "worstCombos": [
     {
+      "coin": "AVAX",
+      "regime": "SIDEWAYS",
+      "mode": "UNKNOWN",
+      "trades": 5,
+      "wins": 2,
+      "winRate": 40,
+      "totalPnl": -158.3,
+      "avgPnl": -31.6598,
+      "avgPnlPct": -8.71,
+      "expectancy": -8.71,
+      "banned": false,
+      "banReason": ""
+    },
+    {
+      "coin": "ADA",
+      "regime": "SIDEWAYS",
+      "mode": "UNKNOWN",
+      "trades": 17,
+      "wins": 9,
+      "winRate": 52.9,
+      "totalPnl": -160.15,
+      "avgPnl": -9.4204,
+      "avgPnlPct": -2.69,
+      "expectancy": -2.69,
+      "banned": false,
+      "banReason": ""
+    },
+    {
       "coin": "BTC",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
@@ -993,16 +1021,30 @@
       "banReason": ""
     },
     {
+      "coin": "BNB",
+      "regime": "SIDEWAYS",
+      "mode": "UNKNOWN",
+      "trades": 72,
+      "wins": 37,
+      "winRate": 51.4,
+      "totalPnl": -196.92,
+      "avgPnl": -2.735,
+      "avgPnlPct": -0.67,
+      "expectancy": -0.67,
+      "banned": false,
+      "banReason": ""
+    },
+    {
       "coin": "SOL",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
-      "trades": 108,
-      "wins": 56,
-      "winRate": 51.9,
-      "totalPnl": -189.67,
-      "avgPnl": -1.7562,
-      "avgPnlPct": -0.45,
-      "expectancy": -0.45,
+      "trades": 109,
+      "wins": 57,
+      "winRate": 52.3,
+      "totalPnl": -187.61,
+      "avgPnl": -1.7212,
+      "avgPnlPct": -0.44,
+      "expectancy": -0.44,
       "banned": false,
       "banReason": ""
     },
@@ -1035,20 +1077,6 @@
       "banReason": ""
     },
     {
-      "coin": "BNB",
-      "regime": "SIDEWAYS",
-      "mode": "UNKNOWN",
-      "trades": 68,
-      "wins": 35,
-      "winRate": 51.5,
-      "totalPnl": -49.48,
-      "avgPnl": -0.7277,
-      "avgPnlPct": -0.13,
-      "expectancy": -0.13,
-      "banned": false,
-      "banReason": ""
-    },
-    {
       "coin": "NEAR",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
@@ -1063,30 +1091,16 @@
       "banReason": ""
     },
     {
-      "coin": "ADA",
-      "regime": "SIDEWAYS",
-      "mode": "UNKNOWN",
-      "trades": 16,
-      "wins": 9,
-      "winRate": 56.3,
-      "totalPnl": -10.63,
-      "avgPnl": -0.6644,
-      "avgPnlPct": -0.17,
-      "expectancy": -0.17,
-      "banned": false,
-      "banReason": ""
-    },
-    {
       "coin": "DOGE",
       "regime": "SIDEWAYS",
       "mode": "UNKNOWN",
-      "trades": 92,
+      "trades": 93,
       "wins": 47,
-      "winRate": 51.1,
-      "totalPnl": -58.34,
-      "avgPnl": -0.6341,
-      "avgPnlPct": -0.07,
-      "expectancy": -0.07,
+      "winRate": 50.5,
+      "totalPnl": -58.69,
+      "avgPnl": -0.6311,
+      "avgPnlPct": -0.11,
+      "expectancy": -0.11,
       "banned": false,
       "banReason": ""
     },
@@ -1103,21 +1117,6 @@
       "expectancy": 0,
       "banned": false,
       "banReason": ""
-    },
-    {
-      "coin": "ZEC",
-      "regime": "SIDEWAYS",
-      "mode": "UNKNOWN",
-      "trades": 96,
-      "wins": 46,
-      "winRate": 47.9,
-      "totalPnl": -29,
-      "avgPnl": -0.302,
-      "avgPnlPct": -0.01,
-      "expectancy": -0.01,
-      "banned": false,
-      "banReason": ""
     }
-  ],
-  "lastAutoTrainAt": 3888
+  ]
 }

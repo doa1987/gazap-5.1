@@ -174,7 +174,7 @@ async function copyFrontend() {
   console.log("🏗️  Frontend build ediliyor…");
   const { execSync } = await import("child_process");
   try {
-    execSync("pnpm --filter @workspace/trading-dashboard run build", {
+    execSync("npm --prefix /root/artifacts/trading-dashboard run build", {
       cwd: path.resolve(artifactDir, "../../"),
       env: { ...process.env, PORT: process.env.PORT ?? "3000", BASE_PATH: "/trading-dashboard/" },
       stdio: "inherit",

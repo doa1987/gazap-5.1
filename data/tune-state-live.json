@@ -15,38 +15,6 @@
   "phase": "collecting",
   "tradeWindow": [
     {
-      "ts": 1780468486038,
-      "coin": "BTC",
-      "pnl": 0.02481960000000072,
-      "pnlPct": 0.30763226380192604,
-      "reason": "🎯 TP1 +%0.27 (0.29%)",
-      "params": {
-        "tp1": 0.25,
-        "tp2": 0.4,
-        "sl": 0.4,
-        "momTick": 3,
-        "qualMin": 55
-      },
-      "regime": "SIDEWAYS",
-      "winLoss": "win"
-    },
-    {
-      "ts": 1780468808429,
-      "coin": "XRP",
-      "pnl": 0.028560000000000585,
-      "pnlPct": 0.27364185110664546,
-      "reason": "🎯 TP1 +%0.27 (0.30%)",
-      "params": {
-        "tp1": 0.25,
-        "tp2": 0.4,
-        "sl": 0.4,
-        "momTick": 3,
-        "qualMin": 55
-      },
-      "regime": "SIDEWAYS",
-      "winLoss": "win"
-    },
-    {
       "ts": 1780469404322,
       "coin": "BTC",
       "pnl": -0.0352800000000002,
@@ -3204,6 +3172,38 @@
       "pnl": -3.377966157258143,
       "pnlPct": -10.964657872353763,
       "reason": "🛑 Micro Stop -%0.4 (-4.16%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780923218331,
+      "coin": "BNB",
+      "pnl": -1.6492213299999996,
+      "pnlPct": -8.371460340435567,
+      "reason": "🎯 TP2 +%0.629 (2.32%)",
+      "params": {
+        "tp1": 0.25,
+        "tp2": 0.4,
+        "sl": 0.4,
+        "momTick": 3,
+        "qualMin": 55
+      },
+      "regime": "SIDEWAYS",
+      "winLoss": "loss"
+    },
+    {
+      "ts": 1780923220414,
+      "coin": "DOGE",
+      "pnl": -0.3496000000000006,
+      "pnlPct": -4.200287388084455,
+      "reason": "🛑 Micro Stop -%0.4 (-4.22%)",
       "params": {
         "tp1": 0.25,
         "tp2": 0.4,

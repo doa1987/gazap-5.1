@@ -1,6 +1,6 @@
 {
   "active": true,
-  "usdt": 3982.9051675913456,
+  "usdt": 4997.06056030696,
   "initialUsdt": 5000,
   "positions": {
     "DOGE": {
@@ -31,21 +31,21 @@
       "avgEntry": 0,
       "totalCost": 0,
       "buyCount": 0,
-      "lastSellAt": 1780882007253,
-      "slPct": 2.5,
-      "tpPct": 5,
+      "lastSellAt": 1780918267672,
+      "slPct": 1.4066260666774104,
+      "tpPct": 2.1099391000161156,
       "buyTimestamp": 0
     },
     "ATOM": {
       "coin": "ATOM",
-      "qty": 231.16369151808192,
-      "avgEntry": 1.7241,
-      "totalCost": 398.549320546325,
-      "buyCount": 1,
-      "lastSellAt": 1780904227616,
+      "qty": 0,
+      "avgEntry": 0,
+      "totalCost": 0,
+      "buyCount": 0,
+      "lastSellAt": 1780910227627,
       "slPct": 1.1879631895797795,
       "tpPct": 1.7819447843696694,
-      "buyTimestamp": 1780904227617
+      "buyTimestamp": 0
     },
     "ETH": {
       "coin": "ETH",
@@ -61,13 +61,13 @@
     "ADA": {
       "coin": "ADA",
       "qty": 0,
-      "avgEntry": 0.160806,
-      "totalCost": 149.18816106285726,
-      "buyCount": 1,
-      "lastSellAt": 1780877503335,
-      "slPct": 2.5,
-      "tpPct": 5,
-      "buyTimestamp": 1780869767883
+      "avgEntry": 0,
+      "totalCost": 0,
+      "buyCount": 0,
+      "lastSellAt": 1780910347644,
+      "slPct": 1.4996124769429047,
+      "tpPct": 2.249418715414357,
+      "buyTimestamp": 0
     },
     "SOL": {
       "coin": "SOL",
@@ -75,21 +75,21 @@
       "avgEntry": 0,
       "totalCost": 0,
       "buyCount": 0,
-      "lastSellAt": 1780878543925,
-      "slPct": 1.5,
-      "tpPct": 0.4,
+      "lastSellAt": 1780941755382,
+      "slPct": 1.322392973929904,
+      "tpPct": 1.983589460894856,
       "buyTimestamp": 0
     },
     "BTC": {
       "coin": "BTC",
-      "qty": 0.006315309778226527,
-      "avgEntry": 63118.1,
-      "totalCost": 398.6103541130798,
-      "buyCount": 1,
-      "lastSellAt": 1780878783944,
+      "qty": 0,
+      "avgEntry": 0,
+      "totalCost": 0,
+      "buyCount": 0,
+      "lastSellAt": 1780909267682,
       "slPct": 1,
       "tpPct": 1.5,
-      "buyTimestamp": 1780903988592
+      "buyTimestamp": 0
     },
     "DOT": {
       "coin": "DOT",
@@ -105,13 +105,13 @@
     "BNB": {
       "coin": "BNB",
       "qty": 0,
-      "avgEntry": 596.3400000000001,
-      "totalCost": 149.86275893595817,
-      "buyCount": 1,
-      "lastSellAt": 1780877503335,
-      "slPct": 2.5,
-      "tpPct": 5,
-      "buyTimestamp": 1780870368270
+      "avgEntry": 0,
+      "totalCost": 0,
+      "buyCount": 0,
+      "lastSellAt": 1780935515356,
+      "slPct": 1,
+      "tpPct": 1.5,
+      "buyTimestamp": 0
     },
     "LINK": {
       "coin": "LINK",
@@ -126,14 +126,14 @@
     },
     "LTC": {
       "coin": "LTC",
-      "qty": 4.712437380877164,
-      "avgEntry": 42.17,
-      "totalCost": 198.72348435159,
-      "buyCount": 1,
-      "lastSellAt": 0,
-      "slPct": 1.2870399875809708,
-      "tpPct": 1.9305599813714562,
-      "buyTimestamp": 1780897132091
+      "qty": 0,
+      "avgEntry": 0,
+      "totalCost": 0,
+      "buyCount": 0,
+      "lastSellAt": 1780954048530,
+      "slPct": 1.1999616119667942,
+      "tpPct": 1.7999424179501913,
+      "buyTimestamp": 0
     }
   },
   "trades": [
@@ -3472,10 +3472,176 @@
       "price": 1.7241,
       "qty": 231.16369151808192,
       "cost": 398.549320546325
+    },
+    {
+      "ts": 1780909267664,
+      "coin": "BTC",
+      "side": "sell",
+      "price": 63090.8,
+      "qty": 0.006315309778226527,
+      "cost": 398.4379461561342,
+      "pnl": -0.770194182147473,
+      "pnlPct": -0.19321981333404611,
+      "reason": "📉 SHADOW SELL: RSI 71.3 — güçlü aşırı alım (>70)"
+    },
+    {
+      "ts": 1780909387771,
+      "coin": "AVAX",
+      "side": "buy",
+      "price": 6.67,
+      "qty": 29.865586699994147,
+      "cost": 199.20346328896096
+    },
+    {
+      "ts": 1780910227610,
+      "coin": "ATOM",
+      "side": "sell",
+      "price": 1.7362,
+      "qty": 231.16369151808192,
+      "cost": 401.3464012136938,
+      "pnl": 2.197158876048775,
+      "pnlPct": 0.5512890783597233,
+      "reason": "📉 SHADOW SELL: RSI 70.2 — güçlü aşırı alım (>70)"
+    },
+    {
+      "ts": 1780910227629,
+      "coin": "ADA",
+      "side": "buy",
+      "price": 0.164509,
+      "qty": 1211.9582199177314,
+      "cost": 199.37803480044607
+    },
+    {
+      "ts": 1780910347629,
+      "coin": "ADA",
+      "side": "sell",
+      "price": 0.164238,
+      "qty": 1211.9582199177314,
+      "cost": 199.04959412284836,
+      "pnl": -149.92731358294458,
+      "pnlPct": -43.01257992376901,
+      "reason": "🛑 SHADOW SL -%1.5 (-42.89%)"
+    },
+    {
+      "ts": 1780910347646,
+      "coin": "BNB",
+      "side": "buy",
+      "price": 600.05,
+      "qty": 0.3322690409657365,
+      "cost": 199.37803803149018
+    },
+    {
+      "ts": 1780910467682,
+      "coin": "BNB",
+      "side": "sell",
+      "price": 599.83,
+      "qty": 0.3322690409657365,
+      "cost": 199.30493884247775,
+      "pnl": -150.347267426828,
+      "pnlPct": -43.04974353865119,
+      "reason": "🛑 SHADOW SL -%1.0 (-42.93%)"
+    },
+    {
+      "ts": 1780910467702,
+      "coin": "BNB",
+      "side": "buy",
+      "price": 599.83,
+      "qty": 0.3323883346396451,
+      "cost": 199.37649476689836
+    },
+    {
+      "ts": 1780911307673,
+      "coin": "BNB",
+      "side": "sell",
+      "price": 596.47,
+      "qty": 0.3323883346396451,
+      "cost": 198.25966996250912,
+      "pnl": -1.4150519279362945,
+      "pnlPct": -0.7097385926012526,
+      "reason": "📉 SHADOW SELL: RSI 61.5 yüksek + SMA20 altı + MACD satış"
+    },
+    {
+      "ts": 1780911427623,
+      "coin": "BNB",
+      "side": "buy",
+      "price": 597.55,
+      "qty": 0.3335644587440586,
+      "cost": 199.3214423225122
+    },
+    {
+      "ts": 1780912147613,
+      "coin": "LTC",
+      "side": "sell",
+      "price": 42.99,
+      "qty": 4.712437380877164,
+      "cost": 202.5876830039093,
+      "pnl": 3.563215276802664,
+      "pnlPct": 1.7930519326535523,
+      "reason": "🎯 SHADOW TP +%1.9 (1.94%)"
+    },
+    {
+      "ts": 1780912147631,
+      "coin": "LTC",
+      "side": "buy",
+      "price": 42.99,
+      "qty": 4.637610371237604,
+      "cost": 199.3708698595046
+    },
+    {
+      "ts": 1780918267654,
+      "coin": "AVAX",
+      "side": "sell",
+      "price": 6.818,
+      "qty": 29.865586699994147,
+      "cost": 203.6235701205601,
+      "pnl": 4.117986556541987,
+      "pnlPct": 2.0672263868065937,
+      "reason": "🎯 SHADOW TP +%2.1 (2.22%)"
+    },
+    {
+      "ts": 1780918267674,
+      "coin": "SOL",
+      "side": "buy",
+      "price": 66.8,
+      "qty": 2.988500417055505,
+      "cost": 199.63182785930772
+    },
+    {
+      "ts": 1780935515336,
+      "coin": "BNB",
+      "side": "sell",
+      "price": 607.15,
+      "qty": 0.3335644587440586,
+      "cost": 202.52366112645518,
+      "pnl": 2.9008349763562435,
+      "pnlPct": 1.4553552004016435,
+      "reason": "🎯 SHADOW TP +%1.5 (1.61%)"
+    },
+    {
+      "ts": 1780941755366,
+      "coin": "SOL",
+      "side": "sell",
+      "price": 67.49,
+      "qty": 2.988500417055505,
+      "cost": 201.693893147076,
+      "pnl": 1.7610709970135037,
+      "pnlPct": 0.8821594311377211,
+      "reason": "📉 SHADOW SELL: RSI 70.1 — güçlü aşırı alım (>70)"
+    },
+    {
+      "ts": 1780954048510,
+      "coin": "LTC",
+      "side": "sell",
+      "price": 43.77,
+      "qty": 4.637610371237604,
+      "cost": 202.98820594906994,
+      "pnl": 3.3155667827088964,
+      "pnlPct": 1.6630146545708282,
+      "reason": "🎯 SHADOW TP +%1.8 (1.81%)"
     }
   ],
-  "status": "Max pozisyon: 3/3",
-  "lastCheckAt": 1780906627605,
+  "status": "📝 SHADOW SELL LTC: +$3.32",
+  "lastCheckAt": 1780954048530,
   "holdingCoins": [
     "BNB"
   ],

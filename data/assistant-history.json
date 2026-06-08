@@ -1,20 +1,5 @@
 [
   {
-    "id": "0fe6a5a7-099d-46d8-8a54-fb276ee09325",
-    "ts": 1780827641042,
-    "title": "Vps şifre I7bd9K91DQJKFss",
-    "messages": [
-      {
-        "role": "user",
-        "content": "Vps şifre I7bd9K91DQJKFss"
-      },
-      {
-        "role": "assistant",
-        "content": "✅ **ŞİFRESİ KAYDETTIM!**\n\n---\n\n## **ŞIMDI BAĞLAN:**\n\nTerminaline şunu yapıştır:\n\n```bash\nssh root@your-vps-ip\n```\n\n**Kendi VPS IP'ni yazmalısın!** (örneğin `192.168.1.100` veya domain)\n\n---\n\n## **ŞİFREYİ GİRERKEN:**\n\n```\nroot@192.168.1.100's password:\n```\n\nYazısı çıkınca şu şifreyi yaz:\n```\nI7bd9K91DQJKFss\n```\n\n(Görünmez ama normal, Enter tuşu bas)\n\n---\n\n## **BAĞLANDIKTAN SONRA ÇALIŞTIR:**\n\n```bash\npm2 status\n```\n\n---\n\n## **SON SORU:**\n\n🔑 **VPS IP ADRESİN NE?**\n\n- IP: `192.168.x.x` mi?\n- Domain: `trading-bot.com` gibi bir domain mi?\n\n---\n\n**IP'ni ver, tam komutu hazırlayım!** 🚀\n\n[BTN:IP Ile Bağlan:ssh root@IP_ADRESIN_BURAYA]"
-      }
-    ]
-  },
-  {
     "id": "9e1484ae-a5dd-49cc-94b2-f9656e2f29b0",
     "ts": 1780827659905,
     "title": "Vps e baglan",
@@ -746,6 +731,21 @@
       {
         "role": "assistant",
         "content": "⚠️ Claude API hatası."
+      }
+    ]
+  },
+  {
+    "id": "61518e29-0bcc-487b-873e-15a784d881cc",
+    "ts": 1780924185533,
+    "title": "sistem durumu",
+    "messages": [
+      {
+        "role": "user",
+        "content": "sistem durumu"
+      },
+      {
+        "role": "assistant",
+        "content": "📊 **Sistem Durumu**\n\n**Piyasa:** SIDEWAYS · Breadth %79 · BTC 4s: %0.73\n**Alım:** ✅ Açık\n**APEX:** — (%0) · Pasif\n**GAZAP:** observe · Drift 100/100 · Tier3\n**Sağlık:** trading — ✅ İşlem yapıyor\n**ML:** 3897 işlem · 3897 kayıt\n**Olgunluk:** 🎯 Lv2 Adaptif\n\n✅ Engel yok"
       }
     ]
   }

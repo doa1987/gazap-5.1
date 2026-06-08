@@ -142,10 +142,10 @@ function isMomentumPositive(candles: Candle[]): boolean {
 
 function paramsFor(mode: MarketMode) {
   const table: Record<MarketMode, { budgetMultiplier: number; maxPositions: number; rsiThreshold: number; volumeStrictness: number; slMultiplier: number; allowBuys: boolean }> = {
-    NORMAL:   { budgetMultiplier: 1.0, maxPositions: 3, rsiThreshold: 40, volumeStrictness: 1.0, slMultiplier: 1.0, allowBuys: true },
-    CAUTION:  { budgetMultiplier: 0.7, maxPositions: 2, rsiThreshold: 53, volumeStrictness: 1.1, slMultiplier: 1.0, allowBuys: true },
+    NORMAL:   { budgetMultiplier: 1.0, maxPositions: 12, rsiThreshold: 40, volumeStrictness: 1.0, slMultiplier: 1.0, allowBuys: true },
+    CAUTION:  { budgetMultiplier: 0.7, maxPositions: 8, rsiThreshold: 53, volumeStrictness: 1.1, slMultiplier: 1.0, allowBuys: true },
     DANGER:   { budgetMultiplier: 0.35, maxPositions: 1, rsiThreshold: 40, volumeStrictness: 1.2, slMultiplier: 1.0, allowBuys: true },
-    RECOVERY: { budgetMultiplier: 0.3, maxPositions: 2, rsiThreshold: 35, volumeStrictness: 1.1, slMultiplier: 1.2, allowBuys: true },
+    RECOVERY: { budgetMultiplier: 0.3, maxPositions: 5, rsiThreshold: 35, volumeStrictness: 1.1, slMultiplier: 1.2, allowBuys: true },
   };
   return table[mode];
 }

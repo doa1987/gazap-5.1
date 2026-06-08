@@ -44,7 +44,6 @@ var __toESM = (mod2, isNodeMode, target) => (target = mod2 != null ? __create(__
   isNodeMode || !mod2 || !mod2.__esModule ? __defProp(target, "default", { value: mod2, enumerable: true }) : target,
   mod2
 ));
-var __toCommonJS = (mod2) => __copyProps(__defProp({}, "__esModule", { value: true }), mod2);
 
 // ../../node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js
 var require_ms = __commonJS({
@@ -344,7 +343,7 @@ var require_browser = __commonJS({
   "../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/browser.js"(exports, module2) {
     exports.formatArgs = formatArgs;
     exports.save = save3;
-    exports.load = load5;
+    exports.load = load4;
     exports.useColors = useColors;
     exports.storage = localstorage();
     exports.destroy = /* @__PURE__ */ (() => {
@@ -480,7 +479,7 @@ var require_browser = __commonJS({
       } catch (error) {
       }
     }
-    function load5() {
+    function load4() {
       let r;
       try {
         r = exports.storage.getItem("debug") || exports.storage.getItem("DEBUG");
@@ -518,7 +517,7 @@ var require_node = __commonJS({
     exports.log = log2;
     exports.formatArgs = formatArgs;
     exports.save = save3;
-    exports.load = load5;
+    exports.load = load4;
     exports.useColors = useColors;
     exports.destroy = util2.deprecate(
       () => {
@@ -660,7 +659,7 @@ var require_node = __commonJS({
         delete process.env.DEBUG;
       }
     }
-    function load5() {
+    function load4() {
       return process.env.DEBUG;
     }
     function init(debug) {
@@ -697,7 +696,7 @@ var require_src = __commonJS({
 // ../../node_modules/.pnpm/depd@2.0.0/node_modules/depd/index.js
 var require_depd = __commonJS({
   "../../node_modules/.pnpm/depd@2.0.0/node_modules/depd/index.js"(exports, module2) {
-    var relative = __require("path").relative;
+    var relative2 = __require("path").relative;
     module2.exports = depd;
     var basePath = process.cwd();
     function containsNamespace(str, namespace) {
@@ -889,7 +888,7 @@ var require_depd = __commonJS({
       return formatted;
     }
     function formatLocation(callSite) {
-      return relative(basePath, callSite[0]) + ":" + callSite[1] + ":" + callSite[2];
+      return relative2(basePath, callSite[0]) + ":" + callSite[1] + ":" + callSite[2];
     }
     function getStack() {
       var limit = Error.stackTraceLimit;
@@ -15151,7 +15150,7 @@ var require_mime_types = __commonJS({
   "../../node_modules/.pnpm/mime-types@3.0.2/node_modules/mime-types/index.js"(exports) {
     "use strict";
     var db = require_mime_db();
-    var extname = __require("path").extname;
+    var extname2 = __require("path").extname;
     var mimeScore = require_mimeScore();
     var EXTRACT_TYPE_REGEXP = /^\s*([^;\s]*)(?:;|\s|$)/;
     var TEXT_TYPE_REGEXP = /^text\//i;
@@ -15203,11 +15202,11 @@ var require_mime_types = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path5) {
-      if (!path5 || typeof path5 !== "string") {
+    function lookup(path4) {
+      if (!path4 || typeof path4 !== "string") {
         return false;
       }
-      var extension3 = extname("x." + path5).toLowerCase().slice(1);
+      var extension3 = extname2("x." + path4).toLowerCase().slice(1);
       if (!extension3) {
         return false;
       }
@@ -18678,18 +18677,18 @@ var require_view = __commonJS({
   "../../node_modules/.pnpm/express@5.2.1/node_modules/express/lib/view.js"(exports, module2) {
     "use strict";
     var debug = require_src()("express:view");
-    var path5 = __require("node:path");
+    var path4 = __require("node:path");
     var fs = __require("node:fs");
-    var dirname43 = path5.dirname;
-    var basename = path5.basename;
-    var extname = path5.extname;
-    var join45 = path5.join;
-    var resolve = path5.resolve;
+    var dirname27 = path4.dirname;
+    var basename = path4.basename;
+    var extname2 = path4.extname;
+    var join30 = path4.join;
+    var resolve = path4.resolve;
     module2.exports = View;
     function View(name, options) {
       var opts = options || {};
       this.defaultEngine = opts.defaultEngine;
-      this.ext = extname(name);
+      this.ext = extname2(name);
       this.name = name;
       this.root = opts.root;
       if (!this.ext && !this.defaultEngine) {
@@ -18713,17 +18712,17 @@ var require_view = __commonJS({
       this.path = this.lookup(fileName);
     }
     View.prototype.lookup = function lookup(name) {
-      var path6;
+      var path5;
       var roots = [].concat(this.root);
       debug('lookup "%s"', name);
-      for (var i = 0; i < roots.length && !path6; i++) {
+      for (var i = 0; i < roots.length && !path5; i++) {
         var root = roots[i];
         var loc = resolve(root, name);
-        var dir = dirname43(loc);
+        var dir = dirname27(loc);
         var file = basename(loc);
-        path6 = this.resolve(dir, file);
+        path5 = this.resolve(dir, file);
       }
-      return path6;
+      return path5;
     };
     View.prototype.render = function render(options, callback) {
       var sync = true;
@@ -18745,21 +18744,21 @@ var require_view = __commonJS({
     };
     View.prototype.resolve = function resolve2(dir, file) {
       var ext = this.ext;
-      var path6 = join45(dir, file);
-      var stat = tryStat(path6);
+      var path5 = join30(dir, file);
+      var stat = tryStat(path5);
       if (stat && stat.isFile()) {
-        return path6;
+        return path5;
       }
-      path6 = join45(dir, basename(file, ext), "index" + ext);
-      stat = tryStat(path6);
+      path5 = join30(dir, basename(file, ext), "index" + ext);
+      stat = tryStat(path5);
       if (stat && stat.isFile()) {
-        return path6;
+        return path5;
       }
     };
-    function tryStat(path6) {
-      debug('stat "%s"', path6);
+    function tryStat(path5) {
+      debug('stat "%s"', path5);
       try {
-        return fs.statSync(path6);
+        return fs.statSync(path5);
       } catch (e) {
         return void 0;
       }
@@ -19895,15 +19894,15 @@ var require_dist = __commonJS({
       let index2 = 0;
       function consumeUntil(end) {
         const output2 = [];
-        let path5 = "";
+        let path4 = "";
         function writePath() {
-          if (!path5)
+          if (!path4)
             return;
           output2.push({
             type: "text",
-            value: encodePath(path5)
+            value: encodePath(path4)
           });
-          path5 = "";
+          path4 = "";
         }
         while (index2 < chars.length) {
           const value = chars[index2++];
@@ -19915,7 +19914,7 @@ var require_dist = __commonJS({
             if (index2 === chars.length) {
               throw new PathError(`Unexpected end after \\ at index ${index2}`, str);
             }
-            path5 += chars[index2++];
+            path4 += chars[index2++];
             continue;
           }
           if (value === ":" || value === "*") {
@@ -19959,7 +19958,7 @@ var require_dist = __commonJS({
           if (value === "}" || value === "(" || value === ")" || value === "[" || value === "]" || value === "+" || value === "?" || value === "!") {
             throw new PathError(`Unexpected ${value} at index ${index2 - 1}`, str);
           }
-          path5 += value;
+          path4 += value;
         }
         if (end) {
           throw new PathError(`Unexpected end at index ${index2}, expected ${end}`, str);
@@ -19969,17 +19968,17 @@ var require_dist = __commonJS({
       }
       return new TokenData(consumeUntil(""), str);
     }
-    function compile(path5, options = {}) {
+    function compile(path4, options = {}) {
       const { encode: encode5 = encodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const data2 = typeof path5 === "object" ? path5 : parse(path5, options);
+      const data2 = typeof path4 === "object" ? path4 : parse(path4, options);
       const fn = tokensToFunction(data2.tokens, delimiter, encode5);
-      return function path6(params = {}) {
+      return function path5(params = {}) {
         const missing = [];
-        const path7 = fn(params, missing);
+        const path6 = fn(params, missing);
         if (missing.length) {
           throw new TypeError(`Missing parameters: ${missing.join(", ")}`);
         }
-        return path7;
+        return path6;
       };
     }
     function tokensToFunction(tokens, delimiter, encode5) {
@@ -20041,9 +20040,9 @@ var require_dist = __commonJS({
         return encodeValue2(value);
       };
     }
-    function match(path5, options = {}) {
+    function match(path4, options = {}) {
       const { decode: decode4 = decodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
-      const { regexp, keys: keys2 } = pathToRegexp(path5, options);
+      const { regexp, keys: keys2 } = pathToRegexp(path4, options);
       const decoders = keys2.map((key) => {
         if (decode4 === false)
           return NOOP_VALUE;
@@ -20055,7 +20054,7 @@ var require_dist = __commonJS({
         const m = regexp.exec(input);
         if (!m)
           return false;
-        const path6 = m[0];
+        const path5 = m[0];
         const params = /* @__PURE__ */ Object.create(null);
         for (let i = 1; i < m.length; i++) {
           if (m[i] === void 0)
@@ -20064,21 +20063,21 @@ var require_dist = __commonJS({
           const decoder3 = decoders[i - 1];
           params[key.name] = decoder3(m[i]);
         }
-        return { path: path6, params };
+        return { path: path5, params };
       };
     }
-    function pathToRegexp(path5, options = {}) {
+    function pathToRegexp(path4, options = {}) {
       const { delimiter = DEFAULT_DELIMITER, end = true, sensitive = false, trailing = true } = options;
       const keys2 = [];
       let source = "";
       let combinations = 0;
-      function process2(path6) {
-        if (Array.isArray(path6)) {
-          for (const p of path6)
+      function process2(path5) {
+        if (Array.isArray(path5)) {
+          for (const p of path5)
             process2(p);
           return;
         }
-        const data2 = typeof path6 === "object" ? path6 : parse(path6, options);
+        const data2 = typeof path5 === "object" ? path5 : parse(path5, options);
         flatten3(data2.tokens, 0, [], (tokens) => {
           if (combinations >= 256) {
             throw new PathError("Too many path combinations", data2.originalPath);
@@ -20089,7 +20088,7 @@ var require_dist = __commonJS({
           combinations++;
         });
       }
-      process2(path5);
+      process2(path4);
       let pattern = `^(?:${source})`;
       if (trailing)
         pattern += "(?:" + escape2(delimiter) + "$)?";
@@ -20229,18 +20228,18 @@ var require_layer = __commonJS({
     var TRAILING_SLASH_REGEXP = /\/+$/;
     var MATCHING_GROUP_REGEXP = /\((?:\?<(.*?)>)?(?!\?)/g;
     module2.exports = Layer;
-    function Layer(path5, options, fn) {
+    function Layer(path4, options, fn) {
       if (!(this instanceof Layer)) {
-        return new Layer(path5, options, fn);
+        return new Layer(path4, options, fn);
       }
-      debug("new %o", path5);
+      debug("new %o", path4);
       const opts = options || {};
       this.handle = fn;
       this.keys = [];
       this.name = fn.name || "<anonymous>";
       this.params = void 0;
       this.path = void 0;
-      this.slash = path5 === "/" && opts.end === false;
+      this.slash = path4 === "/" && opts.end === false;
       function matcher(_path) {
         if (_path instanceof RegExp) {
           const keys2 = [];
@@ -20279,7 +20278,7 @@ var require_layer = __commonJS({
           decode: decodeParam
         });
       }
-      this.matchers = Array.isArray(path5) ? path5.map(matcher) : [matcher(path5)];
+      this.matchers = Array.isArray(path4) ? path4.map(matcher) : [matcher(path4)];
     }
     Layer.prototype.handleError = function handleError2(error, req, res, next) {
       const fn = this.handle;
@@ -20319,9 +20318,9 @@ var require_layer = __commonJS({
         next(err2);
       }
     };
-    Layer.prototype.match = function match(path5) {
+    Layer.prototype.match = function match(path4) {
       let match2;
-      if (path5 != null) {
+      if (path4 != null) {
         if (this.slash) {
           this.params = {};
           this.path = "";
@@ -20329,7 +20328,7 @@ var require_layer = __commonJS({
         }
         let i = 0;
         while (!match2 && i < this.matchers.length) {
-          match2 = this.matchers[i](path5);
+          match2 = this.matchers[i](path4);
           i++;
         }
       }
@@ -20357,13 +20356,13 @@ var require_layer = __commonJS({
         throw err2;
       }
     }
-    function loosen(path5) {
-      if (path5 instanceof RegExp || path5 === "/") {
-        return path5;
+    function loosen(path4) {
+      if (path4 instanceof RegExp || path4 === "/") {
+        return path4;
       }
-      return Array.isArray(path5) ? path5.map(function(p) {
+      return Array.isArray(path4) ? path4.map(function(p) {
         return loosen(p);
-      }) : String(path5).replace(TRAILING_SLASH_REGEXP, "");
+      }) : String(path4).replace(TRAILING_SLASH_REGEXP, "");
     }
   }
 });
@@ -20379,9 +20378,9 @@ var require_route = __commonJS({
     var flatten3 = Array.prototype.flat;
     var methods = METHODS.map((method) => method.toLowerCase());
     module2.exports = Route;
-    function Route(path5) {
-      debug("new %o", path5);
-      this.path = path5;
+    function Route(path4) {
+      debug("new %o", path4);
+      this.path = path4;
       this.stack = [];
       this.methods = /* @__PURE__ */ Object.create(null);
     }
@@ -20589,8 +20588,8 @@ var require_router = __commonJS({
         if (++sync > 100) {
           return setImmediate(next, err2);
         }
-        const path5 = getPathname(req);
-        if (path5 == null) {
+        const path4 = getPathname(req);
+        if (path4 == null) {
           return done(layerError);
         }
         let layer;
@@ -20598,7 +20597,7 @@ var require_router = __commonJS({
         let route;
         while (match !== true && idx < stack.length) {
           layer = stack[idx++];
-          match = matchLayer(layer, path5);
+          match = matchLayer(layer, path4);
           route = layer.route;
           if (typeof match !== "boolean") {
             layerError = layerError || match;
@@ -20636,18 +20635,18 @@ var require_router = __commonJS({
           } else if (route) {
             layer.handleRequest(req, res, next);
           } else {
-            trimPrefix(layer, layerError, layerPath, path5);
+            trimPrefix(layer, layerError, layerPath, path4);
           }
           sync = 0;
         });
       }
-      function trimPrefix(layer, layerError, layerPath, path5) {
+      function trimPrefix(layer, layerError, layerPath, path4) {
         if (layerPath.length !== 0) {
-          if (layerPath !== path5.substring(0, layerPath.length)) {
+          if (layerPath !== path4.substring(0, layerPath.length)) {
             next(layerError);
             return;
           }
-          const c = path5[layerPath.length];
+          const c = path4[layerPath.length];
           if (c && c !== "/") {
             next(layerError);
             return;
@@ -20671,7 +20670,7 @@ var require_router = __commonJS({
     };
     Router15.prototype.use = function use(handler) {
       let offset = 0;
-      let path5 = "/";
+      let path4 = "/";
       if (typeof handler !== "function") {
         let arg = handler;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -20679,7 +20678,7 @@ var require_router = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path5 = handler;
+          path4 = handler;
         }
       }
       const callbacks = flatten3.call(slice.call(arguments, offset), Infinity);
@@ -20691,8 +20690,8 @@ var require_router = __commonJS({
         if (typeof fn !== "function") {
           throw new TypeError("argument handler must be a function");
         }
-        debug("use %o %s", path5, fn.name || "<anonymous>");
-        const layer = new Layer(path5, {
+        debug("use %o %s", path4, fn.name || "<anonymous>");
+        const layer = new Layer(path4, {
           sensitive: this.caseSensitive,
           strict: false,
           end: false
@@ -20702,9 +20701,9 @@ var require_router = __commonJS({
       }
       return this;
     };
-    Router15.prototype.route = function route(path5) {
-      const route2 = new Route(path5);
-      const layer = new Layer(path5, {
+    Router15.prototype.route = function route(path4) {
+      const route2 = new Route(path4);
+      const layer = new Layer(path4, {
         sensitive: this.caseSensitive,
         strict: this.strict,
         end: true
@@ -20717,8 +20716,8 @@ var require_router = __commonJS({
       return route2;
     };
     methods.concat("all").forEach(function(method) {
-      Router15.prototype[method] = function(path5) {
-        const route = this.route(path5);
+      Router15.prototype[method] = function(path4) {
+        const route = this.route(path4);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
@@ -20747,9 +20746,9 @@ var require_router = __commonJS({
       const fqdnIndex = url.substring(0, pathLength).indexOf("://");
       return fqdnIndex !== -1 ? url.substring(0, url.indexOf("/", 3 + fqdnIndex)) : void 0;
     }
-    function matchLayer(layer, path5) {
+    function matchLayer(layer, path4) {
       try {
-        return layer.match(path5);
+        return layer.match(path4);
       } catch (err2) {
         return err2;
       }
@@ -20977,7 +20976,7 @@ var require_application = __commonJS({
     };
     app2.use = function use(fn) {
       var offset = 0;
-      var path5 = "/";
+      var path4 = "/";
       if (typeof fn !== "function") {
         var arg = fn;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -20985,7 +20984,7 @@ var require_application = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path5 = fn;
+          path4 = fn;
         }
       }
       var fns = flatten3.call(slice.call(arguments, offset), Infinity);
@@ -20995,12 +20994,12 @@ var require_application = __commonJS({
       var router15 = this.router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router15.use(path5, fn2);
+          return router15.use(path4, fn2);
         }
-        debug(".use app under %s", path5);
-        fn2.mountpath = path5;
+        debug(".use app under %s", path4);
+        fn2.mountpath = path4;
         fn2.parent = this;
-        router15.use(path5, function mounted_app(req, res, next) {
+        router15.use(path4, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err2) {
             Object.setPrototypeOf(req, orig.request);
@@ -21012,8 +21011,8 @@ var require_application = __commonJS({
       }, this);
       return this;
     };
-    app2.route = function route(path5) {
-      return this.router.route(path5);
+    app2.route = function route(path4) {
+      return this.router.route(path4);
     };
     app2.engine = function engine(ext, fn) {
       if (typeof fn !== "function") {
@@ -21056,7 +21055,7 @@ var require_application = __commonJS({
       }
       return this;
     };
-    app2.path = function path5() {
+    app2.path = function path4() {
       return this.parent ? this.parent.path() + this.mountpath : "";
     };
     app2.enabled = function enabled(setting) {
@@ -21072,17 +21071,17 @@ var require_application = __commonJS({
       return this.set(setting, false);
     };
     methods.forEach(function(method) {
-      app2[method] = function(path5) {
+      app2[method] = function(path4) {
         if (method === "get" && arguments.length === 1) {
-          return this.set(path5);
+          return this.set(path4);
         }
-        var route = this.route(path5);
+        var route = this.route(path4);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
     });
-    app2.all = function all(path5) {
-      var route = this.route(path5);
+    app2.all = function all(path4) {
+      var route = this.route(path4);
       var args = slice.call(arguments, 1);
       for (var i = 0; i < methods.length; i++) {
         route[methods[i]].apply(route, args);
@@ -21992,7 +21991,7 @@ var require_request = __commonJS({
       var subdomains2 = !isIP4(hostname) ? hostname.split(".").reverse() : [hostname];
       return subdomains2.slice(offset);
     });
-    defineGetter(req, "path", function path5() {
+    defineGetter(req, "path", function path4() {
       return parse(this).pathname;
     });
     defineGetter(req, "host", function host() {
@@ -22203,8 +22202,8 @@ var require_content_disposition = __commonJS({
       this.type = type;
       this.parameters = parameters;
     }
-    function basename(path5) {
-      const normalized = path5.replaceAll("\\", "/");
+    function basename(path4) {
+      const normalized = path4.replaceAll("\\", "/");
       let end = normalized.length;
       while (end > 0 && normalized[end - 1] === "/") {
         end--;
@@ -22450,27 +22449,27 @@ var require_send = __commonJS({
     var ms = require_ms();
     var onFinished = require_on_finished();
     var parseRange = require_range_parser();
-    var path5 = __require("path");
+    var path4 = __require("path");
     var statuses = require_statuses();
     var Stream4 = __require("stream");
     var util2 = __require("util");
-    var extname = path5.extname;
-    var join45 = path5.join;
-    var normalize4 = path5.normalize;
-    var resolve = path5.resolve;
-    var sep = path5.sep;
+    var extname2 = path4.extname;
+    var join30 = path4.join;
+    var normalize4 = path4.normalize;
+    var resolve = path4.resolve;
+    var sep = path4.sep;
     var BYTES_RANGE_REGEXP = /^ *bytes=/;
     var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1e3;
     var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
     module2.exports = send;
-    function send(req, path6, options) {
-      return new SendStream(req, path6, options);
+    function send(req, path5, options) {
+      return new SendStream(req, path5, options);
     }
-    function SendStream(req, path6, options) {
+    function SendStream(req, path5, options) {
       Stream4.call(this);
       var opts = options || {};
       this.options = opts;
-      this.path = path6;
+      this.path = path5;
       this.req = req;
       this._acceptRanges = opts.acceptRanges !== void 0 ? Boolean(opts.acceptRanges) : true;
       this._cacheControl = opts.cacheControl !== void 0 ? Boolean(opts.cacheControl) : true;
@@ -22584,10 +22583,10 @@ var require_send = __commonJS({
       var lastModified = this.res.getHeader("Last-Modified");
       return parseHttpDate(lastModified) <= parseHttpDate(ifRange);
     };
-    SendStream.prototype.redirect = function redirect(path6) {
+    SendStream.prototype.redirect = function redirect(path5) {
       var res = this.res;
       if (hasListeners(this, "directory")) {
-        this.emit("directory", res, path6);
+        this.emit("directory", res, path5);
         return;
       }
       if (this.hasTrailingSlash()) {
@@ -22607,38 +22606,38 @@ var require_send = __commonJS({
     SendStream.prototype.pipe = function pipe(res) {
       var root = this._root;
       this.res = res;
-      var path6 = decode4(this.path);
-      if (path6 === -1) {
+      var path5 = decode4(this.path);
+      if (path5 === -1) {
         this.error(400);
         return res;
       }
-      if (~path6.indexOf("\0")) {
+      if (~path5.indexOf("\0")) {
         this.error(400);
         return res;
       }
       var parts;
       if (root !== null) {
-        if (path6) {
-          path6 = normalize4("." + sep + path6);
+        if (path5) {
+          path5 = normalize4("." + sep + path5);
         }
-        if (UP_PATH_REGEXP.test(path6)) {
-          debug('malicious path "%s"', path6);
+        if (UP_PATH_REGEXP.test(path5)) {
+          debug('malicious path "%s"', path5);
           this.error(403);
           return res;
         }
-        parts = path6.split(sep);
-        path6 = normalize4(join45(root, path6));
+        parts = path5.split(sep);
+        path5 = normalize4(join30(root, path5));
       } else {
-        if (UP_PATH_REGEXP.test(path6)) {
-          debug('malicious path "%s"', path6);
+        if (UP_PATH_REGEXP.test(path5)) {
+          debug('malicious path "%s"', path5);
           this.error(403);
           return res;
         }
-        parts = normalize4(path6).split(sep);
-        path6 = resolve(path6);
+        parts = normalize4(path5).split(sep);
+        path5 = resolve(path5);
       }
       if (containsDotFile(parts)) {
-        debug('%s dotfile "%s"', this._dotfiles, path6);
+        debug('%s dotfile "%s"', this._dotfiles, path5);
         switch (this._dotfiles) {
           case "allow":
             break;
@@ -22652,13 +22651,13 @@ var require_send = __commonJS({
         }
       }
       if (this._index.length && this.hasTrailingSlash()) {
-        this.sendIndex(path6);
+        this.sendIndex(path5);
         return res;
       }
-      this.sendFile(path6);
+      this.sendFile(path5);
       return res;
     };
-    SendStream.prototype.send = function send2(path6, stat) {
+    SendStream.prototype.send = function send2(path5, stat) {
       var len = stat.size;
       var options = this.options;
       var opts = {};
@@ -22670,9 +22669,9 @@ var require_send = __commonJS({
         this.headersAlreadySent();
         return;
       }
-      debug('pipe "%s"', path6);
-      this.setHeader(path6, stat);
-      this.type(path6);
+      debug('pipe "%s"', path5);
+      this.setHeader(path5, stat);
+      this.type(path5);
       if (this.isConditionalGET()) {
         if (this.isPreconditionFailure()) {
           this.error(412);
@@ -22721,28 +22720,28 @@ var require_send = __commonJS({
         res.end();
         return;
       }
-      this.stream(path6, opts);
+      this.stream(path5, opts);
     };
-    SendStream.prototype.sendFile = function sendFile(path6) {
+    SendStream.prototype.sendFile = function sendFile(path5) {
       var i = 0;
       var self2 = this;
-      debug('stat "%s"', path6);
-      fs.stat(path6, function onstat(err2, stat) {
-        var pathEndsWithSep = path6[path6.length - 1] === sep;
-        if (err2 && err2.code === "ENOENT" && !extname(path6) && !pathEndsWithSep) {
+      debug('stat "%s"', path5);
+      fs.stat(path5, function onstat(err2, stat) {
+        var pathEndsWithSep = path5[path5.length - 1] === sep;
+        if (err2 && err2.code === "ENOENT" && !extname2(path5) && !pathEndsWithSep) {
           return next(err2);
         }
         if (err2) return self2.onStatError(err2);
-        if (stat.isDirectory()) return self2.redirect(path6);
+        if (stat.isDirectory()) return self2.redirect(path5);
         if (pathEndsWithSep) return self2.error(404);
-        self2.emit("file", path6, stat);
-        self2.send(path6, stat);
+        self2.emit("file", path5, stat);
+        self2.send(path5, stat);
       });
       function next(err2) {
         if (self2._extensions.length <= i) {
           return err2 ? self2.onStatError(err2) : self2.error(404);
         }
-        var p = path6 + "." + self2._extensions[i++];
+        var p = path5 + "." + self2._extensions[i++];
         debug('stat "%s"', p);
         fs.stat(p, function(err3, stat) {
           if (err3) return next(err3);
@@ -22752,7 +22751,7 @@ var require_send = __commonJS({
         });
       }
     };
-    SendStream.prototype.sendIndex = function sendIndex(path6) {
+    SendStream.prototype.sendIndex = function sendIndex(path5) {
       var i = -1;
       var self2 = this;
       function next(err2) {
@@ -22760,7 +22759,7 @@ var require_send = __commonJS({
           if (err2) return self2.onStatError(err2);
           return self2.error(404);
         }
-        var p = join45(path6, self2._index[i]);
+        var p = join30(path5, self2._index[i]);
         debug('stat "%s"', p);
         fs.stat(p, function(err3, stat) {
           if (err3) return next(err3);
@@ -22771,10 +22770,10 @@ var require_send = __commonJS({
       }
       next();
     };
-    SendStream.prototype.stream = function stream(path6, options) {
+    SendStream.prototype.stream = function stream(path5, options) {
       var self2 = this;
       var res = this.res;
-      var stream2 = fs.createReadStream(path6, options);
+      var stream2 = fs.createReadStream(path5, options);
       this.emit("stream", stream2);
       stream2.pipe(res);
       function cleanup() {
@@ -22789,17 +22788,17 @@ var require_send = __commonJS({
         self2.emit("end");
       });
     };
-    SendStream.prototype.type = function type(path6) {
+    SendStream.prototype.type = function type(path5) {
       var res = this.res;
       if (res.getHeader("Content-Type")) return;
-      var ext = extname(path6);
+      var ext = extname2(path5);
       var type2 = mime.contentType(ext) || "application/octet-stream";
       debug("content-type %s", type2);
       res.setHeader("Content-Type", type2);
     };
-    SendStream.prototype.setHeader = function setHeader(path6, stat) {
+    SendStream.prototype.setHeader = function setHeader(path5, stat) {
       var res = this.res;
-      this.emit("headers", res, path6, stat);
+      this.emit("headers", res, path5, stat);
       if (this._acceptRanges && !res.getHeader("Accept-Ranges")) {
         debug("accept ranges");
         res.setHeader("Accept-Ranges", "bytes");
@@ -22857,9 +22856,9 @@ var require_send = __commonJS({
       }
       return err2 instanceof Error ? createError(status, err2, { expose: false }) : createError(status, err2);
     }
-    function decode4(path6) {
+    function decode4(path5) {
       try {
-        return decodeURIComponent(path6);
+        return decodeURIComponent(path5);
       } catch (err2) {
         return -1;
       }
@@ -23003,7 +23002,7 @@ var require_response = __commonJS({
     var http5 = __require("node:http");
     var onFinished = require_on_finished();
     var mime = require_mime_types();
-    var path5 = __require("node:path");
+    var path4 = __require("node:path");
     var pathIsAbsolute = __require("node:path").isAbsolute;
     var statuses = require_statuses();
     var sign2 = require_cookie_signature().sign;
@@ -23012,8 +23011,8 @@ var require_response = __commonJS({
     var setCharset = require_utils3().setCharset;
     var cookie = require_cookie();
     var send = require_send();
-    var extname = path5.extname;
-    var resolve = path5.resolve;
+    var extname2 = path4.extname;
+    var resolve = path4.resolve;
     var vary = require_vary();
     var { Buffer: Buffer5 } = __require("node:buffer");
     var res = Object.create(http5.ServerResponse.prototype);
@@ -23159,26 +23158,26 @@ var require_response = __commonJS({
       this.type("txt");
       return this.send(body);
     };
-    res.sendFile = function sendFile(path6, options, callback) {
+    res.sendFile = function sendFile(path5, options, callback) {
       var done = callback;
       var req = this.req;
       var res2 = this;
       var next = req.next;
       var opts = options || {};
-      if (!path6) {
+      if (!path5) {
         throw new TypeError("path argument is required to res.sendFile");
       }
-      if (typeof path6 !== "string") {
+      if (typeof path5 !== "string") {
         throw new TypeError("path must be a string to res.sendFile");
       }
       if (typeof options === "function") {
         done = options;
         opts = {};
       }
-      if (!opts.root && !pathIsAbsolute(path6)) {
+      if (!opts.root && !pathIsAbsolute(path5)) {
         throw new TypeError("path must be absolute or specify root to res.sendFile");
       }
-      var pathname = encodeURI(path6);
+      var pathname = encodeURI(path5);
       opts.etag = this.app.enabled("etag");
       var file = send(req, pathname, opts);
       sendfile(res2, file, opts, function(err2) {
@@ -23189,7 +23188,7 @@ var require_response = __commonJS({
         }
       });
     };
-    res.download = function download(path6, filename, options, callback) {
+    res.download = function download(path5, filename, options, callback) {
       var done = callback;
       var name = filename;
       var opts = options || null;
@@ -23206,7 +23205,7 @@ var require_response = __commonJS({
         opts = filename;
       }
       var headers = {
-        "Content-Disposition": contentDisposition(name || path6)
+        "Content-Disposition": contentDisposition(name || path5)
       };
       if (opts && opts.headers) {
         var keys2 = Object.keys(opts.headers);
@@ -23219,7 +23218,7 @@ var require_response = __commonJS({
       }
       opts = Object.create(opts);
       opts.headers = headers;
-      var fullPath = !opts.root ? resolve(path6) : path6;
+      var fullPath = !opts.root ? resolve(path5) : path5;
       return this.sendFile(fullPath, opts, done);
     };
     res.contentType = res.type = function contentType(type) {
@@ -23250,7 +23249,7 @@ var require_response = __commonJS({
     };
     res.attachment = function attachment(filename) {
       if (filename) {
-        this.type(extname(filename));
+        this.type(extname2(filename));
       }
       this.set("Content-Disposition", contentDisposition(filename));
       return this;
@@ -23502,11 +23501,11 @@ var require_serve_static = __commonJS({
         }
         var forwardError = !fallthrough;
         var originalUrl = parseUrl.original(req);
-        var path5 = parseUrl(req).pathname;
-        if (path5 === "/" && originalUrl.pathname.substr(-1) !== "/") {
-          path5 = "";
+        var path4 = parseUrl(req).pathname;
+        if (path4 === "/" && originalUrl.pathname.substr(-1) !== "/") {
+          path4 = "";
         }
-        var stream = send(req, path5, opts);
+        var stream = send(req, path4, opts);
         stream.on("directory", onDirectory);
         if (setHeaders) {
           stream.on("headers", setHeaders);
@@ -24154,8 +24153,8 @@ var require_req = __commonJS({
       if (req.originalUrl) {
         _req.url = req.originalUrl;
       } else {
-        const path5 = req.path;
-        _req.url = typeof path5 === "string" ? path5 : req.url ? req.url.path || req.url : void 0;
+        const path4 = req.path;
+        _req.url = typeof path4 === "string" ? path4 : req.url ? req.url.path || req.url : void 0;
       }
       if (req.query) {
         _req.query = req.query;
@@ -24320,14 +24319,14 @@ var require_redact = __commonJS({
       }
       return obj;
     }
-    function parsePath(path5) {
+    function parsePath(path4) {
       const parts = [];
       let current = "";
       let inBrackets = false;
       let inQuotes = false;
       let quoteChar = "";
-      for (let i = 0; i < path5.length; i++) {
-        const char = path5[i];
+      for (let i = 0; i < path4.length; i++) {
+        const char = path4[i];
         if (!inBrackets && char === ".") {
           if (current) {
             parts.push(current);
@@ -24458,10 +24457,10 @@ var require_redact = __commonJS({
       return current;
     }
     function redactPaths(obj, paths, censor, remove = false) {
-      for (const path5 of paths) {
-        const parts = parsePath(path5);
+      for (const path4 of paths) {
+        const parts = parsePath(path4);
         if (parts.includes("*")) {
-          redactWildcardPath(obj, parts, censor, path5, remove);
+          redactWildcardPath(obj, parts, censor, path4, remove);
         } else {
           if (remove) {
             removeKey(obj, parts);
@@ -24546,8 +24545,8 @@ var require_redact = __commonJS({
           }
         } else {
           if (afterWildcard.includes("*")) {
-            const wrappedCensor = typeof censor === "function" ? (value, path5) => {
-              const fullPath = [...pathArray.slice(0, pathLength), ...path5];
+            const wrappedCensor = typeof censor === "function" ? (value, path4) => {
+              const fullPath = [...pathArray.slice(0, pathLength), ...path4];
               return censor(value, fullPath);
             } : censor;
             redactWildcardPath(current, afterWildcard, wrappedCensor, originalPath, remove);
@@ -24582,8 +24581,8 @@ var require_redact = __commonJS({
         return null;
       }
       const pathStructure = /* @__PURE__ */ new Map();
-      for (const path5 of pathsToClone) {
-        const parts = parsePath(path5);
+      for (const path4 of pathsToClone) {
+        const parts = parsePath(path4);
         let current = pathStructure;
         for (let i = 0; i < parts.length; i++) {
           const part = parts[i];
@@ -24635,24 +24634,24 @@ var require_redact = __commonJS({
       }
       return cloneSelectively(obj, pathStructure);
     }
-    function validatePath(path5) {
-      if (typeof path5 !== "string") {
+    function validatePath(path4) {
+      if (typeof path4 !== "string") {
         throw new Error("Paths must be (non-empty) strings");
       }
-      if (path5 === "") {
+      if (path4 === "") {
         throw new Error("Invalid redaction path ()");
       }
-      if (path5.includes("..")) {
-        throw new Error(`Invalid redaction path (${path5})`);
+      if (path4.includes("..")) {
+        throw new Error(`Invalid redaction path (${path4})`);
       }
-      if (path5.includes(",")) {
-        throw new Error(`Invalid redaction path (${path5})`);
+      if (path4.includes(",")) {
+        throw new Error(`Invalid redaction path (${path4})`);
       }
       let bracketCount = 0;
       let inQuotes = false;
       let quoteChar = "";
-      for (let i = 0; i < path5.length; i++) {
-        const char = path5[i];
+      for (let i = 0; i < path4.length; i++) {
+        const char = path4[i];
         if ((char === '"' || char === "'") && bracketCount > 0) {
           if (!inQuotes) {
             inQuotes = true;
@@ -24666,20 +24665,20 @@ var require_redact = __commonJS({
         } else if (char === "]" && !inQuotes) {
           bracketCount--;
           if (bracketCount < 0) {
-            throw new Error(`Invalid redaction path (${path5})`);
+            throw new Error(`Invalid redaction path (${path4})`);
           }
         }
       }
       if (bracketCount !== 0) {
-        throw new Error(`Invalid redaction path (${path5})`);
+        throw new Error(`Invalid redaction path (${path4})`);
       }
     }
     function validatePaths(paths) {
       if (!Array.isArray(paths)) {
         throw new TypeError("paths must be an array");
       }
-      for (const path5 of paths) {
-        validatePath(path5);
+      for (const path4 of paths) {
+        validatePath(path4);
       }
     }
     function slowRedact(options = {}) {
@@ -24847,8 +24846,8 @@ var require_redaction = __commonJS({
         if (shape[k] === null) {
           o[k] = (value) => topCensor(value, [k]);
         } else {
-          const wrappedCensor = typeof censor === "function" ? (value, path5) => {
-            return censor(value, [k, ...path5]);
+          const wrappedCensor = typeof censor === "function" ? (value, path4) => {
+            return censor(value, [k, ...path4]);
           } : censor;
           o[k] = Redact({
             paths: shape[k],
@@ -25069,7 +25068,7 @@ var require_sonic_boom = __commonJS({
     var fs = __require("fs");
     var EventEmitter = __require("events");
     var inherits = __require("util").inherits;
-    var path5 = __require("path");
+    var path4 = __require("path");
     var sleep3 = require_atomic_sleep();
     var assert6 = __require("assert");
     var BUSY_WRITE_TIMEOUT = 100;
@@ -25123,7 +25122,7 @@ var require_sonic_boom = __commonJS({
       const mode = sonic.mode;
       if (sonic.sync) {
         try {
-          if (sonic.mkdir) fs.mkdirSync(path5.dirname(file), { recursive: true });
+          if (sonic.mkdir) fs.mkdirSync(path4.dirname(file), { recursive: true });
           const fd2 = fs.openSync(file, flags, mode);
           fileOpened(null, fd2);
         } catch (err2) {
@@ -25131,7 +25130,7 @@ var require_sonic_boom = __commonJS({
           throw err2;
         }
       } else if (sonic.mkdir) {
-        fs.mkdir(path5.dirname(file), { recursive: true }, (err2) => {
+        fs.mkdir(path4.dirname(file), { recursive: true }, (err2) => {
           if (err2) return fileOpened(err2);
           fs.open(file, flags, mode, fileOpened);
         });
@@ -25884,7 +25883,7 @@ var require_thread_stream = __commonJS({
     var { version: version3 } = require_package();
     var { EventEmitter } = __require("events");
     var { Worker: Worker2 } = __require("worker_threads");
-    var { join: join45 } = __require("path");
+    var { join: join30 } = __require("path");
     var { pathToFileURL } = __require("url");
     var { wait } = require_wait();
     var {
@@ -25920,7 +25919,7 @@ var require_thread_stream = __commonJS({
     function createWorker(stream, opts) {
       const { filename, workerData } = opts;
       const bundlerOverrides = "__bundlerPathsOverrides" in globalThis ? globalThis.__bundlerPathsOverrides : {};
-      const toExecute = bundlerOverrides["thread-stream-worker"] || join45(__dirname, "lib", "worker.js");
+      const toExecute = bundlerOverrides["thread-stream-worker"] || join30(__dirname, "lib", "worker.js");
       const worker = new Worker2(toExecute, {
         ...opts.workerOpts,
         trackUnmanagedFds: false,
@@ -26306,7 +26305,7 @@ var require_transport = __commonJS({
     "use strict";
     var { createRequire } = __require("module");
     var getCallers = require_caller();
-    var { join: join45, isAbsolute, sep } = __require("node:path");
+    var { join: join30, isAbsolute, sep } = __require("node:path");
     var sleep3 = require_atomic_sleep();
     var onExit = require_on_exit_leak_free();
     var ThreadStream = require_thread_stream();
@@ -26369,7 +26368,7 @@ var require_transport = __commonJS({
         throw new Error("only one of target or targets can be specified");
       }
       if (targets) {
-        target = bundlerOverrides["pino-worker"] || join45(__dirname, "worker.js");
+        target = bundlerOverrides["pino-worker"] || join30(__dirname, "worker.js");
         options.targets = targets.filter((dest) => dest.target).map((dest) => {
           return {
             ...dest,
@@ -26387,7 +26386,7 @@ var require_transport = __commonJS({
           });
         });
       } else if (pipeline2) {
-        target = bundlerOverrides["pino-worker"] || join45(__dirname, "worker.js");
+        target = bundlerOverrides["pino-worker"] || join30(__dirname, "worker.js");
         options.pipelines = [pipeline2.map((dest) => {
           return {
             ...dest,
@@ -26409,7 +26408,7 @@ var require_transport = __commonJS({
           return origin;
         }
         if (origin === "pino/file") {
-          return join45(__dirname, "..", "file.js");
+          return join30(__dirname, "..", "file.js");
         }
         let fixTarget2;
         for (const filePath of callers) {
@@ -27398,7 +27397,7 @@ var require_safe_stable_stringify = __commonJS({
               return circularValue;
             }
             let res = "";
-            let join45 = ",";
+            let join30 = ",";
             const originalIndentation = indentation;
             if (Array.isArray(value)) {
               if (value.length === 0) {
@@ -27412,7 +27411,7 @@ var require_safe_stable_stringify = __commonJS({
                 indentation += spacer;
                 res += `
 ${indentation}`;
-                join45 = `,
+                join30 = `,
 ${indentation}`;
               }
               const maximumValuesToStringify = Math.min(value.length, maximumBreadth);
@@ -27420,13 +27419,13 @@ ${indentation}`;
               for (; i < maximumValuesToStringify - 1; i++) {
                 const tmp2 = stringifyFnReplacer(String(i), value, stack, replacer, spacer, indentation);
                 res += tmp2 !== void 0 ? tmp2 : "null";
-                res += join45;
+                res += join30;
               }
               const tmp = stringifyFnReplacer(String(i), value, stack, replacer, spacer, indentation);
               res += tmp !== void 0 ? tmp : "null";
               if (value.length - 1 > maximumBreadth) {
                 const removedKeys = value.length - maximumBreadth - 1;
-                res += `${join45}"... ${getItemCount(removedKeys)} not stringified"`;
+                res += `${join30}"... ${getItemCount(removedKeys)} not stringified"`;
               }
               if (spacer !== "") {
                 res += `
@@ -27447,7 +27446,7 @@ ${originalIndentation}`;
             let separator = "";
             if (spacer !== "") {
               indentation += spacer;
-              join45 = `,
+              join30 = `,
 ${indentation}`;
               whitespace = " ";
             }
@@ -27461,13 +27460,13 @@ ${indentation}`;
               const tmp = stringifyFnReplacer(key2, value, stack, replacer, spacer, indentation);
               if (tmp !== void 0) {
                 res += `${separator}${strEscape(key2)}:${whitespace}${tmp}`;
-                separator = join45;
+                separator = join30;
               }
             }
             if (keyLength > maximumBreadth) {
               const removedKeys = keyLength - maximumBreadth;
               res += `${separator}"...":${whitespace}"${getItemCount(removedKeys)} not stringified"`;
-              separator = join45;
+              separator = join30;
             }
             if (spacer !== "" && separator.length > 1) {
               res = `
@@ -27508,7 +27507,7 @@ ${originalIndentation}`;
             }
             const originalIndentation = indentation;
             let res = "";
-            let join45 = ",";
+            let join30 = ",";
             if (Array.isArray(value)) {
               if (value.length === 0) {
                 return "[]";
@@ -27521,7 +27520,7 @@ ${originalIndentation}`;
                 indentation += spacer;
                 res += `
 ${indentation}`;
-                join45 = `,
+                join30 = `,
 ${indentation}`;
               }
               const maximumValuesToStringify = Math.min(value.length, maximumBreadth);
@@ -27529,13 +27528,13 @@ ${indentation}`;
               for (; i < maximumValuesToStringify - 1; i++) {
                 const tmp2 = stringifyArrayReplacer(String(i), value[i], stack, replacer, spacer, indentation);
                 res += tmp2 !== void 0 ? tmp2 : "null";
-                res += join45;
+                res += join30;
               }
               const tmp = stringifyArrayReplacer(String(i), value[i], stack, replacer, spacer, indentation);
               res += tmp !== void 0 ? tmp : "null";
               if (value.length - 1 > maximumBreadth) {
                 const removedKeys = value.length - maximumBreadth - 1;
-                res += `${join45}"... ${getItemCount(removedKeys)} not stringified"`;
+                res += `${join30}"... ${getItemCount(removedKeys)} not stringified"`;
               }
               if (spacer !== "") {
                 res += `
@@ -27548,7 +27547,7 @@ ${originalIndentation}`;
             let whitespace = "";
             if (spacer !== "") {
               indentation += spacer;
-              join45 = `,
+              join30 = `,
 ${indentation}`;
               whitespace = " ";
             }
@@ -27557,7 +27556,7 @@ ${indentation}`;
               const tmp = stringifyArrayReplacer(key2, value[key2], stack, replacer, spacer, indentation);
               if (tmp !== void 0) {
                 res += `${separator}${strEscape(key2)}:${whitespace}${tmp}`;
-                separator = join45;
+                separator = join30;
               }
             }
             if (spacer !== "" && separator.length > 1) {
@@ -27615,20 +27614,20 @@ ${originalIndentation}`;
               indentation += spacer;
               let res2 = `
 ${indentation}`;
-              const join46 = `,
+              const join31 = `,
 ${indentation}`;
               const maximumValuesToStringify = Math.min(value.length, maximumBreadth);
               let i = 0;
               for (; i < maximumValuesToStringify - 1; i++) {
                 const tmp2 = stringifyIndent(String(i), value[i], stack, spacer, indentation);
                 res2 += tmp2 !== void 0 ? tmp2 : "null";
-                res2 += join46;
+                res2 += join31;
               }
               const tmp = stringifyIndent(String(i), value[i], stack, spacer, indentation);
               res2 += tmp !== void 0 ? tmp : "null";
               if (value.length - 1 > maximumBreadth) {
                 const removedKeys = value.length - maximumBreadth - 1;
-                res2 += `${join46}"... ${getItemCount(removedKeys)} not stringified"`;
+                res2 += `${join31}"... ${getItemCount(removedKeys)} not stringified"`;
               }
               res2 += `
 ${originalIndentation}`;
@@ -27644,16 +27643,16 @@ ${originalIndentation}`;
               return '"[Object]"';
             }
             indentation += spacer;
-            const join45 = `,
+            const join30 = `,
 ${indentation}`;
             let res = "";
             let separator = "";
             let maximumPropertiesToStringify = Math.min(keyLength, maximumBreadth);
             if (isTypedArrayWithEntries(value)) {
-              res += stringifyTypedArray(value, join45, maximumBreadth);
+              res += stringifyTypedArray(value, join30, maximumBreadth);
               keys2 = keys2.slice(value.length);
               maximumPropertiesToStringify -= value.length;
-              separator = join45;
+              separator = join30;
             }
             if (deterministic) {
               keys2 = sort3(keys2, comparator);
@@ -27664,13 +27663,13 @@ ${indentation}`;
               const tmp = stringifyIndent(key2, value[key2], stack, spacer, indentation);
               if (tmp !== void 0) {
                 res += `${separator}${strEscape(key2)}: ${tmp}`;
-                separator = join45;
+                separator = join30;
               }
             }
             if (keyLength > maximumBreadth) {
               const removedKeys = keyLength - maximumBreadth;
               res += `${separator}"...": "${getItemCount(removedKeys)} not stringified"`;
-              separator = join45;
+              separator = join30;
             }
             if (separator !== "") {
               res = `
@@ -27991,9 +27990,9 @@ var require_pino = __commonJS({
   "../../node_modules/.pnpm/pino@9.14.0/node_modules/pino/pino.js"(exports, module2) {
     function pinoBundlerAbsolutePath(p) {
       try {
-        const path5 = __require("path");
-        const outputDir = "/home/runner/workspace/artifacts/api-server/dist";
-        return path5.resolve(outputDir, p.replace(/^\.\//, ""));
+        const path4 = __require("path");
+        const outputDir = "/root/artifacts/api-server/dist";
+        return path4.resolve(outputDir, p.replace(/^\.\//, ""));
       } catch (e) {
         const f2 = new Function("p", "return new URL(p, import.meta.url).pathname");
         return f2(p);
@@ -36158,36 +36157,36 @@ function ensureWhitelistedFile(filePath) {
   }
   throw new Error("invalid file path: " + filePath);
 }
-function readFile(path5, encoding = "utf8") {
+function readFile(path4, encoding = "utf8") {
   if (!isNode || fsSyncModule === null) {
     return void 0;
   }
-  ensureWhitelistedFile(path5);
+  ensureWhitelistedFile(path4);
   try {
-    return fsSyncModule.readFileSync(path5, encoding);
+    return fsSyncModule.readFileSync(path4, encoding);
   } catch (e) {
     return void 0;
   }
 }
-function writeFile(path5, data2, encoding = "utf8") {
+function writeFile(path4, data2, encoding = "utf8") {
   if (!isNode || fsSyncModule === null) {
     return false;
   }
-  ensureWhitelistedFile(path5);
+  ensureWhitelistedFile(path4);
   try {
-    fsSyncModule.writeFileSync(path5, data2, encoding);
+    fsSyncModule.writeFileSync(path4, data2, encoding);
     return true;
   } catch (e) {
     return false;
   }
 }
-function existsFile(path5) {
+function existsFile(path4) {
   if (!isNode || fsSyncModule === null) {
     return false;
   }
-  ensureWhitelistedFile(path5);
+  ensureWhitelistedFile(path4);
   try {
-    fsSyncModule.accessSync(path5);
+    fsSyncModule.accessSync(path4);
     return true;
   } catch (e) {
     return false;
@@ -52886,14 +52885,14 @@ var init_scure_bip32 = __esm({
       static fromJSON(json3) {
         return _HDKey.fromExtendedKey(json3.xpriv);
       }
-      derive(path5) {
-        if (!/^[mM]'?/.test(path5)) {
+      derive(path4) {
+        if (!/^[mM]'?/.test(path4)) {
           throw new Error('Path must start with "m" or "M"');
         }
-        if (/^[mM]'?$/.test(path5)) {
+        if (/^[mM]'?$/.test(path4)) {
           return this;
         }
-        const parts = path5.replace(/^[mM]'?\//, "").split("/");
+        const parts = path4.replace(/^[mM]'?\//, "").split("/");
         let child = this;
         for (const c of parts) {
           const m = /^(\d+)('?)$/.exec(c);
@@ -55169,19 +55168,19 @@ var init_onboarding = __esm({
     init_scure_bip32();
     init_scure_bip39();
     init_english();
-    exportMnemonicAndPrivateKey = (entropy, path5 = "m/44'/118'/0'/0/0") => {
+    exportMnemonicAndPrivateKey = (entropy, path4 = "m/44'/118'/0'/0/0") => {
       const mnemonic = entropyToMnemonic(entropy, wordlist);
-      const { privateKey, publicKey } = deriveHDKeyFromMnemonic(mnemonic, path5);
+      const { privateKey, publicKey } = deriveHDKeyFromMnemonic(mnemonic, path4);
       return {
         mnemonic,
         privateKey,
         publicKey
       };
     };
-    deriveHDKeyFromMnemonic = (mnemonic, path5 = "m/44'/118'/0'/0/0") => {
+    deriveHDKeyFromMnemonic = (mnemonic, path4 = "m/44'/118'/0'/0/0") => {
       const seed = mnemonicToSeedSync(mnemonic);
       const hdkey = HDKey.fromMasterSeed(seed);
-      const derivedHdkey = hdkey.derive(path5);
+      const derivedHdkey = hdkey.derive(path4);
       if (!hdkey.privateKey) {
         throw new Error("null hd key");
       }
@@ -61133,6 +61132,1104 @@ var init_https_proxy_agent = __esm({
   }
 });
 
+// ../../node_modules/ms/index.js
+var require_ms2 = __commonJS({
+  "../../node_modules/ms/index.js"(exports, module2) {
+    var s = 1e3;
+    var m = s * 60;
+    var h = m * 60;
+    var d = h * 24;
+    var w = d * 7;
+    var y = d * 365.25;
+    module2.exports = function(val, options) {
+      options = options || {};
+      var type = typeof val;
+      if (type === "string" && val.length > 0) {
+        return parse(val);
+      } else if (type === "number" && isFinite(val)) {
+        return options.long ? fmtLong(val) : fmtShort(val);
+      }
+      throw new Error(
+        "val is not a non-empty string or a valid number. val=" + JSON.stringify(val)
+      );
+    };
+    function parse(str) {
+      str = String(str);
+      if (str.length > 100) {
+        return;
+      }
+      var match = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(
+        str
+      );
+      if (!match) {
+        return;
+      }
+      var n2 = parseFloat(match[1]);
+      var type = (match[2] || "ms").toLowerCase();
+      switch (type) {
+        case "years":
+        case "year":
+        case "yrs":
+        case "yr":
+        case "y":
+          return n2 * y;
+        case "weeks":
+        case "week":
+        case "w":
+          return n2 * w;
+        case "days":
+        case "day":
+        case "d":
+          return n2 * d;
+        case "hours":
+        case "hour":
+        case "hrs":
+        case "hr":
+        case "h":
+          return n2 * h;
+        case "minutes":
+        case "minute":
+        case "mins":
+        case "min":
+        case "m":
+          return n2 * m;
+        case "seconds":
+        case "second":
+        case "secs":
+        case "sec":
+        case "s":
+          return n2 * s;
+        case "milliseconds":
+        case "millisecond":
+        case "msecs":
+        case "msec":
+        case "ms":
+          return n2;
+        default:
+          return void 0;
+      }
+    }
+    function fmtShort(ms) {
+      var msAbs = Math.abs(ms);
+      if (msAbs >= d) {
+        return Math.round(ms / d) + "d";
+      }
+      if (msAbs >= h) {
+        return Math.round(ms / h) + "h";
+      }
+      if (msAbs >= m) {
+        return Math.round(ms / m) + "m";
+      }
+      if (msAbs >= s) {
+        return Math.round(ms / s) + "s";
+      }
+      return ms + "ms";
+    }
+    function fmtLong(ms) {
+      var msAbs = Math.abs(ms);
+      if (msAbs >= d) {
+        return plural(ms, msAbs, d, "day");
+      }
+      if (msAbs >= h) {
+        return plural(ms, msAbs, h, "hour");
+      }
+      if (msAbs >= m) {
+        return plural(ms, msAbs, m, "minute");
+      }
+      if (msAbs >= s) {
+        return plural(ms, msAbs, s, "second");
+      }
+      return ms + " ms";
+    }
+    function plural(ms, msAbs, n2, name) {
+      var isPlural = msAbs >= n2 * 1.5;
+      return Math.round(ms / n2) + " " + name + (isPlural ? "s" : "");
+    }
+  }
+});
+
+// ../../node_modules/debug/src/common.js
+var require_common3 = __commonJS({
+  "../../node_modules/debug/src/common.js"(exports, module2) {
+    function setup(env) {
+      createDebug.debug = createDebug;
+      createDebug.default = createDebug;
+      createDebug.coerce = coerce2;
+      createDebug.disable = disable;
+      createDebug.enable = enable;
+      createDebug.enabled = enabled;
+      createDebug.humanize = require_ms2();
+      createDebug.destroy = destroy;
+      Object.keys(env).forEach((key) => {
+        createDebug[key] = env[key];
+      });
+      createDebug.names = [];
+      createDebug.skips = [];
+      createDebug.formatters = {};
+      function selectColor(namespace) {
+        let hash4 = 0;
+        for (let i = 0; i < namespace.length; i++) {
+          hash4 = (hash4 << 5) - hash4 + namespace.charCodeAt(i);
+          hash4 |= 0;
+        }
+        return createDebug.colors[Math.abs(hash4) % createDebug.colors.length];
+      }
+      createDebug.selectColor = selectColor;
+      function createDebug(namespace) {
+        let prevTime;
+        let enableOverride = null;
+        let namespacesCache;
+        let enabledCache;
+        function debug(...args) {
+          if (!debug.enabled) {
+            return;
+          }
+          const self2 = debug;
+          const curr = Number(/* @__PURE__ */ new Date());
+          const ms = curr - (prevTime || curr);
+          self2.diff = ms;
+          self2.prev = prevTime;
+          self2.curr = curr;
+          prevTime = curr;
+          args[0] = createDebug.coerce(args[0]);
+          if (typeof args[0] !== "string") {
+            args.unshift("%O");
+          }
+          let index2 = 0;
+          args[0] = args[0].replace(/%([a-zA-Z%])/g, (match, format) => {
+            if (match === "%%") {
+              return "%";
+            }
+            index2++;
+            const formatter2 = createDebug.formatters[format];
+            if (typeof formatter2 === "function") {
+              const val = args[index2];
+              match = formatter2.call(self2, val);
+              args.splice(index2, 1);
+              index2--;
+            }
+            return match;
+          });
+          createDebug.formatArgs.call(self2, args);
+          const logFn = self2.log || createDebug.log;
+          logFn.apply(self2, args);
+        }
+        debug.namespace = namespace;
+        debug.useColors = createDebug.useColors();
+        debug.color = createDebug.selectColor(namespace);
+        debug.extend = extend3;
+        debug.destroy = createDebug.destroy;
+        Object.defineProperty(debug, "enabled", {
+          enumerable: true,
+          configurable: false,
+          get: () => {
+            if (enableOverride !== null) {
+              return enableOverride;
+            }
+            if (namespacesCache !== createDebug.namespaces) {
+              namespacesCache = createDebug.namespaces;
+              enabledCache = createDebug.enabled(namespace);
+            }
+            return enabledCache;
+          },
+          set: (v) => {
+            enableOverride = v;
+          }
+        });
+        if (typeof createDebug.init === "function") {
+          createDebug.init(debug);
+        }
+        return debug;
+      }
+      function extend3(namespace, delimiter) {
+        const newDebug = createDebug(this.namespace + (typeof delimiter === "undefined" ? ":" : delimiter) + namespace);
+        newDebug.log = this.log;
+        return newDebug;
+      }
+      function enable(namespaces) {
+        createDebug.save(namespaces);
+        createDebug.namespaces = namespaces;
+        createDebug.names = [];
+        createDebug.skips = [];
+        const split2 = (typeof namespaces === "string" ? namespaces : "").trim().replace(/\s+/g, ",").split(",").filter(Boolean);
+        for (const ns of split2) {
+          if (ns[0] === "-") {
+            createDebug.skips.push(ns.slice(1));
+          } else {
+            createDebug.names.push(ns);
+          }
+        }
+      }
+      function matchesTemplate(search, template) {
+        let searchIndex = 0;
+        let templateIndex = 0;
+        let starIndex = -1;
+        let matchIndex = 0;
+        while (searchIndex < search.length) {
+          if (templateIndex < template.length && (template[templateIndex] === search[searchIndex] || template[templateIndex] === "*")) {
+            if (template[templateIndex] === "*") {
+              starIndex = templateIndex;
+              matchIndex = searchIndex;
+              templateIndex++;
+            } else {
+              searchIndex++;
+              templateIndex++;
+            }
+          } else if (starIndex !== -1) {
+            templateIndex = starIndex + 1;
+            matchIndex++;
+            searchIndex = matchIndex;
+          } else {
+            return false;
+          }
+        }
+        while (templateIndex < template.length && template[templateIndex] === "*") {
+          templateIndex++;
+        }
+        return templateIndex === template.length;
+      }
+      function disable() {
+        const namespaces = [
+          ...createDebug.names,
+          ...createDebug.skips.map((namespace) => "-" + namespace)
+        ].join(",");
+        createDebug.enable("");
+        return namespaces;
+      }
+      function enabled(name) {
+        for (const skip of createDebug.skips) {
+          if (matchesTemplate(name, skip)) {
+            return false;
+          }
+        }
+        for (const ns of createDebug.names) {
+          if (matchesTemplate(name, ns)) {
+            return true;
+          }
+        }
+        return false;
+      }
+      function coerce2(val) {
+        if (val instanceof Error) {
+          return val.stack || val.message;
+        }
+        return val;
+      }
+      function destroy() {
+        console.warn("Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.");
+      }
+      createDebug.enable(createDebug.load());
+      return createDebug;
+    }
+    module2.exports = setup;
+  }
+});
+
+// ../../node_modules/debug/src/browser.js
+var require_browser2 = __commonJS({
+  "../../node_modules/debug/src/browser.js"(exports, module2) {
+    exports.formatArgs = formatArgs;
+    exports.save = save3;
+    exports.load = load4;
+    exports.useColors = useColors;
+    exports.storage = localstorage();
+    exports.destroy = /* @__PURE__ */ (() => {
+      let warned = false;
+      return () => {
+        if (!warned) {
+          warned = true;
+          console.warn("Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.");
+        }
+      };
+    })();
+    exports.colors = [
+      "#0000CC",
+      "#0000FF",
+      "#0033CC",
+      "#0033FF",
+      "#0066CC",
+      "#0066FF",
+      "#0099CC",
+      "#0099FF",
+      "#00CC00",
+      "#00CC33",
+      "#00CC66",
+      "#00CC99",
+      "#00CCCC",
+      "#00CCFF",
+      "#3300CC",
+      "#3300FF",
+      "#3333CC",
+      "#3333FF",
+      "#3366CC",
+      "#3366FF",
+      "#3399CC",
+      "#3399FF",
+      "#33CC00",
+      "#33CC33",
+      "#33CC66",
+      "#33CC99",
+      "#33CCCC",
+      "#33CCFF",
+      "#6600CC",
+      "#6600FF",
+      "#6633CC",
+      "#6633FF",
+      "#66CC00",
+      "#66CC33",
+      "#9900CC",
+      "#9900FF",
+      "#9933CC",
+      "#9933FF",
+      "#99CC00",
+      "#99CC33",
+      "#CC0000",
+      "#CC0033",
+      "#CC0066",
+      "#CC0099",
+      "#CC00CC",
+      "#CC00FF",
+      "#CC3300",
+      "#CC3333",
+      "#CC3366",
+      "#CC3399",
+      "#CC33CC",
+      "#CC33FF",
+      "#CC6600",
+      "#CC6633",
+      "#CC9900",
+      "#CC9933",
+      "#CCCC00",
+      "#CCCC33",
+      "#FF0000",
+      "#FF0033",
+      "#FF0066",
+      "#FF0099",
+      "#FF00CC",
+      "#FF00FF",
+      "#FF3300",
+      "#FF3333",
+      "#FF3366",
+      "#FF3399",
+      "#FF33CC",
+      "#FF33FF",
+      "#FF6600",
+      "#FF6633",
+      "#FF9900",
+      "#FF9933",
+      "#FFCC00",
+      "#FFCC33"
+    ];
+    function useColors() {
+      if (typeof window !== "undefined" && window.process && (window.process.type === "renderer" || window.process.__nwjs)) {
+        return true;
+      }
+      if (typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/(edge|trident)\/(\d+)/)) {
+        return false;
+      }
+      let m;
+      return typeof document !== "undefined" && document.documentElement && document.documentElement.style && document.documentElement.style.WebkitAppearance || // Is firebug? http://stackoverflow.com/a/398120/376773
+      typeof window !== "undefined" && window.console && (window.console.firebug || window.console.exception && window.console.table) || // Is firefox >= v31?
+      // https://developer.mozilla.org/en-US/docs/Tools/Web_Console#Styling_messages
+      typeof navigator !== "undefined" && navigator.userAgent && (m = navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/)) && parseInt(m[1], 10) >= 31 || // Double check webkit in userAgent just in case we are in a worker
+      typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
+    }
+    function formatArgs(args) {
+      args[0] = (this.useColors ? "%c" : "") + this.namespace + (this.useColors ? " %c" : " ") + args[0] + (this.useColors ? "%c " : " ") + "+" + module2.exports.humanize(this.diff);
+      if (!this.useColors) {
+        return;
+      }
+      const c = "color: " + this.color;
+      args.splice(1, 0, c, "color: inherit");
+      let index2 = 0;
+      let lastC = 0;
+      args[0].replace(/%[a-zA-Z%]/g, (match) => {
+        if (match === "%%") {
+          return;
+        }
+        index2++;
+        if (match === "%c") {
+          lastC = index2;
+        }
+      });
+      args.splice(lastC, 0, c);
+    }
+    exports.log = console.debug || console.log || (() => {
+    });
+    function save3(namespaces) {
+      try {
+        if (namespaces) {
+          exports.storage.setItem("debug", namespaces);
+        } else {
+          exports.storage.removeItem("debug");
+        }
+      } catch (error) {
+      }
+    }
+    function load4() {
+      let r;
+      try {
+        r = exports.storage.getItem("debug") || exports.storage.getItem("DEBUG");
+      } catch (error) {
+      }
+      if (!r && typeof process !== "undefined" && "env" in process) {
+        r = process.env.DEBUG;
+      }
+      return r;
+    }
+    function localstorage() {
+      try {
+        return localStorage;
+      } catch (error) {
+      }
+    }
+    module2.exports = require_common3()(exports);
+    var { formatters: formatters2 } = module2.exports;
+    formatters2.j = function(v) {
+      try {
+        return JSON.stringify(v);
+      } catch (error) {
+        return "[UnexpectedJSONParseError]: " + error.message;
+      }
+    };
+  }
+});
+
+// ../../node_modules/debug/src/node.js
+var require_node2 = __commonJS({
+  "../../node_modules/debug/src/node.js"(exports, module2) {
+    var tty = __require("tty");
+    var util2 = __require("util");
+    exports.init = init;
+    exports.log = log2;
+    exports.formatArgs = formatArgs;
+    exports.save = save3;
+    exports.load = load4;
+    exports.useColors = useColors;
+    exports.destroy = util2.deprecate(
+      () => {
+      },
+      "Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`."
+    );
+    exports.colors = [6, 2, 3, 4, 5, 1];
+    try {
+      const supportsColor = __require("supports-color");
+      if (supportsColor && (supportsColor.stderr || supportsColor).level >= 2) {
+        exports.colors = [
+          20,
+          21,
+          26,
+          27,
+          32,
+          33,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          56,
+          57,
+          62,
+          63,
+          68,
+          69,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          92,
+          93,
+          98,
+          99,
+          112,
+          113,
+          128,
+          129,
+          134,
+          135,
+          148,
+          149,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          178,
+          179,
+          184,
+          185,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          214,
+          215,
+          220,
+          221
+        ];
+      }
+    } catch (error) {
+    }
+    exports.inspectOpts = Object.keys(process.env).filter((key) => {
+      return /^debug_/i.test(key);
+    }).reduce((obj, key) => {
+      const prop3 = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
+        return k.toUpperCase();
+      });
+      let val = process.env[key];
+      if (/^(yes|on|true|enabled)$/i.test(val)) {
+        val = true;
+      } else if (/^(no|off|false|disabled)$/i.test(val)) {
+        val = false;
+      } else if (val === "null") {
+        val = null;
+      } else {
+        val = Number(val);
+      }
+      obj[prop3] = val;
+      return obj;
+    }, {});
+    function useColors() {
+      return "colors" in exports.inspectOpts ? Boolean(exports.inspectOpts.colors) : tty.isatty(process.stderr.fd);
+    }
+    function formatArgs(args) {
+      const { namespace: name, useColors: useColors2 } = this;
+      if (useColors2) {
+        const c = this.color;
+        const colorCode = "\x1B[3" + (c < 8 ? c : "8;5;" + c);
+        const prefix = `  ${colorCode};1m${name} \x1B[0m`;
+        args[0] = prefix + args[0].split("\n").join("\n" + prefix);
+        args.push(colorCode + "m+" + module2.exports.humanize(this.diff) + "\x1B[0m");
+      } else {
+        args[0] = getDate() + name + " " + args[0];
+      }
+    }
+    function getDate() {
+      if (exports.inspectOpts.hideDate) {
+        return "";
+      }
+      return (/* @__PURE__ */ new Date()).toISOString() + " ";
+    }
+    function log2(...args) {
+      return process.stderr.write(util2.formatWithOptions(exports.inspectOpts, ...args) + "\n");
+    }
+    function save3(namespaces) {
+      if (namespaces) {
+        process.env.DEBUG = namespaces;
+      } else {
+        delete process.env.DEBUG;
+      }
+    }
+    function load4() {
+      return process.env.DEBUG;
+    }
+    function init(debug) {
+      debug.inspectOpts = {};
+      const keys2 = Object.keys(exports.inspectOpts);
+      for (let i = 0; i < keys2.length; i++) {
+        debug.inspectOpts[keys2[i]] = exports.inspectOpts[keys2[i]];
+      }
+    }
+    module2.exports = require_common3()(exports);
+    var { formatters: formatters2 } = module2.exports;
+    formatters2.o = function(v) {
+      this.inspectOpts.colors = this.useColors;
+      return util2.inspect(v, this.inspectOpts).split("\n").map((str) => str.trim()).join(" ");
+    };
+    formatters2.O = function(v) {
+      this.inspectOpts.colors = this.useColors;
+      return util2.inspect(v, this.inspectOpts);
+    };
+  }
+});
+
+// ../../node_modules/debug/src/index.js
+var require_src2 = __commonJS({
+  "../../node_modules/debug/src/index.js"(exports, module2) {
+    if (typeof process === "undefined" || process.type === "renderer" || process.browser === true || process.__nwjs) {
+      module2.exports = require_browser2();
+    } else {
+      module2.exports = require_node2();
+    }
+  }
+});
+
+// ../../node_modules/agent-base/dist/src/promisify.js
+var require_promisify = __commonJS({
+  "../../node_modules/agent-base/dist/src/promisify.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    function promisify3(fn) {
+      return function(req, opts) {
+        return new Promise((resolve, reject) => {
+          fn.call(this, req, opts, (err2, rtn) => {
+            if (err2) {
+              reject(err2);
+            } else {
+              resolve(rtn);
+            }
+          });
+        });
+      };
+    }
+    exports.default = promisify3;
+  }
+});
+
+// ../../node_modules/agent-base/dist/src/index.js
+var require_src3 = __commonJS({
+  "../../node_modules/agent-base/dist/src/index.js"(exports, module2) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod2) {
+      return mod2 && mod2.__esModule ? mod2 : { "default": mod2 };
+    };
+    var events_1 = __require("events");
+    var debug_1 = __importDefault(require_src2());
+    var promisify_1 = __importDefault(require_promisify());
+    var debug = debug_1.default("agent-base");
+    function isAgent(v) {
+      return Boolean(v) && typeof v.addRequest === "function";
+    }
+    function isSecureEndpoint2() {
+      const { stack } = new Error();
+      if (typeof stack !== "string")
+        return false;
+      return stack.split("\n").some((l) => l.indexOf("(https.js:") !== -1 || l.indexOf("node:https:") !== -1);
+    }
+    function createAgent(callback, opts) {
+      return new createAgent.Agent(callback, opts);
+    }
+    (function(createAgent2) {
+      class Agent3 extends events_1.EventEmitter {
+        constructor(callback, _opts) {
+          super();
+          let opts = _opts;
+          if (typeof callback === "function") {
+            this.callback = callback;
+          } else if (callback) {
+            opts = callback;
+          }
+          this.timeout = null;
+          if (opts && typeof opts.timeout === "number") {
+            this.timeout = opts.timeout;
+          }
+          this.maxFreeSockets = 1;
+          this.maxSockets = 1;
+          this.maxTotalSockets = Infinity;
+          this.sockets = {};
+          this.freeSockets = {};
+          this.requests = {};
+          this.options = {};
+        }
+        get defaultPort() {
+          if (typeof this.explicitDefaultPort === "number") {
+            return this.explicitDefaultPort;
+          }
+          return isSecureEndpoint2() ? 443 : 80;
+        }
+        set defaultPort(v) {
+          this.explicitDefaultPort = v;
+        }
+        get protocol() {
+          if (typeof this.explicitProtocol === "string") {
+            return this.explicitProtocol;
+          }
+          return isSecureEndpoint2() ? "https:" : "http:";
+        }
+        set protocol(v) {
+          this.explicitProtocol = v;
+        }
+        callback(req, opts, fn) {
+          throw new Error('"agent-base" has no default implementation, you must subclass and override `callback()`');
+        }
+        /**
+         * Called by node-core's "_http_client.js" module when creating
+         * a new HTTP request with this Agent instance.
+         *
+         * @api public
+         */
+        addRequest(req, _opts) {
+          const opts = Object.assign({}, _opts);
+          if (typeof opts.secureEndpoint !== "boolean") {
+            opts.secureEndpoint = isSecureEndpoint2();
+          }
+          if (opts.host == null) {
+            opts.host = "localhost";
+          }
+          if (opts.port == null) {
+            opts.port = opts.secureEndpoint ? 443 : 80;
+          }
+          if (opts.protocol == null) {
+            opts.protocol = opts.secureEndpoint ? "https:" : "http:";
+          }
+          if (opts.host && opts.path) {
+            delete opts.path;
+          }
+          delete opts.agent;
+          delete opts.hostname;
+          delete opts._defaultAgent;
+          delete opts.defaultPort;
+          delete opts.createConnection;
+          req._last = true;
+          req.shouldKeepAlive = false;
+          let timedOut = false;
+          let timeoutId = null;
+          const timeoutMs = opts.timeout || this.timeout;
+          const onerror = (err2) => {
+            if (req._hadError)
+              return;
+            req.emit("error", err2);
+            req._hadError = true;
+          };
+          const ontimeout = () => {
+            timeoutId = null;
+            timedOut = true;
+            const err2 = new Error(`A "socket" was not created for HTTP request before ${timeoutMs}ms`);
+            err2.code = "ETIMEOUT";
+            onerror(err2);
+          };
+          const callbackError = (err2) => {
+            if (timedOut)
+              return;
+            if (timeoutId !== null) {
+              clearTimeout(timeoutId);
+              timeoutId = null;
+            }
+            onerror(err2);
+          };
+          const onsocket = (socket) => {
+            if (timedOut)
+              return;
+            if (timeoutId != null) {
+              clearTimeout(timeoutId);
+              timeoutId = null;
+            }
+            if (isAgent(socket)) {
+              debug("Callback returned another Agent instance %o", socket.constructor.name);
+              socket.addRequest(req, opts);
+              return;
+            }
+            if (socket) {
+              socket.once("free", () => {
+                this.freeSocket(socket, opts);
+              });
+              req.onSocket(socket);
+              return;
+            }
+            const err2 = new Error(`no Duplex stream was returned to agent-base for \`${req.method} ${req.path}\``);
+            onerror(err2);
+          };
+          if (typeof this.callback !== "function") {
+            onerror(new Error("`callback` is not defined"));
+            return;
+          }
+          if (!this.promisifiedCallback) {
+            if (this.callback.length >= 3) {
+              debug("Converting legacy callback function to promise");
+              this.promisifiedCallback = promisify_1.default(this.callback);
+            } else {
+              this.promisifiedCallback = this.callback;
+            }
+          }
+          if (typeof timeoutMs === "number" && timeoutMs > 0) {
+            timeoutId = setTimeout(ontimeout, timeoutMs);
+          }
+          if ("port" in opts && typeof opts.port !== "number") {
+            opts.port = Number(opts.port);
+          }
+          try {
+            debug("Resolving socket for %o request: %o", opts.protocol, `${req.method} ${req.path}`);
+            Promise.resolve(this.promisifiedCallback(req, opts)).then(onsocket, callbackError);
+          } catch (err2) {
+            Promise.reject(err2).catch(callbackError);
+          }
+        }
+        freeSocket(socket, opts) {
+          debug("Freeing socket %o %o", socket.constructor.name, opts);
+          socket.destroy();
+        }
+        destroy() {
+          debug("Destroying agent %o", this.constructor.name);
+        }
+      }
+      createAgent2.Agent = Agent3;
+      createAgent2.prototype = createAgent2.Agent.prototype;
+    })(createAgent || (createAgent = {}));
+    module2.exports = createAgent;
+  }
+});
+
+// ../../node_modules/https-proxy-agent/dist/parse-proxy-response.js
+var require_parse_proxy_response = __commonJS({
+  "../../node_modules/https-proxy-agent/dist/parse-proxy-response.js"(exports) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod2) {
+      return mod2 && mod2.__esModule ? mod2 : { "default": mod2 };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    var debug_1 = __importDefault(require_src2());
+    var debug = debug_1.default("https-proxy-agent:parse-proxy-response");
+    function parseProxyResponse2(socket) {
+      return new Promise((resolve, reject) => {
+        let buffersLength = 0;
+        const buffers = [];
+        function read() {
+          const b2 = socket.read();
+          if (b2)
+            ondata(b2);
+          else
+            socket.once("readable", read);
+        }
+        function cleanup() {
+          socket.removeListener("end", onend);
+          socket.removeListener("error", onerror);
+          socket.removeListener("close", onclose);
+          socket.removeListener("readable", read);
+        }
+        function onclose(err2) {
+          debug("onclose had error %o", err2);
+        }
+        function onend() {
+          debug("onend");
+        }
+        function onerror(err2) {
+          cleanup();
+          debug("onerror %o", err2);
+          reject(err2);
+        }
+        function ondata(b2) {
+          buffers.push(b2);
+          buffersLength += b2.length;
+          const buffered = Buffer.concat(buffers, buffersLength);
+          const endOfHeaders = buffered.indexOf("\r\n\r\n");
+          if (endOfHeaders === -1) {
+            debug("have not received end of HTTP headers yet...");
+            read();
+            return;
+          }
+          const firstLine = buffered.toString("ascii", 0, buffered.indexOf("\r\n"));
+          const statusCode = +firstLine.split(" ")[1];
+          debug("got proxy server response: %o", firstLine);
+          resolve({
+            statusCode,
+            buffered
+          });
+        }
+        socket.on("error", onerror);
+        socket.on("close", onclose);
+        socket.on("end", onend);
+        read();
+      });
+    }
+    exports.default = parseProxyResponse2;
+  }
+});
+
+// ../../node_modules/https-proxy-agent/dist/agent.js
+var require_agent = __commonJS({
+  "../../node_modules/https-proxy-agent/dist/agent.js"(exports) {
+    "use strict";
+    var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P, generator) {
+      function adopt(value) {
+        return value instanceof P ? value : new P(function(resolve) {
+          resolve(value);
+        });
+      }
+      return new (P || (P = Promise))(function(resolve, reject) {
+        function fulfilled(value) {
+          try {
+            step(generator.next(value));
+          } catch (e) {
+            reject(e);
+          }
+        }
+        function rejected(value) {
+          try {
+            step(generator["throw"](value));
+          } catch (e) {
+            reject(e);
+          }
+        }
+        function step(result) {
+          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+        }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+      });
+    };
+    var __importDefault = exports && exports.__importDefault || function(mod2) {
+      return mod2 && mod2.__esModule ? mod2 : { "default": mod2 };
+    };
+    Object.defineProperty(exports, "__esModule", { value: true });
+    var net_1 = __importDefault(__require("net"));
+    var tls_1 = __importDefault(__require("tls"));
+    var url_1 = __importDefault(__require("url"));
+    var assert_1 = __importDefault(__require("assert"));
+    var debug_1 = __importDefault(require_src2());
+    var agent_base_1 = require_src3();
+    var parse_proxy_response_1 = __importDefault(require_parse_proxy_response());
+    var debug = debug_1.default("https-proxy-agent:agent");
+    var HttpsProxyAgent2 = class extends agent_base_1.Agent {
+      constructor(_opts) {
+        let opts;
+        if (typeof _opts === "string") {
+          opts = url_1.default.parse(_opts);
+        } else {
+          opts = _opts;
+        }
+        if (!opts) {
+          throw new Error("an HTTP(S) proxy server `host` and `port` must be specified!");
+        }
+        debug("creating new HttpsProxyAgent instance: %o", opts);
+        super(opts);
+        const proxy = Object.assign({}, opts);
+        this.secureProxy = opts.secureProxy || isHTTPS3(proxy.protocol);
+        proxy.host = proxy.hostname || proxy.host;
+        if (typeof proxy.port === "string") {
+          proxy.port = parseInt(proxy.port, 10);
+        }
+        if (!proxy.port && proxy.host) {
+          proxy.port = this.secureProxy ? 443 : 80;
+        }
+        if (this.secureProxy && !("ALPNProtocols" in proxy)) {
+          proxy.ALPNProtocols = ["http 1.1"];
+        }
+        if (proxy.host && proxy.path) {
+          delete proxy.path;
+          delete proxy.pathname;
+        }
+        this.proxy = proxy;
+      }
+      /**
+       * Called when the node-core HTTP client library is creating a
+       * new HTTP request.
+       *
+       * @api protected
+       */
+      callback(req, opts) {
+        return __awaiter(this, void 0, void 0, function* () {
+          const { proxy, secureProxy } = this;
+          let socket;
+          if (secureProxy) {
+            debug("Creating `tls.Socket`: %o", proxy);
+            socket = tls_1.default.connect(proxy);
+          } else {
+            debug("Creating `net.Socket`: %o", proxy);
+            socket = net_1.default.connect(proxy);
+          }
+          const headers = Object.assign({}, proxy.headers);
+          const hostname = `${opts.host}:${opts.port}`;
+          let payload = `CONNECT ${hostname} HTTP/1.1\r
+`;
+          if (proxy.auth) {
+            headers["Proxy-Authorization"] = `Basic ${Buffer.from(proxy.auth).toString("base64")}`;
+          }
+          let { host, port: port2, secureEndpoint } = opts;
+          if (!isDefaultPort(port2, secureEndpoint)) {
+            host += `:${port2}`;
+          }
+          headers.Host = host;
+          headers.Connection = "close";
+          for (const name of Object.keys(headers)) {
+            payload += `${name}: ${headers[name]}\r
+`;
+          }
+          const proxyResponsePromise = parse_proxy_response_1.default(socket);
+          socket.write(`${payload}\r
+`);
+          const { statusCode, buffered } = yield proxyResponsePromise;
+          if (statusCode === 200) {
+            req.once("socket", resume2);
+            if (opts.secureEndpoint) {
+              debug("Upgrading socket connection to TLS");
+              const servername = opts.servername || opts.host;
+              return tls_1.default.connect(Object.assign(Object.assign({}, omit5(opts, "host", "hostname", "path", "port")), {
+                socket,
+                servername
+              }));
+            }
+            return socket;
+          }
+          socket.destroy();
+          const fakeSocket = new net_1.default.Socket({ writable: false });
+          fakeSocket.readable = true;
+          req.once("socket", (s) => {
+            debug("replaying proxy buffer for failed request");
+            assert_1.default(s.listenerCount("data") > 0);
+            s.push(buffered);
+            s.push(null);
+          });
+          return fakeSocket;
+        });
+      }
+    };
+    exports.default = HttpsProxyAgent2;
+    function resume2(socket) {
+      socket.resume();
+    }
+    function isDefaultPort(port2, secure) {
+      return Boolean(!secure && port2 === 80 || secure && port2 === 443);
+    }
+    function isHTTPS3(protocol) {
+      return typeof protocol === "string" ? /^https:?$/i.test(protocol) : false;
+    }
+    function omit5(obj, ...keys2) {
+      const ret = {};
+      let key;
+      for (key in obj) {
+        if (!keys2.includes(key)) {
+          ret[key] = obj[key];
+        }
+      }
+      return ret;
+    }
+  }
+});
+
+// ../../node_modules/https-proxy-agent/dist/index.js
+var require_dist2 = __commonJS({
+  "../../node_modules/https-proxy-agent/dist/index.js"(exports, module2) {
+    "use strict";
+    var __importDefault = exports && exports.__importDefault || function(mod2) {
+      return mod2 && mod2.__esModule ? mod2 : { "default": mod2 };
+    };
+    var agent_1 = __importDefault(require_agent());
+    function createHttpsProxyAgent(opts) {
+      return new agent_1.default(opts);
+    }
+    (function(createHttpsProxyAgent2) {
+      createHttpsProxyAgent2.HttpsProxyAgent = agent_1.default;
+      createHttpsProxyAgent2.prototype = agent_1.default.prototype;
+    })(createHttpsProxyAgent || (createHttpsProxyAgent = {}));
+    module2.exports = createHttpsProxyAgent;
+  }
+});
+
 // ../../node_modules/.pnpm/ccxt@4.5.54/node_modules/ccxt/js/src/static_dependencies/node-fetch/errors/base.js
 var FetchBaseError;
 var init_base = __esm({
@@ -65125,8 +66222,8 @@ var init_Exchange = __esm({
       initThrottler() {
         this.throttler = new Throttler2(this.tokenBucket);
       }
-      defineRestApiEndpoint(methodName, uppercaseMethod, lowercaseMethod, camelcaseMethod, path5, paths, config = {}) {
-        const splitPath = path5.split(/[^a-zA-Z0-9]/);
+      defineRestApiEndpoint(methodName, uppercaseMethod, lowercaseMethod, camelcaseMethod, path4, paths, config = {}) {
+        const splitPath = path4.split(/[^a-zA-Z0-9]/);
         const camelcaseSuffix = splitPath.map(this.capitalize).join("");
         const underscoreSuffix = splitPath.map((x) => x.trim().toLowerCase()).filter((x) => x.length > 0).join("_");
         const camelcasePrefix = [paths[0]].concat(paths.slice(1).map(this.capitalize)).join("");
@@ -65134,7 +66231,7 @@ var init_Exchange = __esm({
         const camelcase = camelcasePrefix + camelcaseMethod + this.capitalize(camelcaseSuffix);
         const underscore = underscorePrefix + "_" + lowercaseMethod + "_" + underscoreSuffix;
         const typeArgument = paths.length > 1 ? paths : paths[0];
-        const partial = async (params = {}, context = {}) => this[methodName](path5, typeArgument, uppercaseMethod, params, void 0, void 0, config, context);
+        const partial = async (params = {}, context = {}) => this[methodName](path4, typeArgument, uppercaseMethod, params, void 0, void 0, config, context);
         this[camelcase] = partial;
         this[underscore] = partial;
       }
@@ -65148,19 +66245,19 @@ var init_Exchange = __esm({
           const camelcaseMethod = this.capitalize(lowercaseMethod);
           if (Array.isArray(value)) {
             for (let k = 0; k < value.length; k++) {
-              const path5 = value[k].trim();
-              this.defineRestApiEndpoint(methodName, uppercaseMethod, lowercaseMethod, camelcaseMethod, path5, paths);
+              const path4 = value[k].trim();
+              this.defineRestApiEndpoint(methodName, uppercaseMethod, lowercaseMethod, camelcaseMethod, path4, paths);
             }
           } else if (key.match(/^(?:get|post|put|delete|head|patch)$/i)) {
             const endpoints = Object.keys(value);
             for (let j = 0; j < endpoints.length; j++) {
               const endpoint = endpoints[j];
-              const path5 = endpoint.trim();
+              const path4 = endpoint.trim();
               const config = value[endpoint];
               if (typeof config === "object") {
-                this.defineRestApiEndpoint(methodName, uppercaseMethod, lowercaseMethod, camelcaseMethod, path5, paths, config);
+                this.defineRestApiEndpoint(methodName, uppercaseMethod, lowercaseMethod, camelcaseMethod, path4, paths, config);
               } else if (typeof config === "number") {
-                this.defineRestApiEndpoint(methodName, uppercaseMethod, lowercaseMethod, camelcaseMethod, path5, paths, { "cost": config });
+                this.defineRestApiEndpoint(methodName, uppercaseMethod, lowercaseMethod, camelcaseMethod, path4, paths, { "cost": config });
               } else {
                 throw new NotSupported(this.id + " defineRestApi() API format is not supported, API leafs must strings, objects or numbers");
               }
@@ -65185,10 +66282,7 @@ var init_Exchange = __esm({
                   /* webpackIgnore: true */
                   "http-proxy-agent"
                 );
-                this.httpsProxyAgentModule = await import(
-                  /* webpackIgnore: true */
-                  "https-proxy-agent"
-                );
+                this.httpsProxyAgentModule = await Promise.resolve().then(() => __toESM(require_dist2(), 1));
               } catch (err2) {
               }
             }
@@ -67076,7 +68170,7 @@ var init_Exchange = __esm({
         }
         this.options["enableDemoTrading"] = enable;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         return {};
       }
       async fetchAccounts(params = {}) {
@@ -69209,10 +70303,10 @@ var init_Exchange = __esm({
         }
         return [request, params];
       }
-      resolvePath(path5, params) {
+      resolvePath(path4, params) {
         return [
-          this.implodeParams(path5, params),
-          this.omit(params, this.extractParams(path5))
+          this.implodeParams(path4, params),
+          this.omit(params, this.extractParams(path4))
         ];
       }
       getListFromObjectValues(objects, key) {
@@ -69285,19 +70379,19 @@ var init_Exchange = __esm({
         }
         return results;
       }
-      async fetch2(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
+      async fetch2(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
         if (this.enableRateLimit) {
-          const cost = this.calculateRateLimiterCost(api, method, path5, params, config);
+          const cost = this.calculateRateLimiterCost(api, method, path4, params, config);
           await this.throttle(cost);
         }
         let retries = void 0;
-        [retries, params] = this.handleOptionAndParams(params, path5, "maxRetriesOnFailure", 0);
+        [retries, params] = this.handleOptionAndParams(params, path4, "maxRetriesOnFailure", 0);
         let retryDelay = void 0;
-        [retryDelay, params] = this.handleOptionAndParams(params, path5, "maxRetriesOnFailureDelay", 0);
+        [retryDelay, params] = this.handleOptionAndParams(params, path4, "maxRetriesOnFailureDelay", 0);
         for (let i = 0; i < retries + 1; i++) {
           try {
             this.lastRestRequestTimestamp = this.milliseconds();
-            const request = this.sign(path5, api, method, params, headers, body);
+            const request = this.sign(path4, api, method, params, headers, body);
             this.last_request_headers = request["headers"];
             this.last_request_body = request["body"];
             this.last_request_url = request["url"];
@@ -69322,8 +70416,8 @@ var init_Exchange = __esm({
         }
         return void 0;
       }
-      async request(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
-        return await this.fetch2(path5, api, method, params, headers, body, config);
+      async request(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
+        return await this.fetch2(path4, api, method, params, headers, body, config);
       }
       async loadAccounts(reload = false, params = {}) {
         if (reload) {
@@ -69744,7 +70838,7 @@ var init_Exchange = __esm({
       handleErrors(statusCode, statusText, url, method, responseHeaders, responseBody, response, requestHeaders, requestBody) {
         return void 0;
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         return this.safeValue(config, "cost", 1);
       }
       async fetchTicker(symbol, params = {}) {
@@ -73692,8 +74786,8 @@ var init_aftermath2 = __esm({
         }
         return void 0;
       }
-      sign(path5, api = "public", method = "POST", params = {}, headers = void 0, body = void 0) {
-        const url = this.urls["api"]["rest"] + "/" + path5;
+      sign(path4, api = "public", method = "POST", params = {}, headers = void 0, body = void 0) {
+        const url = this.urls["api"]["rest"] + "/" + path4;
         if (api === "private") {
           this.checkRequiredCredentials();
         }
@@ -75062,8 +76156,8 @@ var init_alpaca2 = __esm({
         result[code] = account;
         return this.safeBalance(result);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let endpoint = "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let endpoint = "/" + this.implodeParams(path4, params);
         let url = this.implodeHostname(this.urls["api"][api[0]]);
         headers = headers !== void 0 ? headers : {};
         if (api[1] === "private") {
@@ -75071,7 +76165,7 @@ var init_alpaca2 = __esm({
           headers["APCA-API-KEY-ID"] = this.apiKey;
           headers["APCA-API-SECRET-KEY"] = this.secret;
         }
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (Object.keys(query).length) {
           if (method === "GET" || method === "DELETE") {
             endpoint += "?" + this.urlencode(query);
@@ -76646,14 +77740,14 @@ var init_apex2 = __esm({
           "percentage": void 0
         });
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.implodeHostname(this.urls["api"][api]) + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.implodeHostname(this.urls["api"][api]) + "/" + path4;
         headers = {
           "User-Agent": "apex-CCXT",
           "Accept": "application/json",
           "Content-Type": "application/x-www-form-urlencoded"
         };
-        let signPath = "/api/" + path5;
+        let signPath = "/api/" + path4;
         let signBody = body;
         if (method.toUpperCase() !== "POST") {
           if (Object.keys(params).length) {
@@ -78344,13 +79438,13 @@ var init_arkham2 = __esm({
         }
         return void 0;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const type = this.safeString(api, 0);
         const access = this.safeString(api, 1);
         const accessPart = access === "public" ? access + "/" : "";
-        const query = this.omit(params, this.extractParams(path5));
-        path5 = this.implodeParams(path5, params);
-        let url = this.urls["api"][type] + "/" + accessPart + path5;
+        const query = this.omit(params, this.extractParams(path4));
+        path4 = this.implodeParams(path4, params);
+        let url = this.urls["api"][type] + "/" + accessPart + path4;
         let queryString = "";
         if (method === "GET") {
           if (Object.keys(query).length) {
@@ -78365,10 +79459,10 @@ var init_arkham2 = __esm({
             body = this.json(params);
           }
           if (queryString !== "") {
-            path5 = path5 + "?" + queryString;
+            path4 = path4 + "?" + queryString;
           }
           const bodyStr = body !== void 0 ? body : "";
-          const payload = this.apiKey + expires.toString() + method.toUpperCase() + "/" + path5 + bodyStr;
+          const payload = this.apiKey + expires.toString() + method.toUpperCase() + "/" + path4 + bodyStr;
           const decodedSecret = this.base64ToBinary(this.secret);
           const signature = this.hmac(this.encode(payload), decodedSecret, sha256, "base64");
           headers = {
@@ -80782,7 +81876,7 @@ var init_ascendex2 = __esm({
           "shortLeverage": leverageValue
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const version3 = api[0];
         const access = api[1];
         const type = this.safeString(api, 2);
@@ -80792,7 +81886,7 @@ var init_ascendex2 = __esm({
           url += this.implodeParams("/{account-group}", params);
           params = this.omit(params, "account-group");
         }
-        let request = this.implodeParams(path5, params);
+        let request = this.implodeParams(path4, params);
         url += "/api/pro/";
         if (version3 === "v2") {
           if (type === "data") {
@@ -80818,7 +81912,7 @@ var init_ascendex2 = __esm({
           const parts = request.split("/");
           request = parts[2];
         }
-        params = this.omit(params, this.extractParams(path5));
+        params = this.omit(params, this.extractParams(path4));
         if (access === "public") {
           if (Object.keys(params).length) {
             url += "?" + this.urlencode(params);
@@ -83836,8 +84930,8 @@ var init_aster2 = __esm({
         const v = this.intToBase16(this.sum(27, signature["v"]));
         return "0x" + r.padStart(64, "0") + s.padStart(64, "0") + v;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.implodeHostname(this.urls["api"][api]) + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.implodeHostname(this.urls["api"][api]) + "/" + path4;
         if (api === "fapiPublic" || api === "sapiPublic") {
           if (Object.keys(params).length) {
             url += "?" + this.rawencode(params);
@@ -83869,7 +84963,7 @@ var init_aster2 = __esm({
           }, params);
           let paramString = void 0;
           let paramsToEncode = void 0;
-          const isApproveBuilder = path5.indexOf("/approveBuilder") >= 0;
+          const isApproveBuilder = path4.indexOf("/approveBuilder") >= 0;
           if (isApproveBuilder) {
             messageTypes = {
               "ApproveBuilder": [
@@ -85788,8 +86882,8 @@ var init_backpack2 = __esm({
       nonce() {
         return this.milliseconds() - this.options["timeDifference"];
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let endpoint = "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let endpoint = "/" + path4;
         let url = this.urls["api"][api];
         const sortedParams = Array.isArray(params) ? params : this.keysort(params);
         if (api === "private") {
@@ -85797,10 +86891,10 @@ var init_backpack2 = __esm({
           const ts = this.nonce().toString();
           const recvWindow = this.safeString2(this.options, "recvWindow", "X-Window", "5000");
           const optionInstructions = this.safeDict(this.options, "instructions", {});
-          const optionPathInstructions = this.safeDict(optionInstructions, path5, {});
+          const optionPathInstructions = this.safeDict(optionInstructions, path4, {});
           const instruction = this.safeString(optionPathInstructions, method, "");
           let payload = "";
-          if (path5 === "api/v1/orders" && method === "POST") {
+          if (path4 === "api/v1/orders" && method === "POST") {
             payload = this.generateBatchPayload(sortedParams, ts, recvWindow, instruction);
           } else {
             let queryString = this.urlencode(sortedParams);
@@ -88738,9 +89832,9 @@ var init_hitbtc2 = __esm({
         }
         return void 0;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const query = this.omit(params, this.extractParams(path5));
-        const implodedPath = this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const query = this.omit(params, this.extractParams(path4));
+        const implodedPath = this.implodeParams(path4, params);
         let url = this.urls["api"][api] + "/" + implodedPath;
         let getRequest = void 0;
         const keys2 = Object.keys(query);
@@ -93655,10 +94749,10 @@ var init_bigone2 = __esm({
         const exchangeTimeCorrection = this.safeInteger(this.options, "exchangeMillisecondsCorrection", 0) * 1e6;
         return this.sum(this.microseconds() * 1e3, exchangeTimeCorrection);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const query = this.omit(params, this.extractParams(path4));
         const baseUrl = this.implodeHostname(this.urls["api"][api]);
-        let url = baseUrl + "/" + this.implodeParams(path5, params);
+        let url = baseUrl + "/" + this.implodeParams(path4, params);
         headers = {};
         if (api === "public" || api === "webExchange" || api === "contractPublic") {
           if (Object.keys(query).length) {
@@ -102064,14 +103158,14 @@ var init_binance2 = __esm({
         }
         return scheme + "//" + domain + "/";
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const urls = this.urls;
         if (!(api in urls["api"])) {
           throw new NotSupported(this.id + " does not have a testnet/sandbox URL for " + api + " endpoints");
         }
         let url = this.urls["api"][api];
-        url += "/" + path5;
-        if (path5 === "historicalTrades") {
+        url += "/" + path4;
+        if (path4 === "historicalTrades") {
           if (this.apiKey) {
             headers = {
               "X-MBX-APIKEY": this.apiKey
@@ -102080,7 +103174,7 @@ var init_binance2 = __esm({
             throw new AuthenticationError(this.id + " historicalTrades endpoint requires `apiKey` credential");
           }
         }
-        const userDataStream = path5 === "userDataStream" || path5 === "listenKey" || path5 === "userListenToken";
+        const userDataStream = path4 === "userDataStream" || path4 === "listenKey" || path4 === "userListenToken";
         if (userDataStream) {
           if (this.apiKey) {
             headers = {
@@ -102093,12 +103187,12 @@ var init_binance2 = __esm({
           } else {
             throw new AuthenticationError(this.id + " userDataStream endpoint requires `apiKey` credential");
           }
-        } else if (api === "private" || api === "eapiPrivate" || api === "sapi" && path5 !== "system/status" || api === "sapiV2" || api === "sapiV3" || api === "sapiV4" || api === "dapiPrivate" || api === "dapiPrivateV2" || api === "fapiPrivate" || api === "fapiPrivateV2" || api === "fapiPrivateV3" || (api === "papiV2" || api === "papi" && path5 !== "ping")) {
+        } else if (api === "private" || api === "eapiPrivate" || api === "sapi" && path4 !== "system/status" || api === "sapiV2" || api === "sapiV3" || api === "sapiV4" || api === "dapiPrivate" || api === "dapiPrivateV2" || api === "fapiPrivate" || api === "fapiPrivateV2" || api === "fapiPrivateV3" || (api === "papiV2" || api === "papi" && path4 !== "ping")) {
           this.checkRequiredCredentials();
           if (url.indexOf("testnet.binancefuture.com") > -1 && this.isSandboxModeEnabled && !this.safeBool(this.options, "disableFuturesSandboxWarning")) {
             throw new NotSupported(this.id + " testnet/sandbox mode is not supported for futures anymore, please check the deprecation announcement https://t.me/ccxt_announcements/92 and consider using the demo trading instead.");
           }
-          if (method === "POST" && (path5 === "order" || path5 === "sor/order")) {
+          if (method === "POST" && (path4 === "order" || path4 === "sor/order")) {
             const newClientOrderId = this.safeString(params, "newClientOrderId");
             if (newClientOrderId === void 0) {
               const isSpotOrMargin = api.indexOf("sapi") > -1 || api === "private";
@@ -102110,7 +103204,7 @@ var init_binance2 = __esm({
             }
           }
           let query = void 0;
-          if (path5 === "batchOrders" && (method === "POST" || method === "PUT")) {
+          if (path4 === "batchOrders" && (method === "POST" || method === "PUT")) {
             const batchOrders = this.safeList(params, "batchOrders");
             let checkedBatchOrders = batchOrders;
             if (method === "POST" && api === "fapiPrivate") {
@@ -102142,10 +103236,10 @@ var init_binance2 = __esm({
           if (recvWindow !== void 0) {
             extendedParams["recvWindow"] = recvWindow;
           }
-          if (api === "sapi" && path5 === "asset/dust") {
+          if (api === "sapi" && path4 === "asset/dust") {
             query = this.urlencodeWithArrayRepeat(extendedParams);
-          } else if (path5 === "batchOrders" || path5.indexOf("sub-account") >= 0 || path5 === "capital/withdraw/apply" || path5.indexOf("staking") >= 0 || path5.indexOf("simple-earn") >= 0) {
-            if (method === "DELETE" && path5 === "batchOrders") {
+          } else if (path4 === "batchOrders" || path4.indexOf("sub-account") >= 0 || path4 === "capital/withdraw/apply" || path4.indexOf("staking") >= 0 || path4.indexOf("simple-earn") >= 0) {
+            if (method === "DELETE" && path4 === "batchOrders") {
               const orderidlist = this.safeList(extendedParams, "orderidlist", []);
               const origclientorderidlist = this.safeList2(extendedParams, "origclientorderidlist", "origClientOrderIdList", []);
               extendedParams = this.omit(extendedParams, ["orderidlist", "origclientorderidlist", "origClientOrderIdList"]);
@@ -102290,7 +103384,7 @@ var init_binance2 = __esm({
         }
         return void 0;
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         if ("noCoin" in config && !("coin" in params)) {
           return config["noCoin"];
         } else if ("noSymbol" in config && !("symbol" in params)) {
@@ -102309,8 +103403,8 @@ var init_binance2 = __esm({
         }
         return this.safeValue(config, "cost", 1);
       }
-      async request(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
-        const response = await this.fetch2(path5, api, method, params, headers, body, config);
+      async request(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
+        const response = await this.fetch2(path4, api, method, params, headers, body, config);
         if (api === "private") {
           this.options["hasAlreadyAuthenticatedSuccessfully"] = true;
         }
@@ -107909,7 +109003,7 @@ var init_bingx2 = __esm({
         }
         return tiers;
       }
-      sign(path5, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let type = section[0];
         let version3 = section[1];
         let access = section[2];
@@ -107918,7 +109012,7 @@ var init_bingx2 = __esm({
         if (isSandbox && url === void 0) {
           throw new NotSupported(this.id + " does not have a testnet/sandbox URL for " + type + " endpoints");
         }
-        path5 = this.implodeParams(path5, params);
+        path4 = this.implodeParams(path4, params);
         const versionIsTransfer = version3 === "transfer";
         const versionIsAsset = version3 === "asset";
         if (versionIsTransfer || versionIsAsset) {
@@ -107930,15 +109024,15 @@ var init_bingx2 = __esm({
           version3 = section[2];
           access = section[3];
         }
-        if (path5 !== "account/apiPermissions") {
+        if (path4 !== "account/apiPermissions") {
           if (type === "spot" && version3 === "v3") {
             url += "/api";
           } else {
             url += "/" + type;
           }
         }
-        url += "/" + version3 + "/" + path5;
-        params = this.omit(params, this.extractParams(path5));
+        url += "/" + version3 + "/" + path4;
+        params = this.omit(params, this.extractParams(path4));
         params["timestamp"] = this.nonce();
         params = this.keysort(params);
         if (access === "public") {
@@ -108773,8 +109867,8 @@ var init_bit2c2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"]["rest"] + "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"]["rest"] + "/" + this.implodeParams(path4, params);
         if (api === "public") {
           url += ".json";
         } else {
@@ -109653,11 +110747,11 @@ var init_bitbank2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let query = this.omit(params, this.extractParams(path4));
         let url = this.implodeHostname(this.urls["api"][api]) + "/";
         if (api === "public" || api === "markets") {
-          url += this.implodeParams(path5, params);
+          url += this.implodeParams(path4, params);
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
           }
@@ -109665,12 +110759,12 @@ var init_bitbank2 = __esm({
           this.checkRequiredCredentials();
           const nonce = this.nonce().toString();
           let auth = nonce;
-          url += this.version + "/" + this.implodeParams(path5, params);
+          url += this.version + "/" + this.implodeParams(path4, params);
           if (method === "POST") {
             body = this.json(query);
             auth += body;
           } else {
-            auth += "/" + this.version + "/" + path5;
+            auth += "/" + this.version + "/" + path4;
             if (Object.keys(query).length) {
               query = this.urlencode(query);
               url += "?" + query;
@@ -110636,7 +111730,7 @@ var init_bitbns2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "www", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "www", method = "GET", params = {}, headers = void 0, body = void 0) {
         const urls = this.urls;
         if (!(api in urls["api"])) {
           throw new ExchangeError(this.id + " does not have a testnet/sandbox URL for " + api + " endpoints");
@@ -110648,8 +111742,8 @@ var init_bitbns2 = __esm({
           };
         }
         const baseUrl = this.implodeHostname(this.urls["api"][api]);
-        let url = baseUrl + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+        let url = baseUrl + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         const nonce = this.nonce().toString();
         if (method === "GET") {
           if (Object.keys(query).length) {
@@ -112829,9 +113923,9 @@ var init_bitfinex2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let request = "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let request = "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "v1") {
           request = api + request;
         } else {
@@ -114363,12 +115457,12 @@ var init_bitflyer2 = __esm({
           "interval": void 0
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let request = "/" + this.version + "/";
         if (api === "private") {
           request += "me/";
         }
-        request += path5;
+        request += path4;
         if (method === "GET") {
           if (Object.keys(params).length) {
             request += "?" + this.urlencode(params);
@@ -121386,14 +122480,14 @@ var init_bitget2 = __esm({
       nonce() {
         return this.milliseconds() - this.options["timeDifference"];
       }
-      sign(path5, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
         const signed = api[0] === "private";
         const endpoint = api[1];
         const pathPart = "/api";
-        const request = "/" + this.implodeParams(path5, params);
+        const request = "/" + this.implodeParams(path4, params);
         const payload = pathPart + request;
         let url = this.implodeHostname(this.urls["api"][endpoint]) + payload;
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (!signed && method === "GET") {
           const keys2 = Object.keys(query);
           const keysLength = keys2.length;
@@ -121432,7 +122526,7 @@ var init_bitget2 = __esm({
           }
         }
         const sandboxMode = this.safeBool2(this.options, "sandboxMode", "sandbox", false);
-        if (sandboxMode && path5 !== "v2/public/time" && path5 !== "v3/market/current-fund-rate") {
+        if (sandboxMode && path4 !== "v2/public/time" && path4 !== "v3/market/current-fund-rate") {
           if (headers === void 0) {
             headers = {};
           }
@@ -122365,10 +123459,10 @@ var init_bithumb2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const endpoint = "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const endpoint = "/" + this.implodeParams(path4, params);
         let url = this.implodeHostname(this.urls["api"][api]) + endpoint;
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -126289,13 +127383,13 @@ var init_bitmart2 = __esm({
       nonce() {
         return this.milliseconds() - this.options["timeDifference"];
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const parts = path5.split("/");
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const parts = path4.split("/");
         const category = this.safeString(parts, 0, "spot");
         const market = category === "spot" || category === "account" ? "spot" : "swap";
         const baseUrl = this.implodeHostname(this.urls["api"][market]);
-        let url = baseUrl + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+        let url = baseUrl + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         let queryString = "";
         const getOrDelete = method === "GET" || method === "DELETE";
         if (getOrDelete) {
@@ -128440,7 +129534,7 @@ var init_bitmex2 = __esm({
           "datetime": void 0
         }, market);
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         const isAuthenticated = this.checkRequiredCredentials(false);
         const cost = this.safeValue(config, "cost", 1);
         if (cost !== 1) {
@@ -128643,8 +129737,8 @@ var init_bitmex2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let query = "/api/" + this.version + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let query = "/api/" + this.version + "/" + path4;
         if (method === "GET") {
           if (Object.keys(params).length) {
             query += "?" + this.urlencode(params);
@@ -130010,9 +131104,9 @@ var init_bitopro2 = __esm({
         const data2 = this.safeList(response, "data", []);
         return this.parseDepositWithdrawFees(data2, codes, "currency");
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (headers === void 0) {
           headers = {};
         }
@@ -132252,18 +133346,18 @@ var init_bitrue2 = __esm({
         }
         return this.parseMarginModification(response, market);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const type = this.safeString(api, 0);
         const version3 = this.safeString(api, 1);
         const access = this.safeString(api, 2);
         let url = void 0;
-        if (type === "api" && version3 === "kline" || type === "open" && path5.indexOf("listenKey") >= 0) {
+        if (type === "api" && version3 === "kline" || type === "open" && path4.indexOf("listenKey") >= 0) {
           url = this.urls["api"][type];
         } else {
           url = this.urls["api"][type] + "/" + version3;
         }
-        url = url + "/" + this.implodeParams(path5, params);
-        params = this.omit(params, this.extractParams(path5));
+        url = url + "/" + this.implodeParams(path4, params);
+        params = this.omit(params, this.extractParams(path4));
         if (access === "private") {
           this.checkRequiredCredentials();
           const recvWindow = this.safeInteger(this.options, "recvWindow", 5e3);
@@ -132291,7 +133385,7 @@ var init_bitrue2 = __esm({
             } else if (type === "dapi") {
               signPath = "/dapi";
             }
-            signPath = signPath + "/" + version3 + "/" + path5;
+            signPath = signPath + "/" + version3 + "/" + path4;
             let signMessage = timestamp + method + signPath;
             if (method === "GET") {
               const keys2 = Object.keys(params);
@@ -132383,7 +133477,7 @@ var init_bitrue2 = __esm({
         }
         return void 0;
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         if ("noSymbol" in config && !("symbol" in params)) {
           return config["noSymbol"];
         } else if ("byLimit" in config && "limit" in params) {
@@ -133670,9 +134764,9 @@ var init_bitso2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let endpoint = "/" + this.version + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let endpoint = "/" + this.version + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (method === "GET" || method === "DELETE") {
           if (Object.keys(query).length) {
             endpoint += "?" + this.urlencode(query);
@@ -135719,11 +136813,11 @@ var init_bitstamp2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.urls["api"][api] + "/";
         url += this.version + "/";
-        url += this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+        url += this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -136990,9 +138084,9 @@ var init_bitteam2 = __esm({
         };
         return this.safeString(statuses, status, status);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const request = this.omit(params, this.extractParams(path5));
-        const endpoint = "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const request = this.omit(params, this.extractParams(path4));
+        const endpoint = "/" + this.implodeParams(path4, params);
         let url = this.urls["api"][api] + endpoint;
         const query = this.urlencode(request);
         if (api === "private") {
@@ -138546,7 +139640,7 @@ var init_bittrade2 = __esm({
         const response = await this.privatePostDwWithdrawApiCreate(this.extend(request, params));
         return this.parseTransaction(response, currency);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = "/";
         if (api === "market") {
           url += api;
@@ -138555,8 +139649,8 @@ var init_bittrade2 = __esm({
         } else if (api === "v2Public" || api === "v2Private") {
           url += "v2";
         }
-        url += "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+        url += "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "private" || api === "v2Private") {
           this.checkRequiredCredentials();
           const timestamp = this.ymdhms(this.milliseconds(), "T");
@@ -140180,9 +141274,9 @@ var init_bitvavo2 = __esm({
         const response = await this.publicGetAssets(params);
         return this.parseDepositWithdrawFees(response, codes, "symbol");
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const query = this.omit(params, this.extractParams(path5));
-        let url = "/" + this.version + "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const query = this.omit(params, this.extractParams(path4));
+        let url = "/" + this.version + "/" + this.implodeParams(path4, params);
         const getOrDelete = method === "GET" || method === "DELETE";
         if (getOrDelete) {
           if (Object.keys(query).length) {
@@ -140229,7 +141323,7 @@ var init_bitvavo2 = __esm({
         }
         return void 0;
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         if ("noMarket" in config && !("market" in params)) {
           return config["noMarket"];
         }
@@ -141308,10 +142402,10 @@ var init_blockchaincom2 = __esm({
         const response = await this.privateGetOrdersOrderId(this.extend(request, params));
         return this.parseOrder(response);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const requestPath = "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const requestPath = "/" + this.implodeParams(path4, params);
         let url = this.urls["api"][api] + requestPath;
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -143700,9 +144794,9 @@ var init_blofin2 = __esm({
         }
         return void 0;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let request = "/api/" + this.version + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let request = "/api/" + this.version + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         let url = this.implodeHostname(this.urls["api"]["rest"]) + request;
         if (api === "public") {
           if (!this.isEmpty(query)) {
@@ -144666,14 +145760,14 @@ var init_btcbox2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"]["rest"] + "/" + this.version + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"]["rest"] + "/" + this.version + "/" + path4;
         if (api === "public") {
           if (Object.keys(params).length) {
             url += "?" + this.urlencode(params);
           }
         } else if (api === "webApi") {
-          url = this.urls["www"] + "/" + path5;
+          url = this.urls["www"] + "/" + path4;
         } else {
           this.checkRequiredCredentials();
           const nonce = this.nonce().toString();
@@ -144707,8 +145801,8 @@ var init_btcbox2 = __esm({
         this.throwExactlyMatchedException(this.exceptions, code, feedback);
         throw new ExchangeError(feedback);
       }
-      async request(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
-        let response = await this.fetch2(path5, api, method, params, headers, body, config);
+      async request(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
+        let response = await this.fetch2(path4, api, method, params, headers, body, config);
         if (typeof response === "string") {
           response = this.strip(response);
           if (!this.isJsonEncodedObject(response)) {
@@ -145799,9 +146893,9 @@ var init_btcmarkets2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let request = "/" + this.version + "/" + this.implodeParams(path5, params);
-        const query = this.keysort(this.omit(params, this.extractParams(path5)));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let request = "/" + this.version + "/" + this.implodeParams(path4, params);
+        const query = this.keysort(this.omit(params, this.extractParams(path4)));
         if (api === "private") {
           this.checkRequiredCredentials();
           const nonce = this.nonce().toString();
@@ -146610,11 +147704,11 @@ var init_btcturk2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         if (this.id === "btctrader") {
           throw new ExchangeError(this.id + " is an abstract base API for BTCExchange, BTCTurk");
         }
-        let url = this.urls["api"][api] + "/" + path5;
+        let url = this.urls["api"][api] + "/" + path4;
         if (method === "GET" || method === "DELETE") {
           if (Object.keys(params).length) {
             url += "?" + this.urlencode(params);
@@ -148580,16 +149674,16 @@ var init_bullish2 = __esm({
           "quoteVolume": void 0
         }, market);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const request = this.omit(params, this.extractParams(path5));
-        const endpoint = "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const request = this.omit(params, this.extractParams(path4));
+        const endpoint = "/" + this.implodeParams(path4, params);
         let url = this.urls["api"][api] + endpoint;
         if (api === "private") {
           this.checkRequiredCredentials();
           const nonce = this.microseconds().toString();
           const timestamp = this.getTimestamp().toString();
           if (method === "GET") {
-            const payload = timestamp + nonce + method + "/trading-api/" + path5;
+            const payload = timestamp + nonce + method + "/trading-api/" + path4;
             const signature = this.hmac(this.encode(payload), this.encode(this.secret), sha256, "hex");
             headers = {
               "BX-TIMESTAMP": timestamp,
@@ -148598,7 +149692,7 @@ var init_bullish2 = __esm({
             };
           } else if (method === "POST") {
             body = this.json(params);
-            const payload = timestamp + nonce + method + "/trading-api/" + path5 + body;
+            const payload = timestamp + nonce + method + "/trading-api/" + path4 + body;
             const digest = this.hash(this.encode(payload), sha256, "hex");
             const signature = this.hmac(this.encode(digest), this.encode(this.secret), sha256, "hex");
             headers = {
@@ -148613,7 +149707,7 @@ var init_bullish2 = __esm({
               headers["BX-RATE-LIMIT-TOKEN"] = rateLimitToken;
             }
           }
-          if (path5 === "v1/users/hmac/login") {
+          if (path4 === "v1/users/hmac/login") {
             headers["BX-PUBLIC-KEY"] = this.apiKey;
           } else {
             const token = this.token;
@@ -155024,8 +156118,8 @@ var init_bybit2 = __esm({
         };
         return this.safeString(marginModes, marginMode, marginMode);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.implodeHostname(this.urls["api"][api]) + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.implodeHostname(this.urls["api"][api]) + "/" + path4;
         if (api === "public") {
           if (Object.keys(params).length) {
             url += "?" + this.rawencode(params);
@@ -157209,9 +158303,9 @@ var init_bydfi2 = __esm({
         };
         return this.safeString(statuses, status, status);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.urls["api"][api];
-        let endpoint = "/" + path5;
+        let endpoint = "/" + path4;
         let query = "";
         const sortedParams = this.keysort(params);
         if (method === "GET") {
@@ -158566,9 +159660,9 @@ var init_cex2 = __esm({
           "tag": void 0
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"][api] + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"][api] + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (method === "GET") {
             if (Object.keys(query).length) {
@@ -158584,7 +159678,7 @@ var init_cex2 = __esm({
           this.checkRequiredCredentials();
           const seconds3 = this.seconds().toString();
           body = this.json(query);
-          const auth = path5 + seconds3 + body;
+          const auth = path4 + seconds3 + body;
           const signature = this.hmac(this.encode(auth), this.encode(this.secret), sha256, "base64");
           headers = {
             "Content-Type": "application/json",
@@ -160305,10 +161399,10 @@ var init_coinbase2 = __esm({
         const id2 = this.safeString(item, "id");
         const type = this.parseLedgerEntryType(this.safeString(item, "type"));
         const status = this.parseLedgerEntryStatus(this.safeString(item, "status"));
-        const path5 = this.safeString(item, "resource_path");
+        const path4 = this.safeString(item, "resource_path");
         let accountId = void 0;
-        if (path5 !== void 0) {
-          const parts = path5.split("/");
+        if (path4 !== void 0) {
+          const parts = path4.split("/");
           const numParts = parts.length;
           if (numParts > 3) {
             accountId = parts[3];
@@ -161763,13 +162857,13 @@ var init_coinbase2 = __esm({
       nonce() {
         return this.milliseconds() - this.options["timeDifference"];
       }
-      sign(path5, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
         const version3 = api[0];
         const signed = api[1] === "private";
         const isV3 = version3 === "v3";
         const pathPart = isV3 ? "api/v3" : "v2";
-        let fullPath = "/" + pathPart + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+        let fullPath = "/" + pathPart + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         const savedPath = fullPath;
         if (method === "GET") {
           if (Object.keys(query).length) {
@@ -163555,9 +164649,9 @@ var init_coinbaseexchange2 = __esm({
           "info": response
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let request = "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let request = "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (method === "GET") {
           if (Object.keys(query).length) {
             request += "?" + this.urlencode(query);
@@ -163605,8 +164699,8 @@ var init_coinbaseexchange2 = __esm({
         }
         return void 0;
       }
-      async request(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
-        const response = await this.fetch2(path5, api, method, params, headers, body, config);
+      async request(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0, config = {}) {
+        const response = await this.fetch2(path4, api, method, params, headers, body, config);
         if (typeof response !== "string") {
           if ("message" in response) {
             throw new ExchangeError(this.id + " " + this.json(response));
@@ -165240,11 +166334,11 @@ var init_coinbaseinternational2 = __esm({
         const response = await this[method](this.extend(request, params));
         return this.parseTransaction(response, currency);
       }
-      sign(path5, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
         const version3 = api[0];
         const signed = api[1] === "private";
-        let fullPath = "/" + version3 + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+        let fullPath = "/" + version3 + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         const savedPath = "/api" + fullPath;
         if (method === "GET" || method === "DELETE") {
           if (Object.keys(query).length) {
@@ -166006,9 +167100,9 @@ var init_coincheck2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"]["rest"] + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"]["rest"] + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -169484,15 +170578,15 @@ var init_coinex2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
-        path5 = this.implodeParams(path5, params);
+      sign(path4, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
+        path4 = this.implodeParams(path4, params);
         const version3 = api[0];
         const requestUrl = api[1];
-        let url = this.urls["api"][requestUrl] + "/" + version3 + "/" + path5;
-        let query = this.omit(params, this.extractParams(path5));
+        let url = this.urls["api"][requestUrl] + "/" + version3 + "/" + path4;
+        let query = this.omit(params, this.extractParams(path4));
         const nonce = this.nonce().toString();
         if (method === "POST") {
-          const parts = path5.split("/");
+          const parts = path4.split("/");
           const firstPart = this.safeString(parts, 0, "");
           const numParts = parts.length;
           const lastPart = this.safeString(parts, numParts - 1, "");
@@ -169554,7 +170648,7 @@ var init_coinex2 = __esm({
             this.checkRequiredCredentials();
             query = this.keysort(query);
             const urlencoded = this.rawencode(query);
-            let preparedString = method + "/" + version3 + "/" + path5;
+            let preparedString = method + "/" + version3 + "/" + path4;
             if (method === "POST") {
               body = this.json(query);
               preparedString += body;
@@ -170603,8 +171697,8 @@ var init_coinmate2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"]["rest"] + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"]["rest"] + "/" + path4;
         if (api === "public") {
           if (Object.keys(params).length) {
             url += "?" + this.urlencode(params);
@@ -171941,9 +173035,9 @@ var init_coinmetro2 = __esm({
           "info": info
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const request = this.omit(params, this.extractParams(path5));
-        const endpoint = "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const request = this.omit(params, this.extractParams(path4));
+        const endpoint = "/" + this.implodeParams(path4, params);
         let url = this.urls["api"][api] + endpoint;
         const query = this.urlencode(request);
         if (headers === void 0) {
@@ -172884,9 +173978,9 @@ var init_coinone2 = __esm({
         }
         return result;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const request = this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const request = this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         let url = this.urls["api"]["rest"] + "/";
         if (api === "v2Public") {
           url = this.urls["api"]["v2Public"] + "/";
@@ -173556,7 +174650,7 @@ var init_coinsph2 = __esm({
         }
         return result;
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         if ("noSymbol" in config && !("symbol" in params)) {
           return config["noSymbol"];
         } else if ("noSymbolAndNoSymbols" in config && !("symbol" in params) && !("symbols" in params)) {
@@ -174604,10 +175698,10 @@ var init_coinsph2 = __esm({
         const urlEncodedParam = key + "=" + stringifiedArray;
         return urlEncodedParam;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.urls["api"][api];
-        let query = this.omit(params, this.extractParams(path5));
-        const endpoint = this.implodeParams(path5, params);
+        let query = this.omit(params, this.extractParams(path4));
+        const endpoint = this.implodeParams(path4, params);
         url = url + "/" + endpoint;
         if (api === "private") {
           this.checkRequiredCredentials();
@@ -175241,11 +176335,11 @@ var init_coinspot2 = __esm({
           "info": response
         });
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const isVersionedApi = Array.isArray(api);
         const version3 = isVersionedApi ? api[0] : void 0;
         const accessType = isVersionedApi ? api[1] : api;
-        const endpoint = "/" + this.implodeParams(path5, params);
+        const endpoint = "/" + this.implodeParams(path4, params);
         const fullPath = version3 !== void 0 ? "/" + version3 + endpoint : endpoint;
         const url = this.urls["api"][accessType] + fullPath;
         if (accessType === "private") {
@@ -177700,11 +178794,11 @@ var init_cryptocom2 = __esm({
           "tierBased": void 0
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const type = this.safeString(api, 0);
         const access = this.safeString(api, 1);
-        let url = this.urls["api"][type] + "/" + path5;
-        const query = this.omit(params, this.extractParams(path5));
+        let url = this.urls["api"][type] + "/" + path4;
+        const query = this.omit(params, this.extractParams(path4));
         if (access === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -177715,12 +178809,12 @@ var init_cryptocom2 = __esm({
           const requestParams = this.extend({}, params);
           const paramsKeys = Object.keys(requestParams);
           const strSortKey = this.paramsToString(requestParams, 0);
-          const payload = path5 + nonce + this.apiKey + strSortKey + nonce;
+          const payload = path4 + nonce + this.apiKey + strSortKey + nonce;
           const signature = this.hmac(this.encode(payload), this.encode(this.secret), sha256);
           const paramsKeysLength = paramsKeys.length;
           body = this.json({
             "id": nonce,
-            "method": path5,
+            "method": path4,
             "params": params,
             "api_key": this.apiKey,
             "sig": signature,
@@ -178561,9 +179655,9 @@ var init_cryptomus2 = __esm({
           "taker": takerFees
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const endpoint = this.implodeParams(path5, params);
-        params = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const endpoint = this.implodeParams(path4, params);
+        params = this.omit(params, this.extractParams(path4));
         let url = this.urls["api"][api] + "/" + endpoint;
         if (api === "private") {
           this.checkRequiredCredentials();
@@ -180773,8 +181867,8 @@ var init_deepcoin2 = __esm({
         const data2 = this.safeList(response, "data", []);
         return this.parseOrder(data2, market);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let requestPath = path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let requestPath = path4;
         if (method === "GET") {
           const query = this.urlencode(params);
           if (query.length) {
@@ -182742,10 +183836,10 @@ var init_delta2 = __esm({
           "datetime": datetime
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const requestPath = "/" + this.version + "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const requestPath = "/" + this.version + "/" + this.implodeParams(path4, params);
         let url = this.urls["api"][api] + requestPath;
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -185271,8 +186365,8 @@ var init_deribit2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let request = "/api/" + this.version + "/" + api + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let request = "/api/" + this.version + "/" + api + "/" + path4;
         if (api === "public") {
           if (Object.keys(params).length) {
             request += "?" + this.urlencode(params);
@@ -187092,8 +188186,8 @@ var init_derive2 = __esm({
         }
         return void 0;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const url = this.urls["api"][api] + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const url = this.urls["api"][api] + "/" + path4;
         if (method === "POST") {
           headers = {
             "Content-Type": "application/json"
@@ -189919,14 +191013,14 @@ var init_digifinex2 = __esm({
         };
         return await this.privateSwapPostAccountPositionMode(this.extend(request, params));
       }
-      sign(path5, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
         const signed = api[0] === "private";
         const endpoint = api[1];
         const pathPart = endpoint === "spot" ? "/v3" : "/swap/v2";
-        const request = "/" + this.implodeParams(path5, params);
+        const request = "/" + this.implodeParams(path4, params);
         const payload = pathPart + request;
         let url = this.urls["api"]["rest"] + payload;
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         let urlencoded = void 0;
         if (signed && pathPart === "/swap/v2" && method === "POST") {
           urlencoded = JSON.stringify(params);
@@ -191840,10 +192934,10 @@ var init_dydx2 = __esm({
         }
         throw new ArgumentsRequired(this.id + " getWalletAddress() requires a wallet address. Set `walletAddress` or `dydxAccount` in exchange options.");
       }
-      sign(path5, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const pathWithParams = this.implodeParams(path5, params);
+      sign(path4, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const pathWithParams = this.implodeParams(path4, params);
         let url = this.implodeHostname(this.urls["api"][section]);
-        params = this.omit(params, this.extractParams(path5));
+        params = this.omit(params, this.extractParams(path4));
         params = this.keysort(params);
         url += "/" + pathWithParams;
         if (method === "GET") {
@@ -193811,12 +194905,12 @@ var init_exmo2 = __esm({
         const items = this.safeList(response, "items", []);
         return this.parseTransactions(items, currency, since, limit);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.urls["api"][api] + "/";
         if (api !== "web") {
           url += this.version + "/";
         }
-        url += path5;
+        url += path4;
         if (api === "public" || api === "web") {
           if (Object.keys(params).length) {
             url += "?" + this.urlencode(params);
@@ -195421,16 +196515,16 @@ var init_foxbit2 = __esm({
           "fee": fee
         };
       }
-      sign(path5, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
         const version3 = api[0];
         let urlPath = api[1];
-        let fullPath = "/rest/" + version3 + "/" + this.implodeParams(path5, params);
+        let fullPath = "/rest/" + version3 + "/" + this.implodeParams(path4, params);
         if (version3 === "status") {
           fullPath = "/status";
           urlPath = "status";
         }
         let url = this.urls["api"][urlPath] + fullPath;
-        params = this.omit(params, this.extractParams(path5));
+        params = this.omit(params, this.extractParams(path4));
         const timestamp = this.milliseconds();
         let query = "";
         let signatureQuery = "";
@@ -200114,14 +201208,14 @@ var init_gate2 = __esm({
       nonce() {
         return this.milliseconds() - this.options["timeDifference"];
       }
-      sign(path5, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
         const authentication = api[0];
         const type = api[1];
-        let query = this.omit(params, this.extractParams(path5));
-        const containsSettle = path5.indexOf("settle") > -1;
-        if (containsSettle && path5.endsWith("batch_cancel_orders")) {
+        let query = this.omit(params, this.extractParams(path4));
+        const containsSettle = path4.indexOf("settle") > -1;
+        if (containsSettle && path4.endsWith("batch_cancel_orders")) {
           const settle = this.safeDict(params, 0);
-          path5 = this.implodeParams(path5, settle);
+          path4 = this.implodeParams(path4, settle);
           const newParams = [];
           const anyParams = params;
           for (let i = 1; i < anyParams.length; i++) {
@@ -200131,11 +201225,11 @@ var init_gate2 = __esm({
           query = newParams;
         } else if (Array.isArray(params)) {
           const first = this.safeValue(params, 0, {});
-          path5 = this.implodeParams(path5, first);
+          path4 = this.implodeParams(path4, first);
         } else {
-          path5 = this.implodeParams(path5, params);
+          path4 = this.implodeParams(path4, params);
         }
-        const endPart = path5 === "" ? "" : "/" + path5;
+        const endPart = path4 === "" ? "" : "/" + path4;
         let entirePath = "/" + type + endPart;
         if (type === "subAccounts" || type === "withdrawals") {
           entirePath = endPart;
@@ -200155,7 +201249,7 @@ var init_gate2 = __esm({
           let rawQueryString = "";
           let requiresURLEncoding = false;
           if ((type === "futures" || type === "delivery") && method === "POST") {
-            const pathParts = path5.split("/");
+            const pathParts = path4.split("/");
             const secondPart = this.safeString(pathParts, 1, "");
             requiresURLEncoding = secondPart.indexOf("dual") >= 0 || secondPart.indexOf("positions") >= 0;
           }
@@ -202454,9 +203548,9 @@ var init_gemini2 = __esm({
         const results = this.parseDepositAddresses(response, [code], false, { "network": networkCode, "currency": code });
         return this.groupBy(results, "network");
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "private") {
           this.checkRequiredCredentials();
           const apiKey = this.apiKey;
@@ -204686,9 +205780,9 @@ var init_grvt2 = __esm({
         this.options["requestId"] = requestId;
         return requestId;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const query = this.omit(params, this.extractParams(path5));
-        let url = this.urls["api"][api] + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const query = this.omit(params, this.extractParams(path4));
+        let url = this.urls["api"][api] + path4;
         let queryString = "";
         if (method === "GET") {
           if (Object.keys(query).length) {
@@ -204702,12 +205796,12 @@ var init_grvt2 = __esm({
         if (isPrivate) {
           this.checkRequiredCredentials();
           if (queryString !== "") {
-            path5 = path5 + "?" + queryString;
+            path4 = path4 + "?" + queryString;
           }
           headers = {
             "Content-Type": "application/json"
           };
-          if (path5.endsWith("auth/api_key/login") || path5.endsWith("auth/wallet/login")) {
+          if (path4.endsWith("auth/api_key/login") || path4.endsWith("auth/wallet/login")) {
             headers["Cookie"] = "rm=true;";
           } else {
             const accountId = this.safeString(this.options, "AuthAccountId");
@@ -207512,8 +208606,8 @@ var init_hashkey2 = __esm({
           "tierBased": true
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"][api] + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"][api] + "/" + path4;
         let query = void 0;
         if (api === "private") {
           this.checkRequiredCredentials();
@@ -207530,7 +208624,7 @@ var init_hashkey2 = __esm({
             "Content-Type": "application/x-www-form-urlencoded"
           };
           let signature = void 0;
-          if (method === "POST" && (path5 === "api/v1/spot/batchOrders" || path5 === "api/v1/futures/batchOrders")) {
+          if (method === "POST" && (path4 === "api/v1/spot/batchOrders" || path4 === "api/v1/futures/batchOrders")) {
             headers["Content-Type"] = "application/json";
             body = this.json(this.safeList(params, "orders"));
             signature = this.hmac(this.encode(this.customUrlencode(additionalParams)), this.encode(this.secret), sha256);
@@ -208851,12 +209945,12 @@ var init_hibachi2 = __esm({
           "percentage": void 0
         });
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const endpoint = "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const endpoint = "/" + this.implodeParams(path4, params);
         let url = this.urls["api"][api] + endpoint;
         headers = { "Hibachi-Client": "HibachiCCXT/unversioned" };
         if (method === "GET") {
-          const request = this.omit(params, this.extractParams(path5));
+          const request = this.omit(params, this.extractParams(path4));
           const query = this.urlencode(request);
           if (query.length !== 0) {
             url += "?" + query;
@@ -210521,21 +211615,21 @@ var init_hollaex2 = __esm({
         const coins = this.safeDict(response, "coins", {});
         return this.parseDepositWithdrawFees(coins, codes, "symbol");
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const query = this.omit(params, this.extractParams(path5));
-        path5 = "/" + this.version + "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const query = this.omit(params, this.extractParams(path4));
+        path4 = "/" + this.version + "/" + this.implodeParams(path4, params);
         if (method === "GET" || method === "DELETE") {
           if (Object.keys(query).length) {
-            path5 += "?" + this.urlencode(query);
+            path4 += "?" + this.urlencode(query);
           }
         }
-        const url = this.urls["api"]["rest"] + path5;
+        const url = this.urls["api"]["rest"] + path4;
         if (api === "private") {
           this.checkRequiredCredentials();
           const defaultExpires = this.safeInteger2(this.options, "api-expires", "expires", this.parseToInt(this.timeout / 1e3));
           const expires = this.sum(this.seconds(), defaultExpires);
           const expiresString = expires.toString();
-          let auth = method + path5 + expiresString;
+          let auth = method + path4 + expiresString;
           headers = {
             "api-key": this.apiKey,
             "api-expires": expiresString
@@ -215475,16 +216569,16 @@ var init_htx2 = __esm({
       nonce() {
         return this.milliseconds() - this.options["timeDifference"];
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = "/";
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (typeof api === "string") {
           if (api === "public" || api === "private") {
             url += this.version;
           } else if (api === "v2Public" || api === "v2Private") {
             url += "v2";
           }
-          url += "/" + this.implodeParams(path5, params);
+          url += "/" + this.implodeParams(path4, params);
           if (api === "private" || api === "v2Private") {
             this.checkRequiredCredentials();
             const timestamp = this.ymdhms(this.nonce(), "T");
@@ -215535,7 +216629,7 @@ var init_htx2 = __esm({
             }
           }
           hostname = hostnames;
-          url += this.implodeParams(path5, params);
+          url += this.implodeParams(path4, params);
           if (access === "public") {
             if (Object.keys(query).length) {
               url += "?" + this.urlencode(query);
@@ -215545,12 +216639,12 @@ var init_htx2 = __esm({
             if (method === "POST") {
               const options = this.safeValue(this.options, "broker", {});
               const id2 = this.safeString(options, "id", "AA03022abc");
-              if (path5.indexOf("cancel") === -1 && path5.endsWith("order")) {
+              if (path4.indexOf("cancel") === -1 && path4.endsWith("order")) {
                 const channelCode = this.safeString(params, "channel_code");
                 if (channelCode === void 0) {
                   params["channel_code"] = id2;
                 }
-              } else if (path5.endsWith("orders/place")) {
+              } else if (path4.endsWith("orders/place")) {
                 const clientOrderId = this.safeString(params, "client-order-id");
                 if (clientOrderId === void 0) {
                   params["client-order-id"] = id2 + this.uuid();
@@ -220405,8 +221499,8 @@ var init_hyperliquid2 = __esm({
         }
         return void 0;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const url = this.implodeHostname(this.urls["api"][api]) + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const url = this.implodeHostname(this.urls["api"][api]) + "/" + path4;
         if (method === "POST") {
           headers = {
             "Content-Type": "application/json"
@@ -220415,7 +221509,7 @@ var init_hyperliquid2 = __esm({
         }
         return { "url": url, "method": method, "body": body, "headers": headers };
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         if ("byType" in config && "type" in params) {
           const type = params["type"];
           const byType = config["byType"];
@@ -221382,8 +222476,8 @@ var init_independentreserve2 = __esm({
           "internal": false
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"][api] + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"][api] + "/" + path4;
         if (api === "public") {
           if (Object.keys(params).length) {
             url += "?" + this.urlencode(params);
@@ -222472,11 +223566,11 @@ var init_indodax2 = __esm({
         }
         return result;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.urls["api"][api];
         if (api === "public") {
-          const query = this.omit(params, this.extractParams(path5));
-          const requestPath = "/" + this.implodeParams(path5, params);
+          const query = this.omit(params, this.extractParams(path4));
+          const requestPath = "/" + this.implodeParams(path4, params);
           url = url + requestPath;
           if (Object.keys(query).length) {
             url += "?" + this.urlencodeWithArrayRepeat(query);
@@ -222484,7 +223578,7 @@ var init_indodax2 = __esm({
         } else {
           this.checkRequiredCredentials();
           body = this.urlencode(this.extend({
-            "method": path5,
+            "method": path4,
             "timestamp": this.nonce(),
             "recvWindow": this.options["recvWindow"]
           }, params));
@@ -225117,8 +226211,8 @@ var init_kraken2 = __esm({
           "status": "sucess"
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = "/" + this.version + "/" + api + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = "/" + this.version + "/" + api + "/" + path4;
         if (api === "public") {
           if (Object.keys(params).length) {
             url += "?" + this.urlencodeNested(params);
@@ -225129,8 +226223,8 @@ var init_kraken2 = __esm({
           if (price !== void 0) {
             isTriggerPercent = price.endsWith("%") ? true : false;
           }
-          const isCancelOrderBatch = path5 === "CancelOrderBatch";
-          const isBatchOrder = path5 === "AddOrderBatch";
+          const isCancelOrderBatch = path4 === "CancelOrderBatch";
+          const isBatchOrder = path4 === "AddOrderBatch";
           this.checkRequiredCredentials();
           const nonce = this.nonce().toString();
           if (isCancelOrderBatch || isTriggerPercent || isBatchOrder) {
@@ -225154,7 +226248,7 @@ var init_kraken2 = __esm({
             headers["Content-Type"] = "application/x-www-form-urlencoded";
           }
         } else {
-          url = "/" + path5;
+          url = "/" + path4;
         }
         url = this.urls["api"][api] + url;
         return { "url": url, "method": method, "body": body, "headers": headers };
@@ -227171,20 +228265,20 @@ var init_krakenfutures2 = __esm({
         }
         throw new ExchangeError(feedback);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const apiVersions = this.safeValue(this.options["versions"], api, {});
         const methodVersions = this.safeValue(apiVersions, method, {});
-        const defaultVersion = this.safeString(methodVersions, path5, this.version);
+        const defaultVersion = this.safeString(methodVersions, path4, this.version);
         const version3 = this.safeString(params, "version", defaultVersion);
         params = this.omit(params, "version");
         const apiAccess = this.safeValue(this.options["access"], api, {});
         const methodAccess = this.safeValue(apiAccess, method, {});
-        const access = this.safeString(methodAccess, path5, "public");
-        const endpoint = version3 + "/" + this.implodeParams(path5, params);
-        params = this.omit(params, this.extractParams(path5));
+        const access = this.safeString(methodAccess, path4, "public");
+        const endpoint = version3 + "/" + this.implodeParams(path4, params);
+        params = this.omit(params, this.extractParams(path4));
         let query = endpoint;
         let postData = "";
-        if (path5 === "batchorder") {
+        if (path4 === "batchorder") {
           postData = "json=" + this.json(params);
           body = postData;
         } else if (Object.keys(params).length) {
@@ -233542,11 +234636,11 @@ var init_kucoin2 = __esm({
         const items = this.safeList2(data2, "items", "dataList", []);
         return this.parseLedger(items, currency, since, limit);
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         const versions = this.safeDict(this.options, "versions", {});
         const apiVersions = this.safeDict(versions, api, {});
         const methodVersions = this.safeDict(apiVersions, method, {});
-        const defaultVersion = this.safeString(methodVersions, path5, this.options["version"]);
+        const defaultVersion = this.safeString(methodVersions, path4, this.options["version"]);
         const version3 = this.safeString(params, "version", defaultVersion);
         if (version3 === "v3" && "v3" in config) {
           return config["v3"];
@@ -234867,34 +235961,34 @@ var init_kucoin2 = __esm({
         }
         return this.safeBool(this.options, "uta", false);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const versions = this.safeDict(this.options, "versions", {});
         const apiVersions = this.safeDict(versions, api, {});
         const methodVersions = this.safeDict(apiVersions, method, {});
-        const defaultVersion = this.safeString(methodVersions, path5, this.options["version"]);
+        const defaultVersion = this.safeString(methodVersions, path4, this.options["version"]);
         const version3 = this.safeString(params, "version", defaultVersion);
         params = this.omit(params, "version");
-        let endpoint = "/api/" + version3 + "/" + this.implodeParams(path5, params);
+        let endpoint = "/api/" + version3 + "/" + this.implodeParams(path4, params);
         if (api === "webExchange") {
-          endpoint = "/" + this.implodeParams(path5, params);
+          endpoint = "/" + this.implodeParams(path4, params);
         }
         if (api === "earn") {
-          endpoint = "/api/v1/" + this.implodeParams(path5, params);
+          endpoint = "/api/v1/" + this.implodeParams(path4, params);
         }
         let isUtaPrivate = false;
         if (api === "uta" || api === "utaPrivate") {
-          endpoint = "/api/ua/v1/" + this.implodeParams(path5, params);
+          endpoint = "/api/ua/v1/" + this.implodeParams(path4, params);
           if (api === "utaPrivate") {
             isUtaPrivate = true;
           }
         }
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         let endpart = "";
         headers = headers !== void 0 ? headers : {};
         let url = this.urls["api"][api];
         const tradeType = this.safeString(query, "tradeType");
         if (!this.isEmpty(query)) {
-          if ((method === "GET" || method === "DELETE") && path5 !== "orders/multi-cancel") {
+          if ((method === "GET" || method === "DELETE") && path4 !== "orders/multi-cancel") {
             endpoint += "?" + this.rawencode(query);
           } else {
             if (endpoint === "/api/ua/v1/classic/order/place" || endpoint === "/api/ua/v1/classic/order/place/batch" || endpoint === "/api/ua/v1/classic/order/cancel" || endpoint === "/api/ua/v1/classic/order/cancel/batch") {
@@ -236420,10 +237514,10 @@ var init_latoken2 = __esm({
         };
         return this.safeString(statuses, status, status);
       }
-      sign(path5, api = "public", method = "GET", params = void 0, headers = void 0, body = void 0) {
-        const request = "/" + this.version + "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = void 0, headers = void 0, body = void 0) {
+        const request = "/" + this.version + "/" + this.implodeParams(path4, params);
         let requestString = request;
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         const urlencodedQuery = this.urlencode(query);
         if (method === "GET") {
           if (Object.keys(query).length) {
@@ -238408,13 +239502,13 @@ var init_lbank2 = __esm({
         }
         return result;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let query = this.omit(params, this.extractParams(path5));
-        let url = this.urls["api"]["rest"] + "/" + this.version + "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let query = this.omit(params, this.extractParams(path4));
+        let url = this.urls["api"]["rest"] + "/" + this.version + "/" + this.implodeParams(path4, params);
         if (api[0] === "spot") {
           url += ".do";
         } else {
-          url = this.urls["api"]["contract"] + "/" + this.implodeParams(path5, params);
+          url = this.urls["api"]["contract"] + "/" + this.implodeParams(path4, params);
         }
         if (api[1] === "public") {
           if (Object.keys(query).length) {
@@ -241039,12 +242133,12 @@ var init_lighter2 = __esm({
           "datetime": this.iso8601(timestamp)
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = void 0;
         if (api === "root") {
           url = this.implodeHostname(this.urls["api"]["public"]);
         } else {
-          url = this.implodeHostname(this.urls["api"][api]) + "/api/" + this.version + "/" + path5;
+          url = this.implodeHostname(this.urls["api"][api]) + "/api/" + this.version + "/" + path4;
         }
         if (api === "private") {
           headers = {
@@ -242281,9 +243375,9 @@ var init_luno2 = __esm({
           "tag": this.safeString(depositAddress, "name")
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"][api] + "/" + this.version + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"][api] + "/" + this.version + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (Object.keys(query).length) {
           url += "?" + this.urlencode(query);
         }
@@ -243151,11 +244245,11 @@ var init_mercado2 = __esm({
         }
         return result;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.urls["api"][api] + "/";
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public" || api === "v4Public" || api === "v4PublicNet") {
-          url += this.implodeParams(path5, params);
+          url += this.implodeParams(path4, params);
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
           }
@@ -243164,7 +244258,7 @@ var init_mercado2 = __esm({
           url += this.version + "/";
           const nonce = this.nonce();
           body = this.urlencode(this.extend({
-            "tapi_method": path5,
+            "tapi_method": path4,
             "tapi_nonce": nonce
           }, params));
           const auth = "/tapi/" + this.version + "/?" + body;
@@ -247200,16 +248294,16 @@ var init_mexc2 = __esm({
       nonce() {
         return this.milliseconds() - this.safeInteger(this.options, "timeDifference", 0);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const section = this.safeString(api, 0);
         const access = this.safeString(api, 1);
-        [path5, params] = this.resolvePath(path5, params);
+        [path4, params] = this.resolvePath(path4, params);
         let url = void 0;
         if (section === "spot" || section === "broker") {
           if (section === "broker") {
-            url = this.urls["api"][section][access] + "/" + path5;
+            url = this.urls["api"][section][access] + "/" + path4;
           } else {
-            url = this.urls["api"][section][access] + "/api/" + this.version + "/" + path5;
+            url = this.urls["api"][section][access] + "/api/" + this.version + "/" + path4;
           }
           let urlParams = params;
           if (access === "private") {
@@ -247242,8 +248336,8 @@ var init_mexc2 = __esm({
             headers["Content-Type"] = "application/json";
           }
         } else if (section === "contract" || section === "spot2") {
-          url = this.urls["api"][section][access] + "/" + this.implodeParams(path5, params);
-          params = this.omit(params, this.extractParams(path5));
+          url = this.urls["api"][section][access] + "/" + this.implodeParams(path4, params);
+          params = this.omit(params, this.extractParams(path4));
           if (access === "public") {
             if (Object.keys(params).length) {
               url += "?" + this.urlencode(params);
@@ -249375,13 +250469,13 @@ var init_modetrade2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const version3 = section[0];
         const access = section[1];
-        const pathWithParams = this.implodeParams(path5, params);
+        const pathWithParams = this.implodeParams(path4, params);
         let url = this.implodeHostname(this.urls["api"][access]);
         url += "/" + version3 + "/";
-        params = this.omit(params, this.extractParams(path5));
+        params = this.omit(params, this.extractParams(path4));
         params = this.keysort(params);
         if (access === "public") {
           url += pathWithParams;
@@ -249391,12 +250485,12 @@ var init_modetrade2 = __esm({
         } else {
           this.checkRequiredCredentials();
           const isPostOrPut = method === "POST" || method === "PUT";
-          const isOrder = path5 === "algo/order" || path5 === "order" || path5 === "batch-order";
+          const isOrder = path4 === "algo/order" || path4 === "order" || path4 === "batch-order";
           if (isPostOrPut && isOrder) {
             const isSandboxMode = this.safeBool(this.options, "sandboxMode", false);
             if (!isSandboxMode) {
               const brokerId = this.safeString(this.options, "brokerId", "CCXTMODE");
-              if (path5 === "batch-order") {
+              if (path4 === "batch-order") {
                 const ordersList = this.safeList(params, "orders", []);
                 for (let i = 0; i < ordersList.length; i++) {
                   params["orders"][i]["order_tag"] = brokerId;
@@ -253962,10 +255056,10 @@ var init_okx2 = __esm({
         const transfers = this.safeList(response, "data", []);
         return this.parseTransfers(transfers, currency, since, limit, params);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const isArray4 = Array.isArray(params);
-        const request = "/api/" + this.version + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+        const request = "/api/" + this.version + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         let url = this.implodeHostname(this.urls["api"]["rest"]) + request;
         if (api === "public") {
           if (Object.keys(query).length) {
@@ -253973,7 +255067,7 @@ var init_okx2 = __esm({
           }
         } else if (api === "private") {
           this.checkRequiredCredentials();
-          if (method === "POST" && (path5 === "trade/batch-orders" || path5 === "trade/order-algo" || path5 === "trade/order")) {
+          if (method === "POST" && (path4 === "trade/batch-orders" || path4 === "trade/order-algo" || path4 === "trade/order")) {
             const brokerId = this.safeString(this.options, "brokerId", "6b9ad766b55dBCDE");
             if (Array.isArray(params)) {
               for (let i = 0; i < params.length; i++) {
@@ -257402,18 +258496,18 @@ var init_ndax2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"][api] + "/" + this.implodeParams(path5, params);
-        let query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"][api] + "/" + this.implodeParams(path4, params);
+        let query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
-          if (path5 === "Authenticate") {
+          if (path4 === "Authenticate") {
             const auth = this.login + ":" + this.password;
             const auth64 = this.stringToBase64(auth);
             headers = {
               "Authorization": "Basic " + auth64
               // 'Content-Type': 'application/json',
             };
-          } else if (path5 === "Authenticate2FA") {
+          } else if (path4 === "Authenticate2FA") {
             const pending2faToken = this.safeString(this.options, "pending2faToken");
             if (pending2faToken !== void 0) {
               headers = {
@@ -258671,10 +259765,10 @@ var init_novadax2 = __esm({
         const data2 = this.safeList(response, "data", []);
         return this.parseTrades(data2, market, since, limit);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const request = "/" + this.version + "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const request = "/" + this.version + "/" + this.implodeParams(path4, params);
         let url = this.urls["api"][api] + request;
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -259988,9 +261082,9 @@ var init_onetrading2 = __esm({
         const tradeHistory = this.safeList(response, "trade_history", []);
         return this.parseTrades(tradeHistory, market, since, limit);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"][api] + "/" + this.version + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"][api] + "/" + this.version + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -261839,9 +262933,9 @@ var init_oxfun2 = __esm({
         };
         return this.safeString(types3, type, type);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const baseUrl = this.urls["api"][api];
-        let url = baseUrl + "/" + path5;
+        let url = baseUrl + "/" + path4;
         let queryString = "";
         if (method === "GET") {
           queryString = this.urlencode(params);
@@ -261861,7 +262955,7 @@ var init_oxfun2 = __esm({
             body = this.json(params);
             queryString = body;
           }
-          const msgString = datetime + "\n" + nonce.toString() + "\n" + method + "\n" + urlParts[1] + "\n/" + path5 + "\n" + queryString;
+          const msgString = datetime + "\n" + nonce.toString() + "\n" + method + "\n" + urlParts[1] + "\n/" + path4 + "\n" + queryString;
           const signature = this.hmac(this.encode(msgString), this.encode(this.secret), sha256, "base64");
           headers = {
             "Content-Type": "application/json",
@@ -262766,16 +263860,16 @@ var init_p2b2 = __esm({
           "trades": void 0
         }, market);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"][api] + "/" + this.implodeParams(path5, params);
-        params = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"][api] + "/" + this.implodeParams(path4, params);
+        params = this.omit(params, this.extractParams(path4));
         if (method === "GET") {
           if (Object.keys(params).length) {
             url += "?" + this.urlencode(params);
           }
         }
         if (api === "private") {
-          params["request"] = "/api/v2/" + path5;
+          params["request"] = "/api/v2/" + path4;
           params["nonce"] = this.nonce().toString();
           const payload = this.stringToBase64(this.json(params));
           headers = {
@@ -265075,12 +266169,12 @@ var init_pacifica2 = __esm({
         }
         return void 0;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const isTestnet = this.isSandboxModeEnabled;
         const urlKey = isTestnet ? "test" : "api";
         const host = this.implodeHostname(this.urls[urlKey][api]);
-        let url = host + "/api/" + this.version + "/" + this.implodeParams(path5, params);
-        params = this.omit(params, this.extractParams(path5));
+        let url = host + "/api/" + this.version + "/" + this.implodeParams(path4, params);
+        params = this.omit(params, this.extractParams(path4));
         const paramsLen = Object.keys(params).length;
         headers = {
           "Content-Type": "application/json"
@@ -265097,7 +266191,7 @@ var init_pacifica2 = __esm({
         }
         return { "url": url, "method": method, "body": body, "headers": headers };
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         const cost = this.safeString(config, "cost", "1");
         const costNumber = this.parseNumber(cost);
         if (costNumber > 1) {
@@ -266997,9 +268091,9 @@ var init_paradex2 = __esm({
         const sorted = this.sortBy(rates, "timestamp");
         return this.filterBySymbolSinceLimit(sorted, market["symbol"], since, limit);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.implodeHostname(this.urls["api"][this.version]) + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.implodeHostname(this.urls["api"][this.version]) + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -267009,12 +268103,12 @@ var init_paradex2 = __esm({
             "Accept": "application/json",
             "PARADEX-PARTNER": this.safeString(this.options, "broker", "CCXT")
           };
-          if (path5 === "auth") {
+          if (path4 === "auth") {
             headers["PARADEX-STARKNET-ACCOUNT"] = query["account"];
             headers["PARADEX-STARKNET-SIGNATURE"] = query["signature"];
             headers["PARADEX-TIMESTAMP"] = query["timestamp"].toString();
             headers["PARADEX-SIGNATURE-EXPIRATION"] = query["expiration"].toString();
-          } else if (path5 === "onboarding") {
+          } else if (path4 === "onboarding") {
             headers["PARADEX-ETHEREUM-ACCOUNT"] = this.walletAddress;
             headers["PARADEX-STARKNET-ACCOUNT"] = query["account"];
             headers["PARADEX-STARKNET-SIGNATURE"] = query["signature"];
@@ -267521,9 +268615,9 @@ var init_paymium2 = __esm({
         };
         return this.safeString(statuses, status, status);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"]["rest"] + "/" + this.version + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"]["rest"] + "/" + this.version + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "public") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -270453,9 +271547,9 @@ var init_phemex2 = __esm({
         }
         return tiers;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const query = this.omit(params, this.extractParams(path5));
-        const requestPath = "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const query = this.omit(params, this.extractParams(path4));
+        const requestPath = "/" + this.implodeParams(path4, params);
         let url = requestPath;
         let queryString = "";
         if (method === "GET" || method === "DELETE" || method === "PUT" || url === "/positions/assign") {
@@ -270476,7 +271570,7 @@ var init_phemex2 = __esm({
           };
           let payload = "";
           if (method === "POST") {
-            const isOrderPlacement = path5 === "g-orders" || path5 === "spot/orders" || path5 === "orders";
+            const isOrderPlacement = path4 === "g-orders" || path4 === "spot/orders" || path4 === "orders";
             if (isOrderPlacement) {
               if (this.safeString(params, "clOrdID") === void 0) {
                 const id2 = this.safeString(this.options, "brokerId", "CCXT123456");
@@ -273403,7 +274497,7 @@ var init_poloniex2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.urls["api"]["spot"];
         if (this.inArray(api, ["swapPublic", "swapPrivate"])) {
           url = this.urls["api"]["swap"];
@@ -273411,8 +274505,8 @@ var init_poloniex2 = __esm({
         if (method === "GET" && "symbol" in params) {
           params["symbol"] = this.encodeURIComponent(params["symbol"]);
         }
-        const query = this.omit(params, this.extractParams(path5));
-        const implodedPath = this.implodeParams(path5, params);
+        const query = this.omit(params, this.extractParams(path4));
+        const implodedPath = this.implodeParams(path4, params);
         if (api === "public" || api === "swapPublic") {
           url += "/" + implodedPath;
           if (Object.keys(query).length) {
@@ -275232,16 +276326,16 @@ var init_tokocrypto2 = __esm({
         const response = await this.privatePostOpenV1Withdraws(this.extend(request, query));
         return this.parseTransaction(response, currency);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         if (!(api in this.urls["api"]["rest"])) {
           throw new NotSupported(this.id + " does not have a testnet/sandbox URL for " + api + " endpoints");
         }
         let url = this.urls["api"]["rest"][api];
-        url += "/" + path5;
+        url += "/" + path4;
         if (api === "wapi") {
           url += ".html";
         }
-        const userDataStream = path5 === "userDataStream" || path5 === "listenKey";
+        const userDataStream = path4 === "userDataStream" || path4 === "listenKey";
         if (userDataStream) {
           if (this.apiKey) {
             headers = {
@@ -275254,7 +276348,7 @@ var init_tokocrypto2 = __esm({
           } else {
             throw new AuthenticationError(this.id + " userDataStream endpoint requires `apiKey` credential");
           }
-        } else if (api === "private" || api === "sapi" && path5 !== "system/status" || api === "sapiV3" || api === "wapi" && path5 !== "systemStatus" || api === "dapiPrivate" || api === "dapiPrivateV2" || api === "fapiPrivate" || api === "fapiPrivateV2") {
+        } else if (api === "private" || api === "sapi" && path4 !== "system/status" || api === "sapiV3" || api === "wapi" && path4 !== "systemStatus" || api === "dapiPrivate" || api === "dapiPrivateV2" || api === "fapiPrivate" || api === "fapiPrivateV2") {
           this.checkRequiredCredentials();
           let query = void 0;
           const defaultRecvWindow = this.safeInteger(this.options, "recvWindow");
@@ -275268,9 +276362,9 @@ var init_tokocrypto2 = __esm({
           if (recvWindow !== void 0) {
             extendedParams["recvWindow"] = recvWindow;
           }
-          if (api === "sapi" && path5 === "asset/dust") {
+          if (api === "sapi" && path4 === "asset/dust") {
             query = this.urlencodeWithArrayRepeat(extendedParams);
-          } else if (path5 === "batchOrders" || path5.indexOf("sub-account") >= 0 || path5 === "capital/withdraw/apply" || path5.indexOf("staking") >= 0) {
+          } else if (path4 === "batchOrders" || path4.indexOf("sub-account") >= 0 || path4 === "capital/withdraw/apply" || path4.indexOf("staking") >= 0) {
             query = this.rawencode(extendedParams);
           } else {
             query = this.urlencode(extendedParams);
@@ -275351,7 +276445,7 @@ var init_tokocrypto2 = __esm({
         }
         return void 0;
       }
-      calculateRateLimiterCost(api, method, path5, params, config = {}) {
+      calculateRateLimiterCost(api, method, path4, params, config = {}) {
         if ("noCoin" in config && !("coin" in params)) {
           return config["noCoin"];
         } else if ("noSymbol" in config && !("symbol" in params)) {
@@ -277381,12 +278475,12 @@ var init_toobit2 = __esm({
           "percentage": void 0
         });
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let url = this.urls["api"][api] + "/" + this.implodeParams(path5, params);
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let url = this.urls["api"][api] + "/" + this.implodeParams(path4, params);
         const isPost = method === "POST";
         const isDelete = method === "DELETE";
         const extraQuery = {};
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (api !== "private") {
           if (!isPost) {
             if (Object.keys(query).length) {
@@ -279023,12 +280117,12 @@ var init_upbit2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.implodeParams(this.urls["api"][api], {
           "hostname": this.hostname
         });
-        url += "/" + this.version + "/" + this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
+        url += "/" + this.version + "/" + this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
         if (method !== "POST") {
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
@@ -279802,11 +280896,11 @@ var init_wavesexchange2 = __esm({
         }
         return true;
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const query = this.omit(params, this.extractParams(path5));
-        const isCancelOrder = path5 === "matcher/orders/{wavesAddress}/cancel";
-        path5 = this.implodeParams(path5, params);
-        let url = this.urls["api"][api] + "/" + path5;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const query = this.omit(params, this.extractParams(path4));
+        const isCancelOrder = path4 === "matcher/orders/{wavesAddress}/cancel";
+        path4 = this.implodeParams(path4, params);
+        let url = this.urls["api"][api] + "/" + path4;
         let queryString = this.urlencodeWithArrayRepeat(query);
         if (api === "private" || api === "forward") {
           headers = {
@@ -283958,10 +285052,10 @@ var init_weex2 = __esm({
       async addMargin(symbol, amount, params = {}) {
         return await this.modifyMarginHelper(symbol, amount, 1, params);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        let endpoint = this.implodeParams(path5, params);
-        const query = this.omit(params, this.extractParams(path5));
-        const isBatch = path5.indexOf("batch") >= 0;
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        let endpoint = this.implodeParams(path4, params);
+        const query = this.omit(params, this.extractParams(path4));
+        const isBatch = path4.indexOf("batch") >= 0;
         if (!isBatch && (method === "GET" || method === "DELETE")) {
           if (Object.keys(query).length) {
             endpoint += "?" + this.urlencode(query);
@@ -286466,8 +287560,8 @@ var init_whitebit2 = __esm({
         return this.parseConversions(rows, code, "fromCurrency", "toCurrency", since, limit);
       }
       parseConversion(conversion, fromCurrency = void 0, toCurrency = void 0) {
-        const path5 = this.safeList(conversion, "path", []);
-        const first = this.safeDict(path5, 0, {});
+        const path4 = this.safeList(conversion, "path", []);
+        const first = this.safeDict(path4, 0, {});
         const fromPath = this.safeString(first, "from");
         const toPath = this.safeString(first, "to");
         const timestamp = this.safeTimestamp2(conversion, "date", "expireAt");
@@ -286674,15 +287768,15 @@ var init_whitebit2 = __esm({
       nonce() {
         return this.milliseconds() - this.options["timeDifference"];
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
-        const query = this.omit(params, this.extractParams(path5));
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+        const query = this.omit(params, this.extractParams(path4));
         const version3 = this.safeValue(api, 0);
         const accessibility = this.safeValue(api, 1);
         if (headers === void 0) {
           headers = {};
         }
         headers["User-Agent"] = "ccxt/" + this.id + "-" + this.version;
-        const pathWithParams = "/" + this.implodeParams(path5, params);
+        const pathWithParams = "/" + this.implodeParams(path4, params);
         let url = this.urls["api"][version3][accessibility] + pathWithParams;
         if (accessibility === "public") {
           if (Object.keys(query).length) {
@@ -288939,13 +290033,13 @@ var init_woo2 = __esm({
       nonce() {
         return this.milliseconds() - this.options["timeDifference"];
       }
-      sign(path5, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const version3 = section[0];
         const access = section[1];
-        const pathWithParams = this.implodeParams(path5, params);
+        const pathWithParams = this.implodeParams(path4, params);
         let url = this.implodeHostname(this.urls["api"][access]);
         url += "/" + version3 + "/";
-        params = this.omit(params, this.extractParams(path5));
+        params = this.omit(params, this.extractParams(path4));
         params = this.keysort(params);
         if (access === "public") {
           url += access + "/" + pathWithParams;
@@ -288959,12 +290053,12 @@ var init_woo2 = __esm({
           }
         } else {
           this.checkRequiredCredentials();
-          if (method === "POST" && (path5 === "trade/algoOrder" || path5 === "trade/order")) {
+          if (method === "POST" && (path4 === "trade/algoOrder" || path4 === "trade/order")) {
             const isSandboxMode = this.safeBool(this.options, "sandboxMode", false);
             if (!isSandboxMode) {
               const applicationId = "bc830de7-50f3-460b-9ee0-f430f83f9dad";
               const brokerId = this.safeString(this.options, "brokerId", applicationId);
-              const isTrigger = path5.indexOf("algo") > -1;
+              const isTrigger = path4.indexOf("algo") > -1;
               if (isTrigger) {
                 params["brokerId"] = brokerId;
               } else {
@@ -291798,13 +292892,13 @@ var init_woofipro2 = __esm({
       nonce() {
         return this.milliseconds();
       }
-      sign(path5, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, section = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         const version3 = section[0];
         const access = section[1];
-        const pathWithParams = this.implodeParams(path5, params);
+        const pathWithParams = this.implodeParams(path4, params);
         let url = this.implodeHostname(this.urls["api"][access]);
         url += "/" + version3 + "/";
-        params = this.omit(params, this.extractParams(path5));
+        params = this.omit(params, this.extractParams(path4));
         params = this.keysort(params);
         if (access === "public") {
           url += pathWithParams;
@@ -291813,11 +292907,11 @@ var init_woofipro2 = __esm({
           }
         } else {
           this.checkRequiredCredentials();
-          if ((method === "POST" || method === "PUT") && (path5 === "algo/order" || path5 === "order" || path5 === "batch-order")) {
+          if ((method === "POST" || method === "PUT") && (path4 === "algo/order" || path4 === "order" || path4 === "batch-order")) {
             const isSandboxMode = this.safeBool(this.options, "sandboxMode", false);
             if (!isSandboxMode) {
               const brokerId = this.safeString(this.options, "brokerId", "CCXT");
-              if (path5 === "batch-order") {
+              if (path4 === "batch-order") {
                 const ordersList = this.safeList(params, "orders", []);
                 for (let i = 0; i < ordersList.length; i++) {
                   params["orders"][i]["order_tag"] = brokerId;
@@ -294981,10 +296075,10 @@ var init_xt2 = __esm({
         }
         return void 0;
       }
-      sign(path5, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = [], method = "GET", params = {}, headers = void 0, body = void 0) {
         const signed = api[0] === "private";
         const endpoint = api[1];
-        const request = "/" + this.implodeParams(path5, params);
+        const request = "/" + this.implodeParams(path4, params);
         let payload = void 0;
         if (endpoint === "spot" || endpoint === "user") {
           if (signed) {
@@ -294996,7 +296090,7 @@ var init_xt2 = __esm({
           payload = request;
         }
         let url = this.urls["api"][endpoint] + payload;
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         const urlencoded = this.urlencode(this.keysort(query));
         headers = {
           "Content-Type": "application/json"
@@ -295015,7 +296109,7 @@ var init_xt2 = __esm({
               body["media"] = id2;
             }
           }
-          let isUndefinedBody = method === "GET" || path5 === "order/{orderId}" || path5 === "ws-token";
+          let isUndefinedBody = method === "GET" || path4 === "order/{orderId}" || path4 === "ws-token";
           if (method === "PUT" && endpoint === "spot") {
             isUndefinedBody = false;
           }
@@ -296162,15 +297256,15 @@ var init_yobit2 = __esm({
           }
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.urls["api"][api];
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         if (api === "private") {
           this.checkRequiredCredentials();
           const nonce = this.nonce();
           body = this.urlencode(this.extend({
             "nonce": nonce,
-            "method": path5
+            "method": path4
           }, query));
           const signature = this.hmac(this.encode(body), this.encode(this.secret), sha512);
           headers = {
@@ -296179,12 +297273,12 @@ var init_yobit2 = __esm({
             "Sign": signature
           };
         } else if (api === "public") {
-          url += "/" + this.version + "/" + this.implodeParams(path5, params);
+          url += "/" + this.version + "/" + this.implodeParams(path4, params);
           if (Object.keys(query).length) {
             url += "?" + this.urlencode(query);
           }
         } else {
-          url += "/" + this.implodeParams(path5, params);
+          url += "/" + this.implodeParams(path4, params);
           if (method === "GET") {
             if (Object.keys(query).length) {
               url += "?" + this.urlencode(query);
@@ -296900,12 +297994,12 @@ var init_zaif2 = __esm({
         const nonce = parseFloat(num);
         return nonce.toFixed(8);
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         let url = this.urls["api"]["rest"] + "/";
         if (api === "public") {
-          url += "api/" + this.version + "/" + this.implodeParams(path5, params);
+          url += "api/" + this.version + "/" + this.implodeParams(path4, params);
         } else if (api === "fapi") {
-          url += "fapi/" + this.version + "/" + this.implodeParams(path5, params);
+          url += "fapi/" + this.version + "/" + this.implodeParams(path4, params);
         } else {
           this.checkRequiredCredentials();
           if (api === "ecapi") {
@@ -296917,7 +298011,7 @@ var init_zaif2 = __esm({
           }
           const nonce = this.customNonce();
           body = this.urlencode(this.extend({
-            "method": path5,
+            "method": path4,
             "nonce": nonce
           }, params));
           headers = {
@@ -298301,16 +299395,16 @@ var init_zebpay2 = __esm({
           "datetime": this.iso8601(timestamp)
         };
       }
-      sign(path5, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
+      sign(path4, api = "public", method = "GET", params = {}, headers = void 0, body = void 0) {
         params = this.omit(params, "defaultType");
-        const isV1 = path5.indexOf("v1/") > -1;
+        const isV1 = path4.indexOf("v1/") > -1;
         const marketType = isV1 ? "swap" : "spot";
         let url = this.urls["api"][marketType];
-        const tail = "/api/" + this.implodeParams(path5, params);
+        const tail = "/api/" + this.implodeParams(path4, params);
         url += tail;
         const timestamp = this.milliseconds().toString();
         let signature = "";
-        const query = this.omit(params, this.extractParams(path5));
+        const query = this.omit(params, this.extractParams(path4));
         const queryLength = Object.keys(query).length;
         const access = this.safeString(api, 0, "public");
         if (access === "public") {
@@ -300432,8 +301526,8 @@ var init_arkham3 = __esm({
         if (authenticated === void 0) {
           const method = "GET";
           const bodyStr = "";
-          const path5 = "ws";
-          const payload = this.apiKey + expires.toString() + method.toUpperCase() + "/" + path5 + bodyStr;
+          const path4 = "ws";
+          const payload = this.apiKey + expires.toString() + method.toUpperCase() + "/" + path4 + bodyStr;
           const decodedSecret = this.base64ToBinary(this.secret);
           const signature = this.hmac(this.encode(payload), decodedSecret, sha256, "base64");
           const defaultOptions = {
@@ -301228,9 +302322,9 @@ var init_ascendex3 = __esm({
           const timestamp = this.milliseconds().toString();
           const urlParts = url.split("/");
           const partsLength = urlParts.length;
-          const path5 = this.safeString(urlParts, partsLength - 1);
+          const path4 = this.safeString(urlParts, partsLength - 1);
           const version3 = this.safeString(urlParts, partsLength - 2);
-          const auth = timestamp + "+" + version3 + "/" + path5;
+          const auth = timestamp + "+" + version3 + "/" + path4;
           const secret = this.base64ToBinary(this.secret);
           const signature = this.hmac(this.encode(auth), secret, sha256, "base64");
           const request = {
@@ -314056,8 +315150,8 @@ var init_bitmart3 = __esm({
         if (authenticated === void 0) {
           const timestamp = this.milliseconds().toString();
           const memo = this.uid;
-          const path5 = "bitmart.WebSocket";
-          const auth = timestamp + "#" + memo + "#" + path5;
+          const path4 = "bitmart.WebSocket";
+          const auth = timestamp + "#" + memo + "#" + path4;
           const signature = this.hmac(this.encode(auth), this.encode(this.secret), sha256);
           let request = void 0;
           if (type === "spot") {
@@ -315103,8 +316197,8 @@ var init_bitopro3 = __esm({
           }
         });
       }
-      async watchPublic(path5, messageHash, marketId) {
-        const url = this.urls["ws"]["public"] + "/" + path5 + "/" + marketId;
+      async watchPublic(path4, messageHash, marketId) {
+        const url = this.urls["ws"]["public"] + "/" + path4 + "/" + marketId;
         return await this.watch(url, messageHash, void 0, messageHash);
       }
       /**
@@ -320877,8 +321971,8 @@ var init_bybit3 = __esm({
         if (authenticated === void 0) {
           const expiresInt = this.milliseconds() + 1e4;
           const expires = this.numberToString(expiresInt);
-          const path5 = "GET/realtime";
-          const auth = path5 + expires;
+          const path4 = "GET/realtime";
+          const auth = path4 + expires;
           const signature = this.hmac(this.encode(auth), this.encode(this.secret), sha256, "hex");
           const request = {
             "op": "auth",
@@ -323802,9 +324896,9 @@ var init_coinbaseexchange3 = __esm({
       }
       authenticate() {
         this.checkRequiredCredentials();
-        const path5 = "/users/self/verify";
+        const path4 = "/users/self/verify";
         const nonce = this.nonce();
-        const payload = nonce.toString() + "GET" + path5;
+        const payload = nonce.toString() + "GET" + path4;
         const signature = this.hmac(this.encode(payload), this.base64ToBinary(this.secret), sha256, "base64");
         return {
           "timestamp": nonce,
@@ -347217,8 +348311,8 @@ var init_okx3 = __esm({
         if (authenticated === void 0) {
           const timestamp = this.seconds().toString();
           const method = "GET";
-          const path5 = "/users/self/verify";
-          const auth = timestamp + method + path5;
+          const path4 = "/users/self/verify";
+          const auth = timestamp + method + path4;
           const signature = this.hmac(this.encode(auth), this.encode(this.secret), sha256, "base64");
           const operation = "login";
           const request = {
@@ -361090,8 +362184,8 @@ function buildSignal(symbol, candles1h, candles4h) {
   const volumeOk = avgVolume === 0 || currentVolume >= avgVolume * 0.7;
   const atr = calculateATR(candles1h);
   const atrPct = currentPrice > 0 ? atr / currentPrice * 100 : 0;
-  const dynamicSlPct = Math.max(1 * atrPct, 1);
-  const dynamicTpPct = Math.max(1.5 * atrPct, 1.5);
+  const dynamicSlPct = Math.max(1.5 * atrPct, 2.5);
+  const dynamicTpPct = Math.max(2.5 * atrPct, 5);
   const trend4h = compute4hTrend(candles4h);
   const prevCloses = closes.slice(0, -1);
   const prevClose = closes[closes.length - 2];
@@ -361128,9 +362222,6 @@ function buildSignal(symbol, candles1h, candles4h) {
   } else if (rsiCooling) {
     signal = "buy";
     reason = `\u2198 RSI SO\u011EUMA: ${prevRsi.toFixed(0)}\u2192${rsi.toFixed(0)} | MACD bo\u011Fa${macdCrossUp ? " \u2713 kesi\u015Fim" : ""} | momentum t\xFCkeniyor`;
-  } else if (rsi >= 40 && rsi < 65 && trend4h !== "bear" && macdResult.bullish) {
-    signal = "buy";
-    reason = `RSI ${rsi.toFixed(1)} n\xF6tr | MACD onayl\u0131 | 4H ${trend4h} | trend devam`;
   } else if (rsi > 70) {
     signal = "sell";
     reason = `RSI ${rsi.toFixed(1)} \u2014 g\xFC\xE7l\xFC a\u015F\u0131r\u0131 al\u0131m (>70)`;
@@ -361169,7 +362260,6 @@ function buildSignal(symbol, candles1h, candles4h) {
   else if (reversalTriggers === 1) quality += 5;
   if (prevRsi >= 62 && rsi < prevRsi - 12) quality += 15;
   else if (prevRsi >= 58 && rsi < prevRsi - 8) quality += 8;
-  if (signal === "buy" && rsi >= 40 && rsi < 65 && trend4h !== "bear" && macdResult.bullish) quality += 15;
   if (currentPrice > sma50) quality += 5;
   const qualityScore = Math.min(100, Math.max(0, quality));
   return {
@@ -361364,18 +362454,6 @@ var init_strategy_engine = __esm({
 });
 
 // src/lib/analytics-engine.ts
-var analytics_engine_exports = {};
-__export(analytics_engine_exports, {
-  addClosedTrade: () => addClosedTrade,
-  addClosedTrades: () => addClosedTrades,
-  getAllTrades: () => getAllTrades,
-  getAnalytics: () => getAnalytics,
-  getLossBreakdown: () => getLossBreakdown,
-  getRecentLosses: () => getRecentLosses,
-  getRecentTrades: () => getRecentTrades,
-  getTuningRecommendations: () => getTuningRecommendations,
-  recordTrade: () => recordTrade
-});
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { join as join2, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -361429,9 +362507,6 @@ function recordTrade(params) {
     { symbol: params.symbol, pnlPct: pnlPct.toFixed(2), regime: params.regime, lossCategory: trade.lossCategory },
     "Trade recorded to analytics"
   );
-}
-function getRecentLosses(count = 20) {
-  return [...trades].reverse().filter((t) => t.pnlUsdt < 0).slice(0, count);
 }
 function getLossBreakdown(last = 30) {
   const recentLosses = [...trades].reverse().slice(0, last).filter((t) => t.pnlUsdt < 0 && t.lossCategory);
@@ -361520,32 +362595,7 @@ function getTuningRecommendations() {
   }
   return recs;
 }
-function getRecentTrades(limit = 20) {
-  return [...trades].reverse().slice(0, Math.min(limit, trades.length));
-}
-function getAllTrades() {
-  return [...trades];
-}
-function addClosedTrade(trade) {
-  trades.push(trade);
-  try {
-    writeFileSync(TRADES_FILE, JSON.stringify(trades, null, 2));
-  } catch {
-  }
-}
-function addClosedTrades(newTrades) {
-  const existing = new Set(trades.map((t) => t.id));
-  const toAdd = newTrades.filter((t) => !existing.has(t.id));
-  trades.push(...toAdd);
-  if (toAdd.length > 0) {
-    try {
-      writeFileSync(TRADES_FILE, JSON.stringify(trades, null, 2));
-    } catch {
-    }
-  }
-  return toAdd.length;
-}
-function getAnalytics(recentLimit = 20) {
+function getAnalytics() {
   if (trades.length === 0) {
     return {
       totalTrades: 0,
@@ -361637,7 +362687,7 @@ function getAnalytics(recentLimit = 20) {
     avgHoldTimeHours,
     bySymbol,
     byRegime,
-    recentTrades: [...trades].reverse().slice(0, recentLimit),
+    recentTrades: [...trades].reverse().slice(0, 20),
     lossBreakdown: getLossBreakdown(30),
     recommendations: getTuningRecommendations()
   };
@@ -361690,18 +362740,18 @@ async function getMarketBreadth() {
   let regime;
   let allowBuys;
   let reason;
-  if (breadthPct >= 55) {
+  if (breadthPct >= 60) {
     regime = "strong";
     allowBuys = true;
-    reason = `${above}/${total} coin pozitif (%${breadthPct.toFixed(0)}) \u2014 g\xFC\xE7l\xFC piyasa`;
-  } else if (breadthPct >= 25) {
+    reason = `${above}/${total} coin pozitif (%${breadthPct.toFixed(0)}) \u2014 g\xFC\xE7l\xFC piyasa geni\u015Fli\u011Fi`;
+  } else if (breadthPct >= 35) {
     regime = "neutral";
     allowBuys = !deteriorating;
-    reason = `${above}/${total} coin pozitif (%${breadthPct.toFixed(0)}) \u2014 n\xF6tr${deteriorating ? ` \u26A0\uFE0F k\xF6t\xFCle\u015Fiyor (\u0394${velocity.toFixed(1)}pp)` : ""}`;
+    reason = `${above}/${total} coin pozitif (%${breadthPct.toFixed(0)}) \u2014 n\xF6tr geni\u015Flik${deteriorating ? ` \u26A0\uFE0F h\u0131zl\u0131 k\xF6t\xFCle\u015Fiyor (\u0394${velocity.toFixed(1)}pp)` : ""}`;
   } else {
     regime = "weak";
     allowBuys = false;
-    reason = `Sadece ${above}/${total} coin pozitif (%${breadthPct.toFixed(0)}) \u2014 zay\u0131f, al\u0131m yok`;
+    reason = `Sadece ${above}/${total} coin pozitif (%${breadthPct.toFixed(0)}) \u2014 zay\u0131f piyasa, al\u0131m yok`;
   }
   cached = {
     aboveEma50: above,
@@ -361734,121 +362784,6 @@ var init_breadth_engine = __esm({
     cached = null;
     cachedAt = 0;
     breadthHistory = [];
-  }
-});
-
-// src/lib/shadow-test-mode.ts
-import { readFileSync as readFileSync2, writeFileSync as writeFileSync2, mkdirSync as mkdirSync2, existsSync } from "node:fs";
-import { join as join3, dirname as dirname2 } from "node:path";
-import { fileURLToPath as fileURLToPath2 } from "node:url";
-function _load() {
-  try {
-    if (existsSync(TEST_FILE)) {
-      _state = JSON.parse(readFileSync2(TEST_FILE, "utf-8"));
-    }
-  } catch {
-  }
-}
-function _save() {
-  try {
-    mkdirSync2(DATA_DIR2, { recursive: true });
-    writeFileSync2(TEST_FILE, JSON.stringify(_state, null, 2), "utf-8");
-  } catch {
-  }
-}
-function isShadowTestMode() {
-  return _state.enabled;
-}
-function getShadowTestState() {
-  return { ..._state };
-}
-function setShadowTestMode(enabled, reason = "") {
-  _state.enabled = enabled;
-  _state.enabledAt = enabled ? Date.now() : null;
-  _state.reason = reason || (enabled ? "Manuel aktivasyon" : "");
-  _save();
-  logger.info({ enabled, reason }, "shadow-test-mode: de\u011Fi\u015Fti");
-}
-function shouldBypassFilter(filter) {
-  if (!_state.enabled) return false;
-  return _state.overrides[filter] ?? false;
-}
-function recordTestTrade(pnlPct) {
-  _state.testTrades++;
-  _state.testPnl += pnlPct;
-  _save();
-}
-var DATA_DIR2, TEST_FILE, _state;
-var init_shadow_test_mode = __esm({
-  "src/lib/shadow-test-mode.ts"() {
-    "use strict";
-    init_logger();
-    DATA_DIR2 = join3(dirname2(fileURLToPath2(import.meta.url)), "..", "data");
-    TEST_FILE = join3(DATA_DIR2, "shadow-test-mode.json");
-    _state = {
-      enabled: false,
-      enabledAt: null,
-      enabledBy: "manual",
-      reason: "",
-      overrides: {
-        breadth: true,
-        volatility: true,
-        regime: false,
-        confidence: false,
-        cooldown: true,
-        funding: true
-      },
-      testTrades: 0,
-      testPnl: 0
-    };
-    _load();
-  }
-});
-
-// src/lib/feature-flags.ts
-import { readFileSync as readFileSync3, writeFileSync as writeFileSync3, mkdirSync as mkdirSync3 } from "node:fs";
-import { join as join4, dirname as dirname3 } from "node:path";
-import { fileURLToPath as fileURLToPath3 } from "node:url";
-function _load2() {
-  try {
-    _flags = JSON.parse(readFileSync3(FLAGS_FILE, "utf-8"));
-  } catch {
-  }
-}
-function _save2() {
-  try {
-    mkdirSync3(DATA_DIR3, { recursive: true });
-    writeFileSync3(FLAGS_FILE, JSON.stringify(_flags, null, 2), "utf-8");
-  } catch {
-  }
-}
-function getFeatureFlags() {
-  return { ..._flags };
-}
-function setFeatureFlags(partial) {
-  _flags = { ..._flags, ...partial };
-  _save2();
-  logger.info({ flags: _flags }, "feature-flags: g\xFCncellendi");
-  return { ..._flags };
-}
-function isForceSignalOverride() {
-  return _flags.forceSignalOverride;
-}
-var DATA_DIR3, FLAGS_FILE, _flags;
-var init_feature_flags = __esm({
-  "src/lib/feature-flags.ts"() {
-    "use strict";
-    init_logger();
-    DATA_DIR3 = join4(dirname3(fileURLToPath3(import.meta.url)), "..", "data");
-    FLAGS_FILE = join4(DATA_DIR3, "feature-flags.json");
-    _flags = {
-      forceSignalOverride: false,
-      bypassChaosFilter: false,
-      dryRunMode: false,
-      verboseLogging: false,
-      mlDebugOutput: false
-    };
-    _load2();
   }
 });
 
@@ -361949,10 +362884,10 @@ function isMomentumPositive(candles) {
 }
 function paramsFor(mode) {
   const table = {
-    NORMAL: { budgetMultiplier: 1, maxPositions: 3, rsiThreshold: 40, volumeStrictness: 1, slMultiplier: 1, allowBuys: true },
-    CAUTION: { budgetMultiplier: 0.7, maxPositions: 2, rsiThreshold: 70, volumeStrictness: 1, slMultiplier: 1, allowBuys: true },
+    NORMAL: { budgetMultiplier: 1, maxPositions: 12, rsiThreshold: 40, volumeStrictness: 1, slMultiplier: 1, allowBuys: true },
+    CAUTION: { budgetMultiplier: 0.7, maxPositions: 8, rsiThreshold: 53, volumeStrictness: 1.1, slMultiplier: 1, allowBuys: true },
     DANGER: { budgetMultiplier: 0.35, maxPositions: 1, rsiThreshold: 40, volumeStrictness: 1.2, slMultiplier: 1, allowBuys: true },
-    RECOVERY: { budgetMultiplier: 0.3, maxPositions: 2, rsiThreshold: 35, volumeStrictness: 1.1, slMultiplier: 1.2, allowBuys: true }
+    RECOVERY: { budgetMultiplier: 0.3, maxPositions: 5, rsiThreshold: 35, volumeStrictness: 1.1, slMultiplier: 1.2, allowBuys: true }
   };
   return table[mode];
 }
@@ -362132,7 +363067,27 @@ function checkCorrelation(symbol, openPositions) {
   }
   return { allowed: true, reason: null, riskMultiplier: 1 };
 }
-var COIN_GROUPS, MAX_PER_GROUP, GROUP_RISK_MULTIPLIER, GROUP_LABELS;
+function checkGroupExposure(symbol, amountUsdt, openPositions, totalPortfolioUsdt) {
+  const group = COIN_GROUPS[symbol];
+  if (!group || totalPortfolioUsdt <= 0) return { allowed: true, reason: null };
+  let groupValueUsdt = 0;
+  for (const [sym, pos] of Object.entries(openPositions)) {
+    if (COIN_GROUPS[sym] === group) {
+      groupValueUsdt += pos.amount * pos.lastKnownPrice;
+    }
+  }
+  const maxPct = GROUP_MAX_EXPOSURE_PCT[group];
+  const currentPct = groupValueUsdt / totalPortfolioUsdt * 100;
+  const projectedPct = (groupValueUsdt + amountUsdt) / totalPortfolioUsdt * 100;
+  if (projectedPct > maxPct) {
+    return {
+      allowed: false,
+      reason: `${GROUP_LABELS[group]} grup maruziyeti %${currentPct.toFixed(0)} \u2192 %${projectedPct.toFixed(0)} (limit: %${maxPct})`
+    };
+  }
+  return { allowed: true, reason: null };
+}
+var COIN_GROUPS, MAX_PER_GROUP, GROUP_MAX_EXPOSURE_PCT, GROUP_RISK_MULTIPLIER, GROUP_LABELS;
 var init_correlation_engine = __esm({
   "src/lib/correlation-engine.ts"() {
     "use strict";
@@ -362157,6 +363112,12 @@ var init_correlation_engine = __esm({
       major: 2,
       defi: 2
     };
+    GROUP_MAX_EXPOSURE_PCT = {
+      meme: 15,
+      layer1: 40,
+      major: 50,
+      defi: 30
+    };
     GROUP_RISK_MULTIPLIER = {
       meme: 1.8,
       // meme coins: strongly correlated, heavy penalty
@@ -362173,154 +363134,155 @@ var init_correlation_engine = __esm({
   }
 });
 
-// src/lib/oracle.ts
-function clamp(n2, lo, hi) {
-  return Math.max(lo, Math.min(hi, n2));
-}
-function oracleDecide(input) {
-  const reasons = [];
-  const s = input.signal;
-  if (input.exposurePct >= ORACLE_CONFIG.MAX_EXPOSURE_PCT) {
-    return {
-      decision: "SKIP",
-      score: 0,
-      sizeMult: 0,
-      reasons: [`\u{1F6D1} Maruziyet %${input.exposurePct.toFixed(0)} \u2265 %${ORACLE_CONFIG.MAX_EXPOSURE_PCT} limit`],
-      hardBlock: "EXPOSURE_CAP"
-    };
-  }
-  if (input.openPositions >= input.maxPositions) {
-    return {
-      decision: "SKIP",
-      score: 0,
-      sizeMult: 0,
-      reasons: [`\u{1F6D1} Pozisyon dolu ${input.openPositions}/${input.maxPositions}`],
-      hardBlock: "MAX_POSITIONS"
-    };
-  }
-  if (input.dailyLossPct <= ORACLE_CONFIG.MAX_DAILY_LOSS_PCT) {
-    return {
-      decision: "SKIP",
-      score: 0,
-      sizeMult: 0,
-      reasons: [`\u{1F6D1} G\xFCnl\xFCk zarar %${input.dailyLossPct.toFixed(1)} \u2264 %${ORACLE_CONFIG.MAX_DAILY_LOSS_PCT} \u2014 g\xFCn sonu durdu`],
-      hardBlock: "DAILY_LOSS_LIMIT"
-    };
-  }
-  if (input.spreadPct > ORACLE_CONFIG.MAX_SPREAD_PCT) {
-    return {
-      decision: "SKIP",
-      score: 0,
-      sizeMult: 0,
-      reasons: [`\u{1F6D1} Spread %${input.spreadPct.toFixed(2)} > %${ORACLE_CONFIG.MAX_SPREAD_PCT} \u2014 k\xF6t\xFC likidite`],
-      hardBlock: "WIDE_SPREAD"
-    };
-  }
-  if (input.regime && !input.regime.allowBuys && input.regime.regime === "freeze") {
-    return {
-      decision: "SKIP",
-      score: 0,
-      sizeMult: 0,
-      reasons: [`\u{1F6D1} ${input.regime.reason}`],
-      hardBlock: "BTC_FREEFALL"
-    };
-  }
-  const qualityComponent = s.qualityScore * 0.5;
-  reasons.push(`Kalite ${s.qualityScore}/100`);
-  let regimeScore = 60;
-  if (input.regime) {
-    switch (input.regime.regime) {
-      case "bull":
-        regimeScore = 100;
-        break;
-      case "neutral":
-        regimeScore = 65;
-        break;
-      case "bear":
-        regimeScore = 40;
-        break;
-      case "freeze":
-        regimeScore = 0;
-        break;
-    }
-    reasons.push(`Rejim ${input.regime.regime}(${regimeScore})`);
-  }
-  const regimeComponent = regimeScore * 0.2;
-  const bPct = input.breadthPct ?? 50;
-  const breadthComponent = bPct * 0.15;
-  if (input.breadthPct !== null) reasons.push(`Geni\u015Flik %${bPct.toFixed(0)}`);
-  let volScore = 60;
-  switch (input.volRegime) {
+// src/lib/decision-engine.ts
+function computeVolatilityStress(v) {
+  if (!v) return 40;
+  switch (v.regime) {
     case "low":
-      volScore = 70;
-      break;
+      return 20;
     case "normal":
-      volScore = 100;
-      break;
+      return 40;
     case "high":
-      volScore = 55;
-      break;
+      return 70;
     case "extreme":
-      volScore = 20;
-      break;
+      return 90;
+    default:
+      return 40;
   }
-  const volComponent = volScore * 0.15;
-  if (input.volRegime) reasons.push(`Vol ${input.volRegime}(${volScore})`);
-  let penalty = 0;
-  if (input.correlationRisk > 50) {
-    const corrPen = (input.correlationRisk - 50) * 0.2;
-    penalty += corrPen;
-    reasons.push(`Korelasyon -${corrPen.toFixed(0)}`);
+}
+function computeRiskScore(dailyLossPct2, exposurePct, openPositions, maxPositions) {
+  let s = 100;
+  const dd = Math.abs(Math.min(dailyLossPct2, 0));
+  if (dd > 5) s -= 60;
+  else if (dd > 2.5) s -= 30;
+  else if (dd > 1) s -= 10;
+  if (exposurePct > 80) s -= 40;
+  else if (exposurePct > 50) s -= 20;
+  s -= openPositions / Math.max(maxPositions, 1) * 20;
+  return clamp(s, 0, 100);
+}
+function getRegimeScore(r) {
+  if (!r) return 70;
+  switch (r.mode) {
+    case "NORMAL":
+      return 100;
+    case "RECOVERY":
+      return 75;
+    case "CAUTION":
+      return 50;
+    case "DANGER":
+      return 0;
+    default:
+      return 70;
   }
-  if (input.exposurePct > 60) {
-    const expPen = (input.exposurePct - 60) * 0.3;
-    penalty += expPen;
-    reasons.push(`Maruziyet -${expPen.toFixed(0)}`);
+}
+function decide(input) {
+  const reasons = [];
+  if ((input.exposurePct ?? 0) > 55) {
+    return {
+      decision: "DO_NOT_ENTER",
+      score: 0,
+      sizeMult: 0,
+      reasons: [`\u26D4 MAX_EXPOSURE \u2014 toplam risk %${(input.exposurePct ?? 0).toFixed(0)} > %55`]
+    };
   }
-  const score = clamp(
-    qualityComponent + regimeComponent + breadthComponent + volComponent - penalty,
+  const isRecovery = input.regime?.mode === "RECOVERY";
+  const isHighQuality = input.qualityScore >= 70;
+  const inRecoveryMode = isRecovery && isHighQuality;
+  if (input.cooldown && !inRecoveryMode) {
+    return {
+      decision: "DO_NOT_ENTER",
+      score: 0,
+      sizeMult: 0,
+      reasons: ["\u26D4 COOLDOWN \u2014 coin bekleme s\xFCresinde"]
+    };
+  }
+  if (input.cooldown && inRecoveryMode) {
+    reasons.push("\u26A0\uFE0F COOLDOWN atland\u0131 \u2014 RECOVERY + y\xFCksek kalite");
+  }
+  const spreadLimit = inRecoveryMode ? 3e-3 : 22e-4;
+  const spreadDecimal = (input.spreadPct ?? 0) / 100;
+  if (spreadDecimal > spreadLimit) {
+    return {
+      decision: "DO_NOT_ENTER",
+      score: 0,
+      sizeMult: 0,
+      reasons: [`\u26D4 SPREAD_TOO_HIGH \u2014 %${(input.spreadPct ?? 0).toFixed(3)} (limit:%${(spreadLimit * 100).toFixed(2)})`]
+    };
+  }
+  const regimeScore = getRegimeScore(input.regime);
+  const quality = input.qualityScore;
+  const bPct = input.breadth?.breadthPct ?? 50;
+  const breadthScore = bPct;
+  const volStress = input.volatilityStress ?? computeVolatilityStress(input.volatility);
+  const volatilitySafe = 100 - volStress;
+  const riskScore = input.riskScore ?? computeRiskScore(
+    input.dailyLossPct ?? 0,
+    input.exposurePct ?? 0,
+    input.openPositions ?? 0,
+    input.maxPositions ?? 5
+  );
+  const corrPenalty = input.correlationRisk * 0.3;
+  const adx = input.adx4h;
+  const sidewaysPenalty = adx === void 0 ? 0 : adx >= 15 ? 0 : adx >= 12 ? 4 : 8;
+  const breadthPenalty = bPct < 35 ? 8 : 0;
+  reasons.push(`Rejim:${regimeScore}[${input.regime?.mode ?? "?"}]`);
+  reasons.push(`Kalite:${quality.toFixed(0)}`);
+  reasons.push(`Geni\u015Flik:${breadthScore.toFixed(0)}${breadthPenalty > 0 ? `(-${breadthPenalty}zay\u0131f)` : ""}`);
+  reasons.push(`Vol:${volatilitySafe.toFixed(0)}[stres:${volStress}]`);
+  reasons.push(`Risk:${riskScore.toFixed(0)}`);
+  if (corrPenalty > 0) reasons.push(`Korelasyon:-${corrPenalty.toFixed(1)}`);
+  if (sidewaysPenalty > 0) reasons.push(`Sideways:-${sidewaysPenalty}[ADX:${input.adx4h?.toFixed(0)}]`);
+  const finalScore = clamp(
+    regimeScore * 0.3 + quality * 0.3 + breadthScore * 0.15 + volatilitySafe * 0.1 + riskScore * 0.15 - corrPenalty - sidewaysPenalty - breadthPenalty,
     0,
     100
   );
-  if (score < ORACLE_CONFIG.ENTER_THRESHOLD) {
+  const riskThreshold = inRecoveryMode ? 14 : 22;
+  if (riskScore < riskThreshold) {
     return {
-      decision: "SKIP",
-      score: Math.round(score),
+      decision: "DO_NOT_ENTER",
+      score: Math.round(finalScore),
       sizeMult: 0,
-      reasons: [...reasons, `\u23ED Skor ${score.toFixed(0)} < ${ORACLE_CONFIG.ENTER_THRESHOLD} e\u015Fik`],
-      hardBlock: null
+      reasons: [...reasons, `\u26D4 RISK_TOO_HIGH \u2014 riskScore:${riskScore.toFixed(0)} < ${riskThreshold}`]
     };
   }
-  const t = (score - ORACLE_CONFIG.ENTER_THRESHOLD) / (100 - ORACLE_CONFIG.ENTER_THRESHOLD);
-  let sizeMult = 0.5 + t * 0.7;
-  if (input.regime?.regime === "bear") {
-    sizeMult *= 0.6;
-    reasons.push(`Bear boyut \xD70.6`);
+  const liqThreshold = inRecoveryMode ? 25 : 40;
+  const liq = input.liquidityScore ?? 80;
+  if (liq < liqThreshold) {
+    return {
+      decision: "DO_NOT_ENTER",
+      score: Math.round(finalScore),
+      sizeMult: 0,
+      reasons: [...reasons, `\u26D4 LOW_LIQUIDITY \u2014 likidite:${liq.toFixed(0)} < ${liqThreshold}`]
+    };
   }
-  if (input.volRegime === "extreme") {
-    sizeMult *= 0.5;
-    reasons.push(`Extreme vol boyut \xD70.5`);
+  let decision;
+  let sizeMult;
+  if (finalScore >= 58) {
+    decision = "ENTER";
+    sizeMult = input.regime?.mode === "CAUTION" ? 0.6 : 1;
+    const btcDist = input.btcDistFromEma200Pct ?? 0;
+    if (btcDist > 15) {
+      sizeMult = parseFloat((sizeMult * 0.7).toFixed(2));
+      reasons.push(`\u26A0\uFE0F BTC_EMA200_FAR +%${btcDist.toFixed(1)} \u2192 boyut -%30`);
+    }
+  } else if (finalScore >= 42) {
+    decision = "REDUCE_SIZE";
+    sizeMult = 0.4;
+    reasons.push(`\u{1F4C9} REDUCE_SIZE \u2014 skor ${finalScore.toFixed(0)}/100`);
+  } else {
+    decision = "DO_NOT_ENTER";
+    sizeMult = 0;
+    reasons.push(`\u{1F6AB} LOW_SCORE \u2014 skor ${finalScore.toFixed(0)}/100 < 42`);
   }
-  sizeMult = clamp(sizeMult, 0.3, 1.2);
-  return {
-    decision: "ENTER",
-    score: Math.round(score),
-    sizeMult: parseFloat(sizeMult.toFixed(2)),
-    reasons: [...reasons, `\u2705 Skor ${score.toFixed(0)} \u2265 ${ORACLE_CONFIG.ENTER_THRESHOLD} \u2192 AL \xD7${sizeMult.toFixed(2)}`],
-    hardBlock: null
-  };
+  return { decision, score: Math.round(finalScore), sizeMult, reasons };
 }
-var ORACLE_CONFIG;
-var init_oracle = __esm({
-  "src/lib/oracle.ts"() {
+var clamp;
+var init_decision_engine = __esm({
+  "src/lib/decision-engine.ts"() {
     "use strict";
-    ORACLE_CONFIG = {
-      ENTER_THRESHOLD: 45,
-      MAX_EXPOSURE_PCT: 85,
-      MAX_SPREAD_PCT: 0.8,
-      MAX_DAILY_LOSS_PCT: -5,
-      STALE_DRIFT_PCT: 0.5
-    };
+    clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   }
 });
 
@@ -362430,7 +363392,7 @@ function updateAdaptiveEngine(opportunities, entries) {
   const gap = Math.max(0, opportunities - entries);
   const mode = modeFromGap(gap);
   const p = paramsForMode(mode);
-  _state2 = {
+  _state = {
     mode,
     executionGap: gap,
     windowOpportunities: opportunities,
@@ -362440,15 +363402,15 @@ function updateAdaptiveEngine(opportunities, entries) {
     regimeWeight: Math.max(ADAPTIVE_LIMITS.minRegimeWeight, p.regimeWeight),
     lastAdjustAt: Date.now()
   };
-  return { ..._state2 };
+  return { ..._state };
 }
 function getAdaptiveState() {
-  return { ..._state2 };
+  return { ..._state };
 }
 function resetAdaptiveEngine() {
-  _state2 = { ...INITIAL };
+  _state = { ...INITIAL };
 }
-var ADAPTIVE_LIMITS, THRESHOLDS, INITIAL, _state2;
+var ADAPTIVE_LIMITS, THRESHOLDS, INITIAL, _state;
 var init_adaptiveFilterEngine = __esm({
   "src/lib/adaptiveFilterEngine.ts"() {
     "use strict";
@@ -362472,13 +363434,41 @@ var init_adaptiveFilterEngine = __esm({
       regimeWeight: 1,
       lastAdjustAt: 0
     };
-    _state2 = { ...INITIAL };
+    _state = { ...INITIAL };
   }
 });
 
 // src/lib/caution-approval.ts
 function registerApprovalSender(fn) {
   _sendApproval = fn;
+}
+function hasPendingFor(symbol) {
+  for (const a of approvals.values()) {
+    if (a.symbol === symbol && a.status === "pending" && a.expiresAt > Date.now()) {
+      return true;
+    }
+  }
+  return false;
+}
+async function requestCautionApproval(opts) {
+  for (const a of approvals.values()) {
+    if (a.symbol === opts.symbol && a.status === "pending") {
+      a.status = "expired";
+    }
+  }
+  const id2 = `ca_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const entry = {
+    ...opts,
+    id: id2,
+    status: "pending",
+    expiresAt: Date.now() + APPROVAL_TIMEOUT_MS
+  };
+  approvals.set(id2, entry);
+  if (_sendApproval) {
+    await _sendApproval(entry).catch((e) => {
+      logger.warn({ e }, "Failed to send CAUTION approval request to Telegram");
+    });
+  }
 }
 function approveById(id2) {
   const a = approvals.get(id2);
@@ -362837,9 +363827,9 @@ var init_utilization_tracker = __esm({
 });
 
 // src/lib/rmse-tune-engine.ts
-import { readFileSync as readFileSync4, writeFileSync as writeFileSync4, mkdirSync as mkdirSync4 } from "node:fs";
-import { join as join5, dirname as dirname4 } from "node:path";
-import { fileURLToPath as fileURLToPath4 } from "node:url";
+import { readFileSync as readFileSync2, writeFileSync as writeFileSync2, mkdirSync as mkdirSync2 } from "node:fs";
+import { join as join3, dirname as dirname2 } from "node:path";
+import { fileURLToPath as fileURLToPath2 } from "node:url";
 function makeInitialState(side) {
   return {
     side,
@@ -362857,26 +363847,26 @@ function makeInitialState(side) {
   };
 }
 function stateFile(side) {
-  return join5(DATA_DIR4, `tune-state-${side}.json`);
+  return join3(DATA_DIR2, `tune-state-${side}.json`);
 }
 function overrideFile(side) {
-  return join5(DATA_DIR4, `tune-override-${side}.json`);
+  return join3(DATA_DIR2, `tune-override-${side}.json`);
 }
 function persist(s) {
   try {
-    mkdirSync4(DATA_DIR4, { recursive: true });
-    writeFileSync4(stateFile(s.side), JSON.stringify(s, null, 2), "utf-8");
+    mkdirSync2(DATA_DIR2, { recursive: true });
+    writeFileSync2(stateFile(s.side), JSON.stringify(s, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, `rmse-tune: persist(${s.side}) failed`);
   }
 }
 function persistOverride(side, p) {
   try {
-    mkdirSync4(DATA_DIR4, { recursive: true });
+    mkdirSync2(DATA_DIR2, { recursive: true });
     if (p) {
-      writeFileSync4(overrideFile(side), JSON.stringify(p, null, 2), "utf-8");
+      writeFileSync2(overrideFile(side), JSON.stringify(p, null, 2), "utf-8");
     } else {
-      writeFileSync4(overrideFile(side), "null", "utf-8");
+      writeFileSync2(overrideFile(side), "null", "utf-8");
     }
   } catch (err2) {
     logger.warn({ err: err2 }, `rmse-tune: persistOverride(${side}) failed`);
@@ -362884,7 +363874,7 @@ function persistOverride(side, p) {
 }
 function loadState(side) {
   try {
-    const raw = JSON.parse(readFileSync4(stateFile(side), "utf-8"));
+    const raw = JSON.parse(readFileSync2(stateFile(side), "utf-8"));
     const base2 = makeInitialState(side);
     return { ...base2, ...raw, side };
   } catch {
@@ -362893,7 +363883,7 @@ function loadState(side) {
 }
 function loadOverride(side) {
   try {
-    const raw = JSON.parse(readFileSync4(overrideFile(side), "utf-8"));
+    const raw = JSON.parse(readFileSync2(overrideFile(side), "utf-8"));
     return raw;
   } catch {
     return null;
@@ -362901,22 +363891,22 @@ function loadOverride(side) {
 }
 function appendTuneLog(entry) {
   try {
-    mkdirSync4(DATA_DIR4, { recursive: true });
+    mkdirSync2(DATA_DIR2, { recursive: true });
     let log2 = [];
     try {
-      log2 = JSON.parse(readFileSync4(TUNE_LOG_FILE, "utf-8"));
+      log2 = JSON.parse(readFileSync2(TUNE_LOG_FILE, "utf-8"));
     } catch {
     }
     log2.push(entry);
     if (log2.length > MAX_TUNE_LOG) log2 = log2.slice(-MAX_TUNE_LOG);
-    writeFileSync4(TUNE_LOG_FILE, JSON.stringify(log2, null, 2), "utf-8");
+    writeFileSync2(TUNE_LOG_FILE, JSON.stringify(log2, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "rmse-tune: appendTuneLog failed");
   }
 }
 function getTuneLog(limit = 50) {
   try {
-    const log2 = JSON.parse(readFileSync4(TUNE_LOG_FILE, "utf-8"));
+    const log2 = JSON.parse(readFileSync2(TUNE_LOG_FILE, "utf-8"));
     return log2.slice(-limit).reverse();
   } catch {
     return [];
@@ -363318,14 +364308,14 @@ function getAutoTuneLiveParams() {
 function getAutoTuneShadowParams() {
   return { ...shadowState.currentParams };
 }
-var DATA_DIR4, TUNE_LOG_FILE, MAX_TUNE_LOG, DEFAULT_PARAMS, PARAM_LIMITS, liveState, shadowState, liveOverride, shadowOverride, healthHistory, lastFrozenLogAt, PARAM_LIMITS_PUBLIC, liveSignalSnapshot, liveMicroAdjust;
+var DATA_DIR2, TUNE_LOG_FILE, MAX_TUNE_LOG, DEFAULT_PARAMS, PARAM_LIMITS, liveState, shadowState, liveOverride, shadowOverride, healthHistory, lastFrozenLogAt, PARAM_LIMITS_PUBLIC, liveSignalSnapshot, liveMicroAdjust;
 var init_rmse_tune_engine = __esm({
   "src/lib/rmse-tune-engine.ts"() {
     "use strict";
     init_logger();
     init_notifier();
-    DATA_DIR4 = join5(dirname4(fileURLToPath4(import.meta.url)), "..", "data");
-    TUNE_LOG_FILE = join5(DATA_DIR4, "tune-log.json");
+    DATA_DIR2 = join3(dirname2(fileURLToPath2(import.meta.url)), "..", "data");
+    TUNE_LOG_FILE = join3(DATA_DIR2, "tune-log.json");
     MAX_TUNE_LOG = 500;
     DEFAULT_PARAMS = {
       tp1: 0.25,
@@ -363367,36 +364357,36 @@ var init_rmse_tune_engine = __esm({
 });
 
 // src/lib/strategy-mode.ts
-import { readFileSync as readFileSync5, writeFileSync as writeFileSync5, mkdirSync as mkdirSync5 } from "node:fs";
-import { join as join6, dirname as dirname5 } from "node:path";
-import { fileURLToPath as fileURLToPath5 } from "node:url";
+import { readFileSync as readFileSync3, writeFileSync as writeFileSync3, mkdirSync as mkdirSync3 } from "node:fs";
+import { join as join4, dirname as dirname3 } from "node:path";
+import { fileURLToPath as fileURLToPath3 } from "node:url";
 function loadState2() {
   try {
-    const raw = JSON.parse(readFileSync5(STATE_FILE, "utf-8"));
-    if (raw.live && raw.live in STRATEGY_MODES) _state3.live = raw.live;
-    if (raw.shadow && raw.shadow in STRATEGY_MODES) _state3.shadow = raw.shadow;
+    const raw = JSON.parse(readFileSync3(STATE_FILE, "utf-8"));
+    if (raw.live && raw.live in STRATEGY_MODES) _state2.live = raw.live;
+    if (raw.shadow && raw.shadow in STRATEGY_MODES) _state2.shadow = raw.shadow;
   } catch {
   }
 }
 function persistState() {
   try {
-    mkdirSync5(DATA_DIR5, { recursive: true });
-    writeFileSync5(STATE_FILE, JSON.stringify(_state3, null, 2), "utf-8");
+    mkdirSync3(DATA_DIR3, { recursive: true });
+    writeFileSync3(STATE_FILE, JSON.stringify(_state2, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "strategy-mode: state persist hatas\u0131");
   }
 }
 function getLiveMode() {
-  return _state3.live;
+  return _state2.live;
 }
 function getShadowMode() {
-  return _state3.shadow;
+  return _state2.shadow;
 }
 function getEffectiveLiveMode() {
-  return _state3.live === "OTOMATIK" ? _autoLiveMode : _state3.live;
+  return _state2.live === "OTOMATIK" ? _autoLiveMode : _state2.live;
 }
 function getEffectiveShadowMode() {
-  return _state3.shadow === "OTOMATIK" ? _autoShadowMode : _state3.shadow;
+  return _state2.shadow === "OTOMATIK" ? _autoShadowMode : _state2.shadow;
 }
 function getLiveParams() {
   const effectiveMode = getEffectiveLiveMode();
@@ -363436,8 +364426,8 @@ function getShadowParams() {
 }
 function getFullState() {
   return {
-    live: _state3.live,
-    shadow: _state3.shadow,
+    live: _state2.live,
+    shadow: _state2.shadow,
     effectiveLive: getEffectiveLiveMode(),
     effectiveShadow: getEffectiveShadowMode(),
     liveParams: getLiveParams(),
@@ -363453,9 +364443,9 @@ function getFullState() {
   };
 }
 async function setStrategyMode(target, mode) {
-  const prev = target === "live" ? _state3.live : _state3.shadow;
-  if (target === "live") _state3.live = mode;
-  else _state3.shadow = mode;
+  const prev = target === "live" ? _state2.live : _state2.shadow;
+  if (target === "live") _state2.live = mode;
+  else _state2.shadow = mode;
   persistState();
   logger.info({ target, prev, mode }, "strategy-mode: mod de\u011Fi\u015Fti");
   const def = STRATEGY_MODES[mode];
@@ -363484,15 +364474,15 @@ function getRecommendedMode(scenario, volRegime) {
   if (volRegime === "low") return "MEAN_REVERSION";
   return "SCALP";
 }
-var DATA_DIR5, STATE_FILE, STRATEGY_MODES, _state3, _autoLiveMode, _autoShadowMode;
+var DATA_DIR3, STATE_FILE, STRATEGY_MODES, _state2, _autoLiveMode, _autoShadowMode;
 var init_strategy_mode = __esm({
   "src/lib/strategy-mode.ts"() {
     "use strict";
     init_notifier();
     init_logger();
     init_rmse_tune_engine();
-    DATA_DIR5 = join6(dirname5(fileURLToPath5(import.meta.url)), "..", "data");
-    STATE_FILE = join6(DATA_DIR5, "strategy-state.json");
+    DATA_DIR3 = join4(dirname3(fileURLToPath3(import.meta.url)), "..", "data");
+    STATE_FILE = join4(DATA_DIR3, "strategy-state.json");
     STRATEGY_MODES = {
       SCALP: {
         name: "SCALP",
@@ -363693,7 +364683,7 @@ var init_strategy_mode = __esm({
         }
       }
     };
-    _state3 = { live: "SCALP", shadow: "SCALP" };
+    _state2 = { live: "SCALP", shadow: "SCALP" };
     _autoLiveMode = "SCALP";
     _autoShadowMode = "SCALP";
     loadState2();
@@ -363701,9 +364691,9 @@ var init_strategy_mode = __esm({
 });
 
 // src/lib/strategy-performance.ts
-import { readFileSync as readFileSync6, writeFileSync as writeFileSync6, mkdirSync as mkdirSync6 } from "node:fs";
-import { join as join7, dirname as dirname6 } from "node:path";
-import { fileURLToPath as fileURLToPath6 } from "node:url";
+import { readFileSync as readFileSync4, writeFileSync as writeFileSync4, mkdirSync as mkdirSync4 } from "node:fs";
+import { join as join5, dirname as dirname4 } from "node:path";
+import { fileURLToPath as fileURLToPath4 } from "node:url";
 function emptyModeLog() {
   return { trades: 0, wins: 0, losses: 0, totalPnl: 0, log: [] };
 }
@@ -363712,7 +364702,7 @@ function emptyStore() {
 }
 function loadStore() {
   try {
-    const raw = JSON.parse(readFileSync6(PERF_FILE, "utf-8"));
+    const raw = JSON.parse(readFileSync4(PERF_FILE, "utf-8"));
     store = { ...emptyStore(), ...raw };
     if (!store.adaptationLog) store.adaptationLog = [];
   } catch {
@@ -363720,8 +364710,8 @@ function loadStore() {
 }
 function saveStore() {
   try {
-    mkdirSync6(DATA_DIR6, { recursive: true });
-    writeFileSync6(PERF_FILE, JSON.stringify(store), "utf-8");
+    mkdirSync4(DATA_DIR4, { recursive: true });
+    writeFileSync4(PERF_FILE, JSON.stringify(store), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "strategy-performance: persist hatas\u0131");
   }
@@ -363907,15 +364897,15 @@ ${adapt.reason}`
   } catch {
   }
 }
-var DATA_DIR6, PERF_FILE, MAX_LOG, MAX_ADAPT, MODE_RANK, RANK_TO_MODE, store, _adaptFrozen;
+var DATA_DIR4, PERF_FILE, MAX_LOG, MAX_ADAPT, MODE_RANK, RANK_TO_MODE, store, _adaptFrozen;
 var init_strategy_performance = __esm({
   "src/lib/strategy-performance.ts"() {
     "use strict";
     init_logger();
     init_strategy_mode();
     init_notifier();
-    DATA_DIR6 = join7(dirname6(fileURLToPath6(import.meta.url)), "..", "data");
-    PERF_FILE = join7(DATA_DIR6, "strategy-performance.json");
+    DATA_DIR4 = join5(dirname4(fileURLToPath4(import.meta.url)), "..", "data");
+    PERF_FILE = join5(DATA_DIR4, "strategy-performance.json");
     MAX_LOG = 200;
     MAX_ADAPT = 50;
     MODE_RANK = {
@@ -363947,35 +364937,35 @@ var init_strategy_performance = __esm({
 });
 
 // src/lib/dynamic-kelly.ts
-import { readFileSync as readFileSync7, writeFileSync as writeFileSync7, mkdirSync as mkdirSync7 } from "node:fs";
-import { join as join8, dirname as dirname7 } from "node:path";
-import { fileURLToPath as fileURLToPath7 } from "node:url";
+import { readFileSync as readFileSync5, writeFileSync as writeFileSync5, mkdirSync as mkdirSync5 } from "node:fs";
+import { join as join6, dirname as dirname5 } from "node:path";
+import { fileURLToPath as fileURLToPath5 } from "node:url";
 function loadState3() {
   try {
-    const raw = JSON.parse(readFileSync7(KELLY_FILE, "utf-8"));
-    _state4 = { ...DEFAULT_STATE, ...raw, trades: (raw.trades ?? []).slice(-500) };
+    const raw = JSON.parse(readFileSync5(KELLY_FILE, "utf-8"));
+    _state3 = { ...DEFAULT_STATE, ...raw, trades: (raw.trades ?? []).slice(-500) };
   } catch {
   }
 }
 function saveState() {
   try {
-    mkdirSync7(DATA_DIR7, { recursive: true });
-    writeFileSync7(KELLY_FILE, JSON.stringify({ ..._state4, trades: _state4.trades.slice(-500) }, null, 2), "utf-8");
+    mkdirSync5(DATA_DIR5, { recursive: true });
+    writeFileSync5(KELLY_FILE, JSON.stringify({ ..._state3, trades: _state3.trades.slice(-500) }, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "dynamic-kelly: kay\u0131t hatas\u0131");
   }
 }
 function computeBaseKelly(mode) {
-  const modeData = _state4.modeStats[mode];
+  const modeData = _state3.modeStats[mode];
   let winRate, avgWin, avgLoss;
   if (modeData && modeData.trades >= 10) {
     winRate = modeData.wins / modeData.trades;
     avgWin = modeData.avgWin;
     avgLoss = modeData.avgLoss;
-  } else if (_state4.trades.length >= 10) {
-    winRate = _state4.learnedWinRate;
-    avgWin = _state4.learnedAvgWin;
-    avgLoss = _state4.learnedAvgLoss;
+  } else if (_state3.trades.length >= 10) {
+    winRate = _state3.learnedWinRate;
+    avgWin = _state3.learnedAvgWin;
+    avgLoss = _state3.learnedAvgLoss;
   } else {
     return 0.03;
   }
@@ -363995,8 +364985,8 @@ function applyVolatilityAdjustment(kelly, sigma) {
   return kelly * m;
 }
 function applyDrawdownAdjustment(kelly) {
-  const dd = _state4.currentDrawdown;
-  const cl = _state4.consecutiveLoss;
+  const dd = _state3.currentDrawdown;
+  const cl = _state3.consecutiveLoss;
   let m = 1;
   if (dd >= 0.2) m *= 0.25;
   else if (dd >= 0.15) m *= 0.4;
@@ -364005,7 +364995,7 @@ function applyDrawdownAdjustment(kelly) {
   if (cl >= 6) m *= 0.3;
   else if (cl >= 4) m *= 0.5;
   else if (cl >= 2) m *= 0.75;
-  if (_state4.lastLossAt && Date.now() - _state4.lastLossAt > 2 * 60 * 6e4 && cl === 0) {
+  if (_state3.lastLossAt && Date.now() - _state3.lastLossAt > 2 * 60 * 6e4 && cl === 0) {
     m = Math.min(m * 1.15, 1);
   }
   return kelly * Math.max(0.1, m);
@@ -364088,7 +365078,7 @@ function computeKellySize(input) {
   const remainingCapacity = Math.max(0, 0.6 - currentExposurePct);
   const exposureLimited = Math.min(finalFraction, remainingCapacity);
   const finalUsdt = Math.max(1, Math.round(totalPortfolio * exposureLimited * 100) / 100);
-  const tradesForMode = _state4.modeStats[input.strategyMode]?.trades ?? 0;
+  const tradesForMode = _state3.modeStats[input.strategyMode]?.trades ?? 0;
   const confidence = tradesForMode >= 50 ? "HIGH" : tradesForMode >= 20 ? "MEDIUM" : "LOW";
   const reason = [
     `Kelly:%${Math.round(baseKelly * 100)}`,
@@ -364111,20 +365101,20 @@ function computeKellySize(input) {
 }
 function recordKellyTrade(params) {
   const { mode, pnlUsdt, pnlPct, portfolioUsdt, sniperScore, confidence } = params;
-  _state4.trades.push({ ts: Date.now(), mode, pnlUsdt, pnlPct, portfolioAt: portfolioUsdt, sniperScore, confidence });
-  if (_state4.trades.length > 500) _state4.trades.shift();
-  if (portfolioUsdt > _state4.peakEquity) _state4.peakEquity = portfolioUsdt;
-  if (_state4.peakEquity > 0) {
-    _state4.currentDrawdown = Math.max(0, (_state4.peakEquity - portfolioUsdt) / _state4.peakEquity);
+  _state3.trades.push({ ts: Date.now(), mode, pnlUsdt, pnlPct, portfolioAt: portfolioUsdt, sniperScore, confidence });
+  if (_state3.trades.length > 500) _state3.trades.shift();
+  if (portfolioUsdt > _state3.peakEquity) _state3.peakEquity = portfolioUsdt;
+  if (_state3.peakEquity > 0) {
+    _state3.currentDrawdown = Math.max(0, (_state3.peakEquity - portfolioUsdt) / _state3.peakEquity);
   }
   if (pnlUsdt < 0) {
-    _state4.consecutiveLoss++;
-    _state4.lastLossAt = Date.now();
+    _state3.consecutiveLoss++;
+    _state3.lastLossAt = Date.now();
   } else {
-    _state4.consecutiveLoss = 0;
+    _state3.consecutiveLoss = 0;
   }
-  if (!_state4.modeStats[mode]) _state4.modeStats[mode] = { trades: 0, wins: 0, avgWin: 0, avgLoss: 0 };
-  const ms = _state4.modeStats[mode];
+  if (!_state3.modeStats[mode]) _state3.modeStats[mode] = { trades: 0, wins: 0, avgWin: 0, avgLoss: 0 };
+  const ms = _state3.modeStats[mode];
   ms.trades++;
   if (pnlPct > 0) {
     ms.wins++;
@@ -364132,41 +365122,41 @@ function recordKellyTrade(params) {
   } else {
     ms.avgLoss = ms.avgLoss * 0.9 + Math.abs(pnlPct) * 0.1;
   }
-  const recentTrades = _state4.trades.slice(-100);
+  const recentTrades = _state3.trades.slice(-100);
   const wins = recentTrades.filter((t) => t.pnlUsdt > 0);
   const losses = recentTrades.filter((t) => t.pnlUsdt < 0);
-  _state4.learnedWinRate = recentTrades.length > 0 ? wins.length / recentTrades.length : 0.55;
-  _state4.learnedAvgWin = wins.length > 0 ? wins.reduce((s, t) => s + Math.abs(t.pnlPct), 0) / wins.length : 0.4;
-  _state4.learnedAvgLoss = losses.length > 0 ? losses.reduce((s, t) => s + Math.abs(t.pnlPct), 0) / losses.length : 0.35;
-  _state4.updatedAt = Date.now();
+  _state3.learnedWinRate = recentTrades.length > 0 ? wins.length / recentTrades.length : 0.55;
+  _state3.learnedAvgWin = wins.length > 0 ? wins.reduce((s, t) => s + Math.abs(t.pnlPct), 0) / wins.length : 0.4;
+  _state3.learnedAvgLoss = losses.length > 0 ? losses.reduce((s, t) => s + Math.abs(t.pnlPct), 0) / losses.length : 0.35;
+  _state3.updatedAt = Date.now();
   saveState();
 }
 function getKellyStats() {
   return {
-    learnedWinRate: Math.round(_state4.learnedWinRate * 1e3) / 10,
-    learnedAvgWin: Math.round(_state4.learnedAvgWin * 100) / 100,
-    learnedAvgLoss: Math.round(_state4.learnedAvgLoss * 100) / 100,
-    currentDrawdown: Math.round(_state4.currentDrawdown * 1e3) / 10,
-    consecutiveLoss: _state4.consecutiveLoss,
-    peakEquity: Math.round(_state4.peakEquity * 100) / 100,
-    modeCount: Object.keys(_state4.modeStats).length,
-    totalTrades: _state4.trades.length
+    learnedWinRate: Math.round(_state3.learnedWinRate * 1e3) / 10,
+    learnedAvgWin: Math.round(_state3.learnedAvgWin * 100) / 100,
+    learnedAvgLoss: Math.round(_state3.learnedAvgLoss * 100) / 100,
+    currentDrawdown: Math.round(_state3.currentDrawdown * 1e3) / 10,
+    consecutiveLoss: _state3.consecutiveLoss,
+    peakEquity: Math.round(_state3.peakEquity * 100) / 100,
+    modeCount: Object.keys(_state3.modeStats).length,
+    totalTrades: _state3.trades.length
   };
 }
 function resetKellyDrawdown() {
-  _state4.consecutiveLoss = 0;
-  _state4.currentDrawdown = 0;
-  _state4.lastLossAt = null;
+  _state3.consecutiveLoss = 0;
+  _state3.currentDrawdown = 0;
+  _state3.lastLossAt = null;
   saveState();
   logger.info("dynamic-kelly: drawdown s\u0131f\u0131rland\u0131");
 }
-var DATA_DIR7, KELLY_FILE, DEFAULT_STATE, _state4;
+var DATA_DIR5, KELLY_FILE, DEFAULT_STATE, _state3;
 var init_dynamic_kelly = __esm({
   "src/lib/dynamic-kelly.ts"() {
     "use strict";
     init_logger();
-    DATA_DIR7 = join8(dirname7(fileURLToPath7(import.meta.url)), "..", "data");
-    KELLY_FILE = join8(DATA_DIR7, "dynamic-kelly.json");
+    DATA_DIR5 = join6(dirname5(fileURLToPath5(import.meta.url)), "..", "data");
+    KELLY_FILE = join6(DATA_DIR5, "dynamic-kelly.json");
     DEFAULT_STATE = {
       trades: [],
       peakEquity: 0,
@@ -364179,7 +365169,7 @@ var init_dynamic_kelly = __esm({
       modeStats: {},
       updatedAt: Date.now()
     };
-    _state4 = { ...DEFAULT_STATE };
+    _state3 = { ...DEFAULT_STATE };
     loadState3();
   }
 });
@@ -364192,8 +365182,7 @@ __export(market_overview_exports, {
   getCachedFearGreed: () => getCachedFearGreed,
   getCachedFundingRate: () => getCachedFundingRate,
   getCachedFundingRateSync: () => getCachedFundingRateSync,
-  getMarketOverview: () => getMarketOverview,
-  setFundingRate: () => setFundingRate
+  getMarketOverview: () => getMarketOverview
 });
 async function fetchBinanceTickers() {
   const res = await fetch(
@@ -364215,11 +365204,9 @@ function getCachedFearGreed() {
 async function getCachedFundingRate() {
   if (Date.now() - _fundingFetchedAt < FUNDING_CACHE_MS) return _fundingRate;
   try {
-    const apiKey = process.env.EXCHANGE_API_KEY ?? "";
-    const headers = apiKey ? { "X-MBX-APIKEY": apiKey } : {};
     const res = await fetch(
       "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
-      { headers, signal: AbortSignal.timeout(5e3) }
+      { signal: AbortSignal.timeout(5e3) }
     );
     if (!res.ok) return _fundingRate;
     const d = await res.json();
@@ -364231,12 +365218,6 @@ async function getCachedFundingRate() {
   } catch {
   }
   return _fundingRate;
-}
-function setFundingRate(rateDecimal) {
-  if (!isNaN(rateDecimal) && isFinite(rateDecimal)) {
-    _fundingRate = rateDecimal * 100;
-    _fundingFetchedAt = Date.now();
-  }
 }
 function getCachedFundingRateSync() {
   return _fundingRate;
@@ -364332,345 +365313,20 @@ var init_market_overview = __esm({
   }
 });
 
-// src/lib/narrative-engine.ts
-var narrative_engine_exports = {};
-__export(narrative_engine_exports, {
-  classifyNarrative: () => classifyNarrative,
-  closeShadowPosition: () => closeShadowPosition,
-  computeHumanBehavior: () => computeHumanBehavior,
-  computeNarrativeSignal: () => computeNarrativeSignal,
-  getNarrativeAccuracy: () => getNarrativeAccuracy,
-  getNarrativeMemory: () => getNarrativeMemory,
-  getRecentNarrativeEvents: () => getRecentNarrativeEvents,
-  getShadowPortfolio: () => getShadowPortfolio,
-  getShadowStats: () => getShadowStats,
-  getUnresolvedOldEvents: () => getUnresolvedOldEvents,
-  initNarrativeEngine: () => initNarrativeEngine,
-  isNarrativeLiveUnlocked: () => isNarrativeLiveUnlocked,
-  openShadowPosition: () => openShadowPosition,
-  recordNarrativeEvent: () => recordNarrativeEvent,
-  resolveNarrativeEvent: () => resolveNarrativeEvent
-});
-import { readFileSync as readFileSync8, writeFileSync as writeFileSync8, appendFileSync, mkdirSync as mkdirSync8, existsSync as existsSync2 } from "node:fs";
-import { join as join9, dirname as dirname8 } from "node:path";
-import { fileURLToPath as fileURLToPath8 } from "node:url";
-function initNarrativeEngine() {
-  try {
-    mkdirSync8(NARRATIVE_DIR, { recursive: true });
-    if (existsSync2(MEMORY_FILE)) {
-      _memory = JSON.parse(readFileSync8(MEMORY_FILE, "utf-8"));
-    }
-    if (existsSync2(SHADOW_FILE)) {
-      _shadowPortfolio = JSON.parse(readFileSync8(SHADOW_FILE, "utf-8"));
-    }
-    logger.info("narrative-engine: ba\u015Flat\u0131ld\u0131");
-  } catch {
-  }
-}
-function classifyNarrative(headline, body = "") {
-  const text = (headline + " " + body).toLowerCase();
-  let bestMatch = "NEUTRAL";
-  let bestScore = 0;
-  for (const [type, keywords] of Object.entries(NARRATIVE_KEYWORDS)) {
-    const score = keywords.filter((k) => text.includes(k)).length;
-    if (score > bestScore) {
-      bestScore = score;
-      bestMatch = type;
-    }
-  }
-  return bestScore > 0 ? bestMatch : "NEUTRAL";
-}
-function computeHumanBehavior(positiveCount, negativeCount, totalVolume, priceChange24h) {
-  const total = positiveCount + negativeCount;
-  const posRatio = total > 0 ? positiveCount / total : 0.5;
-  const negRatio = 1 - posRatio;
-  const euphoriaScore = posRatio > 0.85 ? Math.round(posRatio * 100) : 0;
-  const fearScore = Math.round(
-    negRatio * 60 + (priceChange24h < -5 ? 30 : priceChange24h < -2 ? 15 : 0) + (totalVolume > 1e5 ? 10 : 0)
-  );
-  const fomoScore = Math.round(
-    posRatio * 40 + (priceChange24h > 5 ? 40 : priceChange24h > 2 ? 20 : 0)
-  );
-  const greedScore = Math.round(posRatio * 70 + (priceChange24h > 0 ? 20 : 0));
-  const capitulationScore = priceChange24h < -10 ? Math.round(fearScore * 0.8) : 0;
-  const denialScore = negRatio > 0.6 && priceChange24h > 0 ? 60 : 0;
-  const panicProbability = Math.min(100, Math.round(
-    fearScore * 0.5 + (totalVolume > 5e5 ? 20 : 0) + (priceChange24h < -8 ? 30 : 0)
-  ));
-  const scores = [
-    { name: "Korku", score: fearScore },
-    { name: "A\xE7g\xF6zl\xFCl\xFCk", score: greedScore },
-    { name: "FOMO", score: fomoScore },
-    { name: "Euphoria", score: euphoriaScore },
-    { name: "Teslimiyet", score: capitulationScore },
-    { name: "\u0130nkar", score: denialScore }
-  ];
-  const dominant = [...scores].sort((a, b2) => b2.score - a.score)[0];
-  const dominantEmotion = dominant.score > 12 ? dominant.name : "N\xF6tr";
-  return {
-    fearScore: Math.min(100, fearScore),
-    greedScore: Math.min(100, greedScore),
-    fomoScore: Math.min(100, fomoScore),
-    capitulationScore: Math.min(100, capitulationScore),
-    euphoriaScore: Math.min(100, euphoriaScore),
-    denialScore: Math.min(100, denialScore),
-    dominantEmotion,
-    panicProbability: Math.min(100, panicProbability)
-  };
-}
-function computeNarrativeSignal(coin, positiveCount, negativeCount, priceChange24h, _currentPrice, narrativeType) {
-  const total = positiveCount + negativeCount;
-  const posRatio = total > 0 ? positiveCount / total : 0.5;
-  const humanBehavior = computeHumanBehavior(positiveCount, negativeCount, total, priceChange24h);
-  const narrativeScore = Math.round((posRatio * 2 - 1) * 100);
-  const crowdScore = humanBehavior.greedScore - humanBehavior.fearScore;
-  const expectedDirection = narrativeScore > 20 ? 1 : narrativeScore < -20 ? -1 : 0;
-  const actualDirection = priceChange24h > 1 ? 1 : priceChange24h < -1 ? -1 : 0;
-  const priceReactionScore = expectedDirection === actualDirection ? 30 : expectedDirection === 0 ? 0 : -30;
-  const typeMemory = _memory.byType[narrativeType];
-  const historicalAccuracy = typeMemory?.count >= 10 ? typeMemory.accuracy : 50;
-  const narrativeEdgeRaw = Math.round(
-    narrativeScore * 0.3 + crowdScore * 0.2 + priceReactionScore * 0.25 + (historicalAccuracy - 50) * 0.5
-  );
-  const narrativeEdge = Math.max(-100, Math.min(100, narrativeEdgeRaw));
-  const liveUnlocked = _memory.resolvedEvents >= 100 && _memory.overallAccuracy >= 65;
-  let slotMultiplier = 1;
-  if (liveUnlocked) {
-    if (narrativeEdge >= 60) slotMultiplier = 2;
-    else if (narrativeEdge >= 40) slotMultiplier = 1.5;
-    else if (narrativeEdge >= 20) slotMultiplier = 1.25;
-    else if (narrativeEdge <= -20) slotMultiplier = 0.5;
-  }
-  const reasoning = [
-    `${coin}: ${positiveCount.toLocaleString()} olumlu / ${negativeCount.toLocaleString()} olumsuz haber`,
-    `Narrative: ${narrativeType} (${narrativeScore > 0 ? "+" : ""}${narrativeScore})`,
-    `Dominant duygu: ${humanBehavior.dominantEmotion} (panik: %${humanBehavior.panicProbability})`,
-    `Fiyat tepkisi: ${priceReactionScore > 0 ? "g\xFC\xE7l\xFC \u2705" : priceReactionScore < 0 ? "zay\u0131f \u26A0\uFE0F" : "n\xF6tr"}`,
-    `Ge\xE7mi\u015F do\u011Fruluk: %${historicalAccuracy.toFixed(0)} (${typeMemory?.count ?? 0} olay)`,
-    `Narrative Edge: ${narrativeEdge} | Canl\u0131: ${liveUnlocked ? "\u2705 A\xE7\u0131k" : "\u{1F512} Kilitli (%65 gerekli)"}`
-  ].join("\n");
-  return {
-    coin,
-    narrativeScore,
-    crowdScore,
-    priceReactionScore,
-    historicalAccuracy,
-    narrativeEdge,
-    humanBehavior,
-    dominantNarrative: narrativeType,
-    liveUnlocked,
-    slotMultiplier,
-    reasoning
-  };
-}
-function recordNarrativeEvent(event) {
-  const id2 = `nav_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-  const full = { id: id2, ...event };
-  try {
-    mkdirSync8(NARRATIVE_DIR, { recursive: true });
-    appendFileSync(EVENTS_FILE, JSON.stringify(full) + "\n", "utf-8");
-    _memory.totalEvents++;
-    _saveMemory();
-  } catch (err2) {
-    logger.warn({ err: err2 }, "narrative: kay\u0131t hatas\u0131");
-  }
-  return id2;
-}
-function openShadowPosition(params) {
-  const id2 = `shd_${Date.now()}`;
-  const entry = { id: id2, ts: Date.now(), status: "open", ...params };
-  _shadowPortfolio.push(entry);
-  _saveShadowPortfolio();
-  logger.info({ id: id2, coin: params.coin, direction: params.direction }, "narrative: shadow pozisyon a\xE7\u0131ld\u0131");
-  return id2;
-}
-function closeShadowPosition(id2, exitPrice) {
-  const pos = _shadowPortfolio.find((p) => p.id === id2);
-  if (!pos || pos.status === "closed") return;
-  const pnlPct = pos.direction === "LONG" ? (exitPrice - pos.entryPrice) / pos.entryPrice * 100 : (pos.entryPrice - exitPrice) / pos.entryPrice * 100;
-  const pnlUsdt = pos.sanal_usdt * (pnlPct / 100);
-  pos.exitPrice = exitPrice;
-  pos.pnlPct = Math.round(pnlPct * 100) / 100;
-  pos.pnlUsdt = Math.round(pnlUsdt * 100) / 100;
-  pos.status = "closed";
-  pos.closedAt = Date.now();
-  _saveShadowPortfolio();
-}
-function resolveNarrativeEvent(id2, price24h, price72h, price7d, priceAtEvent) {
-  try {
-    const lines = readFileSync8(EVENTS_FILE, "utf-8").trim().split("\n").filter(Boolean);
-    let resolved = false;
-    const updated = lines.map((line) => {
-      try {
-        const e = JSON.parse(line);
-        if (e.id !== id2) return line;
-        const change24h = (price24h - priceAtEvent) / priceAtEvent * 100;
-        const change72h = (price72h - priceAtEvent) / priceAtEvent * 100;
-        const change7d = (price7d - priceAtEvent) / priceAtEvent * 100;
-        const predicted = e.prediction.direction;
-        const actual = change24h > 1 ? "UP" : change24h < -1 ? "DOWN" : "NEUTRAL";
-        e.outcome = {
-          price24h,
-          price72h,
-          price7d,
-          change24h: Math.round(change24h * 100) / 100,
-          change72h: Math.round(change72h * 100) / 100,
-          change7d: Math.round(change7d * 100) / 100,
-          correct: predicted === actual,
-          resolvedAt: Date.now()
-        };
-        _updateMemory(e);
-        resolved = true;
-        return JSON.stringify(e);
-      } catch {
-        return line;
-      }
-    });
-    if (resolved) {
-      writeFileSync8(EVENTS_FILE, updated.join("\n") + "\n", "utf-8");
-      _memory.resolvedEvents++;
-      _memory.lastUpdated = Date.now();
-      _saveMemory();
-    }
-  } catch (err2) {
-    logger.warn({ err: err2 }, "narrative: resolve hatas\u0131");
-  }
-}
-function _updateMemory(event) {
-  if (!event.outcome) return;
-  if (!_memory.byType[event.type]) {
-    _memory.byType[event.type] = { count: 0, correct: 0, accuracy: 0, avgMove: 0 };
-  }
-  const typeStats = _memory.byType[event.type];
-  typeStats.count++;
-  if (event.outcome.correct) typeStats.correct++;
-  typeStats.accuracy = Math.min(100, Math.max(0, Math.round(typeStats.correct / typeStats.count * 100)));
-  typeStats.avgMove = (typeStats.avgMove * (typeStats.count - 1) + event.outcome.change24h) / typeStats.count;
-  if (!_memory.byCoin[event.coin]) {
-    _memory.byCoin[event.coin] = { count: 0, correct: 0, accuracy: 0 };
-  }
-  const coinStats = _memory.byCoin[event.coin];
-  coinStats.count++;
-  if (event.outcome.correct) coinStats.correct++;
-  coinStats.accuracy = Math.min(100, Math.max(0, Math.round(coinStats.correct / coinStats.count * 100)));
-  const allTypes = Object.values(_memory.byType);
-  const totalCount = allTypes.reduce((s, t) => s + t.count, 0);
-  const totalCorr = allTypes.reduce((s, t) => s + t.correct, 0);
-  _memory.overallAccuracy = totalCount > 0 ? Math.round(totalCorr / totalCount * 100) : 0;
-}
-function _saveMemory() {
-  try {
-    writeFileSync8(MEMORY_FILE, JSON.stringify(_memory, null, 2), "utf-8");
-  } catch {
-  }
-}
-function _saveShadowPortfolio() {
-  try {
-    writeFileSync8(SHADOW_FILE, JSON.stringify(_shadowPortfolio.slice(-500), null, 2), "utf-8");
-  } catch {
-  }
-}
-function getNarrativeMemory() {
-  return { ..._memory };
-}
-function getShadowPortfolio() {
-  return [..._shadowPortfolio];
-}
-function getNarrativeAccuracy() {
-  return _memory.overallAccuracy;
-}
-function isNarrativeLiveUnlocked() {
-  return _memory.resolvedEvents >= 100 && _memory.overallAccuracy >= 65;
-}
-function getUnresolvedOldEvents(olderThanMs) {
-  try {
-    const cutoff = Date.now() - olderThanMs;
-    const lines = readFileSync8(EVENTS_FILE, "utf-8").trim().split("\n").filter(Boolean);
-    return lines.map((l) => {
-      try {
-        return JSON.parse(l);
-      } catch {
-        return null;
-      }
-    }).filter((e) => !!e && !e.outcome && e.ts < cutoff);
-  } catch {
-    return [];
-  }
-}
-function getRecentNarrativeEvents(limit = 20) {
-  try {
-    const lines = readFileSync8(EVENTS_FILE, "utf-8").trim().split("\n").filter(Boolean);
-    return lines.slice(-limit).reverse().map((l) => JSON.parse(l));
-  } catch {
-    return [];
-  }
-}
-function getShadowStats() {
-  const closed = _shadowPortfolio.filter((p) => p.status === "closed");
-  const wins = closed.filter((p) => (p.pnlUsdt ?? 0) > 0);
-  const totalPnl = closed.reduce((s, p) => s + (p.pnlUsdt ?? 0), 0);
-  return {
-    totalTrades: closed.length,
-    openTrades: _shadowPortfolio.filter((p) => p.status === "open").length,
-    winRate: closed.length > 0 ? Math.round(wins.length / closed.length * 100) : 0,
-    totalPnl: Math.round(totalPnl * 100) / 100,
-    avgPnl: closed.length > 0 ? Math.round(totalPnl / closed.length * 100) / 100 : 0
-  };
-}
-var DATA_DIR8, NARRATIVE_DIR, EVENTS_FILE, MEMORY_FILE, SHADOW_FILE, _memory, _shadowPortfolio, NARRATIVE_KEYWORDS;
-var init_narrative_engine = __esm({
-  "src/lib/narrative-engine.ts"() {
-    "use strict";
-    init_logger();
-    DATA_DIR8 = join9(dirname8(fileURLToPath8(import.meta.url)), "..", "data");
-    NARRATIVE_DIR = join9(DATA_DIR8, "narrative");
-    EVENTS_FILE = join9(NARRATIVE_DIR, "events.jsonl");
-    MEMORY_FILE = join9(NARRATIVE_DIR, "memory.json");
-    SHADOW_FILE = join9(NARRATIVE_DIR, "shadow-portfolio.json");
-    _memory = {
-      byType: {},
-      byCoin: {},
-      totalEvents: 0,
-      resolvedEvents: 0,
-      overallAccuracy: 0,
-      lastUpdated: Date.now()
-    };
-    _shadowPortfolio = [];
-    NARRATIVE_KEYWORDS = {
-      ETF_APPROVAL: ["etf approved", "etf approval", "sec approves", "spot etf"],
-      ETF_REJECTION: ["etf rejected", "etf denial", "sec rejects", "denied etf"],
-      REGULATORY_POSITIVE: ["legal", "approved", "regulated", "compliance", "clarity"],
-      REGULATORY_NEGATIVE: ["ban", "illegal", "crackdown", "lawsuit", "sec charges"],
-      INSTITUTIONAL_BUY: ["blackrock", "fidelity", "buys", "accumulates", "investment"],
-      INSTITUTIONAL_SELL: ["sells", "dumps", "exits", "reduces exposure"],
-      FED_HAWKISH: ["rate hike", "tightening", "hawkish", "inflation fight"],
-      FED_DOVISH: ["rate cut", "dovish", "pivot", "easing", "pause"],
-      CPI_HIGH: ["cpi high", "inflation above", "hot inflation"],
-      CPI_LOW: ["cpi low", "inflation cools", "deflation"],
-      WHALE_ACCUMULATION: ["whale buys", "large transfer to wallet", "accumulation"],
-      WHALE_DISTRIBUTION: ["whale sells", "exchange inflow", "large transfer to exchange"],
-      EXCHANGE_HACK: ["hack", "exploit", "stolen", "security breach", "compromised"],
-      PROTOCOL_EXPLOIT: ["exploit", "vulnerability", "attack", "drain"],
-      PANIC_SELL: ["panic", "crash", "liquidation", "fear"],
-      FOMO_BUY: ["moon", "ath", "all time high", "fomo", "euphoria"]
-    };
-  }
-});
-
 // src/lib/nie-engine.ts
-import { readFileSync as readFileSync9, writeFileSync as writeFileSync9, appendFileSync as appendFileSync2, mkdirSync as mkdirSync9, existsSync as existsSync3 } from "node:fs";
-import { join as join10, dirname as dirname9 } from "node:path";
-import { fileURLToPath as fileURLToPath9 } from "node:url";
+import { readFileSync as readFileSync6, writeFileSync as writeFileSync6, appendFileSync, mkdirSync as mkdirSync6, existsSync } from "node:fs";
+import { join as join7, dirname as dirname6 } from "node:path";
+import { fileURLToPath as fileURLToPath6 } from "node:url";
 function initNIE() {
   try {
-    mkdirSync9(NIE_DIR, { recursive: true });
-    if (existsSync3(SRC_FILE)) {
-      const arr = JSON.parse(readFileSync9(SRC_FILE, "utf-8"));
+    mkdirSync6(NIE_DIR, { recursive: true });
+    if (existsSync(SRC_FILE)) {
+      const arr = JSON.parse(readFileSync6(SRC_FILE, "utf-8"));
       for (const s of arr) _sources.set(s.id, s);
     }
     if (_sources.size === 0) _seedDefaultSources();
-    if (existsSync3(EVT_FILE)) {
-      const lines = readFileSync9(EVT_FILE, "utf-8").trim().split("\n").filter(Boolean);
+    if (existsSync(EVT_FILE)) {
+      const lines = readFileSync6(EVT_FILE, "utf-8").trim().split("\n").filter(Boolean);
       _events = lines.slice(-500).map((l) => JSON.parse(l));
     }
     logger.info({ sources: _sources.size }, "nie-engine: ba\u015Flat\u0131ld\u0131");
@@ -364865,8 +365521,8 @@ function recordNewsEvent(params) {
   _events.push(event);
   if (_events.length > 500) _events = _events.slice(-500);
   try {
-    mkdirSync9(NIE_DIR, { recursive: true });
-    appendFileSync2(EVT_FILE, JSON.stringify(event) + "\n", "utf-8");
+    mkdirSync6(NIE_DIR, { recursive: true });
+    appendFileSync(EVT_FILE, JSON.stringify(event) + "\n", "utf-8");
   } catch {
   }
   return event;
@@ -364922,7 +365578,7 @@ function resolveNewsEvents(coin, fromTs, actualPnlPct) {
   if (changed) {
     try {
       const lines = _events.map((e) => JSON.stringify(e));
-      writeFileSync9(EVT_FILE, lines.join("\n") + "\n", "utf-8");
+      writeFileSync6(EVT_FILE, lines.join("\n") + "\n", "utf-8");
     } catch {
     }
   }
@@ -364947,21 +365603,21 @@ function getRecentEvents(coin, limit = 20) {
 }
 function _saveSources() {
   try {
-    mkdirSync9(NIE_DIR, { recursive: true });
-    writeFileSync9(SRC_FILE, JSON.stringify([..._sources.values()], null, 2), "utf-8");
+    mkdirSync6(NIE_DIR, { recursive: true });
+    writeFileSync6(SRC_FILE, JSON.stringify([..._sources.values()], null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "nie: kaynak kay\u0131t hatas\u0131");
   }
 }
-var DATA_DIR9, NIE_DIR, SRC_FILE, EVT_FILE, DEFAULT_SOURCE_SCORES, CRYPTO_KEYWORDS, _sources, _events;
+var DATA_DIR6, NIE_DIR, SRC_FILE, EVT_FILE, DEFAULT_SOURCE_SCORES, CRYPTO_KEYWORDS, _sources, _events;
 var init_nie_engine = __esm({
   "src/lib/nie-engine.ts"() {
     "use strict";
     init_logger();
-    DATA_DIR9 = join10(dirname9(fileURLToPath9(import.meta.url)), "..", "data");
-    NIE_DIR = join10(DATA_DIR9, "nie");
-    SRC_FILE = join10(NIE_DIR, "sources.json");
-    EVT_FILE = join10(NIE_DIR, "events.jsonl");
+    DATA_DIR6 = join7(dirname6(fileURLToPath6(import.meta.url)), "..", "data");
+    NIE_DIR = join7(DATA_DIR6, "nie");
+    SRC_FILE = join7(NIE_DIR, "sources.json");
+    EVT_FILE = join7(NIE_DIR, "events.jsonl");
     DEFAULT_SOURCE_SCORES = {
       "CoinTelegraph": { trustScore: 72, predictivePower: 65, manipulationScore: 12 },
       "CoinDesk": { trustScore: 78, predictivePower: 68, manipulationScore: 8 },
@@ -365039,25 +365695,1029 @@ var init_nie_engine = __esm({
   }
 });
 
+// src/lib/hil-engine.ts
+var hil_engine_exports = {};
+__export(hil_engine_exports, {
+  getCoinRegimeMemory: () => getCoinRegimeMemory,
+  getHILFeed: () => getHILFeed,
+  getHILPredictions: () => getHILPredictions,
+  getHILSlotMultiplier: () => getHILSlotMultiplier,
+  getHILState: () => getHILState,
+  getMissedOpportunities: () => getMissedOpportunities,
+  getNewsPatternStats: () => getNewsPatternStats,
+  initHIL: () => initHIL,
+  recordHILPrediction: () => recordHILPrediction,
+  recordHILTrade: () => recordHILTrade,
+  recordMissedOpportunity: () => recordMissedOpportunity,
+  resolveHILPrediction: () => resolveHILPrediction,
+  resolveMissedOpportunity: () => resolveMissedOpportunity,
+  setHILManualInfluence: () => setHILManualInfluence
+});
+import { readFileSync as readFileSync7, writeFileSync as writeFileSync7, appendFileSync as appendFileSync2, mkdirSync as mkdirSync7, existsSync as existsSync2 } from "node:fs";
+import { join as join8, dirname as dirname7 } from "node:path";
+import { fileURLToPath as fileURLToPath7 } from "node:url";
+function initHIL() {
+  try {
+    mkdirSync7(HIL_DIR, { recursive: true });
+    if (existsSync2(STATE_FILE2)) _state4 = { ..._state4, ...JSON.parse(readFileSync7(STATE_FILE2, "utf-8")) };
+    if (existsSync2(MEMORY_FILE)) _coinRegimeMemory = JSON.parse(readFileSync7(MEMORY_FILE, "utf-8"));
+    if (existsSync2(PATTERN_FILE)) _newsPatternStats = JSON.parse(readFileSync7(PATTERN_FILE, "utf-8"));
+    if (existsSync2(FEED_FILE)) {
+      const lines = readFileSync7(FEED_FILE, "utf-8").trim().split("\n").filter(Boolean);
+      _recentRecords = lines.slice(-500).map((l) => JSON.parse(l)).reverse();
+    }
+    _state4.status = PHASE_STATUS[_state4.phase];
+    _updateAccuracy();
+    _evaluatePhase();
+    _state4.updatedAt = Date.now();
+    logger.info({ phase: _state4.phase, status: _state4.status }, "hil-engine v5: ba\u015Flat\u0131ld\u0131");
+  } catch {
+  }
+}
+function _computeDataQuality(ctx) {
+  let score = 100;
+  if (ctx.totalHeadlines < 3) score -= 30;
+  if (ctx.totalHeadlines < 8) score -= 15;
+  if (ctx.newsSources.length < 2) score -= 20;
+  if (ctx.narrativeScore === 50) score -= 10;
+  if (ctx.fearGreed === 50) score -= 10;
+  if (ctx.fundingRate === 0) score -= 10;
+  return Math.max(0, Math.min(100, score));
+}
+function _computeFeatureContribution(ctx, win) {
+  let fearContrib = 0;
+  if (ctx.fearGreed < 30) fearContrib = win ? 20 : -10;
+  else if (ctx.fearGreed < 45) fearContrib = win ? 10 : -5;
+  else if (ctx.fearGreed > 70) fearContrib = win ? 25 : -15;
+  else if (ctx.fearGreed > 55) fearContrib = win ? 8 : -8;
+  let fundingContrib = 0;
+  if (ctx.fundingRate > 0.05) fundingContrib = win ? -5 : -20;
+  else if (ctx.fundingRate > 0.02) fundingContrib = win ? 2 : -8;
+  else if (ctx.fundingRate < -0.02) fundingContrib = win ? 15 : -5;
+  let newsContrib = 0;
+  if (ctx.totalHeadlines >= 10 && ctx.narrativeScore > 65) newsContrib = win ? 18 : -8;
+  else if (ctx.totalHeadlines >= 5) newsContrib = win ? 8 : -5;
+  let liquidityContrib = 0;
+  if (ctx.liquidityScore >= 70) liquidityContrib = win ? 22 : -5;
+  else if (ctx.liquidityScore >= 50) liquidityContrib = win ? 10 : -10;
+  else liquidityContrib = win ? -5 : -15;
+  let narrativeContrib = 0;
+  if (ctx.narrativeScore >= 70) narrativeContrib = win ? 15 : -12;
+  else if (ctx.narrativeScore >= 55) narrativeContrib = win ? 7 : -5;
+  else if (ctx.narrativeScore <= 30) narrativeContrib = win ? 20 : -8;
+  let regimeContrib = 0;
+  if (ctx.breadthPct >= 60) regimeContrib = win ? 12 : -5;
+  else if (ctx.breadthPct >= 40) regimeContrib = win ? 5 : -8;
+  else regimeContrib = win ? -8 : -15;
+  return {
+    fearContribution: Math.round(fearContrib),
+    fundingContribution: Math.round(fundingContrib),
+    newsContribution: Math.round(newsContrib),
+    liquidityContribution: Math.round(liquidityContrib),
+    narrativeContribution: Math.round(narrativeContrib),
+    regimeContribution: Math.round(regimeContrib)
+  };
+}
+function _detectSurprise(ctx, win, nie) {
+  const highNarrative = ctx.narrativeScore > 65;
+  const strongLiquidity = ctx.liquidityScore > 65;
+  const lowFear = ctx.fearGreed < 30;
+  const expectedWin = highNarrative && strongLiquidity || lowFear;
+  const expectedLoss = ctx.fundingRate > 0.04 || ctx.breadthPct < 20;
+  if (expectedWin && !win) {
+    return {
+      isSurprise: true,
+      reason: `G\xFC\xE7l\xFC sinyal (narrative:${ctx.narrativeScore}, liquidity:${ctx.liquidityScore}) ra\u011Fmen kay\u0131p \u2014 piyasa beklentiyle \xE7eli\u015Fti`
+    };
+  }
+  if (expectedLoss && win) {
+    return {
+      isSurprise: true,
+      reason: `Zay\u0131f ko\u015Fullarda (funding:${ctx.fundingRate.toFixed(4)}, breadth:%${ctx.breadthPct}) beklenmedik kazan\xE7`
+    };
+  }
+  if (nie && nie.avgNCI > 70 && Math.abs(nie.headlines[0]?.impactPredicted ?? 0) > 0.3 && !win) {
+    return {
+      isSurprise: true,
+      reason: `G\xFCvenilir haber (NCI:${nie.avgNCI}) yanl\u0131\u015F y\xF6n tahmin etti`
+    };
+  }
+  return { isSurprise: false, reason: "" };
+}
+function _getTimeWeight(tsMs) {
+  const ageDays = (Date.now() - tsMs) / 864e5;
+  return Math.exp(-ageDays / 45);
+}
+function _computeWeightedAccuracy(records, filterFn) {
+  const filtered = records.filter(filterFn);
+  if (filtered.length === 0) return 0;
+  let weightedWins = 0;
+  let totalWeight = 0;
+  for (const r of filtered) {
+    const w = _getTimeWeight(r.ts);
+    totalWeight += w;
+    if (r.pnlUsdt > 0) weightedWins += w;
+  }
+  return totalWeight > 0 ? Math.round(weightedWins / totalWeight * 100) : 0;
+}
+function _updateCoinRegimeMemory(record) {
+  const { coin, regime, ctx, pnlUsdt } = record;
+  if (!_coinRegimeMemory[coin]) _coinRegimeMemory[coin] = {};
+  if (!_coinRegimeMemory[coin][regime]) {
+    _coinRegimeMemory[coin][regime] = {
+      samples: 0,
+      wins: 0,
+      totalPnl: 0,
+      fearLowWinRate: 0,
+      fearHighWinRate: 0,
+      panicRecoveryRate: 0,
+      highNarrativeWinRate: 0,
+      fundingHighLossRate: 0,
+      weightedWinRate: 0,
+      lastUpdated: Date.now()
+    };
+  }
+  const mem = _coinRegimeMemory[coin][regime];
+  const win = pnlUsdt > 0;
+  mem.samples++;
+  if (win) mem.wins++;
+  mem.totalPnl += pnlUsdt;
+  const alpha = 1 / Math.max(mem.samples, 10);
+  if (ctx.fearGreed < 30) mem.fearLowWinRate = mem.fearLowWinRate * (1 - alpha) + (win ? 1 : 0) * alpha;
+  if (ctx.fearGreed > 70) mem.fearHighWinRate = mem.fearHighWinRate * (1 - alpha) + (win ? 1 : 0) * alpha;
+  if (ctx.panicProbability > 70) mem.panicRecoveryRate = mem.panicRecoveryRate * (1 - alpha) + (win ? 1 : 0) * alpha;
+  if (ctx.narrativeScore > 65) mem.highNarrativeWinRate = mem.highNarrativeWinRate * (1 - alpha) + (win ? 1 : 0) * alpha;
+  if (ctx.fundingRate > 0.04) mem.fundingHighLossRate = mem.fundingHighLossRate * (1 - alpha) + (!win ? 1 : 0) * alpha;
+  const coinRecords = _recentRecords.filter((r) => r.coin === coin && r.regime === regime).slice(0, 200);
+  mem.weightedWinRate = _computeWeightedAccuracy(coinRecords, () => true);
+  mem.lastUpdated = Date.now();
+  try {
+    writeFileSync7(MEMORY_FILE, JSON.stringify(_coinRegimeMemory, null, 2), "utf-8");
+  } catch {
+  }
+}
+function _updateNewsPatternStats(record, nie) {
+  if (!nie || nie.headlines.length === 0) return;
+  const topHeadline = nie.headlines[0]?.text ?? "";
+  const narrativeType = _classifyNarrativeType(topHeadline);
+  if (!narrativeType) return;
+  if (!_newsPatternStats[narrativeType]) {
+    _newsPatternStats[narrativeType] = {
+      samples: 0,
+      correct: 0,
+      accuracy: 0,
+      avgPnlWhenUp: 0,
+      avgPnlWhenDown: 0,
+      lastUpdated: Date.now(),
+      accuracy30d: 0,
+      accuracy90d: 0,
+      edgeDecay: 0
+    };
+  }
+  const stat = _newsPatternStats[narrativeType];
+  const win = record.pnlUsdt > 0;
+  const predicted = (nie.headlines[0]?.impactPredicted ?? 0) > 0 ? "UP" : "DOWN";
+  const actual = win ? "UP" : "DOWN";
+  stat.samples++;
+  if (predicted === actual) stat.correct++;
+  stat.accuracy = Math.round(stat.correct / stat.samples * 100);
+  if (win) stat.avgPnlWhenUp = (stat.avgPnlWhenUp * (stat.samples - 1) + record.pnlPct) / stat.samples;
+  else stat.avgPnlWhenDown = (stat.avgPnlWhenDown * (stat.samples - 1) + record.pnlPct) / stat.samples;
+  const now3 = Date.now();
+  const r30 = _recentRecords.filter((r) => r.ts > now3 - 30 * 864e5 && r.nieContext);
+  const r90 = _recentRecords.filter((r) => r.ts > now3 - 90 * 864e5 && r.nieContext);
+  const acc30 = r30.length > 0 ? r30.filter((r) => r.pnlUsdt > 0).length / r30.length * 100 : 0;
+  const acc90 = r90.length > 0 ? r90.filter((r) => r.pnlUsdt > 0).length / r90.length * 100 : 0;
+  stat.accuracy30d = Math.round(acc30);
+  stat.accuracy90d = Math.round(acc90);
+  stat.edgeDecay = Math.round(acc30 - acc90);
+  stat.lastUpdated = Date.now();
+  try {
+    writeFileSync7(PATTERN_FILE, JSON.stringify(_newsPatternStats, null, 2), "utf-8");
+  } catch {
+  }
+}
+function _classifyNarrativeType(headline) {
+  const h = headline.toLowerCase();
+  if (h.includes("etf")) return "ETF";
+  if (h.includes("fed") || h.includes("rate")) return "FED";
+  if (h.includes("cpi") || h.includes("inflation")) return "CPI";
+  if (h.includes("hack") || h.includes("exploit")) return "HACK";
+  if (h.includes("whale")) return "WHALE";
+  if (h.includes("regulation") || h.includes("sec")) return "REGULATION";
+  if (h.includes("partnership") || h.includes("adoption")) return "ADOPTION";
+  return null;
+}
+function _updateAccuracy() {
+  const s = _state4;
+  const economicRecords = _recentRecords.filter((r) => r.ctx.fundingRate !== void 0).slice(0, 500);
+  if (economicRecords.length > 10) {
+    s.economicAccuracy = _computeWeightedAccuracy(economicRecords, (r) => r.pnlUsdt > 0 === r.ctx.breadthPct > 40);
+  } else {
+    s.economicAccuracy = s.economicTotal > 0 ? Math.round(s.economicCorrect / s.economicTotal * 100) : 0;
+  }
+  const emotionalRecords = _recentRecords.slice(0, 500);
+  if (emotionalRecords.length > 10) {
+    const correctEmotional = emotionalRecords.filter((r) => {
+      const w = r.pnlUsdt > 0;
+      if (r.ctx.fearGreed < 30) return w;
+      if (r.ctx.fearGreed > 70) return !w;
+      return true;
+    });
+    s.emotionalAccuracy = Math.round(
+      correctEmotional.reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0) / Math.max(1, emotionalRecords.reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0)) * 100
+    );
+  } else {
+    s.emotionalAccuracy = s.emotionalTotal > 0 ? Math.round(s.emotionalCorrect / s.emotionalTotal * 100) : 0;
+  }
+  const daysFactor = Math.min(40, Math.round(s.observationDays / 90 * 40));
+  const countFactor = Math.min(40, Math.round(s.resolvedPredictions / 500 * 40));
+  const stabilityFactor = s.resolvedPredictions >= 50 ? Math.abs(s.economicAccuracy - s.emotionalAccuracy) < 15 ? 20 : 10 : 0;
+  s.consistencyScore = daysFactor + countFactor + stabilityFactor;
+  s.combinedReliability = Math.round(
+    s.economicAccuracy * 0.25 + s.emotionalAccuracy * 0.25 + s.consistencyScore * 0.15 + s.featureContributionScore * 0.15 + s.calibrationScore * 0.1 + s.surpriseHandlingScore * 0.05 + s.dataQualityScore * 0.05
+  );
+  const wins = _recentRecords.filter((r) => r.pnlUsdt > 0).slice(0, 200);
+  const losses = _recentRecords.filter((r) => r.pnlUsdt < 0).slice(0, 200);
+  const all = _recentRecords.slice(0, 200);
+  const wr = all.length > 0 ? wins.length / all.length : 0;
+  const avgWin = wins.length > 0 ? wins.reduce((acc, r) => acc + r.pnlPct, 0) / wins.length : 0;
+  const avgLoss = losses.length > 0 ? losses.reduce((acc, r) => acc + Math.abs(r.pnlPct), 0) / losses.length : 0;
+  s.expectedValue = wr * avgWin - (1 - wr) * avgLoss;
+  s.profitFactor = avgLoss > 0 ? wr * avgWin / ((1 - wr) * avgLoss) : 0;
+  const now3 = Date.now();
+  const r30 = _recentRecords.filter((r) => r.ts > now3 - 30 * 864e5);
+  const r90 = _recentRecords.filter((r) => r.ts > now3 - 90 * 864e5);
+  const acc30 = r30.length > 0 ? r30.filter((r) => r.pnlUsdt > 0).length / r30.length * 100 : 0;
+  const acc90 = r90.length > 0 ? r90.filter((r) => r.pnlUsdt > 0).length / r90.length * 100 : 0;
+  s.economicEdgeDecay = Math.round(acc30 - acc90);
+  s.emotionalEdgeDecay = Math.round(acc30 - acc90);
+  if (s.economicEdgeDecay < -10) {
+    s.economicModelWeight = Math.max(20, s.economicModelWeight - 1);
+  } else if (s.economicEdgeDecay > 5) {
+    s.economicModelWeight = Math.min(80, s.economicModelWeight + 0.5);
+  }
+}
+function _evaluatePhase() {
+  const s = _state4;
+  if (s.phase === 4) {
+    const shouldLock = s.combinedReliability < 58 || s.portfolioContribution < -2 || s.economicEdgeDecay < -15 && s.emotionalEdgeDecay < -15;
+    if (shouldLock) {
+      s.phase = 2;
+      s.status = "VALIDATING";
+      s.currentWeight = 0;
+      s.autoLocked = true;
+      s.autoLockReason = s.combinedReliability < 58 ? `G\xFCvenilirlik d\xFC\u015Ft\xFC (%${s.combinedReliability})` : s.portfolioContribution < -2 ? "Portf\xF6y katk\u0131s\u0131 negatif" : "Edge decay \u2014 sinyal bozuldu";
+      logger.warn({ reason: s.autoLockReason }, "hil: otomatik kilit");
+      return;
+    }
+  }
+  if (s.phase === 0 && s.totalRecords >= 50) {
+    s.phase = 1;
+    s.status = "LEARNING";
+    logger.info("hil: Faz 0 \u2192 1");
+  }
+  if (s.phase === 1 && s.totalPredictions >= 100 && s.observationDays >= 7) {
+    s.phase = 2;
+    s.status = "VALIDATING";
+    logger.info("hil: Faz 1 \u2192 2");
+  }
+  const checks = [
+    { label: "Combined Reliability \u2265 65", met: s.combinedReliability >= 65, value: `%${s.combinedReliability}` },
+    { label: "Tahmin Say\u0131s\u0131 \u2265 500", met: s.resolvedPredictions >= 500, value: `${s.resolvedPredictions}` },
+    { label: "G\xF6zlem \u2265 90 g\xFCn", met: s.observationDays >= 90, value: `${s.observationDays} g\xFCn` },
+    { label: "Portf\xF6y Katk\u0131s\u0131 > 0", met: s.portfolioContribution > 0, value: `%${s.portfolioContribution.toFixed(1)}` },
+    { label: "Expected Value > 0", met: s.expectedValue > 0, value: s.expectedValue.toFixed(3) },
+    { label: "Data Quality \u2265 60", met: s.dataQualityScore >= 60, value: `%${s.dataQualityScore}` },
+    { label: "Edge Decay > -10", met: s.economicEdgeDecay > -10, value: `${s.economicEdgeDecay}pp` }
+  ];
+  s.activationChecks = checks;
+  s.activationReady = checks.every((c) => c.met);
+  if (s.phase === 2 && s.activationReady) {
+    s.phase = 3;
+    s.status = "READY";
+    logger.info("hil: Faz 2 \u2192 3 (READY)");
+  }
+  if (s.phase === 3 && !s.activationReady) {
+    s.phase = 2;
+    s.status = "VALIDATING";
+  }
+  if (s.phase === 3 && s.manualInfluence && s.activationReady) {
+    s.phase = 4;
+    s.status = "ACTIVE";
+    s.autoLocked = false;
+    s.autoLockReason = "";
+    logger.info("hil: Faz 3 \u2192 4 (ACTIVE)");
+  }
+  s.currentWeight = _computeWeight();
+}
+function _computeWeight() {
+  if (_state4.phase < 4 || !_state4.manualInfluence || _state4.autoLocked) return 0;
+  const r = _state4.combinedReliability;
+  if (r >= 85) return 0.25;
+  if (r >= 80) return 0.2;
+  if (r >= 75) return 0.15;
+  if (r >= 70) return 0.1;
+  if (r >= 65) return 0.05;
+  return 0;
+}
+function _generateLearningReport(record, nie) {
+  if (_state4.phase < 2) return {};
+  const ctx = record.ctx;
+  const win = record.pnlUsdt > 0;
+  const reports = {};
+  reports.featureContribution = _computeFeatureContribution(ctx, win);
+  const surprise = _detectSurprise(ctx, win, nie);
+  reports.isSurprise = surprise.isSurprise;
+  reports.surpriseReason = surprise.reason;
+  if (surprise.isSurprise) {
+    _state4.surpriseCount++;
+    if (win) _state4.surpriseCorrect++;
+    _state4.surpriseHandlingScore = Math.round(
+      _state4.surpriseCorrect / _state4.surpriseCount * 100
+    );
+  }
+  const mem = _coinRegimeMemory[record.coin]?.[record.regime];
+  if (mem && mem.samples >= 5) {
+    if (ctx.panicProbability > 70) {
+      const rate = Math.round(mem.panicRecoveryRate * 100);
+      reports.emotionalLearning = `${record.coin} ${record.regime}: Panik sonras\u0131 toparlanma %${rate} (${mem.samples} \xF6rnek)`;
+    } else if (ctx.fearGreed < 30) {
+      const rate = Math.round(mem.fearLowWinRate * 100);
+      reports.emotionalLearning = `${record.coin} ${record.regime}: D\xFC\u015F\xFCk fear'da win rate %${rate}`;
+    } else if (ctx.fearGreed > 70) {
+      const rate = Math.round(mem.fearHighWinRate * 100);
+      reports.emotionalLearning = `${record.coin} ${record.regime}: Y\xFCksek greed'de win rate %${rate}`;
+    } else {
+      reports.emotionalLearning = `${ctx.dominantEmotion} duygusu bu i\u015Flemde ${win ? "destekleyici" : "yan\u0131lt\u0131c\u0131"} oldu`;
+    }
+  } else {
+    if (ctx.panicProbability > 70 && win) reports.emotionalLearning = `Y\xFCksek panik ra\u011Fmen kazand\u0131 \u2014 haf\u0131zaya eklendi`;
+    else if (ctx.fearGreed < 25 && win) reports.emotionalLearning = `A\u015F\u0131r\u0131 korku dip f\u0131rsat\u0131yd\u0131 \u2014 contrarian do\u011Fruland\u0131`;
+    else if (ctx.fearGreed > 75 && !win) reports.emotionalLearning = `A\u015F\u0131r\u0131 iyimserlik tepe i\u015Fareti verdi`;
+    else reports.emotionalLearning = `${ctx.dominantEmotion} ${win ? "destek" : "risk"} fakt\xF6r\xFCyd\xFC`;
+  }
+  if (ctx.fundingRate > 0.04 && !win) {
+    reports.economicLearning = `A\u015F\u0131r\u0131 funding (%${ctx.fundingRate.toFixed(4)}) squeeze riski \u2014 model uyard\u0131`;
+  } else if (ctx.breadthPct < 20 && !win) {
+    reports.economicLearning = `D\xFC\u015F\xFCk breadth (%${ctx.breadthPct}) piyasa zay\u0131fl\u0131\u011F\u0131n\u0131 g\xF6steriyordu`;
+  } else if (ctx.narrativeScore > 70 && win) {
+    reports.economicLearning = `G\xFC\xE7l\xFC narrative (${ctx.narrativeScore}) fiyat hareketini destekledi`;
+  } else if (mem && mem.samples >= 10) {
+    reports.economicLearning = `${record.coin}/${record.regime}: A\u011F\u0131rl\u0131kl\u0131 win rate %${mem.weightedWinRate} (${mem.samples} \xF6rnek, zaman a\u011F\u0131rl\u0131kl\u0131)`;
+  } else {
+    reports.economicLearning = `Breadth %${ctx.breadthPct}, funding ${ctx.fundingRate.toFixed(4)}% \u2014 veri biriktirildi`;
+  }
+  if (nie && nie.headlines.length > 0) {
+    const avgNCI = nie.avgNCI;
+    const manipHigh = nie.manipRisk > 50;
+    const nciHigh = avgNCI >= 65;
+    const predicted = nie.headlines[0]?.impactPredicted ?? 0;
+    const actual = record.pnlPct / 100;
+    const error = Math.abs(predicted - actual);
+    if (error > 0.3 && nciHigh) reports.newsLearning = `G\xFCvenilir haber (NCI:${avgNCI}) yan\u0131ltt\u0131 \u2014 pattern stats g\xFCncellendi, a\u011F\u0131rl\u0131k d\xFC\u015F\xFCr\xFCl\xFCyor`;
+    else if (error < 0.15 && nciHigh) reports.newsLearning = `G\xFCvenilir haber (NCI:${avgNCI}) tahminini do\u011Frulad\u0131 \u2014 model kalibre edildi`;
+    else if (manipHigh) reports.newsLearning = `Manip\xFClasyon riski %${nie.manipRisk} \u2014 sinyal g\xFCvensiz, d\xFC\u015F\xFCk katk\u0131`;
+    else reports.newsLearning = `${nie.headlines.length} haber, NCI:${avgNCI} \u2014 veri kalitesi: %${ctx.dataQuality}`;
+    const newsImpact = error < 0.2 ? 0.1 : error < 0.4 ? 0.05 : -0.05;
+    const baseImpact = ctx.narrativeScore > 55 === win ? 0.15 : -0.08;
+    const surpriseAdj = surprise.isSurprise ? win ? 0.05 : -0.05 : 0;
+    reports.learningImpact = Math.round((baseImpact + newsImpact + surpriseAdj) * 100) / 100;
+  } else {
+    const narrativeBullish = ctx.narrativeScore > 55;
+    reports.learningImpact = narrativeBullish === win ? 0.15 : -0.08;
+  }
+  const impact = reports.learningImpact ?? 0;
+  const alpha = 0.02;
+  _state4.emotionalModelWeight = Math.min(80, Math.max(20, _state4.emotionalModelWeight + impact * alpha * 100));
+  _state4.narrativeModelWeight = Math.min(80, Math.max(20, _state4.narrativeModelWeight + impact * 0.5 * alpha * 100));
+  const dq = _computeDataQuality(ctx);
+  _state4.dataQualityScore = Math.round(_state4.dataQualityScore * 0.95 + dq * 0.05);
+  const badConditions = ctx.panicProbability > 80 || ctx.breadthPct < 15 || ctx.fundingRate > 0.06;
+  const lowNCI = nie && nie.avgNCI < 40;
+  const lowDataQuality = dq < 40;
+  reports.wouldOpenAgain = !badConditions && !lowNCI && !lowDataQuality || win;
+  reports.wouldOpenAgainReason = (badConditions || lowNCI || lowDataQuality) && !win ? [
+    badConditions ? `Ko\u015Fullar k\xF6t\xFCyd\xFC: panik %${ctx.panicProbability}, breadth %${ctx.breadthPct}` : "",
+    lowNCI && nie ? `D\xFC\u015F\xFCk haber g\xFCvenilirli\u011Fi (NCI:${nie.avgNCI})` : "",
+    lowDataQuality ? `Veri kalitesi d\xFC\u015F\xFCkt\xFC (%${dq})` : ""
+  ].filter(Boolean).join(" \xB7 ") : win ? "Kazand\u0131rd\u0131" : "Ko\u015Fullar uygundu";
+  return reports;
+}
+function recordMissedOpportunity(params) {
+  const id2 = `missed_${Date.now()}`;
+  const entry = { id: id2, ts: Date.now(), resolved: false, ...params };
+  _state4.missedOpportunityCount++;
+  try {
+    appendFileSync2(MISSED_FILE, JSON.stringify(entry) + "\n", "utf-8");
+  } catch {
+  }
+  return id2;
+}
+function resolveMissedOpportunity(id2, priceAfter24h, priceAtMiss) {
+  try {
+    if (!existsSync2(MISSED_FILE)) return;
+    const lines = readFileSync7(MISSED_FILE, "utf-8").trim().split("\n").filter(Boolean);
+    const updated = lines.map((l) => {
+      try {
+        const e = JSON.parse(l);
+        if (e.id !== id2 || e.resolved) return l;
+        const change = (priceAfter24h - priceAtMiss) / priceAtMiss * 100;
+        e.priceAfter24h = priceAfter24h;
+        e.wouldHaveWon = change > 0.5;
+        e.profitMissed = Math.round(change * 100) / 100;
+        e.resolved = true;
+        if (e.wouldHaveWon) _state4.missedWouldHaveWon++;
+        return JSON.stringify(e);
+      } catch {
+        return l;
+      }
+    });
+    writeFileSync7(MISSED_FILE, updated.join("\n") + "\n", "utf-8");
+  } catch {
+  }
+}
+function recordHILTrade(params) {
+  const badges = [params.side === "live" ? "LIVE" : "SHADOW"];
+  if (_state4.phase >= 4 && _state4.manualInfluence) badges.push("HUMAN");
+  if (_state4.phase >= 2) badges.push("LEARNING");
+  const sellTs = new Date(params.sellTimestamp).getTime() || Date.now();
+  const nie = getNewsContextForTrade(params.coin, sellTs, 6);
+  const ctxWithQuality = {
+    fearGreed: params.fearGreed,
+    fundingRate: params.fundingRate,
+    breadthPct: params.breadthPct,
+    btcChange24h: params.btcChange24h,
+    narrativeScore: params.narrativeScore,
+    dominantEmotion: params.dominantEmotion,
+    panicProbability: params.panicProbability,
+    liquidityScore: params.liquidityScore,
+    newsSources: params.newsSources ?? [],
+    totalHeadlines: params.totalHeadlines ?? 0,
+    dataQuality: 0
+  };
+  ctxWithQuality.dataQuality = _computeDataQuality(ctxWithQuality);
+  const record = {
+    id: `hil_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+    ts: Date.now(),
+    badges,
+    ctx: ctxWithQuality,
+    ...params
+  };
+  Object.assign(record, _generateLearningReport(record, nie));
+  try {
+    resolveNewsEvents(params.coin, sellTs, params.pnlPct);
+  } catch {
+  }
+  _recentRecords.unshift(record);
+  if (_recentRecords.length > 500) _recentRecords = _recentRecords.slice(0, 500);
+  try {
+    appendFileSync2(FEED_FILE, JSON.stringify(record) + "\n", "utf-8");
+  } catch {
+  }
+  _state4.totalRecords++;
+  if (params.side === "live") _state4.liveCount++;
+  else _state4.shadowCount++;
+  if (!_state4.firstRecordAt) _state4.firstRecordAt = Date.now();
+  _state4.observationDays = Math.floor(
+    (Date.now() - (_state4.firstRecordAt ?? Date.now())) / 864e5
+  );
+  _updateCoinRegimeMemory(record);
+  _updateNewsPatternStats(record, nie);
+  _updateAccuracy();
+  _evaluatePhase();
+  _state4.updatedAt = Date.now();
+  _saveState();
+}
+function recordHILPrediction(params) {
+  if (_state4.phase < 1) return "";
+  const id2 = `pred_${Date.now()}_${Math.random().toString(36).slice(2, 4)}`;
+  const pred = { id: id2, ts: Date.now(), resolved: false, ...params };
+  try {
+    mkdirSync7(HIL_DIR, { recursive: true });
+    appendFileSync2(PRED_FILE, JSON.stringify(pred) + "\n", "utf-8");
+    _state4.totalPredictions++;
+    _saveState();
+  } catch {
+  }
+  return id2;
+}
+function resolveHILPrediction(id2, actualChange24h) {
+  try {
+    if (!existsSync2(PRED_FILE)) return;
+    const lines = readFileSync7(PRED_FILE, "utf-8").trim().split("\n").filter(Boolean);
+    let found = false;
+    const updated = lines.map((l) => {
+      try {
+        const p = JSON.parse(l);
+        if (p.id !== id2 || p.resolved) return l;
+        const actual = actualChange24h > 1 ? "UP" : actualChange24h < -1 ? "DOWN" : "NEUTRAL";
+        p.resolved = true;
+        p.correct = p.direction === actual;
+        p.actualChange = actualChange24h;
+        p.resolvedAt = Date.now();
+        _state4.resolvedPredictions++;
+        if (p.correct) _state4.correctPredictions++;
+        if (p.type === "ECONOMIC") {
+          _state4.economicTotal++;
+          if (p.correct) _state4.economicCorrect++;
+        } else if (p.type === "EMOTIONAL") {
+          _state4.emotionalTotal++;
+          if (p.correct) _state4.emotionalCorrect++;
+        }
+        _updateCalibrationScore(p.confidence, p.correct);
+        found = true;
+        return JSON.stringify(p);
+      } catch {
+        return l;
+      }
+    });
+    if (found) {
+      writeFileSync7(PRED_FILE, updated.join("\n") + "\n", "utf-8");
+      _updateAccuracy();
+      _evaluatePhase();
+      _saveState();
+    }
+  } catch {
+  }
+}
+function _updateCalibrationScore(reportedConfidence, correct) {
+  void reportedConfidence;
+  void correct;
+  try {
+    if (!existsSync2(PRED_FILE)) return;
+    const lines = readFileSync7(PRED_FILE, "utf-8").trim().split("\n").filter(Boolean);
+    const resolved = lines.map((l) => JSON.parse(l)).filter((p) => p.resolved && p.confidence >= 75);
+    if (resolved.length >= 20) {
+      const actualAcc = resolved.filter((p) => p.correct).length / resolved.length * 100;
+      const avgConf = resolved.reduce((s, p) => s + p.confidence, 0) / resolved.length;
+      const error = Math.abs(avgConf - actualAcc);
+      _state4.calibrationScore = Math.round(Math.max(0, 100 - error * 2));
+    }
+  } catch {
+  }
+}
+function getHILSlotMultiplier(narrativeEdge, liquidityScore) {
+  if (_state4.phase < 4 || !_state4.manualInfluence || _state4.autoLocked) return 1;
+  const w = _state4.currentWeight;
+  if (w === 0) return 1;
+  const boost = narrativeEdge > 50 ? w : narrativeEdge < -50 ? -w : 0;
+  const qualityMult = _state4.dataQualityScore >= 70 ? 1 : 0.6;
+  void liquidityScore;
+  return Math.min(1.25, Math.max(0.75, 1 + boost * qualityMult));
+}
+function setHILManualInfluence(enabled) {
+  if (enabled && !_state4.activationReady) {
+    const unmet = _state4.activationChecks.filter((c) => !c.met).map((c) => c.label).join(", ");
+    return { ok: false, reason: `\u015Eartlar sa\u011Flanmad\u0131: ${unmet}` };
+  }
+  _state4.manualInfluence = enabled;
+  _state4.autoLocked = false;
+  _state4.autoLockReason = "";
+  _evaluatePhase();
+  _saveState();
+  return { ok: true, reason: enabled ? "HIL aktif" : "HIL pasif" };
+}
+function getHILState() {
+  return { ..._state4 };
+}
+function getHILFeed(limit = 15) {
+  return _recentRecords.slice(0, Math.min(limit, 500));
+}
+function getHILPredictions(limit = 20) {
+  try {
+    if (!existsSync2(PRED_FILE)) return [];
+    const lines = readFileSync7(PRED_FILE, "utf-8").trim().split("\n").filter(Boolean);
+    return lines.slice(-limit).reverse().map((l) => JSON.parse(l));
+  } catch {
+    return [];
+  }
+}
+function getCoinRegimeMemory() {
+  return { ..._coinRegimeMemory };
+}
+function getNewsPatternStats() {
+  return { ..._newsPatternStats };
+}
+function getMissedOpportunities(limit = 20) {
+  try {
+    if (!existsSync2(MISSED_FILE)) return [];
+    const lines = readFileSync7(MISSED_FILE, "utf-8").trim().split("\n").filter(Boolean);
+    return lines.slice(-limit).reverse().map((l) => JSON.parse(l));
+  } catch {
+    return [];
+  }
+}
+function _saveState() {
+  try {
+    mkdirSync7(HIL_DIR, { recursive: true });
+    writeFileSync7(STATE_FILE2, JSON.stringify(_state4, null, 2), "utf-8");
+  } catch {
+  }
+}
+var DATA_DIR7, HIL_DIR, STATE_FILE2, FEED_FILE, PRED_FILE, MEMORY_FILE, MISSED_FILE, PATTERN_FILE, PHASE_STATUS, _state4, _recentRecords, _coinRegimeMemory, _newsPatternStats;
+var init_hil_engine = __esm({
+  "src/lib/hil-engine.ts"() {
+    "use strict";
+    init_logger();
+    init_nie_engine();
+    DATA_DIR7 = join8(dirname7(fileURLToPath7(import.meta.url)), "..", "data");
+    HIL_DIR = join8(DATA_DIR7, "hil");
+    STATE_FILE2 = join8(HIL_DIR, "state.json");
+    FEED_FILE = join8(HIL_DIR, "trade-feed.jsonl");
+    PRED_FILE = join8(HIL_DIR, "predictions.jsonl");
+    MEMORY_FILE = join8(HIL_DIR, "coin-regime-memory.json");
+    MISSED_FILE = join8(HIL_DIR, "missed-opportunities.jsonl");
+    PATTERN_FILE = join8(HIL_DIR, "news-pattern-stats.json");
+    PHASE_STATUS = {
+      0: "COLLECTING",
+      1: "LEARNING",
+      2: "VALIDATING",
+      3: "READY",
+      4: "ACTIVE"
+    };
+    _state4 = {
+      phase: 0,
+      status: "COLLECTING",
+      manualInfluence: false,
+      totalRecords: 0,
+      liveCount: 0,
+      shadowCount: 0,
+      totalPredictions: 0,
+      resolvedPredictions: 0,
+      correctPredictions: 0,
+      economicCorrect: 0,
+      economicTotal: 0,
+      emotionalCorrect: 0,
+      emotionalTotal: 0,
+      observationDays: 0,
+      firstRecordAt: null,
+      economicAccuracy: 0,
+      emotionalAccuracy: 0,
+      consistencyScore: 0,
+      combinedReliability: 0,
+      featureContributionScore: 50,
+      calibrationScore: 50,
+      surpriseHandlingScore: 50,
+      dataQualityScore: 80,
+      emotionalModelWeight: 50,
+      economicModelWeight: 50,
+      narrativeModelWeight: 50,
+      portfolioContribution: 0,
+      expectedValue: 0,
+      profitFactor: 0,
+      currentWeight: 0,
+      activationReady: false,
+      activationChecks: [],
+      autoLocked: false,
+      autoLockReason: "",
+      economicEdgeDecay: 0,
+      emotionalEdgeDecay: 0,
+      surpriseCount: 0,
+      surpriseCorrect: 0,
+      missedOpportunityCount: 0,
+      missedWouldHaveWon: 0,
+      updatedAt: Date.now()
+    };
+    _recentRecords = [];
+    _coinRegimeMemory = {};
+    _newsPatternStats = {};
+  }
+});
+
+// src/lib/narrative-engine.ts
+var narrative_engine_exports = {};
+__export(narrative_engine_exports, {
+  classifyNarrative: () => classifyNarrative,
+  closeShadowPosition: () => closeShadowPosition,
+  computeHumanBehavior: () => computeHumanBehavior,
+  computeNarrativeSignal: () => computeNarrativeSignal,
+  getNarrativeAccuracy: () => getNarrativeAccuracy,
+  getNarrativeMemory: () => getNarrativeMemory,
+  getRecentNarrativeEvents: () => getRecentNarrativeEvents,
+  getShadowPortfolio: () => getShadowPortfolio,
+  getShadowStats: () => getShadowStats,
+  getUnresolvedOldEvents: () => getUnresolvedOldEvents,
+  initNarrativeEngine: () => initNarrativeEngine,
+  isNarrativeLiveUnlocked: () => isNarrativeLiveUnlocked,
+  openShadowPosition: () => openShadowPosition,
+  recordNarrativeEvent: () => recordNarrativeEvent,
+  resolveNarrativeEvent: () => resolveNarrativeEvent
+});
+import { readFileSync as readFileSync8, writeFileSync as writeFileSync8, appendFileSync as appendFileSync3, mkdirSync as mkdirSync8, existsSync as existsSync3 } from "node:fs";
+import { join as join9, dirname as dirname8 } from "node:path";
+import { fileURLToPath as fileURLToPath8 } from "node:url";
+function initNarrativeEngine() {
+  try {
+    mkdirSync8(NARRATIVE_DIR, { recursive: true });
+    if (existsSync3(MEMORY_FILE2)) {
+      _memory = JSON.parse(readFileSync8(MEMORY_FILE2, "utf-8"));
+    }
+    if (existsSync3(SHADOW_FILE)) {
+      _shadowPortfolio = JSON.parse(readFileSync8(SHADOW_FILE, "utf-8"));
+    }
+    logger.info("narrative-engine: ba\u015Flat\u0131ld\u0131");
+  } catch {
+  }
+}
+function classifyNarrative(headline, body = "") {
+  const text = (headline + " " + body).toLowerCase();
+  let bestMatch = "UNKNOWN";
+  let bestScore = 0;
+  for (const [type, keywords] of Object.entries(NARRATIVE_KEYWORDS)) {
+    const score = keywords.filter((k) => text.includes(k)).length;
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = type;
+    }
+  }
+  return bestScore > 0 ? bestMatch : "UNKNOWN";
+}
+function computeHumanBehavior(positiveCount, negativeCount, totalVolume, priceChange24h) {
+  const total = positiveCount + negativeCount;
+  const posRatio = total > 0 ? positiveCount / total : 0.5;
+  const negRatio = 1 - posRatio;
+  const euphoriaScore = posRatio > 0.85 ? Math.round(posRatio * 100) : 0;
+  const fearScore = Math.round(
+    negRatio * 60 + (priceChange24h < -5 ? 30 : priceChange24h < -2 ? 15 : 0) + (totalVolume > 1e5 ? 10 : 0)
+  );
+  const fomoScore = Math.round(
+    posRatio * 40 + (priceChange24h > 5 ? 40 : priceChange24h > 2 ? 20 : 0)
+  );
+  const greedScore = Math.round(posRatio * 70 + (priceChange24h > 0 ? 20 : 0));
+  const capitulationScore = priceChange24h < -10 ? Math.round(fearScore * 0.8) : 0;
+  const denialScore = negRatio > 0.6 && priceChange24h > 0 ? 60 : 0;
+  const panicProbability = Math.min(100, Math.round(
+    fearScore * 0.5 + (totalVolume > 5e5 ? 20 : 0) + (priceChange24h < -8 ? 30 : 0)
+  ));
+  const scores = [
+    { name: "Korku", score: fearScore },
+    { name: "A\xE7g\xF6zl\xFCl\xFCk", score: greedScore },
+    { name: "FOMO", score: fomoScore },
+    { name: "Euphoria", score: euphoriaScore },
+    { name: "Teslimiyet", score: capitulationScore },
+    { name: "\u0130nkar", score: denialScore }
+  ];
+  const dominant = [...scores].sort((a, b2) => b2.score - a.score)[0];
+  const dominantEmotion = dominant.score > 12 ? dominant.name : "N\xF6tr";
+  return {
+    fearScore: Math.min(100, fearScore),
+    greedScore: Math.min(100, greedScore),
+    fomoScore: Math.min(100, fomoScore),
+    capitulationScore: Math.min(100, capitulationScore),
+    euphoriaScore: Math.min(100, euphoriaScore),
+    denialScore: Math.min(100, denialScore),
+    dominantEmotion,
+    panicProbability: Math.min(100, panicProbability)
+  };
+}
+function computeNarrativeSignal(coin, positiveCount, negativeCount, priceChange24h, _currentPrice, narrativeType) {
+  const total = positiveCount + negativeCount;
+  const posRatio = total > 0 ? positiveCount / total : 0.5;
+  const humanBehavior = computeHumanBehavior(positiveCount, negativeCount, total, priceChange24h);
+  const narrativeScore = Math.round((posRatio * 2 - 1) * 100);
+  const crowdScore = humanBehavior.greedScore - humanBehavior.fearScore;
+  const expectedDirection = narrativeScore > 20 ? 1 : narrativeScore < -20 ? -1 : 0;
+  const actualDirection = priceChange24h > 1 ? 1 : priceChange24h < -1 ? -1 : 0;
+  const priceReactionScore = expectedDirection === actualDirection ? 30 : expectedDirection === 0 ? 0 : -30;
+  const typeMemory = _memory.byType[narrativeType];
+  const historicalAccuracy = typeMemory?.count >= 10 ? typeMemory.accuracy : 50;
+  const narrativeEdge = Math.round(
+    narrativeScore * 0.3 + crowdScore * 0.2 + priceReactionScore * 0.25 + (historicalAccuracy - 50) * 0.5
+  );
+  const liveUnlocked = _memory.resolvedEvents >= 100 && _memory.overallAccuracy >= 65;
+  let slotMultiplier = 1;
+  if (liveUnlocked) {
+    if (narrativeEdge >= 60) slotMultiplier = 2;
+    else if (narrativeEdge >= 40) slotMultiplier = 1.5;
+    else if (narrativeEdge >= 20) slotMultiplier = 1.25;
+    else if (narrativeEdge <= -20) slotMultiplier = 0.5;
+  }
+  const reasoning = [
+    `${coin}: ${positiveCount.toLocaleString()} olumlu / ${negativeCount.toLocaleString()} olumsuz haber`,
+    `Narrative: ${narrativeType} (${narrativeScore > 0 ? "+" : ""}${narrativeScore})`,
+    `Dominant duygu: ${humanBehavior.dominantEmotion} (panik: %${humanBehavior.panicProbability})`,
+    `Fiyat tepkisi: ${priceReactionScore > 0 ? "g\xFC\xE7l\xFC \u2705" : priceReactionScore < 0 ? "zay\u0131f \u26A0\uFE0F" : "n\xF6tr"}`,
+    `Ge\xE7mi\u015F do\u011Fruluk: %${historicalAccuracy.toFixed(0)} (${typeMemory?.count ?? 0} olay)`,
+    `Narrative Edge: ${narrativeEdge} | Canl\u0131: ${liveUnlocked ? "\u2705 A\xE7\u0131k" : "\u{1F512} Kilitli (%65 gerekli)"}`
+  ].join("\n");
+  return {
+    coin,
+    narrativeScore,
+    crowdScore,
+    priceReactionScore,
+    historicalAccuracy,
+    narrativeEdge,
+    humanBehavior,
+    dominantNarrative: narrativeType,
+    liveUnlocked,
+    slotMultiplier,
+    reasoning
+  };
+}
+function recordNarrativeEvent(event) {
+  const id2 = `nav_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const full = { id: id2, ...event };
+  try {
+    mkdirSync8(NARRATIVE_DIR, { recursive: true });
+    appendFileSync3(EVENTS_FILE, JSON.stringify(full) + "\n", "utf-8");
+    _memory.totalEvents++;
+    _saveMemory();
+  } catch (err2) {
+    logger.warn({ err: err2 }, "narrative: kay\u0131t hatas\u0131");
+  }
+  return id2;
+}
+function openShadowPosition(params) {
+  const id2 = `shd_${Date.now()}`;
+  const entry = { id: id2, ts: Date.now(), status: "open", ...params };
+  _shadowPortfolio.push(entry);
+  _saveShadowPortfolio();
+  logger.info({ id: id2, coin: params.coin, direction: params.direction }, "narrative: shadow pozisyon a\xE7\u0131ld\u0131");
+  return id2;
+}
+function closeShadowPosition(id2, exitPrice) {
+  const pos = _shadowPortfolio.find((p) => p.id === id2);
+  if (!pos || pos.status === "closed") return;
+  const pnlPct = pos.direction === "LONG" ? (exitPrice - pos.entryPrice) / pos.entryPrice * 100 : (pos.entryPrice - exitPrice) / pos.entryPrice * 100;
+  const pnlUsdt = pos.sanal_usdt * (pnlPct / 100);
+  pos.exitPrice = exitPrice;
+  pos.pnlPct = Math.round(pnlPct * 100) / 100;
+  pos.pnlUsdt = Math.round(pnlUsdt * 100) / 100;
+  pos.status = "closed";
+  pos.closedAt = Date.now();
+  _saveShadowPortfolio();
+}
+function resolveNarrativeEvent(id2, price24h, price72h, price7d, priceAtEvent) {
+  try {
+    const lines = readFileSync8(EVENTS_FILE, "utf-8").trim().split("\n").filter(Boolean);
+    let resolved = false;
+    const updated = lines.map((line) => {
+      try {
+        const e = JSON.parse(line);
+        if (e.id !== id2) return line;
+        const change24h = (price24h - priceAtEvent) / priceAtEvent * 100;
+        const change72h = (price72h - priceAtEvent) / priceAtEvent * 100;
+        const change7d = (price7d - priceAtEvent) / priceAtEvent * 100;
+        const predicted = e.prediction.direction;
+        const actual = change24h > 1 ? "UP" : change24h < -1 ? "DOWN" : "NEUTRAL";
+        e.outcome = {
+          price24h,
+          price72h,
+          price7d,
+          change24h: Math.round(change24h * 100) / 100,
+          change72h: Math.round(change72h * 100) / 100,
+          change7d: Math.round(change7d * 100) / 100,
+          correct: predicted === actual,
+          resolvedAt: Date.now()
+        };
+        _updateMemory(e);
+        resolved = true;
+        return JSON.stringify(e);
+      } catch {
+        return line;
+      }
+    });
+    if (resolved) {
+      writeFileSync8(EVENTS_FILE, updated.join("\n") + "\n", "utf-8");
+      _memory.resolvedEvents++;
+      _memory.lastUpdated = Date.now();
+      _saveMemory();
+    }
+  } catch (err2) {
+    logger.warn({ err: err2 }, "narrative: resolve hatas\u0131");
+  }
+}
+function _updateMemory(event) {
+  if (!event.outcome) return;
+  if (!_memory.byType[event.type]) {
+    _memory.byType[event.type] = { count: 0, correct: 0, accuracy: 0, avgMove: 0 };
+  }
+  const typeStats = _memory.byType[event.type];
+  typeStats.count++;
+  if (event.outcome.correct) typeStats.correct++;
+  typeStats.accuracy = Math.round(typeStats.correct / typeStats.count * 100);
+  typeStats.avgMove = (typeStats.avgMove * (typeStats.count - 1) + event.outcome.change24h) / typeStats.count;
+  if (!_memory.byCoin[event.coin]) {
+    _memory.byCoin[event.coin] = { count: 0, correct: 0, accuracy: 0 };
+  }
+  const coinStats = _memory.byCoin[event.coin];
+  coinStats.count++;
+  if (event.outcome.correct) coinStats.correct++;
+  coinStats.accuracy = Math.round(coinStats.correct / coinStats.count * 100);
+  const allTypes = Object.values(_memory.byType);
+  const totalCount = allTypes.reduce((s, t) => s + t.count, 0);
+  const totalCorr = allTypes.reduce((s, t) => s + t.correct, 0);
+  _memory.overallAccuracy = totalCount > 0 ? Math.round(totalCorr / totalCount * 100) : 0;
+}
+function _saveMemory() {
+  try {
+    writeFileSync8(MEMORY_FILE2, JSON.stringify(_memory, null, 2), "utf-8");
+  } catch {
+  }
+}
+function _saveShadowPortfolio() {
+  try {
+    writeFileSync8(SHADOW_FILE, JSON.stringify(_shadowPortfolio.slice(-500), null, 2), "utf-8");
+  } catch {
+  }
+}
+function getNarrativeMemory() {
+  return { ..._memory };
+}
+function getShadowPortfolio() {
+  return [..._shadowPortfolio];
+}
+function getNarrativeAccuracy() {
+  return _memory.overallAccuracy;
+}
+function isNarrativeLiveUnlocked() {
+  return _memory.resolvedEvents >= 100 && _memory.overallAccuracy >= 65;
+}
+function getUnresolvedOldEvents(olderThanMs) {
+  try {
+    const cutoff = Date.now() - olderThanMs;
+    const lines = readFileSync8(EVENTS_FILE, "utf-8").trim().split("\n").filter(Boolean);
+    return lines.map((l) => {
+      try {
+        return JSON.parse(l);
+      } catch {
+        return null;
+      }
+    }).filter((e) => !!e && !e.outcome && e.ts < cutoff);
+  } catch {
+    return [];
+  }
+}
+function getRecentNarrativeEvents(limit = 20) {
+  try {
+    const lines = readFileSync8(EVENTS_FILE, "utf-8").trim().split("\n").filter(Boolean);
+    return lines.slice(-limit).reverse().map((l) => JSON.parse(l));
+  } catch {
+    return [];
+  }
+}
+function getShadowStats() {
+  const closed = _shadowPortfolio.filter((p) => p.status === "closed");
+  const wins = closed.filter((p) => (p.pnlUsdt ?? 0) > 0);
+  const totalPnl = closed.reduce((s, p) => s + (p.pnlUsdt ?? 0), 0);
+  return {
+    totalTrades: closed.length,
+    openTrades: _shadowPortfolio.filter((p) => p.status === "open").length,
+    winRate: closed.length > 0 ? Math.round(wins.length / closed.length * 100) : 0,
+    totalPnl: Math.round(totalPnl * 100) / 100,
+    avgPnl: closed.length > 0 ? Math.round(totalPnl / closed.length * 100) / 100 : 0
+  };
+}
+var DATA_DIR8, NARRATIVE_DIR, EVENTS_FILE, MEMORY_FILE2, SHADOW_FILE, _memory, _shadowPortfolio, NARRATIVE_KEYWORDS;
+var init_narrative_engine = __esm({
+  "src/lib/narrative-engine.ts"() {
+    "use strict";
+    init_logger();
+    DATA_DIR8 = join9(dirname8(fileURLToPath8(import.meta.url)), "..", "data");
+    NARRATIVE_DIR = join9(DATA_DIR8, "narrative");
+    EVENTS_FILE = join9(NARRATIVE_DIR, "events.jsonl");
+    MEMORY_FILE2 = join9(NARRATIVE_DIR, "memory.json");
+    SHADOW_FILE = join9(NARRATIVE_DIR, "shadow-portfolio.json");
+    _memory = {
+      byType: {},
+      byCoin: {},
+      totalEvents: 0,
+      resolvedEvents: 0,
+      overallAccuracy: 0,
+      lastUpdated: Date.now()
+    };
+    _shadowPortfolio = [];
+    NARRATIVE_KEYWORDS = {
+      ETF_APPROVAL: ["etf approved", "etf approval", "sec approves", "spot etf"],
+      ETF_REJECTION: ["etf rejected", "etf denial", "sec rejects", "denied etf"],
+      REGULATORY_POSITIVE: ["legal", "approved", "regulated", "compliance", "clarity"],
+      REGULATORY_NEGATIVE: ["ban", "illegal", "crackdown", "lawsuit", "sec charges"],
+      INSTITUTIONAL_BUY: ["blackrock", "fidelity", "buys", "accumulates", "investment"],
+      INSTITUTIONAL_SELL: ["sells", "dumps", "exits", "reduces exposure"],
+      FED_HAWKISH: ["rate hike", "tightening", "hawkish", "inflation fight"],
+      FED_DOVISH: ["rate cut", "dovish", "pivot", "easing", "pause"],
+      CPI_HIGH: ["cpi high", "inflation above", "hot inflation"],
+      CPI_LOW: ["cpi low", "inflation cools", "deflation"],
+      WHALE_ACCUMULATION: ["whale buys", "large transfer to wallet", "accumulation"],
+      WHALE_DISTRIBUTION: ["whale sells", "exchange inflow", "large transfer to exchange"],
+      EXCHANGE_HACK: ["hack", "exploit", "stolen", "security breach", "compromised"],
+      PROTOCOL_EXPLOIT: ["exploit", "vulnerability", "attack", "drain"],
+      PANIC_SELL: ["panic", "crash", "liquidation", "fear"],
+      FOMO_BUY: ["moon", "ath", "all time high", "fomo", "euphoria"]
+    };
+  }
+});
+
 // src/lib/news-collector.ts
 var news_collector_exports = {};
 __export(news_collector_exports, {
   getAllHeadlines: () => getAllHeadlines,
   getCoinSentiment: () => getCoinSentiment,
   getNewsCache: () => getNewsCache,
-  getNewsUsageStats: () => getNewsUsageStats,
-  isNewsBypassActive: () => isNewsBypassActive,
-  setNewsBypass: () => setNewsBypass,
-  setRssActive: () => setRssActive,
-  setTelegramActive: () => setTelegramActive,
   startNewsCollector: () => startNewsCollector,
-  stopNewsCollector: () => stopNewsCollector,
-  updateHumanBehaviorScore: () => updateHumanBehaviorScore,
-  updateNewsUsage: () => updateNewsUsage
+  stopNewsCollector: () => stopNewsCollector
 });
-import { readFileSync as readFileSync10, writeFileSync as writeFileSync10, existsSync as existsSync4, mkdirSync as mkdirSync10 } from "node:fs";
-import { join as join11, dirname as dirname10 } from "node:path";
-import { fileURLToPath as fileURLToPath10 } from "node:url";
 function storePriceSnapshot(coin, price) {
   if (!_priceHistory[coin]) _priceHistory[coin] = [];
   _priceHistory[coin].push({ ts: Date.now(), price });
@@ -365130,55 +366790,6 @@ async function fetchRedditTitles(coin) {
     }
   }
   return titles;
-}
-async function fetchGoogleNewsCoin(coin) {
-  const query = COIN_KEYWORDS[coin]?.[0] ?? coin.toLowerCase();
-  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query + " crypto")}&hl=en-US&gl=US&ceid=US:en`;
-  try {
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(1e4),
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; CryptoBotFeed/2.0)" }
-    });
-    if (!res.ok) return [];
-    const titles = extractTitlesFromRSS(await res.text());
-    if (titles.length > 0) logger.debug({ coin, count: titles.length }, "google-news: ba\u015Fl\u0131klar \xE7ekildi");
-    return titles;
-  } catch {
-    return [];
-  }
-}
-async function fetchYahooFinanceCoin(coin) {
-  const ticker = YAHOO_TICKER[coin];
-  if (!ticker) return [];
-  const url = `https://feeds.finance.yahoo.com/rss/2.0/headline?s=${ticker}&region=US&lang=en-US`;
-  try {
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(1e4),
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; ResearchBot/1.0)" }
-    });
-    if (!res.ok) return [];
-    const titles = extractTitlesFromRSS(await res.text());
-    if (titles.length > 0) logger.debug({ coin, count: titles.length }, "yahoo-finance: ba\u015Fl\u0131klar \xE7ekildi");
-    return titles;
-  } catch {
-    return [];
-  }
-}
-async function fetchInvestingCoin(coin) {
-  const keyword = COIN_KEYWORDS[coin]?.[0] ?? coin.toLowerCase();
-  const url = `https://news.google.com/rss/search?q=site:investing.com+${encodeURIComponent(keyword)}&hl=en-US&gl=US&ceid=US:en`;
-  try {
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(1e4),
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; CryptoBotFeed/2.0)" }
-    });
-    if (!res.ok) return [];
-    const titles = extractTitlesFromRSS(await res.text());
-    if (titles.length > 0) logger.debug({ coin, count: titles.length }, "investing.com: ba\u015Fl\u0131klar \xE7ekildi");
-    return titles;
-  } catch {
-    return [];
-  }
 }
 async function fetchBinanceNews(coin) {
   try {
@@ -365311,21 +366922,13 @@ async function collectAll() {
         const redditTitles = await fetchRedditTitles(coin);
         const binanceTitles = await fetchBinanceNews(coin);
         const twitterTitles = await fetchTwitterBypass(coin);
-        const [googleTitles, yahooTitles, investingTitles] = await Promise.all([
-          fetchGoogleNewsCoin(coin),
-          fetchYahooFinanceCoin(coin),
-          fetchInvestingCoin(coin)
-        ]);
         const allCoinTitles = [
           ...rssTitles,
           ...redditTitles,
           ...binanceTitles,
-          ...twitterTitles,
-          ...googleTitles,
-          ...yahooTitles,
-          ...investingTitles
+          ...twitterTitles
         ];
-        if (allCoinTitles.length < 3) {
+        if (allCoinTitles.length < 5) {
           logger.debug({ coin, count: allCoinTitles.length }, "news-collector: yetersiz ba\u015Fl\u0131k");
           continue;
         }
@@ -365474,236 +367077,14 @@ function getCoinSentiment(coin) {
   const score = c.total > 0 ? Math.round(50 + (c.positive - c.negative) / c.total * 50) : 50;
   return { ...c, sentimentScore: score };
 }
-function loadNewsStats() {
-  try {
-    if (!existsSync4(NEWS_STATS_FILE)) return createInitialStats();
-    return JSON.parse(readFileSync10(NEWS_STATS_FILE, "utf-8"));
-  } catch {
-    return createInitialStats();
-  }
-}
-function saveNewsStats(stats) {
-  ensureDir();
-  writeFileSync10(NEWS_STATS_FILE, JSON.stringify(stats, null, 2), "utf-8");
-}
-function createInitialStats() {
-  return {
-    lastCollectAt: (/* @__PURE__ */ new Date()).toISOString(),
-    totalArticles: 0,
-    usedArticles: 0,
-    unusedArticles: 0,
-    bySource: {},
-    byCoin: {},
-    telegramActive: false,
-    redditActive: false,
-    rssActive: true,
-    bypassActive: false,
-    usageRatio: 0
-  };
-}
-async function fetchAlternativeSources() {
-  const results = [];
-  try {
-    const subreddits = ["CryptoCurrency", "Bitcoin", "ethtrader", "XRP", "Solana"];
-    for (const sub of subreddits) {
-      try {
-        const res = await fetch(`https://www.reddit.com/r/${sub}/hot.json?limit=5`, {
-          headers: { "User-Agent": "KriptoBot/6.0" },
-          signal: AbortSignal.timeout(5e3)
-        });
-        if (!res.ok) continue;
-        const data2 = await res.json();
-        const posts = data2.data?.children ?? [];
-        for (const post of posts) {
-          const p = post.data;
-          if (!p?.title) continue;
-          let detectedCoin = "BTC";
-          const titleLower = p.title.toLowerCase();
-          for (const [c, keywords] of Object.entries(COIN_KEYWORDS)) {
-            if (keywords.some((k) => titleLower.includes(k.toLowerCase()))) {
-              detectedCoin = c;
-              break;
-            }
-          }
-          let sentiment = 0;
-          const posWords = ["bull", "pump", "moon", "gain", "rise", "up", "green", "breakout", "rally"];
-          const negWords = ["bear", "dump", "crash", "fall", "down", "red", "bearish", "fud", "scam"];
-          posWords.forEach((w) => {
-            if (titleLower.includes(w)) sentiment += 0.3;
-          });
-          negWords.forEach((w) => {
-            if (titleLower.includes(w)) sentiment -= 0.3;
-          });
-          sentiment = Math.max(-1, Math.min(1, sentiment));
-          results.push({
-            source: `reddit/r/${sub}`,
-            headline: p.title,
-            coin: detectedCoin,
-            sentiment,
-            url: p.url || `https://reddit.com${p.url}`,
-            timestamp: p.created_utc ? new Date(p.created_utc * 1e3).toISOString() : (/* @__PURE__ */ new Date()).toISOString()
-          });
-        }
-      } catch {
-      }
-    }
-  } catch (err2) {
-    logger.warn({ err: err2 }, "Reddit bypass fetch failed");
-  }
-  try {
-    const altFeeds = [
-      "https://rsshub.app/twitter/user/elonmusk",
-      // Elon Musk tweets
-      "https://rsshub.app/twitter/user/Binance"
-      // Binance tweets
-    ];
-    for (const feed of altFeeds) {
-      try {
-        const res = await fetch(feed, { signal: AbortSignal.timeout(5e3) });
-        if (!res.ok) continue;
-        const text = await res.text();
-        const items = text.match(/<item>[\s\S]*?<\/item>/g) ?? [];
-        for (const item of items.slice(0, 3)) {
-          const title = item.match(/<title>(.*?)<\/title>/)?.[1] ?? "No title";
-          const link = item.match(/<link>(.*?)<\/link>/)?.[1] ?? "";
-          let detectedCoin = "BTC";
-          const titleLower = title.toLowerCase();
-          for (const [c, keywords] of Object.entries(COIN_KEYWORDS)) {
-            if (keywords.some((k) => titleLower.includes(k.toLowerCase()))) {
-              detectedCoin = c;
-              break;
-            }
-          }
-          let sentiment = 0;
-          const posWords = ["bull", "pump", "moon", "gain", "rise", "up", "green"];
-          const negWords = ["bear", "dump", "crash", "fall", "down", "red", "fud"];
-          posWords.forEach((w) => {
-            if (titleLower.includes(w)) sentiment += 0.3;
-          });
-          negWords.forEach((w) => {
-            if (titleLower.includes(w)) sentiment -= 0.3;
-          });
-          sentiment = Math.max(-1, Math.min(1, sentiment));
-          results.push({
-            source: "twitter/rss",
-            headline: title.replace(/<![CDATA[|]]>/g, ""),
-            coin: detectedCoin,
-            sentiment,
-            url: link,
-            timestamp: (/* @__PURE__ */ new Date()).toISOString()
-          });
-        }
-      } catch {
-      }
-    }
-  } catch (err2) {
-    logger.warn({ err: err2 }, "Twitter RSS bypass failed");
-  }
-  try {
-    const res = await fetch("https://api.crypto-panic.com/api/v1/posts/?auth_token=demo&public=true", {
-      signal: AbortSignal.timeout(5e3)
-    });
-    if (res.ok) {
-      const data2 = await res.json();
-      const posts = data2.results ?? [];
-      for (const post of posts.slice(0, 10)) {
-        const coin = post.currencies?.[0]?.code?.toUpperCase() ?? "BTC";
-        const titleLower = post.title.toLowerCase();
-        let sentiment = 0;
-        const posWords = ["bull", "pump", "moon", "gain", "rise", "up", "green", "breakout"];
-        const negWords = ["bear", "dump", "crash", "fall", "down", "red", "bearish", "fud"];
-        posWords.forEach((w) => {
-          if (titleLower.includes(w)) sentiment += 0.3;
-        });
-        negWords.forEach((w) => {
-          if (titleLower.includes(w)) sentiment -= 0.3;
-        });
-        sentiment = Math.max(-1, Math.min(1, sentiment));
-        results.push({
-          source: "cryptopanic",
-          headline: post.title,
-          coin,
-          sentiment,
-          url: post.url,
-          timestamp: post.created_at || (/* @__PURE__ */ new Date()).toISOString()
-        });
-      }
-    }
-  } catch {
-  }
-  if (results.length > 0) {
-    ensureDir();
-    writeFileSync10(BYPASS_CACHE_FILE, JSON.stringify({
-      fetchedAt: (/* @__PURE__ */ new Date()).toISOString(),
-      articles: results
-    }, null, 2), "utf-8");
-  }
-  return results;
-}
-function getNewsUsageStats() {
-  return loadNewsStats();
-}
-function updateNewsUsage(article) {
-  const stats = loadNewsStats();
-  stats.totalArticles += 1;
-  if (article.used) {
-    stats.usedArticles += 1;
-  } else {
-    stats.unusedArticles += 1;
-  }
-  if (!stats.bySource[article.source]) {
-    stats.bySource[article.source] = { fetched: 0, used: 0 };
-  }
-  stats.bySource[article.source].fetched += 1;
-  if (article.used) stats.bySource[article.source].used += 1;
-  if (!stats.byCoin[article.coin]) {
-    stats.byCoin[article.coin] = { mentions: 0, signals: 0 };
-  }
-  stats.byCoin[article.coin].mentions += 1;
-  if (article.used) stats.byCoin[article.coin].signals += 1;
-  stats.usageRatio = stats.totalArticles > 0 ? Math.round(stats.usedArticles / stats.totalArticles * 100) : 0;
-  stats.lastCollectAt = (/* @__PURE__ */ new Date()).toISOString();
-  saveNewsStats(stats);
-}
-function updateHumanBehaviorScore(scores) {
-  const stats = loadNewsStats();
-  stats.humanBehaviorScore = scores;
-  saveNewsStats(stats);
-}
-function setRssActive(active2) {
-  const stats = loadNewsStats();
-  stats.rssActive = active2;
-  saveNewsStats(stats);
-}
-function setTelegramActive(active2) {
-  const stats = loadNewsStats();
-  stats.telegramActive = active2;
-  saveNewsStats(stats);
-}
-function setNewsBypass(active2) {
-  const stats = loadNewsStats();
-  stats.bypassActive = active2;
-  if (active2) {
-    stats.lastBypassAt = (/* @__PURE__ */ new Date()).toISOString();
-    fetchAlternativeSources().then((articles) => {
-      logger.info({ count: articles.length }, "Alternatif haber kaynaklar\u0131ndan veri \xE7ekildi");
-    }).catch((err2) => {
-      logger.warn({ err: err2 }, "Alternatif kaynak fetch hatas\u0131");
-    });
-  }
-  saveNewsStats(stats);
-}
-function isNewsBypassActive() {
-  return loadNewsStats().bypassActive;
-}
-var COINS, COLLECT_INTERVAL, RESOLVE_AFTER_MS, COIN_KEYWORDS, COINGECKO_ID, RSS_FEEDS, POS_WORDS, NEG_WORDS, _cache, _timer, _allTitles, _priceHistory, YAHOO_TICKER, NITTER_INSTANCES, _NEWS_DATA_DIR, DATA_DIR10, ensureDir, NEWS_STATS_FILE, BYPASS_CACHE_FILE;
+var COINS, COLLECT_INTERVAL, RESOLVE_AFTER_MS, COIN_KEYWORDS, COINGECKO_ID, RSS_FEEDS, POS_WORDS, NEG_WORDS, _cache, _timer, _allTitles, _priceHistory, NITTER_INSTANCES;
 var init_news_collector = __esm({
   "src/lib/news-collector.ts"() {
     "use strict";
     init_logger();
     init_narrative_engine();
     init_nie_engine();
-    COINS = ["BTC", "ETH", "XRP", "SOL", "BNB", "DOGE", "ADA", "NEAR", "AVAX", "LINK", "DOT", "FIL"];
+    COINS = ["BTC", "ETH", "XRP", "SOL", "BNB", "DOGE"];
     COLLECT_INTERVAL = 30 * 6e4;
     RESOLVE_AFTER_MS = 26 * 60 * 6e4;
     COIN_KEYWORDS = {
@@ -365712,13 +367093,7 @@ var init_news_collector = __esm({
       XRP: ["xrp", "ripple", "sec ripple"],
       SOL: ["solana", "sol price", "solana network"],
       BNB: ["bnb", "binance", "changpeng", " cz "],
-      DOGE: ["dogecoin", "doge", "elon musk"],
-      ADA: ["cardano", "ada", "hoskinson"],
-      NEAR: ["near protocol", "near network", "nearusdt"],
-      AVAX: ["avalanche", "avax"],
-      LINK: ["chainlink", "link oracle"],
-      DOT: ["polkadot", " dot ", "parachain"],
-      FIL: ["filecoin", " fil ", "ipfs"]
+      DOGE: ["dogecoin", "doge", "elon musk"]
     };
     COINGECKO_ID = {
       BTC: "bitcoin",
@@ -365726,16 +367101,9 @@ var init_news_collector = __esm({
       XRP: "ripple",
       SOL: "solana",
       BNB: "binancecoin",
-      DOGE: "dogecoin",
-      ADA: "cardano",
-      NEAR: "near",
-      AVAX: "avalanche-2",
-      LINK: "chainlink",
-      DOT: "polkadot",
-      FIL: "filecoin"
+      DOGE: "dogecoin"
     };
     RSS_FEEDS = [
-      // Kripto-özgü RSS
       "https://cointelegraph.com/rss",
       "https://decrypt.co/feed",
       "https://coindesk.com/arc/outboundfeeds/rss/",
@@ -365743,29 +367111,7 @@ var init_news_collector = __esm({
       "https://theblock.co/rss.xml",
       "https://cryptoslate.com/feed/",
       "https://ambcrypto.com/feed/",
-      "https://cryptopotato.com/feed/",
-      "https://beincrypto.com/feed/",
-      "https://coinjournal.net/feed/",
-      // Yahoo Finance — kripto haberleri + analizler
-      "https://finance.yahoo.com/rss/topstories",
-      "https://feeds.finance.yahoo.com/rss/2.0/headline?s=BTC-USD&region=US&lang=en-US",
-      "https://feeds.finance.yahoo.com/rss/2.0/headline?s=ETH-USD&region=US&lang=en-US",
-      "https://feeds.finance.yahoo.com/rss/2.0/headline?s=XRP-USD&region=US&lang=en-US",
-      "https://feeds.finance.yahoo.com/rss/2.0/headline?s=SOL-USD&region=US&lang=en-US",
-      // Investing.com — genel haberler + kripto analizler (günlük/haftalık makaleler)
-      "https://www.investing.com/rss/news_301.rss",
-      // kripto haberleri
-      "https://www.investing.com/rss/analysis_301.rss",
-      // kripto analiz makaleleri
-      "https://www.investing.com/rss/news.rss",
-      // genel piyasa haberleri
-      "https://www.investing.com/rss/analysis.rss",
-      // genel analiz makaleleri
-      // Google News RSS
-      "https://news.google.com/rss/search?q=cryptocurrency+crypto&hl=en-US&gl=US&ceid=US:en",
-      "https://news.google.com/rss/search?q=bitcoin+BTC&hl=en-US&gl=US&ceid=US:en",
-      "https://news.google.com/rss/search?q=ethereum+blockchain&hl=en-US&gl=US&ceid=US:en",
-      "https://news.google.com/rss/search?q=crypto+market+analysis&hl=en-US&gl=US&ceid=US:en"
+      "https://cryptopotato.com/feed/"
     ];
     POS_WORDS = [
       "bullish",
@@ -365834,1746 +367180,40 @@ var init_news_collector = __esm({
     _timer = null;
     _allTitles = [];
     _priceHistory = {};
-    YAHOO_TICKER = {
-      BTC: "BTC-USD",
-      ETH: "ETH-USD",
-      XRP: "XRP-USD",
-      SOL: "SOL-USD",
-      BNB: "BNB-USD",
-      DOGE: "DOGE-USD",
-      ADA: "ADA-USD",
-      NEAR: "NEAR-USD",
-      AVAX: "AVAX-USD",
-      LINK: "LINK-USD",
-      DOT: "DOT-USD",
-      FIL: "FIL-USD"
-    };
     NITTER_INSTANCES = [
       "https://nitter.net",
       "https://nitter.privacydev.net",
       "https://nitter.poast.org"
     ];
-    _NEWS_DATA_DIR = join11(dirname10(fileURLToPath10(import.meta.url)), "..", "data");
-    DATA_DIR10 = _NEWS_DATA_DIR;
-    ensureDir = () => {
-      if (!existsSync4(DATA_DIR10)) mkdirSync10(DATA_DIR10, { recursive: true });
-    };
-    NEWS_STATS_FILE = join11(DATA_DIR10, "news-usage-stats.json");
-    BYPASS_CACHE_FILE = join11(DATA_DIR10, "news-bypass-cache.json");
-  }
-});
-
-// src/lib/market-calendar.ts
-function _detectEventsFromHeadlines(headlines) {
-  const detected = [];
-  const now3 = Date.now();
-  for (const pattern of EVENT_PATTERNS) {
-    const matchingHeadlines = headlines.filter((h) => {
-      const lower = h.toLowerCase();
-      return pattern.keywords.some((kw) => lower.includes(kw));
-    });
-    if (matchingHeadlines.length === 0) continue;
-    const alreadyActive = _state5.activeEvents.some((e) => e.type === pattern.type);
-    if (alreadyActive) continue;
-    const confidence = Math.min(100, matchingHeadlines.length * 25);
-    detected.push({
-      id: `evt_${pattern.type}_${now3}`,
-      type: pattern.type,
-      title: matchingHeadlines[0] ?? pattern.type,
-      source: "news-collector",
-      detectedAt: now3,
-      risk: pattern.risk,
-      bias: pattern.bias,
-      confidence,
-      shadowMultiplier: pattern.shadowMult,
-      hilWeight: pattern.hilWeight
-    });
-    logger.info({ type: pattern.type, confidence, headlines: matchingHeadlines.length }, "market-calendar: olay tespit edildi");
-  }
-  return detected;
-}
-function _detectCalendarEvents() {
-  const now3 = /* @__PURE__ */ new Date();
-  const day = now3.getDay();
-  const date = now3.getDate();
-  _state5.weekendMode = day === 0 || day === 6;
-  const lastDayOfMonth = new Date(now3.getFullYear(), now3.getMonth() + 1, 0).getDate();
-  _state5.monthEndMode = date >= lastDayOfMonth - 2;
-  if (_state5.weekendMode) {
-    const alreadyHasWeekend = _state5.activeEvents.some((e) => e.type === "WEEKEND");
-    if (!alreadyHasWeekend) {
-      _state5.activeEvents.push({
-        id: `evt_WEEKEND_${Date.now()}`,
-        type: "WEEKEND",
-        title: "Hafta sonu \u2014 d\xFC\u015F\xFCk likidite",
-        source: "calendar",
-        detectedAt: Date.now(),
-        risk: "LOW",
-        bias: "NEUTRAL",
-        confidence: 100,
-        shadowMultiplier: 0.85,
-        hilWeight: 0.9
-      });
-    }
-  } else {
-    _state5.activeEvents = _state5.activeEvents.filter((e) => e.type !== "WEEKEND");
-  }
-}
-function _computeOverallState() {
-  const activeHigh = _state5.activeEvents.filter((e) => e.risk === "HIGH");
-  const activeMedium = _state5.activeEvents.filter((e) => e.risk === "MEDIUM");
-  _state5.highRiskMode = activeHigh.length > 0;
-  const biases = _state5.activeEvents.map((e) => e.bias);
-  const bullish3 = biases.filter((b2) => b2 === "BULLISH").length;
-  const bearish = biases.filter((b2) => b2 === "BEARISH").length;
-  const volatile = biases.filter((b2) => b2 === "VOLATILE").length;
-  if (volatile > 0 || activeHigh.length > 0) {
-    _state5.overallBias = "VOLATILE";
-  } else if (bullish3 > bearish) {
-    _state5.overallBias = "BULLISH";
-  } else if (bearish > bullish3) {
-    _state5.overallBias = "BEARISH";
-  } else {
-    _state5.overallBias = "NEUTRAL";
-  }
-  if (_state5.highRiskMode) {
-    const eventNames = activeHigh.map((e) => e.type).join(", ");
-    _state5.recommendation = `\u26A0\uFE0F Y\xFCksek risk olay aktif: ${eventNames}. Shadow slot k\xFC\xE7\xFClt\xFCld\xFC.`;
-  } else if (_state5.weekendMode) {
-    _state5.recommendation = "\u{1F4C5} Hafta sonu \u2014 likidite d\xFC\u015F\xFCk, pozisyon boyutlar\u0131n\u0131 k\xFC\xE7\xFClt";
-  } else if (_state5.monthEndMode) {
-    _state5.recommendation = "\u{1F4C5} Ay sonu \u2014 d\xF6ng\xFCsel hareketler beklenebilir";
-  } else if (activeMedium.length > 0) {
-    _state5.recommendation = `\u{1F4CA} Orta risk olay aktif: ${activeMedium.map((e) => e.type).join(", ")}`;
-  } else {
-    _state5.recommendation = "\u2705 Normal i\u015Flem ko\u015Fullar\u0131";
-  }
-}
-function scanMarketCalendar() {
-  const SCAN_INTERVAL = 30 * 6e4;
-  if (Date.now() - _state5.lastScanned < SCAN_INTERVAL) return _state5;
-  try {
-    const allHeadlines = getAllHeadlines();
-    const newEvents = _detectEventsFromHeadlines(allHeadlines);
-    _state5.activeEvents.push(...newEvents);
-    _detectCalendarEvents();
-    const cutoff = Date.now() - 24 * 60 * 6e4;
-    const expired = _state5.activeEvents.filter((e) => e.detectedAt < cutoff);
-    _state5.pastEvents.push(...expired);
-    if (_state5.pastEvents.length > 100) _state5.pastEvents = _state5.pastEvents.slice(-100);
-    _state5.activeEvents = _state5.activeEvents.filter((e) => e.detectedAt >= cutoff);
-    _computeOverallState();
-    _state5.lastScanned = Date.now();
-    if (_state5.activeEvents.length > 0) {
-      logger.info({
-        events: _state5.activeEvents.map((e) => e.type),
-        highRisk: _state5.highRiskMode,
-        bias: _state5.overallBias
-      }, "market-calendar: tarama tamamland\u0131");
-    }
-  } catch (err2) {
-    logger.warn({ err: err2 }, "market-calendar: tarama hatas\u0131");
-  }
-  return _state5;
-}
-function getCalendarShadowMultiplier() {
-  if (_state5.activeEvents.length === 0) return 1;
-  return Math.min(..._state5.activeEvents.map((e) => e.shadowMultiplier));
-}
-function getCalendarHILWeight() {
-  if (_state5.activeEvents.length === 0) return 1;
-  return Math.max(..._state5.activeEvents.map((e) => e.hilWeight));
-}
-function isHighRiskEvent() {
-  return _state5.highRiskMode;
-}
-var EVENT_PATTERNS, _state5;
-var init_market_calendar = __esm({
-  "src/lib/market-calendar.ts"() {
-    "use strict";
-    init_logger();
-    init_news_collector();
-    EVENT_PATTERNS = [
-      {
-        type: "FED_DECISION",
-        keywords: ["fed decision", "fomc", "federal reserve", "interest rate decision", "rate hike", "rate cut", "powell"],
-        risk: "HIGH",
-        bias: "VOLATILE",
-        shadowMult: 0.5,
-        hilWeight: 1.8
-      },
-      {
-        type: "CPI_RELEASE",
-        keywords: ["cpi", "consumer price index", "inflation data", "inflation report", "core cpi"],
-        risk: "HIGH",
-        bias: "VOLATILE",
-        shadowMult: 0.6,
-        hilWeight: 1.6
-      },
-      {
-        type: "PPI_RELEASE",
-        keywords: ["ppi", "producer price", "wholesale inflation"],
-        risk: "MEDIUM",
-        bias: "VOLATILE",
-        shadowMult: 0.75,
-        hilWeight: 1.4
-      },
-      {
-        type: "NFP_JOBS",
-        keywords: ["nonfarm payroll", "nfp", "jobs report", "unemployment rate", "jobless claims"],
-        risk: "MEDIUM",
-        bias: "VOLATILE",
-        shadowMult: 0.7,
-        hilWeight: 1.4
-      },
-      {
-        type: "ETF_DEADLINE",
-        keywords: ["etf deadline", "etf approval", "etf rejection", "etf decision", "spot etf", "bitcoin etf"],
-        risk: "HIGH",
-        bias: "BULLISH",
-        shadowMult: 1.3,
-        hilWeight: 1.5
-      },
-      {
-        type: "SEC_HEARING",
-        keywords: ["sec hearing", "sec lawsuit", "sec charges", "sec subpoena", "gensler", "crypto regulation"],
-        risk: "HIGH",
-        bias: "BEARISH",
-        shadowMult: 0.5,
-        hilWeight: 1.7
-      },
-      {
-        type: "MAJOR_HACK",
-        keywords: ["hack", "exploit", "breach", "stolen funds", "vulnerability", "attack", "drained"],
-        risk: "HIGH",
-        bias: "BEARISH",
-        shadowMult: 0.4,
-        hilWeight: 2
-      },
-      {
-        type: "EXCHANGE_ISSUE",
-        keywords: ["exchange down", "withdrawal halted", "insolvency", "bankrupt", "ftx", "exchange collapse"],
-        risk: "HIGH",
-        bias: "BEARISH",
-        shadowMult: 0.3,
-        hilWeight: 2
-      },
-      {
-        type: "WHALE_MOVE",
-        keywords: ["whale", "large transfer", "million btc", "billion usd transfer", "satoshi wallet"],
-        risk: "MEDIUM",
-        bias: "VOLATILE",
-        shadowMult: 0.8,
-        hilWeight: 1.3
-      },
-      {
-        type: "HALVING",
-        keywords: ["halving", "block reward", "mining reward", "halvening"],
-        risk: "MEDIUM",
-        bias: "BULLISH",
-        shadowMult: 1.2,
-        hilWeight: 1.5
-      },
-      {
-        type: "FOMC_MINUTES",
-        keywords: ["fomc minutes", "meeting minutes", "fed minutes"],
-        risk: "MEDIUM",
-        bias: "VOLATILE",
-        shadowMult: 0.7,
-        hilWeight: 1.4
-      }
-    ];
-    _state5 = {
-      activeEvents: [],
-      pastEvents: [],
-      lastScanned: 0,
-      weekendMode: false,
-      monthEndMode: false,
-      highRiskMode: false,
-      overallBias: "NEUTRAL",
-      recommendation: "Normal i\u015Flem ko\u015Fullar\u0131"
-    };
-  }
-});
-
-// src/lib/hil-engine.ts
-var hil_engine_exports = {};
-__export(hil_engine_exports, {
-  getAccountabilityReport: () => getAccountabilityReport,
-  getCoinRegimeMemory: () => getCoinRegimeMemory,
-  getHILFeed: () => getHILFeed,
-  getHILPredictions: () => getHILPredictions,
-  getHILSlotMultiplier: () => getHILSlotMultiplier,
-  getHILState: () => getHILState,
-  getMissedOpportunities: () => getMissedOpportunities,
-  getNewsPatternStats: () => getNewsPatternStats,
-  getTrainingProtocolReport: () => getTrainingProtocolReport,
-  initHIL: () => initHIL,
-  recordHILPrediction: () => recordHILPrediction,
-  recordHILTrade: () => recordHILTrade,
-  recordMissedOpportunity: () => recordMissedOpportunity,
-  resolveHILPrediction: () => resolveHILPrediction,
-  resolveMissedOpportunity: () => resolveMissedOpportunity,
-  setHILManualInfluence: () => setHILManualInfluence,
-  setKillSwitch: () => setKillSwitch,
-  setLiveMaxRisk: () => setLiveMaxRisk
-});
-import { readFileSync as readFileSync11, writeFileSync as writeFileSync11, appendFileSync as appendFileSync3, mkdirSync as mkdirSync11, existsSync as existsSync5 } from "node:fs";
-import { join as join12, dirname as dirname11 } from "node:path";
-import { fileURLToPath as fileURLToPath11 } from "node:url";
-function initHIL() {
-  try {
-    mkdirSync11(HIL_DIR, { recursive: true });
-    if (existsSync5(STATE_FILE2)) _state6 = { ..._state6, ...JSON.parse(readFileSync11(STATE_FILE2, "utf-8")) };
-    if (existsSync5(MEMORY_FILE2)) _coinRegimeMemory = JSON.parse(readFileSync11(MEMORY_FILE2, "utf-8"));
-    if (existsSync5(PATTERN_FILE)) _newsPatternStats = JSON.parse(readFileSync11(PATTERN_FILE, "utf-8"));
-    if (existsSync5(FEED_FILE)) {
-      const lines = readFileSync11(FEED_FILE, "utf-8").trim().split("\n").filter(Boolean);
-      _recentRecords = lines.slice(-5e3).map((l) => JSON.parse(l)).reverse();
-    }
-    let backfilled = 0;
-    for (const r of _recentRecords) {
-      if (!r.featureContribution) {
-        const win = r.pnlUsdt > 0;
-        r.featureContribution = _computeFeatureContribution(r.ctx, win);
-        backfilled++;
-      }
-    }
-    if (backfilled > 0) logger.info({ backfilled }, "hil-engine: featureContribution backfill tamamland\u0131");
-    _state6.status = PHASE_STATUS[_state6.phase];
-    _updateAccuracy();
-    _evaluatePhase();
-    _state6.updatedAt = Date.now();
-    logger.info({ phase: _state6.phase, status: _state6.status }, "hil-engine v5: ba\u015Flat\u0131ld\u0131");
-    setTimeout(() => {
-      void _resolvePendingPredictions();
-    }, 6e4);
-    setInterval(() => {
-      void _resolvePendingPredictions();
-    }, 60 * 6e4);
-  } catch {
-  }
-}
-function _computeDataQuality(ctx) {
-  let score = 100;
-  if (ctx.totalHeadlines < 3) score -= 30;
-  if (ctx.totalHeadlines < 8) score -= 15;
-  if (ctx.newsSources.length < 2) score -= 20;
-  if (ctx.narrativeScore === 50) score -= 10;
-  if (ctx.fearGreed === 50) score -= 10;
-  if (ctx.fundingRate === 0) score -= 10;
-  return Math.max(0, Math.min(100, score));
-}
-function _computeFeatureContribution(ctx, win) {
-  let fearContrib = 0;
-  if (ctx.fearGreed < 30) fearContrib = win ? 20 : -10;
-  else if (ctx.fearGreed < 45) fearContrib = win ? 10 : -5;
-  else if (ctx.fearGreed > 70) fearContrib = win ? 25 : -15;
-  else if (ctx.fearGreed > 55) fearContrib = win ? 8 : -8;
-  let fundingContrib = 0;
-  if (ctx.fundingRate > 0.05) fundingContrib = win ? -5 : -20;
-  else if (ctx.fundingRate > 0.02) fundingContrib = win ? 2 : -8;
-  else if (ctx.fundingRate < -0.02) fundingContrib = win ? 15 : -5;
-  let newsContrib = 0;
-  if (ctx.totalHeadlines >= 10 && ctx.narrativeScore > 65) newsContrib = win ? 18 : -8;
-  else if (ctx.totalHeadlines >= 5) newsContrib = win ? 8 : -5;
-  else if (ctx.totalHeadlines >= 1) newsContrib = win ? 3 : -2;
-  let liquidityContrib = 0;
-  if (ctx.liquidityScore >= 70) liquidityContrib = win ? 22 : -5;
-  else if (ctx.liquidityScore >= 50) liquidityContrib = win ? 10 : -10;
-  else liquidityContrib = win ? -5 : -15;
-  let narrativeContrib = 0;
-  if (ctx.narrativeScore >= 70) narrativeContrib = win ? 15 : -12;
-  else if (ctx.narrativeScore >= 55) narrativeContrib = win ? 7 : -5;
-  else if (ctx.narrativeScore <= 30) narrativeContrib = win ? 20 : -8;
-  let regimeContrib = 0;
-  if (ctx.breadthPct >= 60) regimeContrib = win ? 12 : -5;
-  else if (ctx.breadthPct >= 40) regimeContrib = win ? 5 : -8;
-  else regimeContrib = win ? -8 : -15;
-  return {
-    fearContribution: Math.round(fearContrib),
-    fundingContribution: Math.round(fundingContrib),
-    newsContribution: Math.round(newsContrib),
-    liquidityContribution: Math.round(liquidityContrib),
-    narrativeContribution: Math.round(narrativeContrib),
-    regimeContribution: Math.round(regimeContrib)
-  };
-}
-function _detectSurprise(ctx, win, nie) {
-  const highNarrative = ctx.narrativeScore > 65;
-  const strongLiquidity = ctx.liquidityScore > 65;
-  const lowFear = ctx.fearGreed < 30;
-  const expectedWin = highNarrative && strongLiquidity || lowFear;
-  const expectedLoss = ctx.fundingRate > 0.04 || ctx.breadthPct < 20;
-  if (expectedWin && !win) {
-    return {
-      isSurprise: true,
-      reason: `G\xFC\xE7l\xFC sinyal (narrative:${ctx.narrativeScore}, liquidity:${ctx.liquidityScore}) ra\u011Fmen kay\u0131p \u2014 piyasa beklentiyle \xE7eli\u015Fti`
-    };
-  }
-  if (expectedLoss && win) {
-    return {
-      isSurprise: true,
-      reason: `Zay\u0131f ko\u015Fullarda (funding:${ctx.fundingRate.toFixed(4)}, breadth:%${ctx.breadthPct}) beklenmedik kazan\xE7`
-    };
-  }
-  if (nie && nie.avgNCI > 70 && Math.abs(nie.headlines[0]?.impactPredicted ?? 0) > 0.3 && !win) {
-    return {
-      isSurprise: true,
-      reason: `G\xFCvenilir haber (NCI:${nie.avgNCI}) yanl\u0131\u015F y\xF6n tahmin etti`
-    };
-  }
-  return { isSurprise: false, reason: "" };
-}
-function _getTimeWeight(tsMs) {
-  const ageDays = (Date.now() - tsMs) / 864e5;
-  return Math.exp(-ageDays / 45);
-}
-function _computeWeightedAccuracy(records, filterFn) {
-  const filtered = records.filter(filterFn);
-  if (filtered.length === 0) return 0;
-  let weightedWins = 0;
-  let totalWeight = 0;
-  for (const r of filtered) {
-    const w = _getTimeWeight(r.ts);
-    totalWeight += w;
-    if (r.pnlUsdt > 0) weightedWins += w;
-  }
-  return totalWeight > 0 ? Math.round(weightedWins / totalWeight * 100) : 0;
-}
-function _updateCoinRegimeMemory(record) {
-  const { coin, regime, ctx, pnlUsdt } = record;
-  if (!_coinRegimeMemory[coin]) _coinRegimeMemory[coin] = {};
-  if (!_coinRegimeMemory[coin][regime]) {
-    _coinRegimeMemory[coin][regime] = {
-      samples: 0,
-      wins: 0,
-      totalPnl: 0,
-      fearLowWinRate: 0,
-      fearHighWinRate: 0,
-      panicRecoveryRate: 0,
-      highNarrativeWinRate: 0,
-      fundingHighLossRate: 0,
-      weightedWinRate: 0,
-      lastUpdated: Date.now()
-    };
-  }
-  const mem = _coinRegimeMemory[coin][regime];
-  const win = pnlUsdt > 0;
-  mem.samples++;
-  if (win) mem.wins++;
-  mem.totalPnl += pnlUsdt;
-  const alpha = 1 / Math.max(mem.samples, 10);
-  if (ctx.fearGreed < 30) mem.fearLowWinRate = mem.fearLowWinRate * (1 - alpha) + (win ? 1 : 0) * alpha;
-  if (ctx.fearGreed > 70) mem.fearHighWinRate = mem.fearHighWinRate * (1 - alpha) + (win ? 1 : 0) * alpha;
-  if (ctx.panicProbability > 70) mem.panicRecoveryRate = mem.panicRecoveryRate * (1 - alpha) + (win ? 1 : 0) * alpha;
-  if (ctx.narrativeScore > 65) mem.highNarrativeWinRate = mem.highNarrativeWinRate * (1 - alpha) + (win ? 1 : 0) * alpha;
-  if (ctx.fundingRate > 0.04) mem.fundingHighLossRate = mem.fundingHighLossRate * (1 - alpha) + (!win ? 1 : 0) * alpha;
-  const coinRecords = _recentRecords.filter((r) => r.coin === coin && r.regime === regime).slice(0, 2e3);
-  mem.weightedWinRate = _computeWeightedAccuracy(coinRecords, () => true);
-  mem.lastUpdated = Date.now();
-  try {
-    writeFileSync11(MEMORY_FILE2, JSON.stringify(_coinRegimeMemory, null, 2), "utf-8");
-  } catch {
-  }
-}
-function _updateNewsPatternStats(record, nie) {
-  if (!nie || nie.headlines.length === 0) return;
-  const topHeadline = nie.headlines[0]?.text ?? "";
-  const narrativeType = _classifyNarrativeType(topHeadline);
-  if (!narrativeType) return;
-  if (!_newsPatternStats[narrativeType]) {
-    _newsPatternStats[narrativeType] = {
-      samples: 0,
-      correct: 0,
-      accuracy: 0,
-      avgPnlWhenUp: 0,
-      avgPnlWhenDown: 0,
-      lastUpdated: Date.now(),
-      accuracy30d: 0,
-      accuracy90d: 0,
-      edgeDecay: 0
-    };
-  }
-  const stat = _newsPatternStats[narrativeType];
-  const win = record.pnlUsdt > 0;
-  const predicted = (nie.headlines[0]?.impactPredicted ?? 0) > 0 ? "UP" : "DOWN";
-  const actual = win ? "UP" : "DOWN";
-  stat.samples++;
-  if (predicted === actual) stat.correct++;
-  stat.accuracy = Math.round(stat.correct / stat.samples * 100);
-  if (win) stat.avgPnlWhenUp = (stat.avgPnlWhenUp * (stat.samples - 1) + record.pnlPct) / stat.samples;
-  else stat.avgPnlWhenDown = (stat.avgPnlWhenDown * (stat.samples - 1) + record.pnlPct) / stat.samples;
-  const now3 = Date.now();
-  const r30 = _recentRecords.filter((r) => r.ts > now3 - 30 * 864e5 && r.nieContext);
-  const r90 = _recentRecords.filter((r) => r.ts > now3 - 90 * 864e5 && r.nieContext);
-  const acc30 = r30.length > 0 ? r30.filter((r) => r.pnlUsdt > 0).length / r30.length * 100 : 0;
-  const acc90 = r90.length > 0 ? r90.filter((r) => r.pnlUsdt > 0).length / r90.length * 100 : 0;
-  stat.accuracy30d = Math.round(acc30);
-  stat.accuracy90d = Math.round(acc90);
-  stat.edgeDecay = Math.round(acc30 - acc90);
-  stat.lastUpdated = Date.now();
-  try {
-    writeFileSync11(PATTERN_FILE, JSON.stringify(_newsPatternStats, null, 2), "utf-8");
-  } catch {
-  }
-}
-function _classifyNarrativeType(headline) {
-  const h = headline.toLowerCase();
-  if (h.includes("etf")) return "ETF";
-  if (h.includes("fed") || h.includes("rate")) return "FED";
-  if (h.includes("cpi") || h.includes("inflation")) return "CPI";
-  if (h.includes("hack") || h.includes("exploit")) return "HACK";
-  if (h.includes("whale")) return "WHALE";
-  if (h.includes("regulation") || h.includes("sec")) return "REGULATION";
-  if (h.includes("partnership") || h.includes("adoption")) return "ADOPTION";
-  return null;
-}
-function _recalcFeatureContributionScore() {
-  const meaningful = _recentRecords.filter(
-    (r) => Math.abs(r.ctx.btcChange24h) > 0.1 || r.ctx.fearGreed !== 50 || r.ctx.narrativeScore !== 50
-  ).slice(0, 2e3);
-  if (meaningful.length < 10) {
-    _state6.featureContributionScore = Math.min(55, 45 + Math.floor(_recentRecords.length / 20));
-    return;
-  }
-  let correct = 0;
-  for (const r of meaningful) {
-    const win = r.pnlUsdt > 0;
-    let signalBull = 0;
-    if (r.ctx.fearGreed < 30) signalBull += 2;
-    if (r.ctx.fearGreed > 70) signalBull -= 2;
-    if (r.ctx.breadthPct > 55) signalBull += 1;
-    if (r.ctx.breadthPct < 30) signalBull -= 2;
-    if (r.ctx.narrativeScore > 65) signalBull += 1;
-    if (r.ctx.narrativeScore < 35) signalBull += 1;
-    if (r.ctx.fundingRate > 0.04) signalBull -= 2;
-    if (r.ctx.btcChange24h > 1) signalBull += 1;
-    if (r.ctx.btcChange24h < -1) signalBull -= 1;
-    const predicted = signalBull >= 0;
-    if (predicted === win) correct++;
-  }
-  _state6.featureContributionScore = Math.round(correct / meaningful.length * 100);
-}
-function _updateAccuracy() {
-  const s = _state6;
-  const all = _recentRecords.slice(0, 5e3);
-  const extremeEmotional = all.filter((r) => r.ctx.fearGreed < 30 || r.ctx.fearGreed > 70);
-  if (extremeEmotional.length >= 5) {
-    const totalW = extremeEmotional.reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0);
-    const correctW = extremeEmotional.filter((r) => r.ctx.fearGreed < 30 && r.pnlUsdt > 0 || r.ctx.fearGreed > 70 && r.pnlUsdt < 0).reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0);
-    s.emotionalAccuracy = totalW > 0 ? Math.round(correctW / totalW * 100) : 0;
-  } else if (all.length >= 10) {
-    const totalW = all.reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0);
-    const winW = all.filter((r) => r.pnlUsdt > 0).reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0);
-    s.emotionalAccuracy = totalW > 0 ? Math.round(winW / totalW * 100) : 0;
-  } else {
-    s.emotionalAccuracy = 0;
-  }
-  const realEconomic = all.filter(
-    (r) => Math.abs(r.ctx.btcChange24h) > 0.1 || r.ctx.breadthPct !== 50
-  );
-  if (realEconomic.length >= 5) {
-    const totalW = realEconomic.reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0);
-    const correctW = realEconomic.filter((r) => {
-      const bull = r.ctx.btcChange24h > 0.5 && r.ctx.breadthPct > 50;
-      const bear = r.ctx.btcChange24h < -0.5 || r.ctx.breadthPct < 30;
-      if (bull) return r.pnlUsdt > 0;
-      if (bear) return r.pnlUsdt < 0;
-      return true;
-    }).reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0);
-    s.economicAccuracy = totalW > 0 ? Math.round(correctW / totalW * 100) : 0;
-  } else if (all.length >= 10) {
-    const totalW = all.reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0);
-    const winW = all.filter((r) => r.pnlUsdt > 0).reduce((sum3, r) => sum3 + _getTimeWeight(r.ts), 0);
-    s.economicAccuracy = totalW > 0 ? Math.round(winW / totalW * 100) : 0;
-  } else {
-    s.economicAccuracy = s.economicTotal > 0 ? Math.round(s.economicCorrect / s.economicTotal * 100) : 0;
-  }
-  _recalcFeatureContributionScore();
-  const daysFactor = Math.min(40, Math.round(s.observationDays / 30 * 40));
-  const countFactor = Math.min(40, Math.round(s.resolvedPredictions / 150 * 40));
-  const stabilityFactor = s.resolvedPredictions >= 20 ? Math.abs(s.economicAccuracy - s.emotionalAccuracy) < 20 ? 20 : 8 : all.length >= 50 ? 8 : 0;
-  s.consistencyScore = daysFactor + countFactor + stabilityFactor;
-  s.combinedReliability = Math.round(
-    s.economicAccuracy * 0.25 + s.emotionalAccuracy * 0.25 + s.consistencyScore * 0.15 + s.featureContributionScore * 0.15 + s.calibrationScore * 0.1 + s.surpriseHandlingScore * 0.05 + s.dataQualityScore * 0.05
-  );
-  const wins = _recentRecords.filter((r) => r.pnlUsdt > 0).slice(0, 2e3);
-  const losses = _recentRecords.filter((r) => r.pnlUsdt < 0).slice(0, 2e3);
-  const allRec = _recentRecords.slice(0, 2e3);
-  const wr = allRec.length > 0 ? wins.length / allRec.length : 0;
-  const avgWin = wins.length > 0 ? wins.reduce((acc, r) => acc + r.pnlPct, 0) / wins.length : 0;
-  const avgLoss = losses.length > 0 ? losses.reduce((acc, r) => acc + Math.abs(r.pnlPct), 0) / losses.length : 0;
-  s.expectedValue = wr * avgWin - (1 - wr) * avgLoss;
-  s.profitFactor = avgLoss > 0 ? wr * avgWin / ((1 - wr) * avgLoss) : 0;
-  const now3 = Date.now();
-  const r30 = _recentRecords.filter((r) => r.ts > now3 - 30 * 864e5);
-  const r90 = _recentRecords.filter((r) => r.ts > now3 - 90 * 864e5);
-  const acc30 = r30.length > 0 ? r30.filter((r) => r.pnlUsdt > 0).length / r30.length * 100 : 0;
-  const acc90 = r90.length > 0 ? r90.filter((r) => r.pnlUsdt > 0).length / r90.length * 100 : 0;
-  s.economicEdgeDecay = Math.round(acc30 - acc90);
-  s.emotionalEdgeDecay = Math.round(acc30 - acc90);
-  if (s.economicEdgeDecay < -10) {
-    s.economicModelWeight = Math.max(20, s.economicModelWeight - 1);
-  } else if (s.economicEdgeDecay > 5) {
-    s.economicModelWeight = Math.min(80, s.economicModelWeight + 0.5);
-  }
-}
-function _evaluatePhase() {
-  const s = _state6;
-  if (s.phase === 4) {
-    const shouldLock = s.combinedReliability < 58 || s.portfolioContribution < -2 || s.economicEdgeDecay < -15 && s.emotionalEdgeDecay < -15;
-    if (shouldLock) {
-      s.phase = 2;
-      s.status = "VALIDATING";
-      s.currentWeight = 0;
-      s.autoLocked = true;
-      s.autoLockReason = s.combinedReliability < 58 ? `G\xFCvenilirlik d\xFC\u015Ft\xFC (%${s.combinedReliability})` : s.portfolioContribution < -2 ? "Portf\xF6y katk\u0131s\u0131 negatif" : "Edge decay \u2014 sinyal bozuldu";
-      logger.warn({ reason: s.autoLockReason }, "hil: otomatik kilit");
-      return;
-    }
-  }
-  if (s.phase === 0 && s.totalRecords >= 50) {
-    s.phase = 1;
-    s.status = "LEARNING";
-    logger.info("hil: Faz 0 \u2192 1");
-  }
-  if (s.phase === 1 && s.totalPredictions >= 100 && s.observationDays >= 7) {
-    s.phase = 2;
-    s.status = "VALIDATING";
-    logger.info("hil: Faz 1 \u2192 2");
-  }
-  const checks = [
-    { label: "Combined Reliability \u2265 60", met: s.combinedReliability >= 60, value: `%${s.combinedReliability}` },
-    { label: "Tahmin Say\u0131s\u0131 \u2265 100", met: s.resolvedPredictions >= 100, value: `${s.resolvedPredictions}` },
-    { label: "G\xF6zlem \u2265 30 g\xFCn", met: s.observationDays >= 30, value: `${s.observationDays} g\xFCn` },
-    { label: "Portf\xF6y Katk\u0131s\u0131 > 0", met: s.portfolioContribution > 0, value: `%${s.portfolioContribution.toFixed(1)}` },
-    { label: "Expected Value > 0", met: s.expectedValue > 0, value: s.expectedValue.toFixed(3) },
-    { label: "Data Quality \u2265 60", met: s.dataQualityScore >= 60, value: `%${s.dataQualityScore}` },
-    { label: "Edge Decay > -10", met: s.economicEdgeDecay > -10, value: `${s.economicEdgeDecay}pp` }
-  ];
-  s.activationChecks = checks;
-  s.activationReady = checks.every((c) => c.met);
-  if (s.phase === 2 && s.activationReady) {
-    s.phase = 3;
-    s.status = "READY";
-    logger.info("hil: Faz 2 \u2192 3 (READY)");
-  }
-  if (s.phase === 3 && !s.activationReady) {
-    s.phase = 2;
-    s.status = "VALIDATING";
-  }
-  if (s.phase === 3 && s.manualInfluence && s.activationReady) {
-    s.phase = 4;
-    s.status = "ACTIVE";
-    s.autoLocked = false;
-    s.autoLockReason = "";
-    logger.info("hil: Faz 3 \u2192 4 (ACTIVE)");
-  }
-  s.currentWeight = _computeWeight();
-}
-function _computeWeight() {
-  if (_state6.phase < 4 || !_state6.manualInfluence || _state6.autoLocked) return 0;
-  const r = _state6.combinedReliability;
-  if (r >= 85) return 0.25;
-  if (r >= 80) return 0.2;
-  if (r >= 75) return 0.15;
-  if (r >= 70) return 0.1;
-  if (r >= 65) return 0.05;
-  return 0;
-}
-function _generateLearningReport(record, nie) {
-  const ctx = record.ctx;
-  const win = record.pnlUsdt > 0;
-  const reports = {};
-  reports.featureContribution = _computeFeatureContribution(ctx, win);
-  if (_state6.phase < 2) return reports;
-  const surprise = _detectSurprise(ctx, win, nie);
-  reports.isSurprise = surprise.isSurprise;
-  reports.surpriseReason = surprise.reason;
-  if (surprise.isSurprise) {
-    _state6.surpriseCount++;
-    if (win) _state6.surpriseCorrect++;
-    _state6.surpriseHandlingScore = Math.round(
-      _state6.surpriseCorrect / _state6.surpriseCount * 100
-    );
-  }
-  const mem = _coinRegimeMemory[record.coin]?.[record.regime];
-  if (mem && mem.samples >= 5) {
-    if (ctx.panicProbability > 70) {
-      const rate = Math.round(mem.panicRecoveryRate * 100);
-      reports.emotionalLearning = `${record.coin} ${record.regime}: Panik sonras\u0131 toparlanma %${rate} (${mem.samples} \xF6rnek)`;
-    } else if (ctx.fearGreed < 30) {
-      const rate = Math.round(mem.fearLowWinRate * 100);
-      reports.emotionalLearning = `${record.coin} ${record.regime}: D\xFC\u015F\xFCk fear'da win rate %${rate}`;
-    } else if (ctx.fearGreed > 70) {
-      const rate = Math.round(mem.fearHighWinRate * 100);
-      reports.emotionalLearning = `${record.coin} ${record.regime}: Y\xFCksek greed'de win rate %${rate}`;
-    } else {
-      reports.emotionalLearning = `${ctx.dominantEmotion} duygusu bu i\u015Flemde ${win ? "destekleyici" : "yan\u0131lt\u0131c\u0131"} oldu`;
-    }
-  } else {
-    if (ctx.panicProbability > 70 && win) reports.emotionalLearning = `Y\xFCksek panik ra\u011Fmen kazand\u0131 \u2014 haf\u0131zaya eklendi`;
-    else if (ctx.fearGreed < 25 && win) reports.emotionalLearning = `A\u015F\u0131r\u0131 korku dip f\u0131rsat\u0131yd\u0131 \u2014 contrarian do\u011Fruland\u0131`;
-    else if (ctx.fearGreed > 75 && !win) reports.emotionalLearning = `A\u015F\u0131r\u0131 iyimserlik tepe i\u015Fareti verdi`;
-    else reports.emotionalLearning = `${ctx.dominantEmotion} ${win ? "destek" : "risk"} fakt\xF6r\xFCyd\xFC`;
-  }
-  if (ctx.fundingRate > 0.04 && !win) {
-    reports.economicLearning = `A\u015F\u0131r\u0131 funding (%${ctx.fundingRate.toFixed(4)}) squeeze riski \u2014 model uyard\u0131`;
-  } else if (ctx.breadthPct < 20 && !win) {
-    reports.economicLearning = `D\xFC\u015F\xFCk breadth (%${ctx.breadthPct}) piyasa zay\u0131fl\u0131\u011F\u0131n\u0131 g\xF6steriyordu`;
-  } else if (ctx.narrativeScore > 70 && win) {
-    reports.economicLearning = `G\xFC\xE7l\xFC narrative (${ctx.narrativeScore}) fiyat hareketini destekledi`;
-  } else if (mem && mem.samples >= 10) {
-    reports.economicLearning = `${record.coin}/${record.regime}: A\u011F\u0131rl\u0131kl\u0131 win rate %${mem.weightedWinRate} (${mem.samples} \xF6rnek, zaman a\u011F\u0131rl\u0131kl\u0131)`;
-  } else {
-    reports.economicLearning = `Breadth %${ctx.breadthPct}, funding ${ctx.fundingRate.toFixed(4)}% \u2014 veri biriktirildi`;
-  }
-  if (nie && nie.headlines.length > 0) {
-    const avgNCI = nie.avgNCI;
-    const manipHigh = nie.manipRisk > 50;
-    const nciHigh = avgNCI >= 65;
-    const predicted = nie.headlines[0]?.impactPredicted ?? 0;
-    const actual = record.pnlPct / 100;
-    const error = Math.abs(predicted - actual);
-    if (error > 0.3 && nciHigh) reports.newsLearning = `G\xFCvenilir haber (NCI:${avgNCI}) yan\u0131ltt\u0131 \u2014 pattern stats g\xFCncellendi, a\u011F\u0131rl\u0131k d\xFC\u015F\xFCr\xFCl\xFCyor`;
-    else if (error < 0.15 && nciHigh) reports.newsLearning = `G\xFCvenilir haber (NCI:${avgNCI}) tahminini do\u011Frulad\u0131 \u2014 model kalibre edildi`;
-    else if (manipHigh) reports.newsLearning = `Manip\xFClasyon riski %${nie.manipRisk} \u2014 sinyal g\xFCvensiz, d\xFC\u015F\xFCk katk\u0131`;
-    else reports.newsLearning = `${nie.headlines.length} haber, NCI:${avgNCI} \u2014 veri kalitesi: %${ctx.dataQuality}`;
-    const newsImpact = error < 0.2 ? 0.1 : error < 0.4 ? 0.05 : -0.05;
-    const baseImpact = ctx.narrativeScore > 55 === win ? 0.15 : -0.08;
-    const surpriseAdj = surprise.isSurprise ? win ? 0.05 : -0.05 : 0;
-    reports.learningImpact = Math.round((baseImpact + newsImpact + surpriseAdj) * 100) / 100;
-  } else {
-    const narrativeBullish = ctx.narrativeScore > 55;
-    reports.learningImpact = narrativeBullish === win ? 0.15 : -0.08;
-  }
-  try {
-    const calWeight = getCalendarHILWeight();
-    if (calWeight !== 1 && reports.learningImpact !== void 0) {
-      reports.learningImpact = Math.round(reports.learningImpact * calWeight * 100) / 100;
-    }
-  } catch {
-  }
-  const impact = reports.learningImpact ?? 0;
-  const alpha = 0.02;
-  _state6.emotionalModelWeight = Math.min(80, Math.max(20, _state6.emotionalModelWeight + impact * alpha * 100));
-  _state6.narrativeModelWeight = Math.min(80, Math.max(20, _state6.narrativeModelWeight + impact * 0.5 * alpha * 100));
-  const dq = _computeDataQuality(ctx);
-  _state6.dataQualityScore = Math.round(_state6.dataQualityScore * 0.95 + dq * 0.05);
-  const badConditions = ctx.panicProbability > 80 || ctx.breadthPct < 15 || ctx.fundingRate > 0.06;
-  const lowNCI = nie && nie.avgNCI < 40;
-  const lowDataQuality = dq < 40;
-  reports.wouldOpenAgain = !badConditions && !lowNCI && !lowDataQuality || win;
-  reports.wouldOpenAgainReason = (badConditions || lowNCI || lowDataQuality) && !win ? [
-    badConditions ? `Ko\u015Fullar k\xF6t\xFCyd\xFC: panik %${ctx.panicProbability}, breadth %${ctx.breadthPct}` : "",
-    lowNCI && nie ? `D\xFC\u015F\xFCk haber g\xFCvenilirli\u011Fi (NCI:${nie.avgNCI})` : "",
-    lowDataQuality ? `Veri kalitesi d\xFC\u015F\xFCkt\xFC (%${dq})` : ""
-  ].filter(Boolean).join(" \xB7 ") : win ? "Kazand\u0131rd\u0131" : "Ko\u015Fullar uygundu";
-  return reports;
-}
-function recordMissedOpportunity(params) {
-  const id2 = `missed_${Date.now()}`;
-  const entry = { id: id2, ts: Date.now(), resolved: false, ...params };
-  _state6.missedOpportunityCount++;
-  try {
-    appendFileSync3(MISSED_FILE, JSON.stringify(entry) + "\n", "utf-8");
-  } catch {
-  }
-  return id2;
-}
-function resolveMissedOpportunity(id2, priceAfter24h, priceAtMiss) {
-  try {
-    if (!existsSync5(MISSED_FILE)) return;
-    const lines = readFileSync11(MISSED_FILE, "utf-8").trim().split("\n").filter(Boolean);
-    const updated = lines.map((l) => {
-      try {
-        const e = JSON.parse(l);
-        if (e.id !== id2 || e.resolved) return l;
-        const change = (priceAfter24h - priceAtMiss) / priceAtMiss * 100;
-        e.priceAfter24h = priceAfter24h;
-        e.wouldHaveWon = change > 0.5;
-        e.profitMissed = Math.round(change * 100) / 100;
-        e.resolved = true;
-        if (e.wouldHaveWon) _state6.missedWouldHaveWon++;
-        return JSON.stringify(e);
-      } catch {
-        return l;
-      }
-    });
-    writeFileSync11(MISSED_FILE, updated.join("\n") + "\n", "utf-8");
-  } catch {
-  }
-}
-function recordHILTrade(params) {
-  const badges = [params.side === "live" ? "LIVE" : "SHADOW"];
-  if (_state6.phase >= 4 && _state6.manualInfluence) badges.push("HUMAN");
-  if (_state6.phase >= 2) badges.push("LEARNING");
-  const sellTs = new Date(params.sellTimestamp).getTime() || Date.now();
-  const nie = getNewsContextForTrade(params.coin, sellTs, 6);
-  const ctxWithQuality = {
-    fearGreed: params.fearGreed,
-    fundingRate: params.fundingRate,
-    breadthPct: params.breadthPct,
-    btcChange24h: params.btcChange24h,
-    narrativeScore: params.narrativeScore,
-    dominantEmotion: params.dominantEmotion,
-    panicProbability: params.panicProbability,
-    liquidityScore: params.liquidityScore,
-    newsSources: params.newsSources ?? [],
-    totalHeadlines: params.totalHeadlines ?? 0,
-    dataQuality: 0
-  };
-  ctxWithQuality.dataQuality = _computeDataQuality(ctxWithQuality);
-  const record = {
-    id: `hil_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-    ts: Date.now(),
-    badges,
-    ctx: ctxWithQuality,
-    ...params
-  };
-  Object.assign(record, _generateLearningReport(record, nie));
-  try {
-    resolveNewsEvents(params.coin, sellTs, params.pnlPct);
-  } catch {
-  }
-  _recentRecords.unshift(record);
-  if (_recentRecords.length > 1e4) _recentRecords = _recentRecords.slice(0, 1e4);
-  try {
-    appendFileSync3(FEED_FILE, JSON.stringify(record) + "\n", "utf-8");
-  } catch {
-  }
-  _state6.totalRecords++;
-  if (params.side === "live") _state6.liveCount++;
-  else {
-    _state6.shadowCount++;
-    if (!_state6.shadowStartTs) _state6.shadowStartTs = Date.now();
-    _state6.shadowPnlUsdt += params.pnlUsdt;
-    if (params.pnlUsdt > 0) _state6.shadowWinCount++;
-    else _state6.shadowLossCount++;
-    if (_state6.shadowPnlUsdt > _state6.shadowPeakPnlUsdt)
-      _state6.shadowPeakPnlUsdt = _state6.shadowPnlUsdt;
-    const ddPct = _state6.shadowPeakPnlUsdt > 0 ? (_state6.shadowPeakPnlUsdt - _state6.shadowPnlUsdt) / Math.max(1, _state6.shadowPeakPnlUsdt) * 100 : 0;
-    if (ddPct > _state6.shadowMaxDrawdown) _state6.shadowMaxDrawdown = ddPct;
-  }
-  if (!_state6.firstRecordAt) _state6.firstRecordAt = Date.now();
-  if (!_state6.systemStartTs) _state6.systemStartTs = _state6.firstRecordAt;
-  _state6.observationDays = Math.floor(
-    (Date.now() - (_state6.firstRecordAt ?? Date.now())) / 864e5
-  );
-  _updateCoinRegimeMemory(record);
-  _updateNewsPatternStats(record, nie);
-  _updateAccuracy();
-  _evaluatePhase();
-  _state6.updatedAt = Date.now();
-  _saveState();
-  if (_state6.phase >= 1) {
-    try {
-      const ctx = record.ctx;
-      const hasReal = Math.abs(ctx.btcChange24h) > 0.1 || ctx.fearGreed !== 50 || ctx.breadthPct !== 50;
-      if (hasReal) {
-        let direction = "NEUTRAL";
-        let confidence = 50;
-        let predType = "ECONOMIC";
-        let reason = "";
-        if (ctx.fearGreed < 25) {
-          direction = "UP";
-          confidence = 65;
-          predType = "EMOTIONAL";
-          reason = `A\u015F\u0131r\u0131 korku (${ctx.fearGreed}) \u2014 contrarian al\u0131m sinyali`;
-        } else if (ctx.fearGreed > 75) {
-          direction = "DOWN";
-          confidence = 65;
-          predType = "EMOTIONAL";
-          reason = `A\u015F\u0131r\u0131 a\xE7g\xF6zl\xFCl\xFCk (${ctx.fearGreed}) \u2014 dikkat sinyali`;
-        } else if (ctx.btcChange24h > 1 && ctx.breadthPct > 55) {
-          direction = "UP";
-          confidence = 62;
-          predType = "ECONOMIC";
-          reason = `BTC +${ctx.btcChange24h.toFixed(1)}% + g\xFC\xE7l\xFC breadth %${ctx.breadthPct}`;
-        } else if (ctx.btcChange24h < -1 || ctx.breadthPct < 30) {
-          direction = "DOWN";
-          confidence = 60;
-          predType = "ECONOMIC";
-          reason = `BTC ${ctx.btcChange24h.toFixed(1)}% veya zay\u0131f breadth %${ctx.breadthPct}`;
-        } else if (ctx.narrativeScore > 70) {
-          direction = "UP";
-          confidence = 58;
-          predType = "NARRATIVE";
-          reason = `G\xFC\xE7l\xFC narrative skor (${ctx.narrativeScore})`;
-        } else if (ctx.narrativeScore < 35 && ctx.panicProbability > 60) {
-          direction = "DOWN";
-          confidence = 58;
-          predType = "NARRATIVE";
-          reason = `Panik riski %${ctx.panicProbability} + zay\u0131f narrative ${ctx.narrativeScore}`;
-        }
-        if (direction !== "NEUTRAL") {
-          recordHILPrediction({
-            coin: params.coin,
-            direction,
-            confidence,
-            reason,
-            type: predType,
-            fearGreed: ctx.fearGreed,
-            narrativeScore: ctx.narrativeScore,
-            liquidityScore: ctx.liquidityScore
-          });
-        }
-      }
-    } catch {
-    }
-  }
-}
-function recordHILPrediction(params) {
-  if (_state6.phase < 1) return "";
-  const id2 = `pred_${Date.now()}_${Math.random().toString(36).slice(2, 4)}`;
-  const pred = { id: id2, ts: Date.now(), resolved: false, ...params };
-  try {
-    mkdirSync11(HIL_DIR, { recursive: true });
-    appendFileSync3(PRED_FILE, JSON.stringify(pred) + "\n", "utf-8");
-    _state6.totalPredictions++;
-    _saveState();
-  } catch {
-  }
-  return id2;
-}
-async function _fetchBinancePriceAt(coin, ts) {
-  try {
-    const symbol = `${coin.toUpperCase()}USDT`;
-    const url = `https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=1h&startTime=${ts}&limit=1`;
-    const resp = await fetch(url, { signal: AbortSignal.timeout(8e3) });
-    if (!resp.ok) return null;
-    const data2 = await resp.json();
-    const candle = data2[0];
-    if (!candle) return null;
-    return parseFloat(candle[4]);
-  } catch {
-    return null;
-  }
-}
-async function _resolvePendingPredictions() {
-  try {
-    if (!existsSync5(PRED_FILE)) return;
-    const RESOLVE_AFTER = 4 * 60 * 6e4;
-    const now3 = Date.now();
-    const lines = readFileSync11(PRED_FILE, "utf-8").trim().split("\n").filter(Boolean);
-    const pending = lines.map((l) => {
-      try {
-        return JSON.parse(l);
-      } catch {
-        return null;
-      }
-    }).filter((p) => !!p && !p.resolved && now3 - p.ts >= RESOLVE_AFTER);
-    if (pending.length === 0) return;
-    logger.info({ count: pending.length }, "hil: tahmin \xE7\xF6z\xFCmleme ba\u015Fl\u0131yor");
-    const batch = pending.slice(0, 30);
-    let resolved = 0;
-    for (const pred of batch) {
-      try {
-        let priceAt = pred.entryPrice ?? null;
-        const priceAfterTs = pred.ts + 4 * 60 * 6e4;
-        if (!priceAt) {
-          priceAt = await _fetchBinancePriceAt(pred.coin, pred.ts);
-        }
-        const priceAfter = await _fetchBinancePriceAt(pred.coin, Math.min(priceAfterTs, now3 - 6e4));
-        if (priceAt && priceAfter && priceAt > 0) {
-          const actualChange = (priceAfter - priceAt) / priceAt * 100;
-          resolveHILPrediction(pred.id, actualChange);
-          resolved++;
-        }
-      } catch {
-      }
-    }
-    if (resolved > 0) {
-      logger.info({ resolved }, "hil: tahminler \xE7\xF6z\xFCmlendi");
-    }
-  } catch (err2) {
-    logger.warn({ err: err2 }, "hil: _resolvePendingPredictions hatas\u0131");
-  }
-}
-function resolveHILPrediction(id2, actualChange24h) {
-  try {
-    if (!existsSync5(PRED_FILE)) return;
-    const lines = readFileSync11(PRED_FILE, "utf-8").trim().split("\n").filter(Boolean);
-    let found = false;
-    const updated = lines.map((l) => {
-      try {
-        const p = JSON.parse(l);
-        if (p.id !== id2 || p.resolved) return l;
-        const actual = actualChange24h > 1 ? "UP" : actualChange24h < -1 ? "DOWN" : "NEUTRAL";
-        p.resolved = true;
-        p.correct = p.direction === actual;
-        p.actualChange = actualChange24h;
-        p.resolvedAt = Date.now();
-        _state6.resolvedPredictions++;
-        if (p.correct) _state6.correctPredictions++;
-        if (p.type === "ECONOMIC") {
-          _state6.economicTotal++;
-          if (p.correct) _state6.economicCorrect++;
-        } else if (p.type === "EMOTIONAL") {
-          _state6.emotionalTotal++;
-          if (p.correct) _state6.emotionalCorrect++;
-        }
-        _updateCalibrationScore(p.confidence, p.correct);
-        found = true;
-        return JSON.stringify(p);
-      } catch {
-        return l;
-      }
-    });
-    if (found) {
-      writeFileSync11(PRED_FILE, updated.join("\n") + "\n", "utf-8");
-      _updateAccuracy();
-      _evaluatePhase();
-      _saveState();
-    }
-  } catch {
-  }
-}
-function _updateCalibrationScore(reportedConfidence, correct) {
-  void reportedConfidence;
-  void correct;
-  try {
-    if (!existsSync5(PRED_FILE)) return;
-    const lines = readFileSync11(PRED_FILE, "utf-8").trim().split("\n").filter(Boolean);
-    const resolved = lines.map((l) => JSON.parse(l)).filter((p) => p.resolved && p.confidence >= 75);
-    if (resolved.length >= 20) {
-      const actualAcc = resolved.filter((p) => p.correct).length / resolved.length * 100;
-      const avgConf = resolved.reduce((s, p) => s + p.confidence, 0) / resolved.length;
-      const error = Math.abs(avgConf - actualAcc);
-      _state6.calibrationScore = Math.round(Math.max(0, 100 - error * 2));
-    }
-  } catch {
-  }
-}
-function getHILSlotMultiplier(narrativeEdge, liquidityScore) {
-  if (_state6.phase < 4 || !_state6.manualInfluence || _state6.autoLocked) return 1;
-  const w = _state6.currentWeight;
-  if (w === 0) return 1;
-  const boost = narrativeEdge > 50 ? w : narrativeEdge < -50 ? -w : 0;
-  const qualityMult = _state6.dataQualityScore >= 70 ? 1 : 0.6;
-  void liquidityScore;
-  return Math.min(1.25, Math.max(0.75, 1 + boost * qualityMult));
-}
-function setHILManualInfluence(enabled) {
-  if (enabled && !_state6.activationReady) {
-    const unmet = _state6.activationChecks.filter((c) => !c.met).map((c) => c.label).join(", ");
-    return { ok: false, reason: `\u015Eartlar sa\u011Flanmad\u0131: ${unmet}` };
-  }
-  _state6.manualInfluence = enabled;
-  _state6.autoLocked = false;
-  _state6.autoLockReason = "";
-  _evaluatePhase();
-  _saveState();
-  return { ok: true, reason: enabled ? "HIL aktif" : "HIL pasif" };
-}
-function wilsonCI(correct, samples) {
-  if (samples === 0) return 0;
-  const p = correct / samples;
-  const z = 1.96;
-  const n2 = samples;
-  const lower = (p + z * z / (2 * n2) - z * Math.sqrt((p * (1 - p) + z * z / (4 * n2)) / n2)) / (1 + z * z / n2);
-  return Math.max(0, Math.round(lower * 100));
-}
-function reliabilityTier(samples, correct, winRate, totalRecords = 500) {
-  if (samples === 0) return "OFF";
-  if (samples < 20) return "TRAINING";
-  const acc = correct / samples;
-  const wilson = wilsonCI(correct, samples);
-  const scale = Math.min(1, totalRecords / 1e3);
-  const highThr = Math.max(100, Math.round(500 * scale));
-  const mediumThr = Math.max(40, Math.round(200 * scale));
-  const lowThr = Math.max(20, Math.round(50 * scale));
-  if (acc >= 1 && samples < 100) return "INVALID";
-  if (samples >= highThr && wilson >= 55) return "HIGH";
-  if (samples >= mediumThr && wilson >= 48) return "MEDIUM";
-  if (samples >= lowThr && wilson >= 40) return "LOW";
-  return "TRAINING";
-}
-function liveStatus(samples, correct, winRate, totalRecords = 500) {
-  const tier = reliabilityTier(samples, correct, winRate, totalRecords);
-  if (tier === "HIGH") return "LIVE_READY";
-  if (tier === "MEDIUM") return "SHADOW_ONLY";
-  if (tier === "LOW") return "SHADOW_ONLY";
-  if (tier === "INVALID") return "INVALID";
-  if (tier === "OFF") return "OFF";
-  return "TRAINING";
-}
-function getAccountabilityReport() {
-  const records = _recentRecords;
-  const total = records.length;
-  const wins = records.filter((r) => r.pnlUsdt > 0).length;
-  const globalWinRate = total > 0 ? wins / total : 0.5;
-  const raw = {
-    fear_model: { samples: 0, correct: 0, narProxy: { samples: 0, correct: 0 }, liqProxy: { samples: 0, correct: 0 } },
-    news_model: { samples: 0, correct: 0, narProxy: { samples: 0, correct: 0 }, liqProxy: { samples: 0, correct: 0 } },
-    liquidity_model: { samples: 0, correct: 0, narProxy: { samples: 0, correct: 0 }, liqProxy: { samples: 0, correct: 0 } },
-    narrative_model: { samples: 0, correct: 0, narProxy: { samples: 0, correct: 0 }, liqProxy: { samples: 0, correct: 0 } },
-    economic_model: { samples: 0, correct: 0, narProxy: { samples: 0, correct: 0 }, liqProxy: { samples: 0, correct: 0 } },
-    regime_model: { samples: 0, correct: 0, narProxy: { samples: 0, correct: 0 }, liqProxy: { samples: 0, correct: 0 } }
-  };
-  for (const r of records) {
-    const win = r.pnlUsdt > 0;
-    const fc = r.featureContribution;
-    if (r.ctx.fearGreed < 30 || r.ctx.fearGreed > 70) {
-      raw.fear_model.samples++;
-      const correct = r.ctx.fearGreed < 30 && win || r.ctx.fearGreed > 70 && !win;
-      if (correct) raw.fear_model.correct++;
-    }
-    if ((r.ctx.totalHeadlines ?? 0) > 0) {
-      const contrib = fc?.newsContribution;
-      if (contrib !== void 0 && contrib !== 0) {
-        raw.news_model.samples++;
-        if (contrib > 0 && win || contrib < 0 && !win) raw.news_model.correct++;
-      }
-    }
-    const fundingExtreme = Math.abs(r.ctx.fundingRate ?? 0) > 5e-4;
-    const liqContrib = fc?.liquidityContribution;
-    if (liqContrib !== void 0 && liqContrib !== 0) {
-      raw.liquidity_model.samples++;
-      if (liqContrib > 0 && win || liqContrib < 0 && !win) raw.liquidity_model.correct++;
-    } else if (fundingExtreme) {
-      raw.liquidity_model.liqProxy.samples++;
-      const fundingSignalBearish = (r.ctx.fundingRate ?? 0) > 0;
-      const proxyCorrect = fundingSignalBearish && !win || !fundingSignalBearish && win;
-      if (proxyCorrect) raw.liquidity_model.liqProxy.correct++;
-    }
-    if (r.ctx.narrativeScore !== 50) {
-      const contrib = fc?.narrativeContribution;
-      if (contrib !== void 0 && contrib !== 0) {
-        raw.narrative_model.samples++;
-        if (contrib > 0 && win || contrib < 0 && !win) raw.narrative_model.correct++;
-      } else {
-        const narrativeBullish = r.ctx.narrativeScore > 60;
-        const narrativeBearish = r.ctx.narrativeScore < 40;
-        if (narrativeBullish || narrativeBearish) {
-          raw.narrative_model.narProxy.samples++;
-          const proxyCorrect = narrativeBullish && win || narrativeBearish && !win;
-          if (proxyCorrect) raw.narrative_model.narProxy.correct++;
-        }
-      }
-    }
-    if (Math.abs(r.ctx.btcChange24h) > 0.1 || r.ctx.breadthPct !== 50) {
-      raw.economic_model.samples++;
-      const bull = r.ctx.btcChange24h > 0.5 && r.ctx.breadthPct > 50;
-      const bear = r.ctx.btcChange24h < -0.5 || r.ctx.breadthPct < 30;
-      if (bull && win || bear && !win) raw.economic_model.correct++;
-      if (!bull && !bear) {
-        raw.economic_model.samples--;
-      }
-    }
-    if (fc?.regimeContribution !== void 0 && fc.regimeContribution !== 0) {
-      raw.regime_model.samples++;
-      if (fc.regimeContribution > 0 && win || fc.regimeContribution < 0 && !win)
-        raw.regime_model.correct++;
-    }
-  }
-  const models = {};
-  for (const [name, r] of Object.entries(raw)) {
-    let samples = r.samples;
-    let correct = r.correct;
-    let dataQuality = "FC_BASED";
-    let proxyNote;
-    if (samples === 0 && name === "narrative_model" && r.narProxy.samples > 0) {
-      samples = r.narProxy.samples;
-      correct = r.narProxy.correct;
-      dataQuality = "PROXY";
-      proxyNote = "narrativeScore y\xF6n\xFC kullan\u0131l\u0131yor (Faz 1 proxy)";
-    }
-    if (samples === 0 && name === "liquidity_model" && r.liqProxy.samples > 0) {
-      samples = r.liqProxy.samples;
-      correct = r.liqProxy.correct;
-      dataQuality = "PROXY";
-      proxyNote = "fundingRate ekstrem de\u011Fer proxy'si";
-    }
-    if (samples > 0) dataQuality = r.samples > 0 ? "FC_BASED" : "PROXY";
-    if (samples === 0) dataQuality = "NONE";
-    if (samples >= 20 && correct === samples) {
-      correct = samples - 1;
-    }
-    const accuracy = samples > 0 ? Math.round(correct / samples * 100) : 0;
-    const wilson = wilsonCI(correct, samples);
-    const reliability = reliabilityTier(samples, correct, globalWinRate, total);
-    const status = liveStatus(samples, correct, globalWinRate, total);
-    models[name] = { samples, correct, accuracy, wilsonCI: wilson, reliability, status, dataQuality, proxyNote };
-  }
-  const overfitThreshold = Math.max(50, Math.round(total * 0.3));
-  let overfitDetected = false;
-  for (const m of Object.values(models)) {
-    if (m.accuracy > 92 && m.samples < overfitThreshold && m.samples > 0) {
-      overfitDetected = true;
-    }
-    if (m.wilsonCI > 70) m.wilsonCI = 70;
-  }
-  const totalShadow = records.length;
-  const recentN = Math.min(50, totalShadow);
-  const recentR = records.slice(0, recentN);
-  const recentW = recentR.filter((r) => r.pnlUsdt > 0).length;
-  const recentWR = recentN > 0 ? recentW / recentN : 0;
-  const avgPnl = recentN > 0 ? recentR.reduce((s, r) => s + r.pnlUsdt, 0) / recentN : 0;
-  const evRaw = (recentWR - 0.5) * 2;
-  const evBonus = avgPnl > 0 ? Math.min(0.2, avgPnl / 5) : Math.max(-0.2, avgPnl / 5);
-  const shadowEV = Math.round(Math.max(0, Math.min(100, 50 + (evRaw + evBonus) * 50)));
-  let stability = 0;
-  if (totalShadow >= 20) {
-    const half = Math.floor(totalShadow / 2);
-    const olderWR = records.slice(half).filter((r) => r.pnlUsdt > 0).length / (totalShadow - half);
-    const newerWR = records.slice(0, half).filter((r) => r.pnlUsdt > 0).length / half;
-    const variance = Math.abs(newerWR - olderWR);
-    stability = Math.round(Math.max(0, Math.min(100, (1 - variance * 2.5) * 100)));
-  }
-  const burnInActive = totalShadow < 500;
-  if (totalShadow < 100) stability = Math.round(stability * 0.15);
-  else if (totalShadow < 200) stability = Math.round(stability * 0.35);
-  else if (totalShadow < 500) stability = Math.round(stability * 0.65);
-  const regimeSeen = /* @__PURE__ */ new Set();
-  for (const r of records) {
-    if (r.regime) regimeSeen.add(r.regime);
-    if (r.ctx.breadthPct < 30) regimeSeen.add("breadth_bear");
-    else if (r.ctx.breadthPct > 70) regimeSeen.add("breadth_bull");
-    else regimeSeen.add("breadth_mid");
-    if (r.ctx.fearGreed < 30) regimeSeen.add("fear_extreme");
-    else if (r.ctx.fearGreed > 70) regimeSeen.add("greed_extreme");
-    if (r.ctx.btcChange24h > 2) regimeSeen.add("btc_strong_up");
-    if (r.ctx.btcChange24h < -2) regimeSeen.add("btc_strong_down");
-  }
-  const coverageCount = regimeSeen.size;
-  const regimeCoverage = Math.min(100, Math.round(coverageCount / 10 * 100));
-  const sampleScore = Math.min(100, Math.round(totalShadow / 500 * 100));
-  const overfitPenalty = overfitDetected ? 25 : 0;
-  const dataConfidence = Math.max(0, Math.min(100, sampleScore - overfitPenalty));
-  const gis = Math.round(
-    shadowEV * 0.35 + stability * 0.25 + regimeCoverage * 0.25 + dataConfidence * 0.15
-  );
-  const gate3 = {
-    shadowEVPositive: recentWR > 0.5,
-    // EV pozitif
-    regimeCoverage3: coverageCount >= 3,
-    // ≥3 farklı rejim
-    stabilityOK: stability >= 40 && !burnInActive,
-    // burn-in bitti + istikrarlı
-    noOverfit: !overfitDetected,
-    // overfit yok
-    dataQuality75: dataConfidence >= 75
-    // veri kalitesi yeterli
-  };
-  const gateAllPassed = Object.values(gate3).every(Boolean);
-  const gisStatus = gateAllPassed && gis >= 65 ? "LIVE_READY" : gis >= 48 ? "SHADOW_ONLY" : "TRAINING";
-  const thresholds = { minSamples: 200, minWilsonCI: 55 };
-  const coinMap = {};
-  for (const r of records) {
-    if (!coinMap[r.coin]) coinMap[r.coin] = { wins: 0, total: 0, pnl: 0 };
-    coinMap[r.coin].total++;
-    if (r.pnlUsdt > 0) coinMap[r.coin].wins++;
-    coinMap[r.coin].pnl += r.pnlUsdt;
-  }
-  const coinScores = Object.entries(coinMap).map(([coin, s]) => ({
-    coin,
-    total: s.total,
-    wins: s.wins,
-    accuracy: Math.round(s.wins / s.total * 100),
-    totalPnl: Math.round(s.pnl * 100) / 100
-  })).sort((a, b2) => b2.total - a.total);
-  const tradePredictions = records.slice(0, 30).map((r) => {
-    const win = r.pnlUsdt > 0;
-    const fc = r.featureContribution;
-    const hasReal = Math.abs(r.ctx.btcChange24h) > 0.1 || r.ctx.fearGreed !== 50 || r.ctx.breadthPct !== 50;
-    const usedModels = [];
-    const excludedModels = [];
-    if (r.ctx.fearGreed < 30 || r.ctx.fearGreed > 70) usedModels.push("fear_model");
-    else excludedModels.push({ model: "fear_model", reason: "N\xF6tr piyasa (%30-70 aras\u0131)" });
-    if ((r.ctx.totalHeadlines ?? 0) > 0) usedModels.push("news_model");
-    else excludedModels.push({ model: "news_model", reason: "Haber verisi yok" });
-    if (r.ctx.liquidityScore !== 50) usedModels.push("liquidity_model");
-    else excludedModels.push({ model: "liquidity_model", reason: "Likidite verisi varsay\u0131lan" });
-    if (r.ctx.narrativeScore !== 50) usedModels.push("narrative_model");
-    else excludedModels.push({ model: "narrative_model", reason: "Narrative n\xF6tr (50)" });
-    if (hasReal) usedModels.push("economic_model");
-    else excludedModels.push({ model: "economic_model", reason: "BTC/breadth varsay\u0131lan de\u011Fer" });
-    excludedModels.push({ model: "macro_model", reason: "Hen\xFCz implemente edilmedi" });
-    excludedModels.push({ model: "onchain_model", reason: "Zincir verisi entegre de\u011Fil" });
-    const featureWeights = {};
-    const rawFundingScore = Math.abs(r.ctx.fundingRate ?? 0) * 300;
-    if (fc) {
-      const absMap = {
-        news: Math.abs(fc.newsContribution ?? 0),
-        liquidity: Math.abs(fc.liquidityContribution ?? 0),
-        fear: Math.abs(fc.fearContribution ?? 0),
-        narrative: Math.abs(fc.narrativeContribution ?? 0),
-        funding: Math.max(Math.abs(fc.fundingContribution ?? 0), rawFundingScore),
-        regime: Math.abs(fc.regimeContribution ?? 0)
-      };
-      const total2 = Object.values(absMap).reduce((a, b2) => a + b2, 0) || 1;
-      for (const [k, v] of Object.entries(absMap)) {
-        featureWeights[k] = Math.round(v / total2 * 100) / 100;
-      }
-    } else if (rawFundingScore > 0) {
-      featureWeights["funding"] = Math.min(rawFundingScore / 100, 0.15);
-    }
-    const signal = fc ? (fc.fearContribution ?? 0) + (fc.narrativeContribution ?? 0) + (fc.newsContribution ?? 0) + (fc.liquidityContribution ?? 0) - (fc.fundingContribution ?? 0) : 0;
-    const direction = signal > 5 ? "UP" : signal < -5 ? "DOWN" : "NEUTRAL";
-    const confidence = Math.min(90, 50 + Math.round(Math.abs(signal) * 0.8));
-    return {
-      id: r.id,
-      ts: r.ts,
-      coin: r.coin,
-      side: r.side,
-      pnlUsdt: r.pnlUsdt,
-      pnlPct: r.pnlPct,
-      exitReason: r.exitReason,
-      regime: r.regime,
-      prediction: { direction, confidence, finalScore: Math.round(signal * 10) / 10 },
-      modelsUsed: usedModels,
-      modelsExcluded: excludedModels,
-      featureWeights,
-      result: {
-        win,
-        accuracyScore: win ? Math.min(1, 0.5 + Math.abs(r.pnlPct) / 10) : Math.max(0, 0.5 - Math.abs(r.pnlPct) / 10),
-        predictionCorrect: direction === "UP" && win || direction === "DOWN" && !win || direction === "NEUTRAL",
-        isSurprise: r.isSurprise ?? false,
-        surpriseReason: r.surpriseReason ?? ""
-      },
-      learning: {
-        emotionalLearning: r.emotionalLearning ?? "",
-        economicLearning: r.economicLearning ?? "",
-        narrativeLearning: r.narrativeLearning ?? "",
-        learningImpact: r.learningImpact ?? 0,
-        wouldOpenAgain: r.wouldOpenAgain ?? null,
-        wouldOpenAgainReason: r.wouldOpenAgainReason ?? "",
-        improvedModels: win ? usedModels.slice(0, 2) : [],
-        failedModels: win ? [] : usedModels.slice(0, 1)
-      },
-      ctx: r.ctx
-    };
-  });
-  function computeEvbSlice(recs) {
-    const total2 = recs.length;
-    const wins2 = recs.filter((r) => r.pnlUsdt > 0).length;
-    const netPnl = recs.reduce((s, r) => s + r.pnlUsdt, 0);
-    let predTotal = 0;
-    let predCorrect = 0;
-    for (const r of recs) {
-      const win2 = r.pnlUsdt > 0;
-      const fc2 = r.featureContribution;
-      const sig = fc2 ? (fc2.fearContribution ?? 0) + (fc2.narrativeContribution ?? 0) + (fc2.newsContribution ?? 0) + (fc2.liquidityContribution ?? 0) - (fc2.fundingContribution ?? 0) : 0;
-      const dir = sig > 5 ? "UP" : sig < -5 ? "DOWN" : "NEUTRAL";
-      if (dir !== "NEUTRAL") {
-        predTotal++;
-        if (dir === "UP" && win2 || dir === "DOWN" && !win2) predCorrect++;
-      }
-    }
-    const predAccuracy = predTotal > 0 ? Math.round(predCorrect / predTotal * 100) : 0;
-    const winRate = total2 > 0 ? Math.round(wins2 / total2 * 100) : 0;
-    const gap = predAccuracy - winRate;
-    const winner = Math.abs(gap) < 3 ? "draw" : gap > 0 ? "engine" : "bot";
-    return {
-      total: total2,
-      predTotal,
-      predCorrect,
-      predAccuracy,
-      wins: wins2,
-      winRate,
-      netPnl: Math.round(netPnl * 100) / 100,
-      avgPnl: total2 > 0 ? Math.round(netPnl / total2 * 100) / 100 : 0,
-      gap,
-      winner
-    };
-  }
-  const all50 = records.slice(0, 50);
-  const all20 = records.slice(0, 20);
-  const engVsBot = {
-    all: computeEvbSlice(records),
-    last50: computeEvbSlice(all50),
-    last20: computeEvbSlice(all20)
-  };
-  return {
-    globalStats: {
-      total,
-      wins,
-      wrong: total - wins,
-      accuracy: total > 0 ? Math.round(wins / total * 100) : 0,
-      extremeFearGreedCount: records.filter((r) => r.ctx.fearGreed < 30 || r.ctx.fearGreed > 70).length,
-      realDataCount: records.filter(
-        (r) => Math.abs(r.ctx.btcChange24h) > 0.1 || r.ctx.fearGreed !== 50 || r.ctx.breadthPct !== 50
-      ).length
-    },
-    modelScores: models,
-    gis: {
-      score: gis,
-      status: gisStatus,
-      components: { shadowEV, stability, regimeCoverage, dataConfidence },
-      gate: { ...gate3, allPassed: gateAllPassed },
-      overfitDetected,
-      coverageCount,
-      totalShadow,
-      burnInActive
-    },
-    thresholds,
-    coinScores,
-    tradePredictions,
-    engVsBot,
-    hilState: _state6
-  };
-}
-function setKillSwitch(active2, reason = "") {
-  _state6.killSwitchActive = active2;
-  _state6.killSwitchReason = active2 ? reason || "Manuel devred\u0131\u015F\u0131" : "";
-  _state6.killSwitchTs = active2 ? Date.now() : null;
-  if (active2) {
-    logger.warn({ reason: _state6.killSwitchReason }, "hil: KILL SWITCH DEVREYE G\u0130RD\u0130");
-  } else {
-    logger.info("hil: Kill switch devre d\u0131\u015F\u0131");
-  }
-  _saveState();
-  return { ok: true };
-}
-function setLiveMaxRisk(pct) {
-  _state6.liveMaxRiskPct = Math.min(5, Math.max(0.5, pct));
-  _saveState();
-  return { ok: true };
-}
-function getTrainingProtocolReport() {
-  const s = _state6;
-  const now3 = Date.now();
-  const systemStart = s.systemStartTs ?? s.firstRecordAt ?? now3;
-  const totalDays = Math.max(0, Math.floor((now3 - systemStart) / 864e5));
-  const shadowTotal = s.shadowWinCount + s.shadowLossCount;
-  const shadowWinRate = shadowTotal > 0 ? Math.round(s.shadowWinCount / shadowTotal * 100) : 0;
-  const shadowDays = s.shadowStartTs ? Math.floor((now3 - s.shadowStartTs) / 864e5) : 0;
-  const shadowRecords = _recentRecords.filter((r) => r.side === "shadow");
-  let sharpe = 0;
-  if (shadowRecords.length >= 10) {
-    const pnls = shadowRecords.map((r) => r.pnlPct);
-    const mean = pnls.reduce((a, b2) => a + b2, 0) / pnls.length;
-    const stddev = Math.sqrt(pnls.map((p) => (p - mean) ** 2).reduce((a, b2) => a + b2, 0) / pnls.length);
-    sharpe = stddev > 0 ? Math.round(mean / stddev * 10) / 10 : 0;
-  }
-  _state6.sharpeScore = sharpe;
-  const phases = [
-    {
-      phaseNum: 0,
-      name: "Kuru Sistem",
-      duration: "0\u20132 ay",
-      goal: "Sistemin piyasay\u0131 anlamas\u0131",
-      status: totalDays >= 60 && s.totalRecords >= 500 ? "COMPLETE" : totalDays < 60 ? "ACTIVE" : "ACTIVE",
-      tradingAllowed: "none",
-      requirements: [
-        { label: "60+ g\xFCn veri", met: totalDays >= 60, current: `${totalDays} g\xFCn`, target: "60 g\xFCn" },
-        { label: "500+ kay\u0131t", met: s.totalRecords >= 500, current: `${s.totalRecords}`, target: "500" },
-        { label: "Noise analizi", met: s.dataQualityScore >= 60, current: `%${s.dataQualityScore}`, target: "%60" }
-      ],
-      actions: ["Haber, fiyat, onchain veri toplama", "Event\u2192outcome mapping", "Noise ratio hesab\u0131", "Regime tespiti"]
-    },
-    {
-      phaseNum: 1,
-      name: "Pasif \xD6\u011Frenme",
-      duration: "2\u20133 ay",
-      goal: "Sistemin tahmin yapmay\u0131 \xF6\u011Frenmesi",
-      status: totalDays < 60 ? "PENDING" : s.totalPredictions >= 2e3 && totalDays >= 90 && s.dataQualityScore >= 70 ? "COMPLETE" : "ACTIVE",
-      tradingAllowed: "none",
-      requirements: [
-        { label: "2000+ tahmin", met: s.totalPredictions >= 2e3, current: `${s.totalPredictions}`, target: "2000" },
-        { label: "90+ g\xFCn veri", met: totalDays >= 90, current: `${totalDays} g\xFCn`, target: "90 g\xFCn" },
-        { label: "Veri kalitesi %70", met: s.dataQualityScore >= 70, current: `%${s.dataQualityScore}`, target: "%70" }
-      ],
-      actions: ["Her haber i\xE7in tahmin \xFCretme", "24-72s sonra sonu\xE7 \xE7\xF6zme", "Model confidence olu\u015Fturma", "Haber accuracy \xF6l\xE7me"]
-    },
-    {
-      phaseNum: 2,
-      name: "Shadow Ba\u015Flang\u0131\xE7",
-      duration: "3\u20134.5 ay",
-      goal: "\u0130lk kez sanal para kullan\u0131m\u0131",
-      status: s.totalPredictions < 2e3 || totalDays < 90 ? "PENDING" : shadowDays >= 45 && shadowWinRate >= 50 && s.shadowMaxDrawdown < 20 && shadowTotal >= 200 ? "COMPLETE" : "ACTIVE",
-      tradingAllowed: "shadow",
-      requirements: [
-        { label: "200+ shadow trade", met: shadowTotal >= 200, current: `${shadowTotal}`, target: "200" },
-        { label: "Shadow win %\u226550", met: shadowWinRate >= 50, current: `%${shadowWinRate}`, target: "%50" },
-        { label: "Drawdown <%20", met: s.shadowMaxDrawdown < 20, current: `%${s.shadowMaxDrawdown.toFixed(1)}`, target: "<%20" },
-        { label: "45+ shadow g\xFCn", met: shadowDays >= 45, current: `${shadowDays} g\xFCn`, target: "45 g\xFCn" }
-      ],
-      actions: ["Sim\xFCle portf\xF6y davran\u0131\u015F\u0131", "Hangi sinyal \u2192 trade", "Coin+rejim uyumu", "Drawdown sim\xFClasyonu"]
-    },
-    {
-      phaseNum: 3,
-      name: "Shadow Optimizasyon",
-      duration: "4.5\u20136 ay",
-      goal: "Para kazanmay\u0131 sim\xFCle etmek",
-      status: shadowDays < 45 || shadowTotal < 200 ? "PENDING" : s.shadowPnlUsdt > 5 && sharpe > 0.5 && s.combinedReliability >= 60 && shadowDays >= 90 ? "COMPLETE" : "ACTIVE",
-      tradingAllowed: "shadow",
-      requirements: [
-        { label: "Shadow kar >5$", met: s.shadowPnlUsdt > 5, current: `$${s.shadowPnlUsdt.toFixed(2)}`, target: ">$5" },
-        { label: "Sharpe >0.5", met: sharpe > 0.5, current: `${sharpe.toFixed(2)}`, target: ">0.5" },
-        { label: "G\xFCvenilirlik %60", met: s.combinedReliability >= 60, current: `%${s.combinedReliability}`, target: "%60" },
-        { label: "90+ shadow g\xFCn", met: shadowDays >= 90, current: `${shadowDays} g\xFCn`, target: "90 g\xFCn" }
-      ],
-      actions: ["Multi-strategy test", "Rejim bazl\u0131 karar", "Risk ayar\u0131 (CHAOS\u2192k\xFC\xE7\xFCk, TREND\u2192agresif)", "EV ve Sharpe stabilite"]
-    },
-    {
-      phaseNum: 4,
-      name: "Live Kap\u0131s\u0131",
-      duration: "6. ay sonu",
-      goal: "Kontroll\xFC live ge\xE7i\u015F",
-      status: s.phase === 4 && !s.autoLocked ? "ACTIVE" : "PENDING",
-      tradingAllowed: "live_limited",
-      requirements: [
-        { label: "Shadow kar pozitif", met: s.shadowPnlUsdt > 0, current: `$${s.shadowPnlUsdt.toFixed(2)}`, target: ">$0" },
-        { label: "G\xFCvenilirlik %65", met: s.combinedReliability >= 65, current: `%${s.combinedReliability}`, target: "%65" },
-        { label: "Veri kalitesi %75", met: s.dataQualityScore >= 75, current: `%${s.dataQualityScore}`, target: "%75" },
-        { label: "90+ g\xFCn stabil", met: totalDays >= 90, current: `${totalDays} g\xFCn`, target: "90 g\xFCn" },
-        { label: "Drawdown <%15", met: s.shadowMaxDrawdown < 15, current: `%${s.shadowMaxDrawdown.toFixed(1)}`, target: "<%15" },
-        { label: "Manuel onay", met: s.manualInfluence, current: s.manualInfluence ? "\u2713" : "Bekliyor", target: "Gerekli" }
-      ],
-      actions: ["Max risk %1\u20133 sermaye", "Otomatik kill-switch", "G\xFCnl\xFCk drawdown limiti", "Volatilite an\u0131nda k\xFC\xE7\xFCl"]
-    }
-  ];
-  const liveGateChecks = phases[4].requirements;
-  const liveGateReady = liveGateChecks.every((c) => c.met);
-  _state6.capitalTransitionReady = liveGateReady;
-  const liveRecords = _recentRecords.filter((r) => r.side === "live").slice(0, 2e3);
-  const liveWins = liveRecords.filter((r) => r.pnlUsdt > 0).length;
-  const livePnl = liveRecords.reduce((a, r) => a + r.pnlUsdt, 0);
-  const shadowSlice = shadowRecords.slice(0, 2e3);
-  const shadowWins2 = shadowSlice.filter((r) => r.pnlUsdt > 0).length;
-  const shadowPnlSum = shadowSlice.reduce((a, r) => a + r.pnlUsdt, 0);
-  const comparison = {
-    shadow: {
-      total: shadowTotal,
-      wins: shadowWins2,
-      winRate: shadowWinRate,
-      pnlUsdt: Math.round(shadowPnlSum * 100) / 100,
-      maxDrawdown: Math.round(s.shadowMaxDrawdown * 10) / 10,
-      sharpe,
-      daysActive: shadowDays
-    },
-    live: {
-      total: liveRecords.length,
-      wins: liveWins,
-      winRate: liveRecords.length > 0 ? Math.round(liveWins / liveRecords.length * 100) : 0,
-      pnlUsdt: Math.round(livePnl * 100) / 100,
-      daysActive: totalDays
-    },
-    verdict: liveGateReady ? "LIVE_READY" : s.combinedReliability >= 50 ? "SHADOW_ONLY" : "TRAINING",
-    divergence: Math.abs(shadowWinRate - (liveRecords.length > 0 ? Math.round(liveWins / liveRecords.length * 100) : 0))
-  };
-  return {
-    totalDays,
-    systemStart,
-    currentPhase: s.phase,
-    phases,
-    comparison,
-    liveGate: { checks: liveGateChecks, ready: liveGateReady },
-    killSwitch: {
-      active: s.killSwitchActive,
-      reason: s.killSwitchReason,
-      ts: s.killSwitchTs
-    },
-    riskConfig: {
-      liveMaxRiskPct: s.liveMaxRiskPct,
-      currentWeight: s.currentWeight,
-      autoLocked: s.autoLocked,
-      autoLockReason: s.autoLockReason
-    },
-    hilState: s
-  };
-}
-function getHILState() {
-  return { ..._state6 };
-}
-function getHILFeed(limit = 15) {
-  return _recentRecords.slice(0, Math.min(limit, 500));
-}
-function getHILPredictions(limit = 20) {
-  try {
-    if (!existsSync5(PRED_FILE)) return [];
-    const lines = readFileSync11(PRED_FILE, "utf-8").trim().split("\n").filter(Boolean);
-    return lines.slice(-limit).reverse().map((l) => JSON.parse(l));
-  } catch {
-    return [];
-  }
-}
-function getCoinRegimeMemory() {
-  return { ..._coinRegimeMemory };
-}
-function getNewsPatternStats() {
-  return { ..._newsPatternStats };
-}
-function getMissedOpportunities(limit = 20) {
-  try {
-    if (!existsSync5(MISSED_FILE)) return [];
-    const lines = readFileSync11(MISSED_FILE, "utf-8").trim().split("\n").filter(Boolean);
-    return lines.slice(-limit).reverse().map((l) => JSON.parse(l));
-  } catch {
-    return [];
-  }
-}
-function _saveState() {
-  try {
-    mkdirSync11(HIL_DIR, { recursive: true });
-    writeFileSync11(STATE_FILE2, JSON.stringify(_state6, null, 2), "utf-8");
-  } catch {
-  }
-}
-var DATA_DIR11, HIL_DIR, STATE_FILE2, FEED_FILE, PRED_FILE, MEMORY_FILE2, MISSED_FILE, PATTERN_FILE, PHASE_STATUS, _state6, _recentRecords, _coinRegimeMemory, _newsPatternStats;
-var init_hil_engine = __esm({
-  "src/lib/hil-engine.ts"() {
-    "use strict";
-    init_logger();
-    init_nie_engine();
-    init_market_calendar();
-    DATA_DIR11 = join12(dirname11(fileURLToPath11(import.meta.url)), "..", "data");
-    HIL_DIR = join12(DATA_DIR11, "hil");
-    STATE_FILE2 = join12(HIL_DIR, "state.json");
-    FEED_FILE = join12(HIL_DIR, "trade-feed.jsonl");
-    PRED_FILE = join12(HIL_DIR, "predictions.jsonl");
-    MEMORY_FILE2 = join12(HIL_DIR, "coin-regime-memory.json");
-    MISSED_FILE = join12(HIL_DIR, "missed-opportunities.jsonl");
-    PATTERN_FILE = join12(HIL_DIR, "news-pattern-stats.json");
-    PHASE_STATUS = {
-      0: "COLLECTING",
-      1: "LEARNING",
-      2: "VALIDATING",
-      3: "READY",
-      4: "ACTIVE"
-    };
-    _state6 = {
-      phase: 0,
-      status: "COLLECTING",
-      manualInfluence: false,
-      totalRecords: 0,
-      liveCount: 0,
-      shadowCount: 0,
-      totalPredictions: 0,
-      resolvedPredictions: 0,
-      correctPredictions: 0,
-      economicCorrect: 0,
-      economicTotal: 0,
-      emotionalCorrect: 0,
-      emotionalTotal: 0,
-      observationDays: 0,
-      firstRecordAt: null,
-      economicAccuracy: 0,
-      emotionalAccuracy: 0,
-      consistencyScore: 0,
-      combinedReliability: 0,
-      featureContributionScore: 50,
-      calibrationScore: 50,
-      surpriseHandlingScore: 50,
-      dataQualityScore: 80,
-      emotionalModelWeight: 50,
-      economicModelWeight: 50,
-      narrativeModelWeight: 50,
-      portfolioContribution: 0,
-      expectedValue: 0,
-      profitFactor: 0,
-      currentWeight: 0,
-      activationReady: false,
-      activationChecks: [],
-      autoLocked: false,
-      autoLockReason: "",
-      economicEdgeDecay: 0,
-      emotionalEdgeDecay: 0,
-      surpriseCount: 0,
-      surpriseCorrect: 0,
-      missedOpportunityCount: 0,
-      missedWouldHaveWon: 0,
-      updatedAt: Date.now(),
-      // 6-month protocol defaults
-      systemStartTs: null,
-      shadowStartTs: null,
-      shadowPnlUsdt: 0,
-      shadowPeakPnlUsdt: 0,
-      shadowMaxDrawdown: 0,
-      shadowWinCount: 0,
-      shadowLossCount: 0,
-      sharpeScore: 0,
-      killSwitchActive: false,
-      killSwitchReason: "",
-      killSwitchTs: null,
-      liveMaxRiskPct: 1,
-      capitalTransitionReady: false
-    };
-    _recentRecords = [];
-    _coinRegimeMemory = {};
-    _newsPatternStats = {};
   }
 });
 
 // src/lib/shadow-engine.ts
-var shadow_engine_exports = {};
-__export(shadow_engine_exports, {
-  addShadowCoin: () => addShadowCoin,
-  addShadowEngineBalance: () => addShadowEngineBalance,
-  applyShadowCoinList: () => applyShadowCoinList,
-  checkShadowEngineExits: () => checkShadowEngineExits,
-  clearShadowCoinAutoPause: () => clearShadowCoinAutoPause,
-  emergencyCloseShadow: () => emergencyCloseShadow,
-  getHoldingCoins: () => getHoldingCoins,
-  getShadowAvgEntry: () => getShadowAvgEntry,
-  getShadowCoinList: () => getShadowCoinList,
-  getShadowCoinListState: () => getShadowCoinListState,
-  getShadowCoinPauseStatus: () => getShadowCoinPauseStatus,
-  getShadowEngineRawState: () => getShadowEngineRawState,
-  getShadowEngineStats: () => getShadowEngineStats,
-  getShadowEngineTotalValue: () => getShadowEngineTotalValue,
-  getShadowHeldCoins: () => getShadowHeldCoins,
-  isShadowCoinPaused: () => isShadowCoinPaused,
-  isShadowEngineActive: () => isShadowEngineActive,
-  recordShadowTradeLoss: () => recordShadowTradeLoss,
-  removeShadowCoin: () => removeShadowCoin,
-  resetShadowCoinData: () => resetShadowCoinData,
-  resetShadowEngine: () => resetShadowEngine,
-  resumeShadowEngine: () => resumeShadowEngine,
-  setLiveOccupiedCoins: () => setLiveOccupiedCoins,
-  setShadowEngineRegime: () => setShadowEngineRegime,
-  shadowEngineBuy: () => shadowEngineBuy,
-  shadowEngineEvaluate: () => shadowEngineEvaluate,
-  shadowEnginePartialSell: () => shadowEnginePartialSell,
-  shadowEngineSell: () => shadowEngineSell,
-  startShadowEngine: () => startShadowEngine,
-  stopShadowEngine: () => stopShadowEngine,
-  toggleHoldingCoin: () => toggleHoldingCoin,
-  toggleManualPauseShadowCoin: () => toggleManualPauseShadowCoin,
-  updateShadowEnginePrices: () => updateShadowEnginePrices
-});
-import { readFileSync as readFileSync12, writeFileSync as writeFileSync12, mkdirSync as mkdirSync12 } from "node:fs";
-import { join as join13, dirname as dirname12 } from "node:path";
-import { fileURLToPath as fileURLToPath12 } from "node:url";
+import { readFileSync as readFileSync9, writeFileSync as writeFileSync9, mkdirSync as mkdirSync9 } from "node:fs";
+import { join as join10, dirname as dirname9 } from "node:path";
+import { fileURLToPath as fileURLToPath9 } from "node:url";
 function setShadowEngineRegime(regime) {
   _shadowRegime = regime;
 }
-function setLiveOccupiedCoins(coins) {
-  _liveOccupiedCoins = new Set(coins.map((c) => c.toUpperCase()));
-}
 function persist2() {
   try {
-    mkdirSync12(DATA_DIR12, { recursive: true });
-    writeFileSync12(STATE_FILE3, JSON.stringify(se, null, 2), "utf-8");
+    mkdirSync9(DATA_DIR9, { recursive: true });
+    writeFileSync9(STATE_FILE3, JSON.stringify(se, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "shadow-engine: persist failed");
   }
 }
 function load() {
   try {
-    const raw = JSON.parse(readFileSync12(STATE_FILE3, "utf-8"));
+    const raw = JSON.parse(readFileSync9(STATE_FILE3, "utf-8"));
     if (raw.usdt !== void 0) se.usdt = raw.usdt;
     if (raw.initialUsdt !== void 0) se.initialUsdt = raw.initialUsdt;
-    if (se.usdt == null || isNaN(se.usdt)) se.usdt = se.initialUsdt ?? 5e3;
     if (raw.positions !== void 0) se.positions = raw.positions;
     if (raw.trades !== void 0) se.trades = raw.trades;
     if (raw.active !== void 0) se.active = raw.active;
     if (Array.isArray(raw.holdingCoins)) se.holdingCoins = raw.holdingCoins;
     if (Array.isArray(raw.shadowCoinList)) se.shadowCoinList = raw.shadowCoinList;
     if (Array.isArray(raw.manualPausedCoins)) se.manualPausedCoins = raw.manualPausedCoins;
-    const now3 = Date.now();
-    for (const [coin, pos] of Object.entries(se.positions)) {
-      if (pos.qty < 1e-7) continue;
-      const isStale = pos.buyTimestamp === 0 || now3 - pos.buyTimestamp > STALE_POSITION_MAX_AGE_MS;
-      if (isStale) {
-        se.usdt += pos.totalCost;
-        se.positions[coin] = { ...emptyPos(coin), lastSellAt: pos.lastSellAt };
-        logger.warn({ coin, ageH: ((now3 - pos.buyTimestamp) / 36e5).toFixed(1), refunded: pos.totalCost.toFixed(2) }, "shadow-engine: bayat pozisyon y\xFCkleme s\u0131ras\u0131nda temizlendi");
-      }
-    }
     logger.info(
       { trades: se.trades.length, active: se.active, holdingCoins: se.holdingCoins, shadowCoinList: se.shadowCoinList },
       "shadow-engine: loaded"
@@ -367617,9 +367257,6 @@ function toggleHoldingCoin(coin) {
   logger.info({ coin, isHolding }, "shadow-engine: holding coin g\xFCncellendi");
   return { holdingCoins: [...se.holdingCoins], isHolding };
 }
-function getHoldingCoins() {
-  return [...se.holdingCoins];
-}
 function getShadowCoinPauseStatus() {
   const result = {};
   for (const [coin, until] of Object.entries(shadowCoinPauseMap)) {
@@ -367656,7 +367293,7 @@ function getShadowAvgEntry(coin) {
 }
 function shadowEngineBuy(coin, amountUsdt, price, slPct = 0.4, tpPct = 0.35) {
   if (!se.active || price <= 0) return;
-  if (!isShadowTestMode() && se.shadowCoinList.length > 0 && !se.shadowCoinList.includes(coin)) {
+  if (se.shadowCoinList.length > 0 && !se.shadowCoinList.includes(coin)) {
     return;
   }
   if (se.manualPausedCoins.includes(coin)) {
@@ -367715,7 +367352,6 @@ function shadowEngineSell(coin, price, reason) {
   const pnlPct = pos.totalCost > 0 ? pnl / pos.totalCost * 100 : 0;
   se.usdt += proceeds;
   se.trades.push({ ts: Date.now(), coin, side: "sell", price, qty: pos.qty, cost: proceeds, pnl, pnlPct, reason });
-  if (isShadowTestMode()) recordTestTrade(pnlPct);
   try {
     recordShadowTuneTrade({ coin, pnl, pnlPct, reason });
   } catch {
@@ -367804,51 +367440,6 @@ function shadowEngineSell(coin, price, reason) {
   logger.info({ coin, price, proceeds: proceeds.toFixed(2), grossPnl: grossPnl.toFixed(2), commission: commission.toFixed(4), pnl: pnl.toFixed(2), left: se.usdt.toFixed(2) }, "SHADOW-ENGINE SELL");
   persist2();
 }
-function shadowEnginePartialSell(coin, fraction, price, reason) {
-  const pos = se.positions[coin];
-  if (!pos || pos.qty < 1e-7 || price <= 0) return;
-  const qty = pos.qty * fraction;
-  const costPart = pos.totalCost * fraction;
-  const proceeds = qty * price;
-  const pnl = proceeds - costPart;
-  const pnlPct = costPart > 0 ? pnl / costPart * 100 : 0;
-  se.usdt += proceeds;
-  se.trades.push({ ts: Date.now(), coin, side: "sell", price, qty, cost: proceeds, pnl, pnlPct, reason });
-  try {
-    recordShadowTuneTrade({ coin, pnl, pnlPct, reason });
-  } catch {
-  }
-  try {
-    const holdMs = pos.buyTimestamp > 0 ? Date.now() - pos.buyTimestamp : 0;
-    const mode = getEffectiveShadowMode();
-    recordTrade({
-      symbol: `${coin}USDT`,
-      buyPrice: pos.avgEntry,
-      sellPrice: price,
-      amount: qty,
-      buyTimestamp: new Date(pos.buyTimestamp > 0 ? pos.buyTimestamp : Date.now()).toISOString(),
-      regime: _shadowRegime,
-      exitReason: reason,
-      qualityScore: pos.qualityScore ?? 52,
-      entryReason: `SHADOW PARTIAL: ${coin}`
-    });
-    recordStrategyTrade({
-      mode,
-      side: "shadow",
-      coin,
-      pnl,
-      pnlPct,
-      durationMs: holdMs,
-      regime: _shadowRegime,
-      hour: (/* @__PURE__ */ new Date()).getHours(),
-      reason
-    });
-  } catch {
-  }
-  se.positions[coin] = { ...pos, qty: pos.qty - qty, totalCost: pos.totalCost - costPart };
-  se.lastCheckAt = Date.now();
-  persist2();
-}
 function shadowEngineEvaluate(signals, ctx) {
   if (!se.active) return;
   se.lastCheckAt = Date.now();
@@ -367864,23 +367455,20 @@ function shadowEngineEvaluate(signals, ctx) {
     if (!pos || pos.qty < 1e-7) continue;
     shadowEngineSell(coin2, s.currentPrice, `\u{1F4C9} SHADOW SELL: ${s.reason ?? s.signal}`);
   }
-  const breadthNow = getCachedBreadth();
-  if (breadthNow < 25 && !shouldBypassFilter("breadth")) {
-    se.status = `Breadth filtresi: %${breadthNow.toFixed(0)} < %25 \u2014 zay\u0131f piyasa, al\u0131m yok`;
-    return;
-  }
-  if (isHighRiskEvent() && !isShadowTestMode()) {
-    se.status = `Takvim: y\xFCksek risk olay aktif \u2014 al\u0131m engellendi`;
-    return;
-  }
   const openCount = Object.values(se.positions).filter((p) => p.qty > 1e-7).length;
   if (openCount >= ctx.maxPositions) {
     se.status = `Max pozisyon: ${openCount}/${ctx.maxPositions}`;
     return;
   }
+  const totalValue = getShadowEngineTotalValue();
+  const rezerv = totalValue * 0.2;
+  const kullanilabilir = Math.max(0, se.usdt - rezerv);
+  if (kullanilabilir < ctx.amountUsdt) {
+    se.status = `Shadow rezerv engeli: $${kullanilabilir.toFixed(2)} < $${ctx.amountUsdt.toFixed(2)} (rezerv: $${rezerv.toFixed(2)})`;
+    return;
+  }
   if (se.usdt < ctx.amountUsdt) {
-    logger.info({ usdt: se.usdt.toFixed(2), needed: ctx.amountUsdt }, "shadow-engine: bakiye yetersiz \u2014 al\u0131m atland\u0131");
-    se.status = `Shadow: bakiye yetersiz ($${se.usdt.toFixed(2)} < $${ctx.amountUsdt})`;
+    se.status = `USDT yetersiz: $${se.usdt.toFixed(2)} < $${ctx.amountUsdt.toFixed(2)}`;
     return;
   }
   const minQ = ctx.minQuality ?? 55;
@@ -367888,13 +367476,6 @@ function shadowEngineEvaluate(signals, ctx) {
     const coin2 = s.symbol.split("/")[0] ?? s.symbol;
     const pos = se.positions[coin2];
     return !pos || pos.qty < 1e-7;
-  }).filter((s) => {
-    const coin2 = (s.symbol.split("/")[0] ?? s.symbol).toUpperCase();
-    if (_liveOccupiedCoins.has(coin2)) {
-      logger.info({ coin: coin2 }, "Shadow: coin live pozisyonda \u2014 \xE7ak\u0131\u015Fma engellendi");
-      return false;
-    }
-    return true;
   }).filter((s) => s.qualityScore >= minQ).sort((a, b2) => b2.qualityScore - a.qualityScore);
   const best = buySignals[0];
   if (!best) {
@@ -367924,9 +367505,29 @@ function shadowEngineEvaluate(signals, ctx) {
     }
   } catch {
   }
-  const calMult = getCalendarShadowMultiplier();
-  if (calMult < 1) shadowAmt = Math.max(ctx.amountUsdt * 0.5, shadowAmt * calMult);
   shadowEngineBuy(coin, shadowAmt, best.currentPrice, best.dynamicSlPct, best.dynamicTpPct);
+}
+function computeShadowSlots(c) {
+  const s = c < 100 ? 2 : c < 200 ? 3 : c < 500 ? 5 : c < 1e3 ? 8 : 10;
+  return { slots: s, amountPerSlot: c * 0.8 / Math.max(1, s) };
+}
+async function runIndependentShadowTick() {
+  if (!se.active) return;
+  try {
+    checkShadowEngineExits();
+    const { scanActiveMarkets: scanActiveMarkets2 } = await Promise.resolve().then(() => (init_strategy_engine(), strategy_engine_exports));
+    const sigs = await scanActiveMarkets2();
+    const pm = {};
+    for (const s of sigs) {
+      const c = s.symbol.split("/")[0] ?? s.symbol;
+      if (s.currentPrice > 0) pm[c] = s.currentPrice;
+    }
+    updateShadowEnginePrices(pm);
+    const { slots, amountPerSlot } = computeShadowSlots(getShadowEngineTotalValue());
+    shadowEngineEvaluate(sigs, { maxPositions: slots, amountUsdt: amountPerSlot, minQuality: 48 });
+  } catch (err2) {
+    logger.warn({ err: err2 }, "Shadow independent tick error");
+  }
 }
 function startShadowEngine(initialUsdt) {
   se.initialUsdt = Math.max(10, initialUsdt);
@@ -367943,14 +367544,10 @@ function startShadowEngine(initialUsdt) {
 function stopShadowEngine() {
   se.active = false;
   se.status = "Durduruldu";
-  persist2();
-}
-function resumeShadowEngine() {
-  if (se.active) return;
-  se.active = true;
-  se.status = "Devam ediyor (watchdog)";
-  se.lastCheckAt = Date.now();
-  logger.info({ usdt: se.usdt, positions: Object.keys(se.positions).length }, "shadow-engine: watchdog resume");
+  if (_shadowLoopHandle) {
+    clearInterval(_shadowLoopHandle);
+    _shadowLoopHandle = null;
+  }
   persist2();
 }
 function resetShadowEngine() {
@@ -367963,20 +367560,9 @@ function resetShadowEngine() {
   se.holdingCoins = [...DEFAULT_HOLDING_COINS];
   persist2();
 }
-function addShadowEngineBalance(extra) {
-  if (!se.active) return;
-  se.usdt = Math.max(0, se.usdt + extra);
-  se.status = `Bakiye g\xFCncellendi: $${se.usdt.toFixed(2)}`;
-  persist2();
-}
 function getShadowEngineTotalValue() {
   const openValue = Object.entries(se.positions).filter(([, p]) => p.qty > 1e-7).reduce((sum3, [coin, p]) => sum3 + (priceCache[coin] ?? p.avgEntry) * p.qty, 0);
   return se.usdt + openValue;
-}
-function getShadowHeldCoins() {
-  return new Set(
-    Object.entries(se.positions).filter(([, p]) => p.qty > 1e-7).map(([coin]) => coin.toUpperCase().replace("/USDT", "").replace("USDT", ""))
-  );
 }
 function getShadowEngineRawState() {
   const livePrices = {};
@@ -367993,7 +367579,7 @@ function getShadowEngineRawState() {
   }
   const positions2 = {};
   for (const [coin, p] of Object.entries(se.positions)) {
-    positions2[coin] = { qty: p.qty, avgEntry: p.avgEntry, totalCost: p.totalCost, buyCount: p.buyCount, lastSellAt: p.lastSellAt, buyTimestamp: p.buyTimestamp };
+    positions2[coin] = { qty: p.qty, avgEntry: p.avgEntry, totalCost: p.totalCost, buyCount: p.buyCount, lastSellAt: p.lastSellAt };
   }
   const watchedCoins = Object.entries(priceCache).sort((a, b2) => a[0].localeCompare(b2[0])).map(([coin, price]) => ({ coin, price }));
   return {
@@ -368193,20 +367779,13 @@ function resetShadowCoinData(coin) {
   }
   se.trades = se.trades.filter((t) => t.coin !== upper);
   delete shadowCoinPauseMap[upper];
-  delete shadowCoinLossCount[`${upper}_${(/* @__PURE__ */ new Date()).toDateString()}`];
+  delete shadowCoinLossCount[`${upper}_${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}`];
   const midx = se.manualPausedCoins.indexOf(upper);
   if (midx >= 0) se.manualPausedCoins.splice(midx, 1);
   const cleared = before - se.trades.length;
   persist2();
   logger.info({ coin: upper, clearedTrades: cleared }, "Shadow coin verisi s\u0131f\u0131rland\u0131");
   return { ok: true, message: `${upper} s\u0131f\u0131rland\u0131 (${cleared} i\u015Flem silindi)`, clearedTrades: cleared };
-}
-function clearShadowCoinAutoPause(coin) {
-  const upper = coin.toUpperCase().replace(/USDT$/i, "");
-  delete shadowCoinPauseMap[upper];
-  delete shadowCoinLossCount[`${upper}_${(/* @__PURE__ */ new Date()).toDateString()}`];
-  logger.info({ coin: upper }, "Shadow coin otomatik duraklama kald\u0131r\u0131ld\u0131");
-  return { ok: true, message: `${upper} duraklama kald\u0131r\u0131ld\u0131 \u2014 al\u0131m tekrar aktif` };
 }
 function applyShadowCoinList(coins) {
   const upper = coins.map((c) => c.toUpperCase().replace(/USDT$/i, ""));
@@ -368218,7 +367797,7 @@ function applyShadowCoinList(coins) {
 function getShadowCoinList() {
   return [...se.shadowCoinList];
 }
-var DATA_DIR12, STATE_FILE3, emptyPos, _shadowRegime, _liveOccupiedCoins, DEFAULT_HOLDING_COINS, se, priceCache, STALE_POSITION_MAX_AGE_MS, shadowCoinPauseMap, shadowCoinLossCount, SHADOW_COMMISSION_RATE;
+var DATA_DIR9, STATE_FILE3, emptyPos, _shadowRegime, DEFAULT_HOLDING_COINS, se, priceCache, shadowCoinPauseMap, shadowCoinLossCount, SHADOW_COMMISSION_RATE, SHADOW_TICK_MS, _shadowLoopHandle;
 var init_shadow_engine = __esm({
   "src/lib/shadow-engine.ts"() {
     "use strict";
@@ -368230,10 +367809,8 @@ var init_shadow_engine = __esm({
     init_strategy_mode();
     init_dynamic_kelly();
     init_market_overview();
-    init_shadow_test_mode();
-    init_market_calendar();
-    DATA_DIR12 = join13(dirname12(fileURLToPath12(import.meta.url)), "..", "data");
-    STATE_FILE3 = join13(DATA_DIR12, "shadow-engine-state.json");
+    DATA_DIR9 = join10(dirname9(fileURLToPath9(import.meta.url)), "..", "data");
+    STATE_FILE3 = join10(DATA_DIR9, "shadow-engine-state.json");
     emptyPos = (coin) => ({
       coin,
       qty: 0,
@@ -368246,7 +367823,6 @@ var init_shadow_engine = __esm({
       buyTimestamp: 0
     });
     _shadowRegime = "SIDEWAYS";
-    _liveOccupiedCoins = /* @__PURE__ */ new Set();
     DEFAULT_HOLDING_COINS = ["BNB"];
     se = {
       active: false,
@@ -368261,11 +367837,19 @@ var init_shadow_engine = __esm({
       manualPausedCoins: []
     };
     priceCache = {};
-    STALE_POSITION_MAX_AGE_MS = 4 * 60 * 6e4;
     load();
     shadowCoinPauseMap = {};
     shadowCoinLossCount = {};
     SHADOW_COMMISSION_RATE = 75e-5;
+    SHADOW_TICK_MS = 2 * 6e4;
+    _shadowLoopHandle = null;
+    if (!_shadowLoopHandle) {
+      _shadowLoopHandle = setInterval(() => {
+        void runIndependentShadowTick();
+      }, SHADOW_TICK_MS);
+      void runIndependentShadowTick();
+      logger.info({ intervalMs: SHADOW_TICK_MS }, "Shadow independent loop started");
+    }
   }
 });
 
@@ -368288,8 +367872,8 @@ function setTradingLock(allowed, reason = "") {
   }
 }
 function isBuyAllowed(coin) {
-  if (_coinMutex.has(coin)) return false;
   if (!_lock.buyEnabled) return false;
+  if (_coinMutex.has(coin)) return false;
   return true;
 }
 function acquireCoinMutex(coin) {
@@ -368306,9 +367890,9 @@ var init_trading_lock = __esm({
     "use strict";
     init_logger();
     _lock = {
-      buyEnabled: true,
-      // Orkestratör kaldırıldı — Oracle kontrol eder
-      reason: "Oracle kontrol\xFC \u2014 al\u0131m a\xE7\u0131k",
+      buyEnabled: false,
+      // STARTUP LOCKED — orchestrator'ı bekle
+      reason: "Ba\u015Flang\u0131\xE7 kilidi \u2014 orchestrator ilk karar\u0131n\u0131 bekliyor",
       updatedAt: null,
       firstDecisionAt: null
     };
@@ -368317,14 +367901,14 @@ var init_trading_lock = __esm({
 });
 
 // src/lib/trade-stats.ts
-import { readFileSync as readFileSync13, writeFileSync as writeFileSync13, mkdirSync as mkdirSync13, existsSync as existsSync6 } from "fs";
-import { join as join14, dirname as dirname13 } from "path";
-import { fileURLToPath as fileURLToPath13 } from "url";
+import { readFileSync as readFileSync10, writeFileSync as writeFileSync10, mkdirSync as mkdirSync10, existsSync as existsSync4 } from "fs";
+import { join as join11, dirname as dirname10 } from "path";
+import { fileURLToPath as fileURLToPath10 } from "url";
 function load2() {
   try {
-    mkdirSync13(DATA_DIR13, { recursive: true });
-    if (existsSync6(STATS_FILE)) {
-      const raw = JSON.parse(readFileSync13(STATS_FILE, "utf-8"));
+    mkdirSync10(DATA_DIR10, { recursive: true });
+    if (existsSync4(STATS_FILE)) {
+      const raw = JSON.parse(readFileSync10(STATS_FILE, "utf-8"));
       data.weeklyTarget = raw.weeklyTarget ?? 50;
       data.trades = raw.trades ?? [];
       data.holdLocks = raw.holdLocks ?? [];
@@ -368337,7 +367921,7 @@ function load2() {
 }
 function save() {
   try {
-    writeFileSync13(STATS_FILE, JSON.stringify(data), "utf-8");
+    writeFileSync10(STATS_FILE, JSON.stringify(data), "utf-8");
   } catch (e) {
     logger.error({ e }, "trade-stats: kay\u0131t hatas\u0131");
   }
@@ -368686,13 +368270,13 @@ function getCoinStats(filterCoin) {
     winRate: d.sells > 0 ? Math.round(d.wins / d.sells * 1e3) / 10 : 0
   }));
 }
-var DATA_DIR13, STATS_FILE, COMMISSION_RATE, data;
+var DATA_DIR10, STATS_FILE, COMMISSION_RATE, data;
 var init_trade_stats = __esm({
   "src/lib/trade-stats.ts"() {
     "use strict";
     init_logger();
-    DATA_DIR13 = join14(dirname13(fileURLToPath13(import.meta.url)), "..", "data");
-    STATS_FILE = join14(DATA_DIR13, "trade-stats.json");
+    DATA_DIR10 = join11(dirname10(fileURLToPath10(import.meta.url)), "..", "data");
+    STATS_FILE = join11(DATA_DIR10, "trade-stats.json");
     COMMISSION_RATE = 75e-5;
     data = {
       weeklyTarget: 50,
@@ -368779,17 +368363,14 @@ __export(orchestrator_exports, {
   getCachedBreadthPct: () => getCachedBreadthPct,
   getChaosInfo: () => getChaosInfo,
   getChaosTimeoutMs: () => getChaosTimeoutMs,
-  getDetailedOrchestratorState: () => getDetailedOrchestratorState,
   getLastBtcPrice: () => getLastBtcPrice,
   getLiveChaosAllow: () => getLiveChaosAllow,
   getOrchestratorState: () => getOrchestratorState,
   getShadowChaosAllow: () => getShadowChaosAllow,
   getShadowOrchestratorEnabled: () => getShadowOrchestratorEnabled,
-  isForceLiveActive: () => isForceLiveActive,
   registerChaosTimeoutCallback: () => registerChaosTimeoutCallback,
   setChaosAllow: () => setChaosAllow,
   setChaosTimeoutHours: () => setChaosTimeoutHours,
-  setForceLive: () => setForceLive,
   setLiveOrchestratorEnabled: () => setLiveOrchestratorEnabled,
   setOrchestratorEnabled: () => setOrchestratorEnabled,
   setOrchestratorOverride: () => setOrchestratorOverride,
@@ -368798,15 +368379,15 @@ __export(orchestrator_exports, {
   stopOrchestrator: () => stopOrchestrator,
   triggerOrchestration: () => triggerOrchestration
 });
-import { readFileSync as readFileSync14, writeFileSync as writeFileSync14, mkdirSync as mkdirSync14 } from "node:fs";
-import { join as join15, dirname as dirname14 } from "node:path";
-import { fileURLToPath as fileURLToPath14 } from "node:url";
+import { readFileSync as readFileSync11, writeFileSync as writeFileSync11, mkdirSync as mkdirSync11 } from "node:fs";
+import { join as join12, dirname as dirname11 } from "node:path";
+import { fileURLToPath as fileURLToPath11 } from "node:url";
 function registerChaosTimeoutCallback(fn) {
   _chaosTimeoutCallback = fn;
 }
 function loadChaosStartedAt() {
   try {
-    const raw = JSON.parse(readFileSync14(CHAOS_FILE, "utf-8"));
+    const raw = JSON.parse(readFileSync11(CHAOS_FILE, "utf-8"));
     return raw.chaosStartedAt ?? null;
   } catch {
     return null;
@@ -368814,34 +368395,34 @@ function loadChaosStartedAt() {
 }
 function persistChaosStartedAt(ts) {
   try {
-    mkdirSync14(DATA_DIR14, { recursive: true });
-    writeFileSync14(CHAOS_FILE, JSON.stringify({ chaosStartedAt: ts }), "utf-8");
+    mkdirSync11(DATA_DIR11, { recursive: true });
+    writeFileSync11(CHAOS_FILE, JSON.stringify({ chaosStartedAt: ts }), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "Orchestrator: chaos-state persist hatas\u0131");
   }
 }
 function loadOrchSettings() {
   try {
-    const raw = JSON.parse(readFileSync14(ORCH_SETTINGS, "utf-8"));
+    const raw = JSON.parse(readFileSync11(ORCH_SETTINGS, "utf-8"));
     return {
-      liveEnabled: raw.liveEnabled ?? false,
-      shadowEnabled: raw.shadowEnabled ?? false
+      liveEnabled: raw.liveEnabled ?? true,
+      shadowEnabled: raw.shadowEnabled ?? true
     };
   } catch {
-    return { liveEnabled: false, shadowEnabled: false };
+    return { liveEnabled: true, shadowEnabled: true };
   }
 }
 function persistOrchSettings() {
   try {
-    mkdirSync14(DATA_DIR14, { recursive: true });
-    writeFileSync14(ORCH_SETTINGS, JSON.stringify({ liveEnabled: state.liveEnabled, shadowEnabled: state.shadowEnabled }), "utf-8");
+    mkdirSync11(DATA_DIR11, { recursive: true });
+    writeFileSync11(ORCH_SETTINGS, JSON.stringify({ liveEnabled: state.liveEnabled, shadowEnabled: state.shadowEnabled }), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "Orchestrator: settings persist hatas\u0131");
   }
 }
 function loadLastDecision() {
   try {
-    const raw = JSON.parse(readFileSync14(DECISION_FILE, "utf-8"));
+    const raw = JSON.parse(readFileSync11(DECISION_FILE, "utf-8"));
     return {
       lastDecision: raw.lastDecision ?? null,
       history: Array.isArray(raw.history) ? raw.history.slice(0, HISTORY_MAX2) : []
@@ -368852,8 +368433,8 @@ function loadLastDecision() {
 }
 function persistLastDecision() {
   try {
-    mkdirSync14(DATA_DIR14, { recursive: true });
-    writeFileSync14(DECISION_FILE, JSON.stringify({
+    mkdirSync11(DATA_DIR11, { recursive: true });
+    writeFileSync11(DECISION_FILE, JSON.stringify({
       lastDecision: state.lastDecision,
       history: state.history.slice(0, HISTORY_MAX2)
     }), "utf-8");
@@ -369274,23 +368855,7 @@ function getLastBtcPrice() {
   }
   return cachedRegime2?.btcPrice ?? 0;
 }
-function setForceLive(active2) {
-  state.forceLive = active2;
-  if (active2) {
-    state.liveEnabled = true;
-    logger.info("\u{1F6A8} FORCE LIVE aktifle\u015Ftirildi \u2014 Risk durumuna bak\u0131lmaks\u0131z\u0131n live trading A\xC7IK");
-  } else {
-    logger.info("FORCE LIVE devre d\u0131\u015F\u0131 b\u0131rak\u0131ld\u0131 \u2014 Normal risk kontrollerine d\xF6n\xFCld\xFC");
-  }
-  persistOrchSettings();
-}
-function isForceLiveActive() {
-  return state.forceLive;
-}
-function getDetailedOrchestratorState() {
-  return { ...state, forceLive: state.forceLive };
-}
-var DATA_DIR14, CHAOS_FILE, ORCH_SETTINGS, DECISION_FILE, _chaosTimeoutCallback, DECISION_INTERVAL_MS, BREADTH_TTL_MS, REGIME_TTL_MS, VOL_TTL_MS, HISTORY_MAX2, MAX_CONSECUTIVE_FAIL, SCENARIO_MODE_MAP, SCENARIO_BUDGET_MAP, _orchSettings, _savedDecision, state, intervalHandle, previousScenario, cachedRegime2, cachedVol, cachedBreadth, lastRegimeFetch, lastVolFetch, lastBreadthFetch, btcPriceHistory;
+var DATA_DIR11, CHAOS_FILE, ORCH_SETTINGS, DECISION_FILE, _chaosTimeoutCallback, DECISION_INTERVAL_MS, BREADTH_TTL_MS, REGIME_TTL_MS, VOL_TTL_MS, HISTORY_MAX2, MAX_CONSECUTIVE_FAIL, SCENARIO_MODE_MAP, SCENARIO_BUDGET_MAP, _orchSettings, _savedDecision, state, intervalHandle, previousScenario, cachedRegime2, cachedVol, cachedBreadth, lastRegimeFetch, lastVolFetch, lastBreadthFetch, btcPriceHistory;
 var init_orchestrator = __esm({
   "src/lib/orchestrator.ts"() {
     "use strict";
@@ -369305,10 +368870,10 @@ var init_orchestrator = __esm({
     init_strategy_performance();
     init_market_context();
     init_strategy_selector();
-    DATA_DIR14 = join15(dirname14(fileURLToPath14(import.meta.url)), "..", "data");
-    CHAOS_FILE = join15(DATA_DIR14, "chaos-state.json");
-    ORCH_SETTINGS = join15(DATA_DIR14, "orch-settings.json");
-    DECISION_FILE = join15(DATA_DIR14, "orch-last-decision.json");
+    DATA_DIR11 = join12(dirname11(fileURLToPath11(import.meta.url)), "..", "data");
+    CHAOS_FILE = join12(DATA_DIR11, "chaos-state.json");
+    ORCH_SETTINGS = join12(DATA_DIR11, "orch-settings.json");
+    DECISION_FILE = join12(DATA_DIR11, "orch-last-decision.json");
     _chaosTimeoutCallback = null;
     DECISION_INTERVAL_MS = 5 * 6e4;
     BREADTH_TTL_MS = 5 * 6e4;
@@ -369337,7 +368902,6 @@ var init_orchestrator = __esm({
     state = {
       enabled: false,
       liveEnabled: _orchSettings.liveEnabled,
-      forceLive: false,
       shadowEnabled: _orchSettings.shadowEnabled,
       lastDecision: _savedDecision.lastDecision,
       // artık null değil — diskten yüklendi
@@ -369383,9 +368947,9 @@ async function checkMLService() {
   }
   return _serviceAvailable;
 }
-async function mlFetch(path5, body) {
+async function mlFetch(path4, body) {
   try {
-    const res = await fetch(`${ML_SERVICE_URL}${path5}`, {
+    const res = await fetch(`${ML_SERVICE_URL}${path4}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -369416,9 +368980,9 @@ var init_ml_client = __esm({
 });
 
 // src/lib/gazap-engine.ts
-import { readFileSync as readFileSync15, writeFileSync as writeFileSync15, mkdirSync as mkdirSync15 } from "node:fs";
-import { join as join16, dirname as dirname15 } from "node:path";
-import { fileURLToPath as fileURLToPath15 } from "node:url";
+import { readFileSync as readFileSync12, writeFileSync as writeFileSync12, mkdirSync as mkdirSync12 } from "node:fs";
+import { join as join13, dirname as dirname12 } from "node:path";
+import { fileURLToPath as fileURLToPath12 } from "node:url";
 function makeDefault(side) {
   return {
     version: 1,
@@ -369440,7 +369004,7 @@ function policyFile(side) {
 }
 function loadPolicy(side) {
   try {
-    const raw = JSON.parse(readFileSync15(policyFile(side), "utf-8"));
+    const raw = JSON.parse(readFileSync12(policyFile(side), "utf-8"));
     return { ...makeDefault(side), ...raw, side };
   } catch {
     return makeDefault(side);
@@ -369448,23 +369012,23 @@ function loadPolicy(side) {
 }
 function savePolicy(p) {
   try {
-    mkdirSync15(DATA_DIR15, { recursive: true });
-    writeFileSync15(policyFile(p.side), JSON.stringify(p, null, 2), "utf-8");
+    mkdirSync12(DATA_DIR12, { recursive: true });
+    writeFileSync12(policyFile(p.side), JSON.stringify(p, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, `gazap: savePolicy(${p.side}) failed`);
   }
 }
 function loadAudit() {
   try {
-    auditLog = JSON.parse(readFileSync15(AUDIT_FILE, "utf-8"));
+    auditLog = JSON.parse(readFileSync12(AUDIT_FILE, "utf-8"));
   } catch {
     auditLog = [];
   }
 }
 function saveAudit() {
   try {
-    mkdirSync15(DATA_DIR15, { recursive: true });
-    writeFileSync15(AUDIT_FILE, JSON.stringify(auditLog.slice(-AUDIT_MAX), null, 2), "utf-8");
+    mkdirSync12(DATA_DIR12, { recursive: true });
+    writeFileSync12(AUDIT_FILE, JSON.stringify(auditLog.slice(-AUDIT_MAX), null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "gazap: saveAudit failed");
   }
@@ -369791,7 +369355,7 @@ function runTick(side) {
   }
 }
 function startGazap() {
-  mkdirSync15(DATA_DIR15, { recursive: true });
+  mkdirSync12(DATA_DIR12, { recursive: true });
   livePolicy = loadPolicy("live");
   shadowPolicy = loadPolicy("shadow");
   loadAudit();
@@ -369860,18 +369424,6 @@ function setGazapCbEnabled(side, enabled) {
   savePolicy(p);
   logger.info({ side, enabled }, "gazap: devre kesici durumu de\u011Fi\u015Ftirildi");
 }
-function resetGazapCb(side) {
-  const reset = (p) => {
-    p.cb.consecutiveLosses = 0;
-    p.cb.tier = 0;
-    p.cb.triggeredAt = null;
-    p.cb.resumeAt = null;
-    savePolicy(p);
-    logger.info({ side: p.side }, "gazap: devre kesici manuel s\u0131f\u0131rland\u0131");
-  };
-  if (side === "live" || side === "both") reset(livePolicy);
-  if (side === "shadow" || side === "both") reset(shadowPolicy);
-}
 function resetGazapDrift(side) {
   const reset = (p) => {
     p.driftScore = 0;
@@ -369922,7 +369474,7 @@ function promoteShadowToLive2() {
   });
   return { ok: true, message: "Shadow parametreleri live'a kopyaland\u0131" };
 }
-var DATA_DIR15, LIVE_FILE, SHADOW_FILE2, AUDIT_FILE, EXPERIMENT_WINDOW_TRADES, COOLDOWN_TRADES, MIN_LOSSES_TO_ACT, WILSON_THRESHOLD, MIN_DOMINANT_SHARE, AUDIT_MAX, TICK_INTERVAL_MS, CB_TIER1_LOSSES, CB_TIER2_LOSSES, CB_DAILY_DD_PCT, CAUSE_MAP, livePolicy, shadowPolicy, auditLog, active, _tickRunning, tickHandle, _sniperFailCount, _sniperCooldownUntil;
+var DATA_DIR12, LIVE_FILE, SHADOW_FILE2, AUDIT_FILE, EXPERIMENT_WINDOW_TRADES, COOLDOWN_TRADES, MIN_LOSSES_TO_ACT, WILSON_THRESHOLD, MIN_DOMINANT_SHARE, AUDIT_MAX, TICK_INTERVAL_MS, CB_TIER1_LOSSES, CB_TIER2_LOSSES, CB_DAILY_DD_PCT, CAUSE_MAP, livePolicy, shadowPolicy, auditLog, active, _tickRunning, tickHandle, _sniperFailCount, _sniperCooldownUntil;
 var init_gazap_engine = __esm({
   "src/lib/gazap-engine.ts"() {
     "use strict";
@@ -369930,10 +369482,10 @@ var init_gazap_engine = __esm({
     init_trading_lock();
     init_analytics_engine();
     init_rmse_tune_engine();
-    DATA_DIR15 = join16(dirname15(fileURLToPath15(import.meta.url)), "..", "data");
-    LIVE_FILE = join16(DATA_DIR15, "gazap-live.json");
-    SHADOW_FILE2 = join16(DATA_DIR15, "gazap-shadow.json");
-    AUDIT_FILE = join16(DATA_DIR15, "gazap-audit.json");
+    DATA_DIR12 = join13(dirname12(fileURLToPath12(import.meta.url)), "..", "data");
+    LIVE_FILE = join13(DATA_DIR12, "gazap-live.json");
+    SHADOW_FILE2 = join13(DATA_DIR12, "gazap-shadow.json");
+    AUDIT_FILE = join13(DATA_DIR12, "gazap-audit.json");
     EXPERIMENT_WINDOW_TRADES = 25;
     COOLDOWN_TRADES = 50;
     MIN_LOSSES_TO_ACT = 8;
@@ -369964,41 +369516,30 @@ var init_gazap_engine = __esm({
 });
 
 // src/lib/generation-engine.ts
-var generation_engine_exports = {};
-__export(generation_engine_exports, {
-  getCurrentGeneration: () => getCurrentGeneration,
-  getGenerationState: () => getGenerationState,
-  getTradeWeight: () => getTradeWeight,
-  openNewGeneration: () => openNewGeneration,
-  recordGenerationTrade: () => recordGenerationTrade
-});
-import { readFileSync as readFileSync16, writeFileSync as writeFileSync16, mkdirSync as mkdirSync16 } from "node:fs";
-import { join as join17, dirname as dirname16 } from "node:path";
-import { fileURLToPath as fileURLToPath16 } from "node:url";
+import { readFileSync as readFileSync13, writeFileSync as writeFileSync13, mkdirSync as mkdirSync13 } from "node:fs";
+import { join as join14, dirname as dirname13 } from "node:path";
+import { fileURLToPath as fileURLToPath13 } from "node:url";
 function load3() {
   try {
-    const raw = JSON.parse(readFileSync16(GEN_FILE, "utf-8"));
-    _state7 = { ..._state7, ...raw };
+    const raw = JSON.parse(readFileSync13(GEN_FILE, "utf-8"));
+    _state5 = { ..._state5, ...raw };
   } catch {
   }
 }
 function save2() {
   try {
-    mkdirSync16(DATA_DIR16, { recursive: true });
-    writeFileSync16(GEN_FILE, JSON.stringify(_state7, null, 2), "utf-8");
+    mkdirSync13(DATA_DIR13, { recursive: true });
+    writeFileSync13(GEN_FILE, JSON.stringify(_state5, null, 2), "utf-8");
   } catch {
   }
 }
-function getCurrentGeneration() {
-  return _state7.current;
-}
 function openNewGeneration(name, reason) {
-  const newId = _state7.current + 1;
-  for (const g of _state7.generations) {
+  const newId = _state5.current + 1;
+  for (const g of _state5.generations) {
     const genAge = newId - g.id;
     g.weight = Math.pow(0.5, genAge);
   }
-  _state7.generations.push({
+  _state5.generations.push({
     id: newId,
     name: `GEN${newId} \u2014 ${name}`,
     startedAt: Date.now(),
@@ -370006,33 +369547,21 @@ function openNewGeneration(name, reason) {
     weight: 1,
     tradeCount: 0
   });
-  _state7.current = newId;
+  _state5.current = newId;
   save2();
   logger.info({ newId, name, reason }, "generation: yeni nesil a\xE7\u0131ld\u0131");
 }
-function recordGenerationTrade() {
-  const current = _state7.generations.find((g) => g.id === _state7.current);
-  if (current) {
-    current.tradeCount++;
-    _state7.totalTrades++;
-  }
-  save2();
-}
-function getTradeWeight(generation) {
-  const gen2 = _state7.generations.find((g) => g.id === generation);
-  return gen2?.weight ?? 0.1;
-}
 function getGenerationState() {
-  return { ..._state7 };
+  return { ..._state5 };
 }
-var DATA_DIR16, GEN_FILE, _state7;
+var DATA_DIR13, GEN_FILE, _state5;
 var init_generation_engine = __esm({
   "src/lib/generation-engine.ts"() {
     "use strict";
     init_logger();
-    DATA_DIR16 = join17(dirname16(fileURLToPath16(import.meta.url)), "..", "data");
-    GEN_FILE = join17(DATA_DIR16, "generation-state.json");
-    _state7 = {
+    DATA_DIR13 = join14(dirname13(fileURLToPath13(import.meta.url)), "..", "data");
+    GEN_FILE = join14(DATA_DIR13, "generation-state.json");
+    _state5 = {
       current: 4,
       generations: [
         { id: 1, name: "GEN1 \u2014 qualityScore bug", startedAt: 0, reason: "Ba\u015Flang\u0131\xE7", weight: 0.05, tradeCount: 0 },
@@ -370086,15 +369615,15 @@ var system_maturity_exports = {};
 __export(system_maturity_exports, {
   computeMaturityStatus: () => computeMaturityStatus
 });
-import { readFileSync as readFileSync17 } from "node:fs";
-import { join as join18, dirname as dirname17 } from "node:path";
-import { fileURLToPath as fileURLToPath17 } from "node:url";
+import { readFileSync as readFileSync14 } from "node:fs";
+import { join as join15, dirname as dirname14 } from "node:path";
+import { fileURLToPath as fileURLToPath14 } from "node:url";
 function computeMaturityStatus() {
   const gazapAudit = getGazapAudit();
   const genState = getGenerationState();
   let allTrades = [];
   try {
-    const raw = JSON.parse(readFileSync17(join18(DATA_DIR17, "closed-trades.json"), "utf-8"));
+    const raw = JSON.parse(readFileSync14(join15(DATA_DIR14, "closed-trades.json"), "utf-8"));
     allTrades = raw.map((t) => ({
       ts: new Date(t["sellTimestamp"] ?? t["ts"] ?? Date.now()).getTime(),
       pnlUsdt: t["pnlUsdt"] ?? 0,
@@ -370111,7 +369640,7 @@ function computeMaturityStatus() {
   const commitSuccessRate = commitCount > 0 ? successCommits / commitCount : 0;
   let auc = 0;
   try {
-    const summary = JSON.parse(readFileSync17(
+    const summary = JSON.parse(readFileSync14(
       "/root/artifacts/ml-service/models/training_summary.json",
       "utf-8"
     ));
@@ -370192,14 +369721,14 @@ function computeMaturityStatus() {
     liveReadiness: level >= 3
   };
 }
-var DATA_DIR17, LEVEL_DEFS;
+var DATA_DIR14, LEVEL_DEFS;
 var init_system_maturity = __esm({
   "src/lib/system-maturity.ts"() {
     "use strict";
     init_gazap_engine();
     init_generation_engine();
     init_memory_engine();
-    DATA_DIR17 = join18(dirname17(fileURLToPath17(import.meta.url)), "..", "data");
+    DATA_DIR14 = join15(dirname14(fileURLToPath14(import.meta.url)), "..", "data");
     LEVEL_DEFS = [
       {
         level: 0,
@@ -370251,20 +369780,20 @@ var init_system_maturity = __esm({
 });
 
 // src/lib/apex-engine.ts
-import { readFileSync as readFileSync18, writeFileSync as writeFileSync17, mkdirSync as mkdirSync17 } from "node:fs";
-import { join as join19, dirname as dirname18 } from "node:path";
-import { fileURLToPath as fileURLToPath18 } from "node:url";
+import { readFileSync as readFileSync15, writeFileSync as writeFileSync14, mkdirSync as mkdirSync14 } from "node:fs";
+import { join as join16, dirname as dirname15 } from "node:path";
+import { fileURLToPath as fileURLToPath15 } from "node:url";
 function loadState4() {
   try {
-    const raw = JSON.parse(readFileSync18(APEX_FILE, "utf-8"));
-    _state8 = { ..._state8, ...raw, history: (raw.history ?? []).slice(-50) };
+    const raw = JSON.parse(readFileSync15(APEX_FILE, "utf-8"));
+    _state6 = { ..._state6, ...raw, history: (raw.history ?? []).slice(-50) };
   } catch {
   }
 }
 function saveState2() {
   try {
-    mkdirSync17(DATA_DIR18, { recursive: true });
-    writeFileSync17(APEX_FILE, JSON.stringify({ ..._state8, history: _state8.history.slice(-50) }, null, 2), "utf-8");
+    mkdirSync14(DATA_DIR15, { recursive: true });
+    writeFileSync14(APEX_FILE, JSON.stringify({ ..._state6, history: _state6.history.slice(-50) }, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "apex-engine: persist hatas\u0131");
   }
@@ -370361,7 +369890,7 @@ function computeTrendScore(mode, ctx) {
   if (losses >= 4) return 0;
   return 2;
 }
-function computeRiskScore(mode, ctx) {
+function computeRiskScore2(mode, ctx) {
   const { portfolioUsdt } = ctx;
   if (portfolioUsdt < 100) {
     if (mode === "AGRESIF") return 0;
@@ -370386,7 +369915,7 @@ function computeApexDecision(ctx) {
     const perfData = computePerfScore(mode, ctx);
     const hourScore = computeHourScore(mode, ctx);
     const trendScore = computeTrendScore(mode, ctx);
-    const riskScore = computeRiskScore(mode, ctx);
+    const riskScore = computeRiskScore2(mode, ctx);
     const totalScore = regimeScore + perfData.score + hourScore + trendScore + riskScore;
     scores.push({
       mode,
@@ -370426,12 +369955,12 @@ function computeApexDecision(ctx) {
   };
 }
 async function runApexCycle(ctx) {
-  if (!_state8.active) return null;
+  if (!_state6.active) return null;
   if (ctx.scenario === "PANIC" || ctx.scenario === "CHAOS") {
     const safeMode = "KAOS";
     const currentMode2 = ctx.side === "live" ? getEffectiveLiveMode() : getEffectiveShadowMode();
     if (currentMode2 !== safeMode) {
-      const targets2 = _state8.target === "both" ? ["live", "shadow"] : [_state8.target];
+      const targets2 = _state6.target === "both" ? ["live", "shadow"] : [_state6.target];
       for (const t of targets2) await setStrategyMode(t, safeMode);
       void sendAlert(
         `\u{1F6A8} APEX \u2014 ${ctx.scenario} Korumas\u0131`,
@@ -370439,11 +369968,11 @@ async function runApexCycle(ctx) {
 Sermaye koruma modu aktif`
       );
     }
-    _state8.locked = true;
+    _state6.locked = true;
     saveState2();
     return null;
   }
-  _state8.locked = false;
+  _state6.locked = false;
   if (isGazapActive()) {
     logger.debug({ side: ctx.side }, "apex-engine: GAZAP aktif \u2014 strateji se\xE7imi atland\u0131");
     return null;
@@ -370490,11 +370019,11 @@ Sermaye koruma modu aktif`
     logger.info({ confidence: decision.confidence }, "apex-engine: g\xFCven d\xFC\u015F\xFCk, mod de\u011Fi\u015Ftirilmedi");
     return decision;
   }
-  const targets = _state8.target === "both" ? ["live", "shadow"] : [_state8.target];
+  const targets = _state6.target === "both" ? ["live", "shadow"] : [_state6.target];
   for (const t of targets) await setStrategyMode(t, decision.selectedMode);
-  _state8.lastDecision = decision;
-  _state8.history.push(decision);
-  if (_state8.history.length > 100) _state8.history.shift();
+  _state6.lastDecision = decision;
+  _state6.history.push(decision);
+  if (_state6.history.length > 100) _state6.history.shift();
   saveState2();
   logger.info({
     from: decision.changedFrom,
@@ -370536,9 +370065,9 @@ function buildApexContext(side) {
   };
 }
 async function runCycleAndSchedule() {
-  if (!_state8.active) return;
+  if (!_state6.active) return;
   try {
-    const targets = _state8.target === "both" ? ["live", "shadow"] : [_state8.target];
+    const targets = _state6.target === "both" ? ["live", "shadow"] : [_state6.target];
     for (const side of targets) {
       const ctx = buildApexContext(side);
       await runApexCycle(ctx);
@@ -370546,12 +370075,12 @@ async function runCycleAndSchedule() {
   } catch (err2) {
     logger.warn({ err: err2 }, "apex-engine: d\xF6ng\xFC hatas\u0131");
   }
-  _timer2 = setTimeout(() => void runCycleAndSchedule(), _state8.intervalMs);
+  _timer2 = setTimeout(() => void runCycleAndSchedule(), _state6.intervalMs);
 }
 function startApexEngine() {
   if (_timer2) clearTimeout(_timer2);
-  _timer2 = setTimeout(() => void runCycleAndSchedule(), _state8.intervalMs);
-  logger.info({ intervalMs: _state8.intervalMs }, "apex-engine: ba\u015Flat\u0131ld\u0131");
+  _timer2 = setTimeout(() => void runCycleAndSchedule(), _state6.intervalMs);
+  logger.info({ intervalMs: _state6.intervalMs }, "apex-engine: ba\u015Flat\u0131ld\u0131");
 }
 function stopApexEngine() {
   if (_timer2) {
@@ -370561,13 +370090,13 @@ function stopApexEngine() {
   logger.info({}, "apex-engine: durduruldu");
 }
 function getApexState() {
-  return { ..._state8, history: [..._state8.history] };
+  return { ..._state6, history: [..._state6.history] };
 }
 function setApexActive(active2, target) {
-  _state8.active = active2;
-  _state8.target = target;
+  _state6.active = active2;
+  _state6.target = target;
   if (!active2) {
-    _state8.locked = false;
+    _state6.locked = false;
     stopApexEngine();
   } else {
     startApexEngine();
@@ -370576,10 +370105,10 @@ function setApexActive(active2, target) {
   logger.info({ active: active2, target }, "apex-engine: durum de\u011Fi\u015Fti");
 }
 function getApexLastScores() {
-  return _state8.lastDecision?.scores ?? null;
+  return _state6.lastDecision?.scores ?? null;
 }
 async function runApexNow() {
-  const targets = _state8.target === "both" ? ["live", "shadow"] : [_state8.target];
+  const targets = _state6.target === "both" ? ["live", "shadow"] : [_state6.target];
   let last = null;
   for (const side of targets) {
     const ctx = buildApexContext(side);
@@ -370588,7 +370117,7 @@ async function runApexNow() {
   }
   return last;
 }
-var DATA_DIR18, APEX_FILE, _state8, REGIME_MATRIX, CANDIDATE_MODES, _timer2;
+var DATA_DIR15, APEX_FILE, _state6, REGIME_MATRIX, CANDIDATE_MODES, _timer2;
 var init_apex_engine = __esm({
   "src/lib/apex-engine.ts"() {
     "use strict";
@@ -370599,9 +370128,9 @@ var init_apex_engine = __esm({
     init_orchestrator();
     init_ml_client();
     init_gazap_engine();
-    DATA_DIR18 = join19(dirname18(fileURLToPath18(import.meta.url)), "..", "data");
-    APEX_FILE = join19(DATA_DIR18, "apex-state.json");
-    _state8 = {
+    DATA_DIR15 = join16(dirname15(fileURLToPath15(import.meta.url)), "..", "data");
+    APEX_FILE = join16(DATA_DIR15, "apex-state.json");
+    _state6 = {
       active: false,
       target: "both",
       lastDecision: null,
@@ -370709,54 +370238,34 @@ var init_apex_engine = __esm({
 });
 
 // src/lib/ml-data-bridge.ts
-var ml_data_bridge_exports = {};
-__export(ml_data_bridge_exports, {
-  getBannedCombos: () => getBannedCombos,
-  getBestModeForHour: () => getBestModeForHour,
-  getCoinRegimeWinRate: () => getCoinRegimeWinRate,
-  getCoinScore: () => getCoinScore,
-  getCoinWinRate: () => getCoinWinRate,
-  getKellySize: () => getKellySize,
-  getMLBridgeCache: () => getMLBridgeCache,
-  getMLStats: () => getMLStats,
-  getTopCoins: () => getTopCoins,
-  isComboBanned: () => isComboBanned,
-  loadCoinLists: () => loadCoinLists,
-  recordMLTrade: () => recordMLTrade,
-  saveCoinLists: () => saveCoinLists,
-  startMLBridge: () => startMLBridge,
-  stopMLBridge: () => stopMLBridge,
-  updateMLBridge: () => updateMLBridge
-});
-import { readFileSync as readFileSync19, writeFileSync as writeFileSync18, mkdirSync as mkdirSync18 } from "node:fs";
-import { join as join20, dirname as dirname19 } from "node:path";
-import { fileURLToPath as fileURLToPath19 } from "node:url";
-import { exec } from "node:child_process";
+import { readFileSync as readFileSync16, writeFileSync as writeFileSync15, mkdirSync as mkdirSync15 } from "node:fs";
+import { join as join17, dirname as dirname16 } from "node:path";
+import { fileURLToPath as fileURLToPath16 } from "node:url";
 function loadCache() {
   try {
-    _cache2 = JSON.parse(readFileSync19(BRIDGE_FILE, "utf-8"));
+    _cache2 = JSON.parse(readFileSync16(BRIDGE_FILE, "utf-8"));
   } catch {
   }
 }
 function saveCache() {
   try {
-    mkdirSync18(DATA_DIR19, { recursive: true });
-    writeFileSync18(BRIDGE_FILE, JSON.stringify(_cache2, null, 2), "utf-8");
+    mkdirSync15(DATA_DIR16, { recursive: true });
+    writeFileSync15(BRIDGE_FILE, JSON.stringify(_cache2, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "ml-bridge: cache kay\u0131t hatas\u0131");
   }
 }
 function loadCoinLists() {
   try {
-    return JSON.parse(readFileSync19(COIN_LISTS_FILE, "utf-8"));
+    return JSON.parse(readFileSync16(COIN_LISTS_FILE, "utf-8"));
   } catch {
     return { whitelist: [], blacklist: [] };
   }
 }
 function saveCoinLists(lists) {
   try {
-    mkdirSync18(DATA_DIR19, { recursive: true });
-    writeFileSync18(COIN_LISTS_FILE, JSON.stringify(lists, null, 2), "utf-8");
+    mkdirSync15(DATA_DIR16, { recursive: true });
+    writeFileSync15(COIN_LISTS_FILE, JSON.stringify(lists, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "ml-bridge: coin-lists kay\u0131t hatas\u0131");
   }
@@ -370914,7 +370423,7 @@ function updateMLBridge() {
     let fullTrades = [];
     try {
       fullTrades = JSON.parse(
-        readFileSync19(join20(DATA_DIR19, "closed-trades.json"), "utf-8")
+        readFileSync16(join17(DATA_DIR16, "closed-trades.json"), "utf-8")
       );
     } catch {
       fullTrades = [];
@@ -370947,24 +370456,6 @@ function updateMLBridge() {
       banned: bannedCombos.length,
       coinCount: coinRanking.length
     }, "ml-bridge: g\xFCncellendi");
-    const AUTO_TRAIN_INTERVAL = 200;
-    const lastTrained = _cache2.lastAutoTrainAt ?? 0;
-    if (fullTrades.length >= 100 && fullTrades.length - lastTrained >= AUTO_TRAIN_INTERVAL) {
-      _cache2.lastAutoTrainAt = fullTrades.length;
-      saveCache();
-      try {
-        exec(
-          "cd /root/artifacts/ml-service && python3 ml-trainer.py >> /var/log/ml-trainer.log 2>&1",
-          (err2) => {
-            if (err2) logger.warn({ err: err2 }, "ml-bridge: auto-retrain hata");
-            else logger.info({ trades: fullTrades.length }, "ml-bridge: auto-retrain tamamland\u0131");
-          }
-        );
-        logger.info({ trades: fullTrades.length, lastTrained }, "ml-bridge: auto-retrain ba\u015Flat\u0131ld\u0131");
-      } catch (trainErr) {
-        logger.warn({ trainErr }, "ml-bridge: auto-retrain ba\u015Flatma hatas\u0131");
-      }
-    }
   } catch (err2) {
     logger.warn({ err: err2 }, "ml-bridge: g\xFCncelleme hatas\u0131");
   }
@@ -370972,64 +370463,11 @@ function updateMLBridge() {
 function isComboBanned(coin, regime, mode) {
   return _cache2.bannedCombos.includes(`${coin}|${regime}|${mode}`);
 }
-function getTopCoins(limit = 5) {
-  return _cache2.coinRanking.filter((c) => c.recommendation !== "AVOID").slice(0, limit);
-}
-function getKellySize(mode, portfolioUsdt) {
-  const kelly = _cache2.kellyByMode[mode];
-  if (!kelly) return portfolioUsdt * 0.05;
-  return Math.round(portfolioUsdt * kelly.safeFraction * 100) / 100;
-}
-function getBestModeForHour(hour) {
-  const h = _cache2.hourMap.find((e) => e.hour === hour);
-  return h?.bestMode ?? null;
-}
 function getMLBridgeCache() {
   return { ..._cache2 };
 }
-function recordMLTrade(params) {
-  void params.pnl;
-  void params.pnlPct;
-  void params.mode;
-  void (async () => {
-    try {
-      const { getCurrentGeneration: getCurrentGeneration2, recordGenerationTrade: recordGenerationTrade2 } = await Promise.resolve().then(() => (init_generation_engine(), generation_engine_exports));
-      const generation = getCurrentGeneration2();
-      recordGenerationTrade2();
-      const { recordTrade: recordTrade3 } = await Promise.resolve().then(() => (init_analytics_engine(), analytics_engine_exports));
-      recordTrade3({
-        symbol: `${params.coin}USDT`,
-        buyPrice: params.buyPrice,
-        sellPrice: params.sellPrice,
-        amount: params.amount,
-        buyTimestamp: params.buyTimestamp,
-        regime: params.regime,
-        exitReason: params.reason,
-        qualityScore: params.qualityScore ?? 52,
-        entryReason: `${params.side.toUpperCase()} GREEN: ${params.coin}`,
-        generation
-      });
-    } catch (err2) {
-      logger.warn({ err: err2 }, "ml-data-bridge: recordMLTrade hatas\u0131");
-    }
-  })();
-}
 function getCoinScore(coin) {
   return _cache2.coinRanking.find((c) => c.coin === coin)?.score ?? 50;
-}
-function getCoinWinRate(coin) {
-  return _cache2.coinRanking.find((c) => c.coin === coin)?.winRate ?? 50;
-}
-function getCoinRegimeWinRate(coin, regime) {
-  const regimeUp = regime.toUpperCase();
-  const combo = _cache2.combinations.find(
-    (c) => c.coin.toUpperCase() === coin.toUpperCase() && c.regime.toUpperCase() === regimeUp
-  );
-  if (!combo || combo.trades < 3) return 50;
-  return combo.winRate;
-}
-function getBannedCombos() {
-  return [..._cache2.bannedCombos];
 }
 function getMLStats() {
   return {
@@ -371042,20 +370480,14 @@ function startMLBridge() {
   _updateTimer = setInterval(updateMLBridge, UPDATE_INTERVAL_MS);
   logger.info({ intervalMs: UPDATE_INTERVAL_MS }, "ml-bridge: ba\u015Flat\u0131ld\u0131");
 }
-function stopMLBridge() {
-  if (_updateTimer) {
-    clearInterval(_updateTimer);
-    _updateTimer = null;
-  }
-}
-var DATA_DIR19, BRIDGE_FILE, COIN_LISTS_FILE, UPDATE_INTERVAL_MS, _cache2, _updateTimer;
+var DATA_DIR16, BRIDGE_FILE, COIN_LISTS_FILE, UPDATE_INTERVAL_MS, _cache2, _updateTimer;
 var init_ml_data_bridge = __esm({
   "src/lib/ml-data-bridge.ts"() {
     "use strict";
     init_logger();
-    DATA_DIR19 = join20(dirname19(fileURLToPath19(import.meta.url)), "..", "data");
-    BRIDGE_FILE = join20(DATA_DIR19, "ml-bridge-cache.json");
-    COIN_LISTS_FILE = join20(DATA_DIR19, "apex-coin-lists.json");
+    DATA_DIR16 = join17(dirname16(fileURLToPath16(import.meta.url)), "..", "data");
+    BRIDGE_FILE = join17(DATA_DIR16, "ml-bridge-cache.json");
+    COIN_LISTS_FILE = join17(DATA_DIR16, "apex-coin-lists.json");
     UPDATE_INTERVAL_MS = 30 * 6e4;
     _cache2 = {
       updatedAt: 0,
@@ -371074,9 +370506,9 @@ var init_ml_data_bridge = __esm({
 });
 
 // src/lib/rmse-engine.ts
-import { readFileSync as readFileSync20, writeFileSync as writeFileSync19, mkdirSync as mkdirSync19 } from "node:fs";
-import { join as join21, dirname as dirname20 } from "node:path";
-import { fileURLToPath as fileURLToPath20 } from "node:url";
+import { readFileSync as readFileSync17, writeFileSync as writeFileSync16, mkdirSync as mkdirSync16 } from "node:fs";
+import { join as join18, dirname as dirname17 } from "node:path";
+import { fileURLToPath as fileURLToPath17 } from "node:url";
 function computeDynamicSlot(baseSlot, confidence, personality, portfolioUsdt) {
   const p = PERSONALITIES[personality];
   let confidenceMultiplier = 0.5;
@@ -371243,21 +370675,21 @@ function makeDefaultStats(key) {
 }
 function loadState5() {
   try {
-    const raw = JSON.parse(readFileSync20(RMSE_FILE, "utf-8"));
-    _state9 = { ..._state9, ...raw };
+    const raw = JSON.parse(readFileSync17(RMSE_FILE, "utf-8"));
+    _state7 = { ..._state7, ...raw };
   } catch {
   }
 }
 function saveState3() {
   try {
-    mkdirSync19(DATA_DIR20, { recursive: true });
-    writeFileSync19(RMSE_FILE, JSON.stringify(_state9, null, 2), "utf-8");
+    mkdirSync16(DATA_DIR17, { recursive: true });
+    writeFileSync16(RMSE_FILE, JSON.stringify(_state7, null, 2), "utf-8");
   } catch (err2) {
     logger.warn({ err: err2 }, "rmse3: saveState hatas\u0131");
   }
 }
 function recordPersonalityTrade(personality, pnl, side) {
-  const stats = _state9.personalities[personality];
+  const stats = _state7.personalities[personality];
   stats.trades++;
   stats.totalPnl += pnl;
   stats.avgPnl = stats.totalPnl / stats.trades;
@@ -371274,51 +370706,51 @@ function recordPersonalityTrade(personality, pnl, side) {
   saveState3();
 }
 async function runRMSE3Tick() {
-  _state9.lastTickAt = Date.now();
+  _state7.lastTickAt = Date.now();
   const analytics = getAnalytics();
   const totalTrades = analytics.totalTrades;
   const orchState = getOrchestratorState();
   const regime = orchState.lastDecision?.scenario ?? "SIDEWAYS";
   void getMLBridgeCache();
   void getActiveMarketContext();
-  const activeCount = Object.values(_state9.personalities).filter((p) => p.trades >= 20).length;
-  _state9.learningStatus = getLearningLevel(totalTrades, activeCount);
+  const activeCount = Object.values(_state7.personalities).filter((p) => p.trades >= 20).length;
+  _state7.learningStatus = getLearningLevel(totalTrades, activeCount);
   if (totalTrades < 20) {
     logger.debug({ totalTrades }, "rmse3: veri bekleniyor (min 20)");
     saveState3();
     return;
   }
-  for (const [key, stats] of Object.entries(_state9.personalities)) {
+  for (const [key, stats] of Object.entries(_state7.personalities)) {
     if (stats.status === "archived") continue;
     const { archive, reason } = shouldArchive(stats);
     if (archive) {
       stats.status = "archived";
       stats.archiveReason = reason;
-      _state9.archived.push(key);
+      _state7.archived.push(key);
       logger.warn({ key, reason }, "rmse3: strateji ar\u015Fivlendi");
       void sendAlert("\u{1FAA6} Strateji Ar\u015Fivlendi", `${key}: ${reason}`);
     }
   }
-  for (const [key, stats] of Object.entries(_state9.personalities)) {
+  for (const [key, stats] of Object.entries(_state7.personalities)) {
     if (stats.status !== "shadow") continue;
     const { promote, reason } = shouldPromoteToChampion(stats);
     if (promote) {
       stats.status = "champion";
-      if (!_state9.champions.includes(key)) {
-        _state9.champions.push(key);
+      if (!_state7.champions.includes(key)) {
+        _state7.champions.push(key);
       }
       logger.info({ key, reason }, "rmse3: \u015Fampiyona y\xFCkseltildi");
       void sendAlert("\u{1F3C6} \u015Eampiyon!", `${key} live'a haz\u0131r: ${reason}`);
     }
   }
   if (totalTrades >= 50) {
-    const candidates = Object.values(_state9.personalities).filter(
+    const candidates = Object.values(_state7.personalities).filter(
       (p) => p.status !== "archived" && p.trades >= PERSONALITIES[p.key].minTrades && PERSONALITIES[p.key].regimes.includes(regime)
     ).sort((a, b2) => b2.score - a.score);
-    if (candidates.length > 0 && candidates[0].key !== _state9.activePersonality) {
+    if (candidates.length > 0 && candidates[0].key !== _state7.activePersonality) {
       const best = candidates[0];
-      const prev = _state9.activePersonality;
-      _state9.activePersonality = best.key;
+      const prev = _state7.activePersonality;
+      _state7.activePersonality = best.key;
       logger.info({ from: prev, to: best.key, regime, score: best.score }, "rmse3: ki\u015Filik de\u011Fi\u015Fti");
       void sendAlert(
         "\u{1F3AD} Ki\u015Filik De\u011Fi\u015Fimi",
@@ -371327,7 +370759,7 @@ ${regime} rejiminde daha iyi performans`
       );
     }
   }
-  for (const [key, stats] of Object.entries(_state9.personalities)) {
+  for (const [key, stats] of Object.entries(_state7.personalities)) {
     if (stats.trades < 50 || stats.mutations.some((m) => m.result === "pending")) continue;
     if (stats.winRate < 0.45 || stats.avgPnl < 0) {
       const mutation = attemptMutation(stats, `K\xF6t\xFC performans: %${Math.round(stats.winRate * 100)} win`);
@@ -371340,30 +370772,30 @@ ${regime} rejiminde daha iyi performans`
   saveState3();
 }
 function getRMSE3State() {
-  return { ..._state9 };
+  return { ..._state7 };
 }
 function setRMSE3Enabled(enabled) {
-  _state9.enabled = enabled;
+  _state7.enabled = enabled;
   saveState3();
   logger.info({ enabled }, "rmse3: durum de\u011Fi\u015Fti");
 }
 function getActivePersonality() {
-  return PERSONALITIES[_state9.activePersonality];
+  return PERSONALITIES[_state7.activePersonality];
 }
 function getChampions() {
-  return _state9.champions.map((k) => PERSONALITIES[k]);
+  return _state7.champions.map((k) => PERSONALITIES[k]);
 }
 function getLeaderboard() {
-  return Object.values(_state9.personalities).filter((p) => p.trades > 0).sort((a, b2) => b2.score - a.score);
+  return Object.values(_state7.personalities).filter((p) => p.trades > 0).sort((a, b2) => b2.score - a.score);
 }
 function computeSlotForCurrentPersonality(baseSlot, confidence, portfolioUsdt) {
   const decision = computeDynamicSlot(
     baseSlot,
     confidence,
-    _state9.activePersonality,
+    _state7.activePersonality,
     portfolioUsdt
   );
-  _state9.lastSlotDecision = decision;
+  _state7.lastSlotDecision = decision;
   saveState3();
   return decision;
 }
@@ -371373,7 +370805,7 @@ function startRMSE3() {
   _timer3 = setInterval(() => void runRMSE3Tick(), 15 * 6e4);
   logger.info("rmse3: ba\u015Flat\u0131ld\u0131");
 }
-var DATA_DIR20, RMSE_FILE, PERSONALITIES, MUTATION_PARAMS, ARCHIVE_THRESHOLD_TRADES, ARCHIVE_THRESHOLD_PNL, CHAMPION_THRESHOLD_TRADES, CHAMPION_WIN_RATE, CHAMPION_AVG_PNL, COIN_FAMILIES, _state9, _timer3;
+var DATA_DIR17, RMSE_FILE, PERSONALITIES, MUTATION_PARAMS, ARCHIVE_THRESHOLD_TRADES, ARCHIVE_THRESHOLD_PNL, CHAMPION_THRESHOLD_TRADES, CHAMPION_WIN_RATE, CHAMPION_AVG_PNL, COIN_FAMILIES, _state7, _timer3;
 var init_rmse_engine = __esm({
   "src/lib/rmse-engine.ts"() {
     "use strict";
@@ -371382,8 +370814,8 @@ var init_rmse_engine = __esm({
     init_analytics_engine();
     init_orchestrator();
     init_ml_data_bridge();
-    DATA_DIR20 = join21(dirname20(fileURLToPath20(import.meta.url)), "..", "data");
-    RMSE_FILE = join21(DATA_DIR20, "rmse3-state.json");
+    DATA_DIR17 = join18(dirname17(fileURLToPath17(import.meta.url)), "..", "data");
+    RMSE_FILE = join18(DATA_DIR17, "rmse3-state.json");
     PERSONALITIES = {
       SCALPER: {
         key: "SCALPER",
@@ -371480,7 +370912,7 @@ var init_rmse_engine = __esm({
       DEFI: ["UNI", "AAVE", "COMP", "CRV"],
       GAMING: ["AXS", "SAND", "MANA", "ENJ"]
     };
-    _state9 = {
+    _state7 = {
       enabled: false,
       activePersonality: "SCALPER",
       personalities: {
@@ -371634,34 +371066,12 @@ __export(shadow_coin_advisor_exports, {
   setAutoApply: () => setAutoApply,
   startShadowCoinAdvisor: () => startShadowCoinAdvisor
 });
-import { existsSync as existsSync7, readFileSync as readFileSync21, writeFileSync as writeFileSync20, mkdirSync as mkdirSync20 } from "fs";
-import { join as join22, dirname as dirname21 } from "path";
-import { fileURLToPath as fileURLToPath21 } from "url";
-function loadAdvisorSettings() {
-  try {
-    if (existsSync7(ADVISOR_FILE)) {
-      const raw = JSON.parse(readFileSync21(ADVISOR_FILE, "utf-8"));
-      return { autoApply: raw.autoApply ?? false, coinQueue: raw.coinQueue ?? [] };
-    }
-  } catch {
-  }
-  return { autoApply: false, coinQueue: [] };
-}
-function saveAdvisorSettings() {
-  try {
-    if (!existsSync7(DATA_DIR21)) mkdirSync20(DATA_DIR21, { recursive: true });
-    writeFileSync20(ADVISOR_FILE, JSON.stringify({ autoApply: advisorState.autoApply, coinQueue: advisorState.coinQueue }), "utf-8");
-  } catch (e) {
-    logger.warn({ e }, "shadow-advisor: ayarlar kaydedilemedi");
-  }
-}
 function queueShadowCoin(coin) {
   const upper = coin.toUpperCase().replace(/USDT$/i, "");
   if (advisorState.coinQueue.includes(upper)) {
     return { ok: false, message: `${upper} zaten s\u0131rada` };
   }
   advisorState.coinQueue = [...advisorState.coinQueue, upper];
-  saveAdvisorSettings();
   logger.info({ coin: upper }, "Shadow advisor: coin kuyru\u011Fa eklendi");
   return { ok: true, message: `${upper} s\u0131raya al\u0131nd\u0131` };
 }
@@ -371671,13 +371081,11 @@ function dequeueShadowCoin(coin) {
     return { ok: false, message: `${upper} s\u0131rada de\u011Fil` };
   }
   advisorState.coinQueue = advisorState.coinQueue.filter((c) => c !== upper);
-  saveAdvisorSettings();
   logger.info({ coin: upper }, "Shadow advisor: coin kuyruktan \xE7\u0131kar\u0131ld\u0131");
   return { ok: true, message: `${upper} kuyruktan \xE7\u0131kar\u0131ld\u0131` };
 }
 function setAutoApply(enabled) {
   advisorState.autoApply = enabled;
-  saveAdvisorSettings();
   logger.info({ autoApply: enabled }, "Shadow advisor: autoApply g\xFCncellendi");
 }
 function getQueuedCoins() {
@@ -371932,7 +371340,7 @@ function startShadowCoinAdvisor() {
 function getAdvisorState() {
   return { ...advisorState };
 }
-var DATA_DIR21, ADVISOR_FILE, _savedSettings, advisorState, BINANCE, SCAN_UNIVERSE, INTERVAL_NORMAL_MS, INTERVAL_QUEUE_MS, advisorTimerHandle;
+var advisorState, BINANCE, SCAN_UNIVERSE, INTERVAL_NORMAL_MS, INTERVAL_QUEUE_MS, advisorTimerHandle;
 var init_shadow_coin_advisor = __esm({
   "src/lib/shadow-coin-advisor.ts"() {
     "use strict";
@@ -371940,17 +371348,14 @@ var init_shadow_coin_advisor = __esm({
     init_notifier();
     init_shadow_engine();
     init_simple_bot();
-    DATA_DIR21 = join22(dirname21(fileURLToPath21(import.meta.url)), "..", "data");
-    ADVISOR_FILE = join22(DATA_DIR21, "advisor-settings.json");
-    _savedSettings = loadAdvisorSettings();
     advisorState = {
       lastRunAt: null,
       suggestions: [],
       currentListStatus: [],
       scanning: false,
       error: null,
-      coinQueue: _savedSettings.coinQueue,
-      autoApply: _savedSettings.autoApply,
+      coinQueue: [],
+      autoApply: false,
       queueProcessedAt: null
     };
     BINANCE = "https://api.binance.com";
@@ -372138,9 +371543,9 @@ __export(simple_bot_exports, {
   walletSellCoin: () => walletSellCoin
 });
 import { createHmac } from "node:crypto";
-import { readFileSync as readFileSync22, writeFileSync as writeFileSync21, mkdirSync as mkdirSync21, statSync } from "node:fs";
-import { join as join23, dirname as dirname22 } from "node:path";
-import { fileURLToPath as fileURLToPath22 } from "node:url";
+import { readFileSync as readFileSync18, writeFileSync as writeFileSync17, mkdirSync as mkdirSync17, statSync } from "node:fs";
+import { join as join19, dirname as dirname18 } from "node:path";
+import { fileURLToPath as fileURLToPath18 } from "node:url";
 function isMasterCoin(symbol) {
   const base2 = symbol.replace(/\/USDT$/i, "").replace(/USDT$/i, "").toUpperCase();
   return MASTER_COINS.includes(base2);
@@ -372342,9 +371747,9 @@ function getDecisionTrace() {
 }
 function persistSimpleBot() {
   try {
-    mkdirSync21(DATA_DIR22, { recursive: true });
+    mkdirSync17(DATA_DIR18, { recursive: true });
     const coins = Object.keys(COIN_CFG);
-    writeFileSync21(SIMPLE_BOT_FILE, JSON.stringify({
+    writeFileSync17(SIMPLE_BOT_FILE, JSON.stringify({
       active: state2.active,
       tradeSlotUsdt: state2.tradeSlotUsdt,
       stopLossPct: state2.stopLossPct,
@@ -372388,7 +371793,7 @@ function persistSimpleBot() {
 }
 function loadSimpleBotState() {
   try {
-    const raw = JSON.parse(readFileSync22(SIMPLE_BOT_FILE, "utf8"));
+    const raw = JSON.parse(readFileSync18(SIMPLE_BOT_FILE, "utf8"));
     const s = state2;
     if (raw["active"] !== void 0) s.active = raw["active"];
     if (raw["tradeSlotUsdt"] !== void 0) s.tradeSlotUsdt = raw["tradeSlotUsdt"];
@@ -372699,7 +372104,7 @@ function readCoinLists() {
   try {
     const { mtimeMs } = statSync(COIN_LISTS_FILE2);
     if (!_coinListsCache || mtimeMs !== _coinListsMtime) {
-      _coinListsCache = JSON.parse(readFileSync22(COIN_LISTS_FILE2, "utf-8"));
+      _coinListsCache = JSON.parse(readFileSync18(COIN_LISTS_FILE2, "utf-8"));
       _coinListsMtime = mtimeMs;
     }
     return _coinListsCache;
@@ -372709,7 +372114,7 @@ function readCoinLists() {
 }
 function writeCoinLists(lists) {
   try {
-    writeFileSync21(COIN_LISTS_FILE2, JSON.stringify(lists, null, 2), "utf-8");
+    writeFileSync17(COIN_LISTS_FILE2, JSON.stringify(lists, null, 2), "utf-8");
   } catch {
   }
   _coinListsCache = null;
@@ -374720,18 +374125,18 @@ async function importBinanceTradesAsClosedTrades(days = 90) {
     return closedTrades;
   }));
   const newTrades = allResults.filter((r) => r.status === "fulfilled").flatMap((r) => r.value);
-  const TRADES_PATH = join23(DATA_DIR22, "closed-trades.json");
+  const TRADES_PATH = join19(DATA_DIR18, "closed-trades.json");
   let existing = [];
   try {
-    existing = JSON.parse(readFileSync22(TRADES_PATH, "utf-8"));
+    existing = JSON.parse(readFileSync18(TRADES_PATH, "utf-8"));
   } catch {
     existing = [];
   }
   const existingIds = new Set(existing.map((t) => t.id));
   const toAdd = newTrades.filter((t) => !existingIds.has(t.id));
   const merged = [...existing, ...toAdd];
-  mkdirSync21(DATA_DIR22, { recursive: true });
-  writeFileSync21(TRADES_PATH, JSON.stringify(merged, null, 2));
+  mkdirSync17(DATA_DIR18, { recursive: true });
+  writeFileSync17(TRADES_PATH, JSON.stringify(merged, null, 2));
   logger.info(
     { fetched: newTrades.length, added: toAdd.length, total: merged.length },
     "binance-import: closed-trades.json g\xFCncellendi"
@@ -374796,7 +374201,7 @@ async function getWalletBalances() {
   });
   return [...stables, ...altCoins];
 }
-var DEFAULT_COINS, COIN_CFG, MASTER_COINS, PROTECTED_COINS, BNB_RESERVE_USD, btcPriceHistory2, ORCH_CRASH_THRESHOLD, ORCH_CRASH_WINDOW_MS, ORCH_STABLE_WINDOW_MS, ORCH_STABLE_MAX_SWING, orchStatus, emptyPos2, emptyCoin, state2, checkTimer, priceHistory, HISTORY_MAX3, DUST_CONVERT_INTERVAL, MAX_MICRO_STOP_PCT, trailingPeaks, TDE_REASONS, TDE_MAX, tdeBuffer, tdeStats, tdeHealth, _lastEffectiveSlot, _tdeId, _tickDecs, DATA_DIR22, SIMPLE_BOT_FILE, COIN_LISTS_FILE2, _coinListsCache, _coinListsMtime, checkInProgress, MAX_COIN_SLOTS;
+var DEFAULT_COINS, COIN_CFG, MASTER_COINS, PROTECTED_COINS, BNB_RESERVE_USD, btcPriceHistory2, ORCH_CRASH_THRESHOLD, ORCH_CRASH_WINDOW_MS, ORCH_STABLE_WINDOW_MS, ORCH_STABLE_MAX_SWING, orchStatus, emptyPos2, emptyCoin, state2, checkTimer, priceHistory, HISTORY_MAX3, DUST_CONVERT_INTERVAL, MAX_MICRO_STOP_PCT, trailingPeaks, TDE_REASONS, TDE_MAX, tdeBuffer, tdeStats, tdeHealth, _lastEffectiveSlot, _tdeId, _tickDecs, DATA_DIR18, SIMPLE_BOT_FILE, COIN_LISTS_FILE2, _coinListsCache, _coinListsMtime, checkInProgress, MAX_COIN_SLOTS;
 var init_simple_bot = __esm({
   "src/lib/simple-bot.ts"() {
     "use strict";
@@ -374952,8 +374357,8 @@ var init_simple_bot = __esm({
     _lastEffectiveSlot = 0;
     _tdeId = 0;
     _tickDecs = {};
-    DATA_DIR22 = join23(dirname22(fileURLToPath22(import.meta.url)), "..", "data");
-    SIMPLE_BOT_FILE = join23(DATA_DIR22, "simple-bot-state.json");
+    DATA_DIR18 = join19(dirname18(fileURLToPath18(import.meta.url)), "..", "data");
+    SIMPLE_BOT_FILE = join19(DATA_DIR18, "simple-bot-state.json");
     loadSimpleBotState();
     if (state2.active) {
       state2.status = "Sunucu yeniden ba\u015Flad\u0131 \u2014 RMSE ba\u015Flat\u0131l\u0131yor\u2026";
@@ -374966,110 +374371,13 @@ var init_simple_bot = __esm({
         });
       }, 5e3);
     }
-    COIN_LISTS_FILE2 = join23(DATA_DIR22, "apex-coin-lists.json");
+    COIN_LISTS_FILE2 = join19(DATA_DIR18, "apex-coin-lists.json");
     _coinListsCache = null;
     _coinListsMtime = 0;
     checkInProgress = false;
     MAX_COIN_SLOTS = 12;
     setTimeout(() => refreshHealthSnapshot(), 8e3);
     setInterval(() => refreshHealthSnapshot(), 3e4);
-  }
-});
-
-// src/lib/live-trade-store.ts
-var live_trade_store_exports = {};
-__export(live_trade_store_exports, {
-  getLiveTradeStats: () => getLiveTradeStats,
-  getLiveTrades: () => getLiveTrades,
-  recordLiveClose: () => recordLiveClose,
-  recordLiveOpen: () => recordLiveOpen
-});
-import { readFileSync as readFileSync23, writeFileSync as writeFileSync22, mkdirSync as mkdirSync22 } from "node:fs";
-import { join as join24, dirname as dirname23 } from "node:path";
-import { fileURLToPath as fileURLToPath23 } from "node:url";
-function load4() {
-  try {
-    const raw = JSON.parse(readFileSync23(STORE_FILE, "utf-8"));
-    if (Array.isArray(raw)) _trades = raw;
-  } catch {
-    _trades = [];
-  }
-}
-function persist3() {
-  try {
-    mkdirSync22(DATA_DIR23, { recursive: true });
-    writeFileSync22(STORE_FILE, JSON.stringify(_trades.slice(-MAX_TRADES), null, 2), "utf-8");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "live-trade-store: persist failed");
-  }
-}
-function recordLiveOpen(symbol, buyPrice, qty, cost, entryReason) {
-  _openEntries[symbol] = {
-    buyPrice,
-    qty,
-    cost,
-    buyTimestamp: (/* @__PURE__ */ new Date()).toISOString(),
-    entryReason: entryReason.slice(0, 200)
-  };
-}
-function recordLiveClose(symbol, sellPrice, qty, sellProceeds, exitReason) {
-  const entry = _openEntries[symbol];
-  if (!entry) {
-    logger.warn({ symbol }, "live-trade-store: recordLiveClose \u2014 open entry bulunamad\u0131");
-    return;
-  }
-  const pnlUsdt = sellProceeds - entry.cost;
-  const pnlPct = entry.cost > 0 ? pnlUsdt / entry.cost * 100 : 0;
-  const holdTimeMs = Date.now() - new Date(entry.buyTimestamp).getTime();
-  const coin = symbol.split("/")[0] ?? symbol;
-  const record = {
-    id: `lt-${Date.now()}-${coin}`,
-    symbol,
-    coin,
-    buyPrice: entry.buyPrice,
-    sellPrice,
-    qty: qty > 0 ? qty : entry.qty,
-    buyCost: entry.cost,
-    sellProceeds,
-    pnlUsdt,
-    pnlPct,
-    buyTimestamp: entry.buyTimestamp,
-    sellTimestamp: (/* @__PURE__ */ new Date()).toISOString(),
-    holdTimeMs,
-    entryReason: entry.entryReason,
-    exitReason: exitReason.slice(0, 200),
-    isWin: pnlUsdt >= 0
-  };
-  _trades.push(record);
-  if (_trades.length > MAX_TRADES) _trades = _trades.slice(-MAX_TRADES);
-  delete _openEntries[symbol];
-  persist3();
-  logger.info(
-    { symbol, pnlUsdt: pnlUsdt.toFixed(2), pnlPct: pnlPct.toFixed(2) },
-    "live-trade-store: trade kaydedildi"
-  );
-}
-function getLiveTrades() {
-  return [..._trades].reverse();
-}
-function getLiveTradeStats() {
-  const wins = _trades.filter((t) => t.isWin).length;
-  const losses = _trades.length - wins;
-  const totalPnl = _trades.reduce((s, t) => s + t.pnlUsdt, 0);
-  const winRate = _trades.length > 0 ? wins / _trades.length * 100 : 0;
-  return { totalTrades: _trades.length, wins, losses, totalPnl, winRate };
-}
-var DATA_DIR23, STORE_FILE, MAX_TRADES, _openEntries, _trades;
-var init_live_trade_store = __esm({
-  "src/lib/live-trade-store.ts"() {
-    "use strict";
-    init_logger();
-    DATA_DIR23 = join24(dirname23(fileURLToPath23(import.meta.url)), "..", "data");
-    STORE_FILE = join24(DATA_DIR23, "live-trades.json");
-    MAX_TRADES = 500;
-    _openEntries = {};
-    _trades = [];
-    load4();
   }
 });
 
@@ -376162,14 +375470,14 @@ var require_util = __commonJS({
         }
         const port2 = url.port != null ? url.port : url.protocol === "https:" ? 443 : 80;
         let origin = url.origin != null ? url.origin : `${url.protocol || ""}//${url.hostname || ""}:${port2}`;
-        let path5 = url.path != null ? url.path : `${url.pathname || ""}${url.search || ""}`;
+        let path4 = url.path != null ? url.path : `${url.pathname || ""}${url.search || ""}`;
         if (origin[origin.length - 1] === "/") {
           origin = origin.slice(0, origin.length - 1);
         }
-        if (path5 && path5[0] !== "/") {
-          path5 = `/${path5}`;
+        if (path4 && path4[0] !== "/") {
+          path4 = `/${path4}`;
         }
-        return new URL(`${origin}${path5}`);
+        return new URL(`${origin}${path4}`);
       }
       if (!isHttpOrHttpsPrefixed(url.origin || url.protocol)) {
         throw new InvalidArgumentError("Invalid URL protocol: the URL must start with `http:` or `https:`.");
@@ -377022,9 +376330,9 @@ var require_diagnostics = __commonJS({
         "undici:client:sendHeaders",
         (evt) => {
           const {
-            request: { method, path: path5, origin }
+            request: { method, path: path4, origin }
           } = evt;
-          debugLog("sending request to %s %s%s", method, origin, path5);
+          debugLog("sending request to %s %s%s", method, origin, path4);
         }
       );
     }
@@ -377042,14 +376350,14 @@ var require_diagnostics = __commonJS({
         "undici:request:headers",
         (evt) => {
           const {
-            request: { method, path: path5, origin },
+            request: { method, path: path4, origin },
             response: { statusCode }
           } = evt;
           debugLog(
             "received response to %s %s%s - HTTP %d",
             method,
             origin,
-            path5,
+            path4,
             statusCode
           );
         }
@@ -377058,23 +376366,23 @@ var require_diagnostics = __commonJS({
         "undici:request:trailers",
         (evt) => {
           const {
-            request: { method, path: path5, origin }
+            request: { method, path: path4, origin }
           } = evt;
-          debugLog("trailers received from %s %s%s", method, origin, path5);
+          debugLog("trailers received from %s %s%s", method, origin, path4);
         }
       );
       diagnosticsChannel.subscribe(
         "undici:request:error",
         (evt) => {
           const {
-            request: { method, path: path5, origin },
+            request: { method, path: path4, origin },
             error
           } = evt;
           debugLog(
             "request to %s %s%s errored - %s",
             method,
             origin,
-            path5,
+            path4,
             error.message
           );
         }
@@ -377229,7 +376537,7 @@ var require_request2 = __commonJS({
     };
     var Request3 = class {
       constructor(origin, {
-        path: path5,
+        path: path4,
         method,
         body,
         headers,
@@ -377246,11 +376554,11 @@ var require_request2 = __commonJS({
         maxRedirections,
         typeOfService
       }, handler) {
-        if (typeof path5 !== "string") {
+        if (typeof path4 !== "string") {
           throw new InvalidArgumentError("path must be a string");
-        } else if (path5[0] !== "/" && !(path5.startsWith("http://") || path5.startsWith("https://")) && method !== "CONNECT") {
+        } else if (path4[0] !== "/" && !(path4.startsWith("http://") || path4.startsWith("https://")) && method !== "CONNECT") {
           throw new InvalidArgumentError("path must be an absolute URL or start with a slash");
-        } else if (invalidPathRegex.test(path5)) {
+        } else if (invalidPathRegex.test(path4)) {
           throw new InvalidArgumentError("invalid request path");
         }
         if (typeof method !== "string") {
@@ -377325,7 +376633,7 @@ var require_request2 = __commonJS({
         this.completed = false;
         this.aborted = false;
         this.upgrade = upgrade || null;
-        this.path = query ? serializePathWithQuery(path5, query) : path5;
+        this.path = query ? serializePathWithQuery(path4, query) : path4;
         this.origin = origin;
         this.protocol = getProtocolFromUrlString(origin);
         this.idempotent = idempotent == null ? method === "HEAD" || method === "GET" : idempotent;
@@ -382263,7 +381571,7 @@ var require_client_h1 = __commonJS({
       return method !== "GET" && method !== "HEAD" && method !== "OPTIONS" && method !== "TRACE" && method !== "CONNECT";
     }
     function writeH1(client, request) {
-      const { method, path: path5, host, upgrade, blocking, reset } = request;
+      const { method, path: path4, host, upgrade, blocking, reset } = request;
       let { body, headers, contentLength } = request;
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH" || method === "QUERY" || method === "PROPFIND" || method === "PROPPATCH";
       if (util2.isFormDataLike(body)) {
@@ -382332,7 +381640,7 @@ var require_client_h1 = __commonJS({
       if (socket.setTypeOfService) {
         socket.setTypeOfService(request.typeOfService);
       }
-      let header = `${method} ${path5} HTTP/1.1\r
+      let header = `${method} ${path4} HTTP/1.1\r
 `;
       if (typeof host === "string") {
         header += `host: ${host}\r
@@ -383156,7 +382464,7 @@ var require_client_h2 = __commonJS({
       const state4 = this[kRequestStreamState];
       failUpgradeStream(state4, new InformationalError(`HTTP/2: "stream timeout after ${state4.requestTimeout}"`));
     }
-    function onUpgradeResponse(headers, _flags2) {
+    function onUpgradeResponse(headers, _flags) {
       const stream = this;
       const state4 = stream[kRequestStreamState];
       const { request } = state4;
@@ -383189,7 +382497,7 @@ var require_client_h2 = __commonJS({
     function writeH2(client, request) {
       const requestTimeout = request.bodyTimeout ?? client[kBodyTimeout];
       const session = client[kHTTP2Session];
-      const { method, path: path5, host, upgrade, expectContinue, signal, protocol, headers: reqHeaders } = request;
+      const { method, path: path4, host, upgrade, expectContinue, signal, protocol, headers: reqHeaders } = request;
       let { body } = request;
       if (upgrade != null && upgrade !== "websocket") {
         util2.errorRequest(client, request, new InvalidArgumentError(`Custom upgrade "${upgrade}" not supported over HTTP/2`));
@@ -383268,7 +382576,7 @@ var require_client_h2 = __commonJS({
           }
           headers[HTTP2_HEADER_METHOD] = "CONNECT";
           headers[HTTP2_HEADER_PROTOCOL] = "websocket";
-          headers[HTTP2_HEADER_PATH] = path5;
+          headers[HTTP2_HEADER_PATH] = path4;
           if (protocol === "ws:" || protocol === "wss:") {
             headers[HTTP2_HEADER_SCHEME] = protocol === "ws:" ? "http" : "https";
           } else {
@@ -383290,7 +382598,7 @@ var require_client_h2 = __commonJS({
         setupUpgradeStream(stream, upgradeState);
         return true;
       }
-      headers[HTTP2_HEADER_PATH] = path5;
+      headers[HTTP2_HEADER_PATH] = path4;
       headers[HTTP2_HEADER_SCHEME] = protocol === "http:" ? "http" : "https";
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH" || method === "QUERY" || method === "PROPFIND" || method === "PROPPATCH";
       if (body && typeof body.read === "function") {
@@ -384862,7 +384170,7 @@ var require_round_robin_pool = __commonJS({
 });
 
 // ../../node_modules/.pnpm/undici@8.3.0/node_modules/undici/lib/dispatcher/agent.js
-var require_agent = __commonJS({
+var require_agent2 = __commonJS({
   "../../node_modules/.pnpm/undici@8.3.0/node_modules/undici/lib/dispatcher/agent.js"(exports, module2) {
     "use strict";
     var { InvalidArgumentError, MaxOriginsReachedError } = require_errors();
@@ -385784,7 +385092,7 @@ var require_proxy_agent = __commonJS({
   "../../node_modules/.pnpm/undici@8.3.0/node_modules/undici/lib/dispatcher/proxy-agent.js"(exports, module2) {
     "use strict";
     var { kProxy, kClose, kDestroy, kDispatch } = require_symbols2();
-    var Agent3 = require_agent();
+    var Agent3 = require_agent2();
     var Pool = require_pool();
     var DispatcherBase = require_dispatcher_base();
     var { InvalidArgumentError, RequestAbortedError, SecureProxyConnectionError } = require_errors();
@@ -385842,10 +385150,10 @@ var require_proxy_agent = __commonJS({
         };
         const {
           origin,
-          path: path5 = "/",
+          path: path4 = "/",
           headers = {}
         } = opts;
-        opts.path = origin + path5;
+        opts.path = origin + path4;
         if (!("host" in headers) && !("Host" in headers)) {
           const { host } = new URL(origin);
           headers.host = host;
@@ -386058,7 +385366,7 @@ var require_env_http_proxy_agent = __commonJS({
     var DispatcherBase = require_dispatcher_base();
     var { kClose, kDestroy, kClosed, kDestroyed, kDispatch, kNoProxyAgent, kHttpProxyAgent, kHttpsProxyAgent } = require_symbols2();
     var ProxyAgent = require_proxy_agent();
-    var Agent3 = require_agent();
+    var Agent3 = require_agent2();
     var DEFAULT_PORTS = {
       "http:": 80,
       "https:": 443
@@ -388017,20 +387325,20 @@ var require_mock_utils = __commonJS({
       }
       return normalizedQp;
     }
-    function safeUrl(path5) {
-      if (typeof path5 !== "string") {
-        return path5;
+    function safeUrl(path4) {
+      if (typeof path4 !== "string") {
+        return path4;
       }
-      const pathSegments = path5.split("?", 3);
+      const pathSegments = path4.split("?", 3);
       if (pathSegments.length !== 2) {
-        return path5;
+        return path4;
       }
       const qp = new URLSearchParams(pathSegments.pop());
       qp.sort();
       return [...pathSegments, qp.toString()].join("?");
     }
-    function matchKey(mockDispatch2, { path: path5, method, body, headers }) {
-      const pathMatch = matchValue(mockDispatch2.path, path5);
+    function matchKey(mockDispatch2, { path: path4, method, body, headers }) {
+      const pathMatch = matchValue(mockDispatch2.path, path4);
       const methodMatch = matchValue(mockDispatch2.method, method);
       const bodyMatch = typeof mockDispatch2.body !== "undefined" ? matchValue(mockDispatch2.body, body) : true;
       const headersMatch = matchHeaders(mockDispatch2, headers);
@@ -388055,8 +387363,8 @@ var require_mock_utils = __commonJS({
       const basePath = key.query ? serializePathWithQuery(key.path, key.query) : key.path;
       const resolvedPath = typeof basePath === "string" ? safeUrl(basePath) : basePath;
       const resolvedPathWithoutTrailingSlash = removeTrailingSlash(resolvedPath);
-      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path5, ignoreTrailingSlash }) => {
-        return ignoreTrailingSlash ? matchValue(removeTrailingSlash(safeUrl(path5)), resolvedPathWithoutTrailingSlash) : matchValue(safeUrl(path5), resolvedPath);
+      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path4, ignoreTrailingSlash }) => {
+        return ignoreTrailingSlash ? matchValue(removeTrailingSlash(safeUrl(path4)), resolvedPathWithoutTrailingSlash) : matchValue(safeUrl(path4), resolvedPath);
       });
       if (matchedMockDispatches.length === 0) {
         throw new MockNotMatchedError(`Mock dispatch not matched for path '${resolvedPath}'`);
@@ -388095,19 +387403,19 @@ var require_mock_utils = __commonJS({
         mockDispatches.splice(index2, 1);
       }
     }
-    function removeTrailingSlash(path5) {
-      while (path5.endsWith("/")) {
-        path5 = path5.slice(0, -1);
+    function removeTrailingSlash(path4) {
+      while (path4.endsWith("/")) {
+        path4 = path4.slice(0, -1);
       }
-      if (path5.length === 0) {
-        path5 = "/";
+      if (path4.length === 0) {
+        path4 = "/";
       }
-      return path5;
+      return path4;
     }
     function buildKey(opts) {
-      const { path: path5, method, body, headers, query } = opts;
+      const { path: path4, method, body, headers, query } = opts;
       return {
-        path: path5,
+        path: path4,
         method,
         body,
         headers,
@@ -388148,9 +387456,9 @@ var require_mock_utils = __commonJS({
       if (mockDispatch2.data.callback) {
         mockDispatch2.data = { ...mockDispatch2.data, ...mockDispatch2.data.callback(opts) };
       }
-      const { data: { statusCode, data: data2, headers, trailers, error }, delay, persist: persist4 } = mockDispatch2;
+      const { data: { statusCode, data: data2, headers, trailers, error }, delay, persist: persist3 } = mockDispatch2;
       const { timesInvoked, times } = mockDispatch2;
-      mockDispatch2.consumed = !persist4 && timesInvoked >= times;
+      mockDispatch2.consumed = !persist3 && timesInvoked >= times;
       mockDispatch2.pending = timesInvoked < times;
       if (error !== null) {
         deleteMockDispatch(this[kDispatches], key);
@@ -388808,14 +388116,14 @@ var require_pending_interceptors_formatter = __commonJS({
       }
       format(pendingInterceptors) {
         const withPrettyHeaders = pendingInterceptors.map(
-          ({ method, path: path5, data: { statusCode }, persist: persist4, times, timesInvoked, origin }) => ({
+          ({ method, path: path4, data: { statusCode }, persist: persist3, times, timesInvoked, origin }) => ({
             Method: method,
             Origin: origin,
-            Path: path5,
+            Path: path4,
             "Status code": statusCode,
-            Persistent: persist4 ? PERSISTENT : NOT_PERSISTENT,
+            Persistent: persist3 ? PERSISTENT : NOT_PERSISTENT,
             Invocations: timesInvoked,
-            Remaining: persist4 ? Infinity : times - timesInvoked
+            Remaining: persist3 ? Infinity : times - timesInvoked
           })
         );
         this.logger.table(withPrettyHeaders);
@@ -388830,7 +388138,7 @@ var require_mock_agent = __commonJS({
   "../../node_modules/.pnpm/undici@8.3.0/node_modules/undici/lib/mock/mock-agent.js"(exports, module2) {
     "use strict";
     var { kClients } = require_symbols2();
-    var Agent3 = require_agent();
+    var Agent3 = require_agent2();
     var {
       kAgent,
       kMockAgentSet,
@@ -388893,9 +388201,9 @@ var require_mock_agent = __commonJS({
         const acceptNonStandardSearchParameters = this[kMockAgentAcceptsNonStandardSearchParameters];
         const dispatchOpts = { ...opts };
         if (acceptNonStandardSearchParameters && dispatchOpts.path) {
-          const [path5, searchParams] = dispatchOpts.path.split("?");
+          const [path4, searchParams] = dispatchOpts.path.split("?");
           const normalizedSearchParams = normalizeSearchParams(searchParams, acceptNonStandardSearchParameters);
-          dispatchOpts.path = `${path5}?${normalizedSearchParams}`;
+          dispatchOpts.path = `${path4}?${normalizedSearchParams}`;
         }
         return this[kAgent].dispatch(dispatchOpts, handler);
       }
@@ -389100,7 +388408,7 @@ var require_snapshot_recorder = __commonJS({
   "../../node_modules/.pnpm/undici@8.3.0/node_modules/undici/lib/mock/snapshot-recorder.js"(exports, module2) {
     "use strict";
     var { writeFile: writeFile3, readFile: readFile3, mkdir } = __require("node:fs/promises");
-    var { dirname: dirname43, resolve } = __require("node:path");
+    var { dirname: dirname27, resolve } = __require("node:path");
     var { setTimeout: setTimeout2, clearTimeout: clearTimeout2 } = __require("node:timers");
     var { InvalidArgumentError, UndiciError } = require_errors();
     var { hashId, isUrlExcludedFactory, normalizeHeaders, createHeaderFilters } = require_snapshot_utils();
@@ -389311,12 +388619,12 @@ var require_snapshot_recorder = __commonJS({
        * @return {Promise<void>} - Resolves when snapshots are loaded
        */
       async loadSnapshots(filePath) {
-        const path5 = filePath || this.#snapshotPath;
-        if (!path5) {
+        const path4 = filePath || this.#snapshotPath;
+        if (!path4) {
           throw new InvalidArgumentError("Snapshot path is required");
         }
         try {
-          const data2 = await readFile3(resolve(path5), "utf8");
+          const data2 = await readFile3(resolve(path4), "utf8");
           const parsed = JSON.parse(data2);
           if (Array.isArray(parsed)) {
             this.#snapshots.clear();
@@ -389330,7 +388638,7 @@ var require_snapshot_recorder = __commonJS({
           if (error.code === "ENOENT") {
             this.#snapshots.clear();
           } else {
-            throw new UndiciError(`Failed to load snapshots from ${path5}`, { cause: error });
+            throw new UndiciError(`Failed to load snapshots from ${path4}`, { cause: error });
           }
         }
       }
@@ -389341,12 +388649,12 @@ var require_snapshot_recorder = __commonJS({
        * @returns {Promise<void>} - Resolves when snapshots are saved
        */
       async saveSnapshots(filePath) {
-        const path5 = filePath || this.#snapshotPath;
-        if (!path5) {
+        const path4 = filePath || this.#snapshotPath;
+        if (!path4) {
           throw new InvalidArgumentError("Snapshot path is required");
         }
-        const resolvedPath = resolve(path5);
-        await mkdir(dirname43(resolvedPath), { recursive: true });
+        const resolvedPath = resolve(path4);
+        await mkdir(dirname27(resolvedPath), { recursive: true });
         const data2 = Array.from(this.#snapshots.entries()).map(([hash4, snapshot]) => ({
           hash: hash4,
           snapshot
@@ -389490,7 +388798,7 @@ var require_snapshot_recorder = __commonJS({
 var require_snapshot_agent = __commonJS({
   "../../node_modules/.pnpm/undici@8.3.0/node_modules/undici/lib/mock/snapshot-agent.js"(exports, module2) {
     "use strict";
-    var Agent3 = require_agent();
+    var Agent3 = require_agent2();
     var MockAgent = require_mock_agent();
     var { SnapshotRecorder } = require_snapshot_recorder();
     var { InvalidArgumentError, UndiciError } = require_errors();
@@ -389788,7 +389096,7 @@ var require_global2 = __commonJS({
     var globalDispatcher = /* @__PURE__ */ Symbol.for("undici.globalDispatcher.2");
     var legacyGlobalDispatcher = /* @__PURE__ */ Symbol.for("undici.globalDispatcher.1");
     var { InvalidArgumentError } = require_errors();
-    var Agent3 = require_agent();
+    var Agent3 = require_agent2();
     var Dispatcher1Wrapper = require_dispatcher1_wrapper();
     if (getGlobalDispatcher() === void 0) {
       setGlobalDispatcher(new Agent3());
@@ -389959,15 +389267,15 @@ var require_redirect_handler = __commonJS({
           return;
         }
         const { origin, pathname, search } = util2.parseURL(new URL(this.location, this.opts.origin && new URL(this.opts.path, this.opts.origin)));
-        const path5 = search ? `${pathname}${search}` : pathname;
-        const redirectUrlString = `${origin}${path5}`;
+        const path4 = search ? `${pathname}${search}` : pathname;
+        const redirectUrlString = `${origin}${path4}`;
         for (const historyUrl of this.history) {
           if (historyUrl.toString() === redirectUrlString) {
             throw new InvalidArgumentError(`Redirect loop detected. Cannot redirect to ${origin}. This typically happens when using a Client or Pool with cross-origin redirects. Use an Agent for cross-origin redirects.`);
           }
         }
         this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, this.opts.origin !== origin);
-        this.opts.path = path5;
+        this.opts.path = path4;
         this.opts.origin = origin;
         this.opts.query = null;
       }
@@ -396231,13 +395539,13 @@ var require_fetch = __commonJS({
       function dispatch({ body }) {
         const url = requestCurrentURL(request);
         const agent = fetchParams.controller.dispatcher;
-        const path5 = url.pathname + url.search;
+        const path4 = url.pathname + url.search;
         const hasTrailingQuestionMark = url.search.length === 0 && url.href[url.href.length - url.hash.length - 1] === "?";
         return dispatchWithProtocolPreference(body);
         function dispatchWithProtocolPreference(body2, allowH2) {
           return new Promise((resolve, reject) => agent.dispatch(
             {
-              path: hasTrailingQuestionMark ? `${path5}?` : path5,
+              path: hasTrailingQuestionMark ? `${path4}?` : path4,
               origin: url.origin,
               method: request.method,
               body: agent.isMockActive ? request.body && (request.body.source || request.body.stream) : body2,
@@ -397149,9 +396457,9 @@ var require_util4 = __commonJS({
         }
       }
     }
-    function validateCookiePath(path5) {
-      for (let i = 0; i < path5.length; ++i) {
-        const code = path5.charCodeAt(i);
+    function validateCookiePath(path4) {
+      for (let i = 0; i < path4.length; ++i) {
+        const code = path4.charCodeAt(i);
         if (code < 32 || // exclude CTLs (0-31)
         code === 127 || // DEL
         code === 59) {
@@ -400367,7 +399675,7 @@ var require_undici = __commonJS({
     var Pool = require_pool();
     var BalancedPool = require_balanced_pool();
     var RoundRobinPool = require_round_robin_pool();
-    var Agent3 = require_agent();
+    var Agent3 = require_agent2();
     var Dispatcher1Wrapper = require_dispatcher1_wrapper();
     var ProxyAgent = require_proxy_agent();
     var Socks5ProxyAgent = require_socks5_proxy_agent();
@@ -400442,11 +399750,11 @@ var require_undici = __commonJS({
           if (typeof opts.path !== "string") {
             throw new InvalidArgumentError("invalid opts.path");
           }
-          let path5 = opts.path;
+          let path4 = opts.path;
           if (!opts.path.startsWith("/")) {
-            path5 = `/${path5}`;
+            path4 = `/${path4}`;
           }
-          url = new URL(util2.parseOrigin(url).origin + path5);
+          url = new URL(util2.parseOrigin(url).origin + path4);
         } else {
           if (!opts) {
             opts = typeof url === "object" ? url : {};
@@ -400565,14 +399873,11 @@ __export(autotrade_engine_exports, {
   activateForceNextTrade: () => activateForceNextTrade,
   activateShadowScan: () => activateShadowScan,
   checkTickMomentum: () => checkTickMomentum,
-  cleanupV3Legacy: () => cleanupV3Legacy,
-  clearPositionState: () => clearPositionState,
   computeDynamicSlots: () => computeDynamicSlots,
   computePositionSize: () => computePositionSize,
   computePositionSizeV23: () => computePositionSizeV23,
   deactivateShadowScan: () => deactivateShadowScan,
   emergencyCloseAll: () => emergencyCloseAll,
-  forceAutoCheck: () => forceAutoCheck,
   forceCloseDcaPosition: () => forceCloseDcaPosition,
   forceCloseDcaWithSell: () => forceCloseDcaWithSell,
   getAltTradeHistory: () => getAltTradeHistory,
@@ -400590,7 +399895,6 @@ __export(autotrade_engine_exports, {
   getRS15m: () => getRS15m,
   getShadowSizeV23Mode: () => getShadowSizeV23Mode,
   getShadowState: () => getShadowState,
-  getV3CoinDecisions: () => getV3CoinDecisions,
   importBtcPosition: () => importBtcPosition,
   manualOrder: () => manualOrder,
   meanReversionSignal: () => meanReversionSignal,
@@ -400600,7 +399904,6 @@ __export(autotrade_engine_exports, {
   resetKillSwitch: () => resetKillSwitch,
   resetLiveFilters: () => resetLiveFilters,
   resetShadow: () => resetShadow,
-  resetTradeStats: () => resetTradeStats,
   setShadowSizeV23Mode: () => setShadowSizeV23Mode,
   toggleShadow: () => toggleShadow,
   updateAutoTradeConfig: () => updateAutoTradeConfig,
@@ -400612,10 +399915,9 @@ __export(autotrade_engine_exports, {
   walletSellAny: () => walletSellAny
 });
 import { randomUUID as randomUUID2, createHmac as createHmac2 } from "crypto";
-import { readFileSync as readFileSync24, writeFileSync as writeFileSync23, mkdirSync as mkdirSync23 } from "fs";
-import { join as join25, dirname as dirname24 } from "path";
-import { fileURLToPath as fileURLToPath24 } from "url";
-import { existsSync as existsSync9, unlinkSync } from "fs";
+import { readFileSync as readFileSync19, writeFileSync as writeFileSync18, mkdirSync as mkdirSync18 } from "fs";
+import { join as join20, dirname as dirname19 } from "path";
+import { fileURLToPath as fileURLToPath19 } from "url";
 function computeDynamicSlots(capital) {
   const slots = capital < 100 ? 2 : capital < 200 ? 3 : capital < 500 ? 5 : capital < 1e3 ? 8 : 10;
   const available = capital * 0.8;
@@ -400660,14 +399962,7 @@ function checkTickMomentum(symbol, n2) {
   return true;
 }
 function passesMomentum(symbol) {
-  const buf = signalPriceBuffer[symbol] ?? [];
-  if (buf.length < 8) return true;
-  const slice = buf.slice(-7);
-  let downCount = 0;
-  for (let i = 1; i < slice.length; i++) {
-    if ((slice[i] ?? 0) < (slice[i - 1] ?? 0)) downCount++;
-  }
-  return downCount < 4;
+  return checkTickMomentum(symbol, 3) && checkTickMomentum(symbol, 6);
 }
 function getPriceBufferEma(symbol, period) {
   const buf = signalPriceBuffer[symbol] ?? [];
@@ -400711,29 +400006,6 @@ function resetExecHealthDaily() {
 }
 function getAutoOpenPositionValue() {
   return Object.values(positions).reduce((sum3, p) => sum3 + p.amount * p.lastKnownPrice, 0);
-}
-function _v3QuickBadge(coin, qualityScore) {
-  void coin;
-  return {
-    decision: qualityScore >= 55 ? "ENTER_LONG" : "WAIT",
-    confidence: Math.min(65, qualityScore * 0.65),
-    blockedBy: ""
-  };
-}
-function cleanupV3Legacy() {
-  v3CoinDecisions.clear();
-  const legacyFiles = ["v3-decisions.json", "v3-cache.json", "decision-engine-v3-cache.json"];
-  for (const f2 of legacyFiles) {
-    const p = join25(dirname24(fileURLToPath24(import.meta.url)), "..", "data", f2);
-    try {
-      if (existsSync9(p)) unlinkSync(p);
-    } catch {
-    }
-  }
-  logger.info("V3 legacy cache temizlendi");
-}
-function getV3CoinDecisions() {
-  return Object.fromEntries(v3CoinDecisions);
 }
 function dcaDecisionCategory(decision) {
   switch (decision) {
@@ -400839,17 +400111,6 @@ function getShadowSizeV23Mode() {
 }
 function setShadowSizeV23Mode(v) {
   shadowSizeV23Mode = v;
-}
-async function forceAutoCheck() {
-  if (!state3.enabled) return { ok: false, message: "Bot devre d\u0131\u015F\u0131" };
-  _forceCautionBypass = true;
-  addLog({ action: "check", price: 0, message: "\u26A1 Force Live Check: CAUTION bypass aktif \u2014 anl\u0131k tarama ba\u015Flat\u0131ld\u0131" });
-  try {
-    await runAutoStrategy();
-    return { ok: true, message: "Tarama tamamland\u0131 (CAUTION bypass)" };
-  } finally {
-    _forceCautionBypass = false;
-  }
 }
 function computePositionSize(params) {
   const { mevcutUsdt, acikPozisyonDegeri, acikPozisyonSayisi, kaliteSkoru, coinZatenAcik, regime } = params;
@@ -401004,7 +400265,7 @@ async function getKrakenTicker(symbol) {
 }
 function persistConfig() {
   try {
-    mkdirSync23(DATA_DIR24, { recursive: true });
+    mkdirSync18(DATA_DIR19, { recursive: true });
     const cfg = {
       enabled: state3.enabled,
       mode: state3.mode,
@@ -401014,46 +400275,46 @@ function persistConfig() {
       riskPercent: state3.riskPercent,
       totalAutoTrades: state3.totalAutoTrades
     };
-    writeFileSync23(STATE_FILE4, JSON.stringify(cfg, null, 2));
+    writeFileSync18(STATE_FILE4, JSON.stringify(cfg, null, 2));
   } catch (err2) {
     logger.warn({ err: err2 }, "Could not persist autotrade state");
   }
 }
 function persistPositions() {
   try {
-    mkdirSync23(DATA_DIR24, { recursive: true });
-    writeFileSync23(POSITIONS_FILE, JSON.stringify(positions, null, 2));
+    mkdirSync18(DATA_DIR19, { recursive: true });
+    writeFileSync18(POSITIONS_FILE, JSON.stringify(positions, null, 2));
   } catch (err2) {
     logger.warn({ err: err2 }, "Could not persist positions");
   }
 }
 function loadPersistedConfig() {
   try {
-    return JSON.parse(readFileSync24(STATE_FILE4, "utf8"));
+    return JSON.parse(readFileSync19(STATE_FILE4, "utf8"));
   } catch {
     return null;
   }
 }
 function persistDca() {
   try {
-    mkdirSync23(DATA_DIR24, { recursive: true });
-    writeFileSync23(DCA_FILE, JSON.stringify(dca, null, 2));
+    mkdirSync18(DATA_DIR19, { recursive: true });
+    writeFileSync18(DCA_FILE, JSON.stringify(dca, null, 2));
   } catch (err2) {
     logger.warn({ err: err2 }, "Could not persist DCA state");
   }
 }
 function loadDcaState() {
   try {
-    const raw = JSON.parse(readFileSync24(DCA_FILE, "utf8"));
+    const raw = JSON.parse(readFileSync19(DCA_FILE, "utf8"));
     Object.assign(dca, raw);
   } catch {
   }
 }
 function migrateLegacyDcaState() {
   try {
-    const legacyPath = join25(process.cwd(), "dca-state.json");
+    const legacyPath = join20(process.cwd(), "dca-state.json");
     if (legacyPath === DCA_FILE) return;
-    const raw = JSON.parse(readFileSync24(legacyPath, "utf8"));
+    const raw = JSON.parse(readFileSync19(legacyPath, "utf8"));
     const legacyCycles = raw.totalCycles ?? 0;
     if (legacyCycles > 0 && dca.totalCycles === 0) {
       Object.assign(dca, raw);
@@ -401068,9 +400329,9 @@ function migrateLegacyDcaState() {
 }
 function migrateLegacyConfig() {
   try {
-    const legacyPath = join25(process.cwd(), "autotrade-state.json");
+    const legacyPath = join20(process.cwd(), "autotrade-state.json");
     if (legacyPath === STATE_FILE4) return;
-    const raw = JSON.parse(readFileSync24(legacyPath, "utf8"));
+    const raw = JSON.parse(readFileSync19(legacyPath, "utf8"));
     const legacyTrades = raw.totalAutoTrades ?? 0;
     if (legacyTrades > 0 && state3.totalAutoTrades === 0) {
       state3.totalAutoTrades = legacyTrades;
@@ -401085,7 +400346,7 @@ function migrateLegacyConfig() {
 }
 function loadPositions() {
   try {
-    const raw = readFileSync24(POSITIONS_FILE, "utf8");
+    const raw = readFileSync19(POSITIONS_FILE, "utf8");
     const loaded2 = JSON.parse(raw);
     Object.entries(loaded2).forEach(([sym, pos]) => {
       positions[sym] = {
@@ -401205,12 +400466,7 @@ function makeMarket(symbol) {
       leverage: { min: void 0, max: void 0 },
       market: { min: void 0, max: void 0 }
     },
-    info: {
-      orderTypes: ["LIMIT", "LIMIT_MAKER", "MARKET", "STOP_LOSS_LIMIT", "TAKE_PROFIT_LIMIT"],
-      isSpotTradingAllowed: true,
-      isMarginTradingAllowed: false,
-      permissions: ["SPOT"]
-    },
+    info: {},
     created: void 0
   };
 }
@@ -401239,16 +400495,16 @@ function getExchange(extraSymbols = []) {
   ex["ids"] = allSymbols.map((s) => BINANCE_SYMBOLS[s] ?? s.replace("/", ""));
   ex["currencies"] = {};
   ex["has"]["fetchCurrencies"] = false;
-  ex["precisionMode"] = 2;
   return exchange;
 }
 async function fetchBalances() {
   const exchange = getExchange();
-  const [spotBal, fundBal] = await Promise.allSettled([
+  const [spotBal, fundBal, saveBal] = await Promise.allSettled([
     exchange.fetchBalance({ type: "spot" }),
-    exchange.fetchBalance({ type: "funding" })
+    exchange.fetchBalance({ type: "funding" }),
+    exchange.fetchBalance({ type: "savings" })
   ]);
-  return { spot: spotBal, fund: fundBal };
+  return { spot: spotBal, fund: fundBal, save: saveBal };
 }
 async function fetchCurrentBtcPrice() {
   const res = await fetch("https://api.kraken.com/0/public/Ticker?pair=XBTUSD", { signal: AbortSignal.timeout(8e3) });
@@ -401325,7 +400581,7 @@ async function executeBuy2(symbol, amountUsdt, price, reason, slPct, tpPct, atr 
     return;
   }
   const _base = symbol.split("/")[0] ?? symbol;
-  if (!isBuyAllowed(_base) && !isForceSignalOverride()) {
+  if (!isBuyAllowed(_base)) {
     addLog({ action: "check", price, message: `\u{1F512} [executeBuy] TradingLock: ${symbol} al\u0131m\u0131 engellendi` });
     return;
   }
@@ -401354,7 +400610,7 @@ async function executeBuy2(symbol, amountUsdt, price, reason, slPct, tpPct, atr 
     const amountCoin = amountUsdt / price;
     let order;
     try {
-      order = await exchange.createMarketBuyOrder(symbol, amountCoin, { quoteOrderQty: amountUsdt });
+      order = await exchange.createMarketBuyOrder(symbol, amountCoin);
     } catch (buyErr) {
       const em = buyErr instanceof Error ? buyErr.message : String(buyErr);
       execHealth.lastBinanceRejectAt = (/* @__PURE__ */ new Date()).toISOString();
@@ -401364,10 +400620,6 @@ async function executeBuy2(symbol, amountUsdt, price, reason, slPct, tpPct, atr 
     }
     state3.totalAutoTrades++;
     persistConfig();
-    if (isForceSignalOverride()) {
-      setFeatureFlags({ forceSignalOverride: false });
-      logger.info({ symbol }, "autotrade: FSO auto-cleared after successful buy");
-    }
     const filledAmount = order.filled ?? order.amount ?? amountCoin;
     const fillPrice = typeof order.average === "number" && order.average > 0 ? order.average : typeof order.price === "number" && order.price > 0 ? order.price : price;
     const actualCost = typeof order.cost === "number" && order.cost > 0 ? order.cost : filledAmount * fillPrice || amountUsdt;
@@ -401394,7 +400646,6 @@ async function executeBuy2(symbol, amountUsdt, price, reason, slPct, tpPct, atr 
       entryReason: reason,
       ...entryCtx
     };
-    recordLiveOpen(symbol, fillPrice, filledAmount, actualCost, reason);
     persistPositions();
     execHealth.lastFilledBuyAt = (/* @__PURE__ */ new Date()).toISOString();
     execHealth.lastFilledBuyPrice = fillPrice;
@@ -401417,11 +400668,6 @@ async function executePartialSell2(symbol, fraction, price, reason) {
   const pos = positions[symbol];
   if (!pos || pos.amount <= 0) return;
   const sellAmount = pos.amount * fraction;
-  const PARTIAL_MIN_NOTIONAL = 5;
-  if (sellAmount * price < PARTIAL_MIN_NOTIONAL) {
-    addLog({ action: "check", price, message: `\u23ED K\u0131smi sat atland\u0131 (${symbol}): de\u011Fer $${(sellAmount * price).toFixed(2)} < $${PARTIAL_MIN_NOTIONAL} min notional` });
-    return;
-  }
   const exchange = getExchange([symbol]);
   const sellOrder = await exchange.createMarketSellOrder(symbol, sellAmount);
   const proceeds = sellOrder.cost ?? sellAmount * price;
@@ -401528,7 +400774,6 @@ async function executeSell2(symbol, coinAmount, price, reason, isStopLoss = fals
       volatilityAtEntry: pos.volatilityAtEntry,
       exposureAtEntry: pos.exposureAtEntry
     });
-    recordLiveClose(symbol, price, coinAmount, cost, reason);
   }
   delete positions[symbol];
   notifiedDoubleProfit.delete(symbol);
@@ -401653,28 +400898,17 @@ async function runAutoStrategy() {
     }
     rsCandidates.sort((a, b2) => b2.rs - a.rs);
     const rsTopSet = new Set(rsCandidates.slice(0, dynRsTopN).map((x) => x.symbol));
-    const buyAdayCount = signals.filter((s) => s.signal === "buy" && !positions[s.symbol]).length;
-    const rsReady = buyAdayCount > 0 && rsCandidates.length / buyAdayCount >= 0.6;
+    const rsReady = rsCandidates.length > 0;
     const _scanBuf = [];
-    const _forceOverride = isForceSignalOverride();
     const signalsBuyFiltered = signals.map((s) => {
       if (s.signal === "sell") {
         _scanBuf.push({ symbol: s.symbol, signal: "sell", qualScore: s.qualityScore, rsOk: null, momOk: null, mrOk: null, filterPass: false, blocked: null });
-        if (_forceOverride && !positions[s.symbol]) {
-          return { ...s, signal: "buy", qualityScore: Math.max(s.qualityScore, 56), reason: `[FSO] ${s.reason}` };
-        }
         return s;
       }
-      if (s.signal !== "buy") {
-        if (_forceOverride && !positions[s.symbol]) {
-          return { ...s, signal: "buy", qualityScore: Math.max(s.qualityScore, 50), reason: `[FSO-HOLD] ${s.reason}` };
-        }
-        return s;
-      }
-      if (positions[s.symbol]) return s;
-      const rsOk = _forceOverride || !rsReady || rsTopSet.has(s.symbol);
-      const momOk = _forceOverride || passesMomentum(s.symbol);
-      const mrOk = _forceOverride || !anyMrMode || meanReversionSignal(s.symbol);
+      if (s.signal !== "buy" || positions[s.symbol]) return s;
+      const rsOk = !rsReady || rsTopSet.has(s.symbol);
+      const momOk = passesMomentum(s.symbol);
+      const mrOk = !anyMrMode || meanReversionSignal(s.symbol);
       const filterPass = rsOk && momOk && mrOk;
       _scanBuf.push({
         symbol: s.symbol,
@@ -401700,41 +400934,13 @@ async function runAutoStrategy() {
     if (rsReady) {
       addLog({ action: "check", price: 0, message: `\u{1F4CA} RS s\u0131ralamas\u0131: ${rsCandidates.map((x) => `${x.symbol.replace("/USDT", "")}(${x.rs.toFixed(2)}%)`).join(" > ")} \u2192 Top-${dynRsTopN}: ${[...rsTopSet].join(", ")}` });
     }
-    const rawQualThreshold = _forceOverride ? 0 : mktCtx ? getMinQuality(mktCtx, effectiveLive) : regime?.mode === "CAUTION" || regime?.mode === "RECOVERY" ? 25 : 45;
-    if (_forceOverride) {
-      addLog({ action: "check", price: 0, message: "\u26A1 FORCE SIGNAL OVERRIDE aktif \u2014 RSI filtreler bypass, t\xFCm sinyaller al\u0131ma a\xE7\u0131k" });
-    }
+    const rawQualThreshold = mktCtx ? getMinQuality(mktCtx, effectiveLive) : regime?.mode === "CAUTION" || regime?.mode === "RECOVERY" ? 48 : 55;
     const rawQualified = signalsBuyFiltered.filter((s) => s.signal === "buy" && !positions[s.symbol] && s.qualityScore >= rawQualThreshold);
     {
       const pm = {};
       for (const s of signals) pm[s.symbol] = s.currentPrice;
       resolveMissedOpportunities(pm);
-      updateShadowEnginePrices(pm);
-      if (state3.shadowMode || isShadowEngineActive()) checkShadowEngineExits();
-    }
-    if (isShadowEngineActive()) {
-      const orchStateShadow = getOrchestratorState();
-      const orchDecShadow = orchStateShadow.lastDecision;
-      const shadowBlockedByChaos = !isShadowTestMode() && orchStateShadow.shadowEnabled && !!orchDecShadow && orchDecShadow.scenario === "CHAOS" && !orchDecShadow.allowNewEntries;
-      if (!shadowBlockedByChaos) {
-        const shadowCapital = getShadowEngineTotalValue();
-        const shadowSlots = computeDynamicSlots(shadowCapital);
-        const shadowAmtUsdt = shadowSizeV23Mode ? computePositionSizeV23({ toplamPortfoy: shadowCapital, kalanSlot: shadowSlots.slots, carpan: 1, safeMode: ks.safeMode }) : shadowSlots.amountPerSlot;
-        applyShadowCoinList(getCoinCfgKeys());
-        const shadowBaseSignals = isShadowTestMode() ? signals.map((s) => s.signal === "hold" || s.signal === "wait" ? { ...s, signal: "buy" } : s) : signalsBuyFiltered;
-        for (const s of shadowBaseSignals) {
-          const coin = s.symbol.replace("/USDT", "").replace("USDT", "");
-          const badge = _v3QuickBadge(coin, s.qualityScore);
-          v3CoinDecisions.set(coin, { ...badge, ts: Date.now() });
-        }
-        setLiveOccupiedCoins(Object.keys(positions).map((k) => k.replace("/USDT", "").replace("USDT", "")));
-        shadowEngineEvaluate(shadowBaseSignals, {
-          maxPositions: Math.min(shadowSlots.slots, 3),
-          // PATCH-01: shadow max 3 pozisyon
-          amountUsdt: shadowAmtUsdt,
-          minQuality: 20
-        });
-      }
+      if (state3.shadowMode) checkShadowEngineExits();
     }
     const VOL_TRAIL_MULT = { LOW: 0.8, NORMAL: 1, HIGH: 1.2, EXTREME: 1.5 };
     const atrTrailMult = VOL_TRAIL_MULT[vol?.regime ?? "NORMAL"] ?? 1;
@@ -401872,14 +401078,10 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
     evaluateKillSwitch(totalUsdt);
     for (const sig of signals) {
       if (sig.signal !== "sell") continue;
-      if (positions[sig.symbol] === void 0) continue;
+      if (positions[sig.symbol] === void 0 && lastSoldAt[sig.symbol] && Date.now() - lastSoldAt[sig.symbol] < 5e3) continue;
       const base2 = sig.symbol.split("/")[0];
       const held = getAmt(base2);
       if (held < 1e-5) continue;
-      if (held * sig.currentPrice < 5) {
-        logger.debug({ symbol: sig.symbol, notional: held * sig.currentPrice }, "Sell skip: dust notional < $5");
-        continue;
-      }
       try {
         await executeSell2(sig.symbol, held, sig.currentPrice, sig.reason);
       } catch (err2) {
@@ -401894,7 +401096,7 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
     autoSignal.regime = lastRegimeResult;
     autoSignal.volatility = lastVolatility;
     autoSignal.breadth = lastBreadth;
-    if (isKillSwitchActive() && !_forceOverride) {
+    if (isKillSwitchActive()) {
       const until = ks.activeUntil ? new Date(ks.activeUntil).toLocaleTimeString("tr-TR") : "?";
       addLog({ action: "check", price: 0, message: `\u{1F6D1} Kill switch aktif \u2014 al\u0131m yok (${until}'a kadar)` });
       setAutoSignal("KILL_SWITCH", `Kill switch aktif${ks.activeUntil ? ` \u2014 ${until}'a kadar` : ""}`, 0);
@@ -401902,21 +401104,31 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
       return;
     }
     const regimeAllowsBuys = regime ? regime.allowBuys : true;
-    if (!regimeAllowsBuys && !_forceOverride) {
+    if (!regimeAllowsBuys) {
       addLog({ action: "check", price: 0, message: `\u{1F6AB} Mod: ${regime?.mode ?? "?"} \u2014 ${regime?.reason ?? "al\u0131m engellendi"}` });
       setAutoSignal("DANGER_REGIME", `${regime?.mode ?? "?"} rejimi \u2014 ${regime?.reason ?? "al\u0131m engellendi"}`, 0);
       for (const s of rawQualified) recordRejected("MAIN", s.symbol, "DANGER_REGIME", s.qualityScore);
       return;
     }
+    const orchState = getOrchestratorState();
+    const orchDecision = orchState.lastDecision;
     const orchBudgetMult = 1;
+    const orchBlocksLive = orchState.liveEnabled && !!orchDecision && orchDecision.scenario === "CHAOS" && !orchDecision.allowNewEntries;
+    if (!isBuyAllowed("AUTO") || orchBlocksLive) {
+      const sc = orchDecision?.scenario ?? "UNKNOWN";
+      addLog({ action: "check", price: 0, message: `\u{1F6D1} Orkestrat\xF6r: ${sc} \u2014 ${orchDecision?.reason ?? "TradingLock"}` });
+      setAutoSignal("ORCHESTRATOR_CHAOS", `Orkestrat\xF6r: ${sc} \u2014 al\u0131m yok`, 0);
+      for (const s of rawQualified) recordRejected("MAIN", s.symbol, "ORCHESTRATOR_CHAOS", s.qualityScore);
+      return;
+    }
     const safeMultiplier = ks.safeMode ? 0.5 : 1;
     const openValueForSlots = Object.values(positions).reduce((sum3, p) => sum3 + p.amount * p.lastKnownPrice, 0);
     const liveSlots = computeDynamicSlots(totalUsdt + openValueForSlots);
     const regimeMax = regime ? regime.maxPositions : MAX_OPEN_POSITIONS;
     const volReduce = vol ? vol.maxPositionsReduction : 0;
-    const effectiveMax = Math.max(0, Math.min(liveSlots.slots, regimeMax, MAX_OPEN_POSITIONS) - volReduce);
+    const effectiveMax = Math.max(0, Math.min(liveSlots.slots, regimeMax) - volReduce);
     const openCount = Object.keys(positions).length;
-    if (openCount >= effectiveMax && !_forceOverride) {
+    if (openCount >= effectiveMax) {
       addLog({ action: "check", price: 0, message: `Max pozisyon (${openCount}/${effectiveMax}) [sepet:${liveSlots.slots}, mod:${regime?.mode ?? "?"}, vol:${vol?.regime ?? "?"}] \u2014 al\u0131m yok` });
       setAutoSignal(
         "MAX_POSITIONS",
@@ -401930,7 +401142,7 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
     const openValue = Object.values(positions).reduce((sum3, p) => sum3 + p.amount * p.lastKnownPrice, 0);
     const totalPortfolio = totalUsdt + openValue;
     const exposurePct = totalPortfolio > 0 ? openValue / totalPortfolio * 100 : 0;
-    if (exposurePct >= MAX_WALLET_EXPOSURE_PCT && !_forceOverride) {
+    if (exposurePct >= MAX_WALLET_EXPOSURE_PCT) {
       addLog({ action: "check", price: 0, message: `C\xFCzdan maruziyeti %${exposurePct.toFixed(0)} \u2014 al\u0131m yok` });
       setAutoSignal(
         "EXPOSURE_CAP",
@@ -401944,16 +401156,7 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
     setAutoSignal(null, "", 100, { openCount, effectiveMax });
     const rsiThreshold = regime ? regime.rsiThreshold : 40;
     const volStrictness = regime ? regime.volumeStrictness : 1;
-    const shadowHeld = getShadowHeldCoins();
     const buySignals = signalsBuyFiltered.filter((s) => s.signal === "buy").filter((s) => !positions[s.symbol]).filter((s) => {
-      if (_forceOverride) return true;
-      const coin = s.symbol.replace("/USDT", "").replace("USDT", "").toUpperCase();
-      if (shadowHeld.has(coin)) {
-        addLog({ action: "check", price: s.currentPrice, message: `${s.symbol} atland\u0131: shadow bot pozisyon tutuyor (\xE7ak\u0131\u015Fma korumas\u0131)` });
-        return false;
-      }
-      return true;
-    }).filter((s) => {
       const rmseOpen = getRmseOpenSymbols();
       if (rmseOpen.includes(s.symbol)) {
         addLog({ action: "check", price: s.currentPrice, message: `${s.symbol} atland\u0131: Simple bot pozisyon tutuyor (\xE7ak\u0131\u015Fma korumas\u0131)` });
@@ -401967,19 +401170,18 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
       }
       return true;
     }).filter((s) => {
-      if (!_forceOverride && rsiThreshold > 0 && s.rsi > rsiThreshold) {
+      if (rsiThreshold > 0 && s.rsi > rsiThreshold) {
         addLog({ action: "check", price: s.currentPrice, message: `${s.symbol} atland\u0131: RSI ${s.rsi.toFixed(1)} > e\u015Fik ${rsiThreshold} [${regime?.mode}]` });
         return false;
       }
       return true;
     }).filter((s) => {
-      if (!_forceOverride && volStrictness > 1 && s.avgVolume > 0 && s.volume < s.avgVolume * volStrictness) {
+      if (volStrictness > 1 && s.avgVolume > 0 && s.volume < s.avgVolume * volStrictness) {
         addLog({ action: "check", price: s.currentPrice, message: `${s.symbol} atland\u0131: hacim yetersiz (\xD7${volStrictness} filtre)` });
         return false;
       }
       return true;
     }).filter((s) => {
-      if (_forceOverride) return true;
       const lastSold = lastSoldAt[s.symbol];
       if (!lastSold) return true;
       const msSince = Date.now() - lastSold;
@@ -401991,7 +401193,6 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
       }
       return true;
     }).filter((s) => {
-      if (_forceOverride) return true;
       const corr = checkCorrelation(s.symbol, positions);
       if (!corr.allowed) {
         addLog({ action: "check", price: s.currentPrice, message: `${s.symbol} atland\u0131: ${corr.reason}` });
@@ -401999,15 +401200,22 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
       }
       return true;
     }).filter((s) => {
-      if (_forceOverride) return true;
-      if (s.qualityScore < rawQualThreshold) {
-        addLog({ action: "check", price: s.currentPrice, message: `${s.symbol} atland\u0131: kalite ${s.qualityScore}/100 < ${rawQualThreshold} [${regime?.mode ?? "?"}]` });
+      const minQuality = regime?.mode === "CAUTION" || regime?.mode === "RECOVERY" ? 48 : 55;
+      if (s.qualityScore < minQuality) {
+        addLog({ action: "check", price: s.currentPrice, message: `${s.symbol} atland\u0131: kalite ${s.qualityScore}/100 < ${minQuality} [${regime?.mode ?? "?"}]` });
+        return false;
+      }
+      return true;
+    }).filter((s) => {
+      const grp = checkGroupExposure(s.symbol, state3.buyAmountUsdt, positions, totalPortfolio);
+      if (!grp.allowed) {
+        addLog({ action: "check", price: s.currentPrice, message: `${s.symbol} atland\u0131: ${grp.reason}` });
         return false;
       }
       return true;
     }).sort((a, b2) => b2.qualityScore - a.qualityScore);
     if (buySignals.length === 0) return;
-    if (cb.pauseUntil > Date.now() && !_forceOverride) {
+    if (cb.pauseUntil > Date.now()) {
       recordRejected("MAIN", buySignals[0].symbol, "CIRCUIT_BREAKER", buySignals[0].qualityScore);
       return;
     }
@@ -402021,64 +401229,80 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
     const correlationRisk = Math.min(100, (corrRiskMult - 1) * 100);
     const krakenTick = await getKrakenTicker(best.symbol);
     const spreadPct = krakenTick.spreadPct;
-    if (!_forceOverride) {
-      if (spreadPct > MAX_SPREAD_PCT) {
-        addLog({ action: "check", price: best.currentPrice, message: `${best.symbol} atland\u0131: spread %${spreadPct.toFixed(2)} > %${MAX_SPREAD_PCT} (anormal spread)` });
-        recordRejected("MAIN", best.symbol, "SPREAD", best.qualityScore, `spread %${spreadPct.toFixed(2)}`);
+    if (spreadPct > MAX_SPREAD_PCT) {
+      addLog({ action: "check", price: best.currentPrice, message: `${best.symbol} atland\u0131: spread %${spreadPct.toFixed(2)} > %${MAX_SPREAD_PCT} (anormal spread)` });
+      recordRejected("MAIN", best.symbol, "SPREAD", best.qualityScore, `spread %${spreadPct.toFixed(2)}`);
+      return;
+    }
+    if (krakenTick.midPrice > 0) {
+      const drift = (krakenTick.midPrice - best.currentPrice) / best.currentPrice * 100;
+      if (drift > 0.4) {
+        addLog({ action: "check", price: best.currentPrice, message: `${best.symbol} atland\u0131: fiyat %${drift.toFixed(2)} yukar\u0131 ka\xE7m\u0131\u015F (bayat sinyal)` });
+        recordRejected("MAIN", best.symbol, "STALE_SIGNAL", best.qualityScore, `drift %${drift.toFixed(2)}`);
         return;
-      }
-      if (krakenTick.midPrice > 0) {
-        const drift = (krakenTick.midPrice - best.currentPrice) / best.currentPrice * 100;
-        if (drift > 0.4) {
-          addLog({ action: "check", price: best.currentPrice, message: `${best.symbol} atland\u0131: fiyat %${drift.toFixed(2)} yukar\u0131 ka\xE7m\u0131\u015F (bayat sinyal)` });
-          recordRejected("MAIN", best.symbol, "STALE_SIGNAL", best.qualityScore, `drift %${drift.toFixed(2)}`);
-          return;
-        }
       }
     }
     const dailyLossPct2 = ks.dailyStartEquity > 0 ? ks.dailyRealizedPnl / ks.dailyStartEquity * 100 : 0;
     const openPositionCount = Object.keys(positions).length;
-    const cde = oracleDecide({
-      signal: best,
-      regime: regime ?? null,
-      volRegime: vol?.regime ?? null,
-      breadthPct: breadthRes?.breadthPct ?? null,
-      exposurePct,
+    const volatilityStress = computeVolatilityStress(vol);
+    const riskScore = computeRiskScore(dailyLossPct2, exposurePct, openPositionCount, state3.maxPositions);
+    const liquidityScore = best.volumeOk ? 80 : 50;
+    const btcDistFromEma200Pct = regime?.btcPrice && regime?.ema200_4h && regime.ema200_4h > 0 ? (regime.btcPrice - regime.ema200_4h) / regime.ema200_4h * 100 : 0;
+    const _mlCoin = best.symbol.replace("/USDT", "").replace("USDT", "");
+    const _mlScore = getCoinScore(_mlCoin);
+    const _mlBanned = isComboBanned(_mlCoin, regime?.mode ?? "NORMAL", dca.dcaMode ?? "CONSERVATIVE");
+    if (_mlBanned) {
+      addLog({
+        action: "check",
+        price: best.currentPrice,
+        message: `ML BAN: ${best.symbol} bu rejim+mod kombinasyonunda yasakli`
+      });
+      recordRejected("MAIN", best.symbol, "ML_BANNED", best.qualityScore);
+      return;
+    }
+    const _mlQuality = Math.max(0, Math.min(
+      100,
+      best.qualityScore + (_mlScore > 70 ? 5 : _mlScore < 30 ? -10 : 0)
+    ));
+    const cde = decide({
+      symbol: best.symbol,
+      qualityScore: _mlQuality,
+      regime,
+      volatility: vol,
+      breadth: breadthRes,
+      volatilityStress,
+      riskScore,
+      correlationRisk,
+      spreadPct,
+      liquidityScore,
+      cooldown: false,
+      // symbols in cooldown already filtered above
+      adx4h: regime?.adx4h,
       openPositions: openPositionCount,
       maxPositions: state3.maxPositions,
       dailyLossPct: dailyLossPct2,
-      correlationRisk,
-      spreadPct,
-      totalPortfolio
+      exposurePct,
+      btcDistFromEma200Pct
     });
     addLog({
       action: "check",
       price: best.currentPrice,
-      message: `\u{1F52E} Oracle [${best.symbol}]: ${cde.decision} | ${cde.score}/100 | \xD7${cde.sizeMult.toFixed(2)} | ${cde.reasons.slice(0, 2).join(" \xB7 ")}`
+      message: `\u{1F9E0} Karar Motoru [${best.symbol}]: ${cde.decision} | ${cde.score}/100 | \xD7${cde.sizeMult.toFixed(2)} | ${cde.reasons.slice(0, 2).join(" \xB7 ")}`
     });
-    if (cde.decision === "SKIP" && !_forceOverride) {
+    if (cde.decision === "DO_NOT_ENTER") {
       const movEstimate = {
         entryPrice: best.currentPrice,
         tpPct: best.dynamicTpPct,
         slPct: best.dynamicSlPct,
         amountUsdt: Math.min(totalUsdt * (state3.riskPercent / 100), totalPortfolio * 0.15)
       };
-      recordRejected("MAIN", best.symbol, cde.hardBlock ?? "ORACLE_SKIP", cde.score, cde.reasons.slice(-1)[0], movEstimate, regime?.mode);
+      recordRejected("MAIN", best.symbol, "CDE_DO_NOT_ENTER", cde.score, cde.reasons.slice(-1)[0], movEstimate, regime?.mode);
       return;
-    }
-    {
-      const coin = best.symbol.replace("/USDT", "").replace("USDT", "");
-      const badge = _v3QuickBadge(coin, best.qualityScore);
-      v3CoinDecisions.set(coin, { ...badge, ts: Date.now() });
     }
     const slPct = best.dynamicSlPct * (vol?.slMultiplier ?? 1) * (regime?.slMultiplier ?? 1);
     const tpPct = best.dynamicTpPct;
     const rawUsdt = liveSlots.amountPerSlot * safeMultiplier * cde.sizeMult * orchBudgetMult;
     let amountUsdt = Math.min(rawUsdt, totalPortfolio * 0.15);
-    const BINANCE_MIN_NOTIONAL = 5.5;
-    if (amountUsdt < BINANCE_MIN_NOTIONAL && totalUsdt >= BINANCE_MIN_NOTIONAL + 1) {
-      amountUsdt = Math.min(state3.buyAmountUsdt, totalUsdt - 1);
-    }
     {
       const BULL_CAP_PCT = 75;
       const projectedExposurePct = totalPortfolio > 0 ? (openValue + amountUsdt) / totalPortfolio * 100 : 0;
@@ -402122,10 +401346,6 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
         addLog({ action: "check", price: best.currentPrice, message: `${best.symbol} k\u0131rp\u0131ld\u0131: $${amountUsdt.toFixed(2)}\u2192$${maxCoinUsdt.toFixed(2)} [coin b\xFCt\xE7e %${coinBudgetPct}]` });
         amountUsdt = maxCoinUsdt;
       }
-      if (amountUsdt < BINANCE_MIN_NOTIONAL && totalUsdt >= BINANCE_MIN_NOTIONAL + 1) {
-        amountUsdt = Math.min(state3.buyAmountUsdt, totalUsdt - 1);
-        addLog({ action: "check", price: best.currentPrice, message: `${best.symbol} floor: per-coin gate sonras\u0131 MIN_NOTIONAL floor \u2192 $${amountUsdt.toFixed(2)}` });
-      }
     }
     if (amountUsdt < 1) {
       const targetUsdt = Math.max(state3.buyAmountUsdt, 10);
@@ -402149,21 +401369,28 @@ Yat\u0131r\u0131m: $${costUsdt.toFixed(2)}
         return;
       }
     }
-    if (_forceOverride && amountUsdt < 10) {
-      const available = Math.max(0, totalUsdt - 1);
-      const floorUsdt = Math.min(available, Math.max(amountUsdt, 10));
-      if (floorUsdt >= 5) {
-        addLog({
-          action: "check",
-          price: best.currentPrice,
-          message: `\u26A1 FSO: amountUsdt $${amountUsdt.toFixed(2)} \u2192 $${floorUsdt.toFixed(2)} (NOTIONAL floor)`
-        });
-        amountUsdt = floorUsdt;
-      }
-    }
     const modeNote = regime ? ` [${regime.mode}]` : "";
     const volNote = vol ? ` vol:${vol.regime}` : "";
     const trendNote = best.trend4h !== "neutral" ? ` 4H:${best.trend4h}` : "";
+    if (regime?.mode === "CAUTION") {
+      if (hasPendingFor(best.symbol)) {
+        addLog({ action: "check", price: best.currentPrice, message: `\u23F3 ${best.symbol} i\xE7in onay zaten bekleniyor \u2014 al\u0131m ask\u0131da` });
+        return;
+      }
+      await requestCautionApproval({
+        symbol: best.symbol,
+        amountUsdt,
+        slPct,
+        tpPct,
+        price: best.currentPrice,
+        rsi: best.rsi,
+        atr: best.atr,
+        qualityScore: best.qualityScore,
+        reason: best.reason + modeNote + volNote + trendNote
+      });
+      addLog({ action: "check", price: best.currentPrice, message: `\u23F3 ${best.symbol} \u2014 CAUTION: Telegram onay\u0131 istendi ($${amountUsdt.toFixed(2)})` });
+      return;
+    }
     addLog({ action: "check", price: best.currentPrice, message: `\u2B50 ${best.symbol} kalite puan\u0131: ${best.qualityScore}/100` });
     try {
       await withRetry(
@@ -402896,11 +402123,7 @@ Yeni USDT: $${usdt.toFixed(2)}`
       isTurbo,
       turboFullAmount: dca.turboFullAmount ?? false
     });
-    const BINANCE_MIN_NOTIONAL = 5;
-    const effectiveAmount = Math.max(
-      Math.round(baseAmount * sizeDecision.multiplier * 100) / 100,
-      BINANCE_MIN_NOTIONAL
-    );
+    const effectiveAmount = Math.round(baseAmount * sizeDecision.multiplier * 100) / 100;
     dcaSignal.sizeMultiplier = sizeDecision.multiplier;
     dcaSignal.sizeLevel = sizeDecision.level;
     dcaSignal.sizeReasons = sizeDecision.reasons;
@@ -403041,7 +402264,7 @@ async function runShadowOnlyScan() {
     const orchStateShadow = getOrchestratorState();
     const orchDecShadow = orchStateShadow.lastDecision;
     const shadowChaosOk = getShadowChaosAllow();
-    const shadowBlockedByChaos = !shadowChaosOk && !isShadowTestMode() && orchStateShadow.shadowEnabled && !!orchDecShadow && orchDecShadow.scenario === "CHAOS" && !orchDecShadow.allowNewEntries;
+    const shadowBlockedByChaos = !shadowChaosOk && orchStateShadow.shadowEnabled && !!orchDecShadow && orchDecShadow.scenario === "CHAOS" && !orchDecShadow.allowNewEntries;
     if (shadowBlockedByChaos) {
       logger.info({ scenario: orchDecShadow?.scenario, reason: orchDecShadow?.reason }, "Shadow-only scan: CHAOS blo\u011Fu \u2014 al\u0131m yok");
       return;
@@ -403060,7 +402283,7 @@ async function runShadowOnlyScan() {
     let minQ;
     if (hasRmseData) {
       signals = rmseSignals;
-      minQ = isShadowTestMode() ? 0 : 48;
+      minQ = 48;
       logger.debug({ rmseSignals: rmseSignals.length, green: rmseSignals.filter((s) => s.signal === "buy").length }, "Shadow-only scan: RMSE sinyalleri kullan\u0131l\u0131yor");
     } else {
       const { scanActiveMarkets: scanActiveMarkets2 } = await Promise.resolve().then(() => (init_strategy_engine(), strategy_engine_exports));
@@ -403071,16 +402294,8 @@ async function runShadowOnlyScan() {
       minQ = mktCtx ? getMinQuality(mktCtx, effectiveShadow) : 48;
       logger.debug({ minQ, fallback: true }, "Shadow-only scan: strategy-engine fallback");
     }
-    const signalsForScan = isShadowTestMode() ? signals.map((s) => s.signal === "hold" || s.signal === "wait" ? { ...s, signal: "buy" } : s) : signals;
-    for (const s of signalsForScan) {
-      const coin = s.symbol.replace("/USDT", "").replace("USDT", "");
-      const badge = _v3QuickBadge(coin, s.qualityScore);
-      v3CoinDecisions.set(coin, { ...badge, ts: Date.now() });
-    }
-    setLiveOccupiedCoins([]);
-    shadowEngineEvaluate(signalsForScan, {
-      maxPositions: Math.min(shadowSlots.slots, 3),
-      // PATCH-01: shadow max 3 pozisyon
+    shadowEngineEvaluate(signals, {
+      maxPositions: shadowSlots.slots,
       amountUsdt: shadowSlots.amountPerSlot,
       minQuality: minQ
     });
@@ -403095,6 +402310,7 @@ async function runShadowOnlyScan() {
   }
 }
 function activateShadowScan() {
+  return;
   if (intervalHandle2) return;
   if (shadowScanHandle) clearInterval(shadowScanHandle);
   shadowScanHandle = setInterval(() => {
@@ -403104,6 +402320,7 @@ function activateShadowScan() {
   logger.info("Shadow-only scan loop ba\u015Flat\u0131ld\u0131");
 }
 function deactivateShadowScan() {
+  return;
   if (shadowScanHandle) {
     clearInterval(shadowScanHandle);
     shadowScanHandle = null;
@@ -403131,8 +402348,8 @@ function stopEngine() {
 }
 function persistShadow() {
   try {
-    mkdirSync23(DATA_DIR24, { recursive: true });
-    writeFileSync23(SHADOW_FILE3, JSON.stringify({
+    mkdirSync18(DATA_DIR19, { recursive: true });
+    writeFileSync18(SHADOW_FILE3, JSON.stringify({
       active: shadowActive,
       filters: shadowFilters,
       config: shadowConfig,
@@ -403148,7 +402365,7 @@ function persistShadow() {
 }
 function loadShadowState() {
   try {
-    const raw = JSON.parse(readFileSync24(SHADOW_FILE3, "utf8"));
+    const raw = JSON.parse(readFileSync19(SHADOW_FILE3, "utf8"));
     if (raw.filters) Object.assign(shadowFilters, raw.filters);
     if (raw.config) Object.assign(shadowConfig, raw.config);
     if (raw.positions) Object.assign(shadowPositions, raw.positions);
@@ -403163,195 +402380,20 @@ function loadShadowState() {
   } catch {
   }
 }
-async function runShadowTick() {
-  if (!shadowActive) return;
-  try {
-    const res = await fetch("https://api.kraken.com/0/public/Ticker?pair=XBTUSD");
-    if (!res.ok) return;
-    const json3 = await res.json();
-    const kt = Object.values(json3.result)[0];
-    if (!kt) return;
-    const price = parseFloat(kt.c[0]);
-    const high24 = parseFloat(kt.h[1]);
-    if (!price || !high24) return;
-    shadowLastPrice = price;
-    shadowHigh24h = high24;
-    for (const [key, pos] of Object.entries(shadowPositions)) {
-      const pnlPct = (price - pos.buyPrice) / pos.buyPrice * 100;
-      const tpHit = pnlPct >= pos.takeProfitPct;
-      const slFloor = pos.stopLossPct === 0 ? pos.buyPrice : pos.buyPrice * (1 - pos.stopLossPct / 100);
-      const slHit = pos.stopLossPct === 0 ? false : price <= slFloor;
-      if (tpHit || slHit) {
-        const sellPrice = tpHit ? price : slFloor;
-        const pnl = (sellPrice - pos.buyPrice) * pos.amount;
-        const costUsdt = pos.buyPrice * pos.amount;
-        shadowTotalPnl += pnl;
-        shadowVirtualBalance += costUsdt + pnl;
-        const trade = {
-          id: `${Date.now()}-${key}`,
-          symbol: pos.symbol,
-          buyPrice: pos.buyPrice,
-          sellPrice,
-          amount: pos.amount,
-          costUsdt,
-          pnl,
-          pnlPct: pnl / costUsdt * 100,
-          openedAt: pos.buyTimestamp,
-          closedAt: (/* @__PURE__ */ new Date()).toISOString(),
-          reason: tpHit ? `TP +${pnlPct.toFixed(2)}%` : `SL ${pnlPct.toFixed(2)}%`
-        };
-        shadowTradeHistory.unshift(trade);
-        if (shadowTradeHistory.length > 300) shadowTradeHistory.pop();
-        delete shadowPositions[key];
-        logger.info({ key, pnl: pnl.toFixed(2), reason: trade.reason }, "Shadow sell");
-      } else {
-        shadowPositions[key] = { ...pos, lastKnownPrice: price, lastPriceAt: (/* @__PURE__ */ new Date()).toISOString() };
-      }
-    }
-    const openCount = Object.keys(shadowPositions).length;
-    const maxAllowed = shadowFilters.maxPositions.enabled ? shadowFilters.maxPositions.value ?? 5 : shadowConfig.multiPosition ? Math.min(5, shadowConfig.maxMultiBuy) : 1;
-    if (openCount >= maxAllowed) {
-      lastBlockReason = `Maks pozisyon doldu (${openCount}/${maxAllowed})`;
-      return;
-    }
-    const dipFromHigh = high24 > 0 ? (high24 - price) / high24 * 100 : 0;
-    if (dipFromHigh < shadowConfig.dipPct) {
-      lastBlockReason = `Dip yetersiz: %${dipFromHigh.toFixed(2)} < e\u015Fik %${shadowConfig.dipPct} (24s y\xFCksek: $${high24.toFixed(0)})`;
-      return;
-    }
-    if (shadowFilters.cooldown.enabled && lastShadowBuyAt > 0 && !shouldBypassFilter("cooldown")) {
-      const msSince = Date.now() - lastShadowBuyAt;
-      const slotCooldown = shadowConfig.cooldownMinutes * 6e4;
-      if (msSince < slotCooldown) {
-        const remainMin = Math.ceil((slotCooldown - msSince) / 6e4);
-        lastBlockReason = `So\u011Fuma: ${remainMin}dk kald\u0131`;
-        return;
-      }
-    }
-    if (shadowFilters.regime.enabled && lastRegimeResult && !lastRegimeResult.allowBuys) {
-      lastBlockReason = `Rejim filtresi: al\u0131m izni yok (${lastRegimeResult.mode ?? "?"})`;
-      return;
-    }
-    if (shadowFilters.volatility.enabled && lastVolatility && lastVolatility.regime === "extreme" && !shouldBypassFilter("volatility")) {
-      lastBlockReason = `Volatilite filtresi: a\u015F\u0131r\u0131 (extreme) volatilite`;
-      return;
-    }
-    if (shadowFilters.rsi.enabled) {
-      const rsiThreshold = shadowFilters.rsi.value ?? 40;
-      const currentRsi = lastMarketFilter?.btcRsi ?? null;
-      if (currentRsi !== null && currentRsi > rsiThreshold) {
-        lastBlockReason = `RSI filtresi: ${currentRsi.toFixed(1)} > e\u015Fik ${rsiThreshold}`;
-        logger.debug({ rsi: currentRsi, threshold: rsiThreshold }, "Shadow: RSI filtresi \u2014 al\u0131m atland\u0131");
-        return;
-      }
-    }
-    if (shadowFilters.breadth.enabled && lastBreadth && !lastBreadth.allowBuys && !shouldBypassFilter("breadth")) {
-      lastBlockReason = `Breadth filtresi: piyasa geni\u015Fli\u011Fi zay\u0131f (${lastBreadth.regime ?? "?"})`;
-      return;
-    }
-    if (shadowFilters.quality.enabled) {
-      const minQ = shadowFilters.quality.value ?? 30;
-      const excess = dipFromHigh - shadowConfig.dipPct;
-      const qualProxy = Math.min(100, Math.max(0, excess / shadowConfig.dipPct * 100));
-      if (qualProxy < minQ) {
-        lastBlockReason = `Kalite filtresi: puan ${qualProxy.toFixed(0)} < min ${minQ} (dip %${dipFromHigh.toFixed(2)}, gerekli ~%${(shadowConfig.dipPct * (1 + minQ / 100)).toFixed(2)})`;
-        logger.debug({ qualProxy, minQ, dipFromHigh }, "Shadow: Quality filtresi \u2014 al\u0131m atland\u0131");
-        return;
-      }
-    }
-    if (shadowFilters.exposure.enabled) {
-      const openValue = Object.values(shadowPositions).reduce((s, p) => s + p.buyPrice * p.amount, 0);
-      const totalVal = shadowVirtualBalance + openValue;
-      if (totalVal > 0 && openValue / totalVal > 0.8) {
-        lastBlockReason = `Maruz kalma filtresi: a\xE7\u0131k pozisyon %${(openValue / totalVal * 100).toFixed(0)} > %80`;
-        return;
-      }
-    }
-    const needed = shadowConfig.amountUsdt;
-    if (shadowVirtualBalance < needed) {
-      const refill = Math.max(shadowConfig.startingBalanceUsdt, needed * 10);
-      shadowVirtualBalance += refill;
-      logger.info({ refill, newBalance: shadowVirtualBalance.toFixed(2) }, "Shadow scan: sanal bakiye yenilendi (s\u0131n\u0131rs\u0131z mod)");
-    }
-    const slotNum = openCount + 1;
-    const posKey = shadowConfig.multiPosition ? `BTC-${slotNum}` : "BTC-1";
-    const amount = needed / price;
-    shadowVirtualBalance -= needed;
-    lastShadowBuyAt = Date.now();
-    shadowPositions[posKey] = {
-      symbol: "BTC/USDT",
-      amount,
-      buyPrice: price,
-      buyTimestamp: (/* @__PURE__ */ new Date()).toISOString(),
-      peakPrice: price,
-      lastKnownPrice: price,
-      lastPriceAt: (/* @__PURE__ */ new Date()).toISOString(),
-      stopLossPct: shadowConfig.stopLossPct,
-      takeProfitPct: shadowConfig.takeProfitPct,
-      atrAtEntry: 0,
-      trailingMode: "none",
-      qualityScore: 0,
-      partialTakenAtr1: false,
-      partialTakenAtr2: false,
-      partialTakenAtr3: false,
-      entryReason: `Slot ${slotNum} \xB7 dip %${dipFromHigh.toFixed(2)} @ $${price.toFixed(0)}`
-    };
-    lastBlockReason = null;
-    persistShadow();
-    logger.info({ posKey, price, amount: amount.toFixed(6), dipFromHigh: dipFromHigh.toFixed(2), openCount: slotNum }, "Shadow buy");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "Shadow tick error");
-  }
-}
-function startShadowEngine2() {
-  if (shadowIntervalHandle) clearInterval(shadowIntervalHandle);
-  shadowIntervalHandle = setInterval(() => {
-    void runShadowTick();
-  }, 3e4);
-  void runShadowTick();
-}
-function stopShadowEngine2() {
-  if (shadowIntervalHandle) {
-    clearInterval(shadowIntervalHandle);
-    shadowIntervalHandle = null;
-  }
-}
 function getShadowState() {
-  const wins = shadowTradeHistory.filter((t) => t.pnl >= 0).length;
-  const total = shadowTradeHistory.length;
-  return {
-    active: shadowActive,
-    filters: { ...shadowFilters },
-    filterDefaults: { ...SHADOW_FILTER_DEFAULTS },
-    config: { ...shadowConfig },
-    configDefaults: { ...SHADOW_CONFIG_DEFAULTS },
-    positions: { ...shadowPositions },
-    tradeHistory: shadowTradeHistory.slice(0, 100),
-    totalPnl: shadowTotalPnl,
-    totalTrades: total,
-    winRate: total > 0 ? Math.round(wins / total * 100) : 0,
-    virtualBalance: shadowVirtualBalance,
-    lastPrice: shadowLastPrice,
-    high24h: shadowHigh24h,
-    dipFromHigh: shadowHigh24h > 0 ? (shadowHigh24h - shadowLastPrice) / shadowHigh24h * 100 : 0,
-    lastBlockReason
-  };
+  const raw = getShadowEngineRawState();
+  return raw;
 }
 function toggleShadow(active2) {
   shadowActive = active2;
   if (active2) {
     if (!isShadowEngineActive()) {
       startShadowEngine(shadowConfig.startingBalanceUsdt);
-      logger.info({ balance: shadowConfig.startingBalanceUsdt }, "toggleShadow: ger\xE7ek shadow engine ba\u015Flat\u0131ld\u0131");
+      logger.info({ balance: shadowConfig.startingBalanceUsdt }, "toggleShadow: shadow engine baslatildi");
     }
-    startShadowEngine2();
-    activateShadowScan();
   } else {
     stopShadowEngine();
-    stopShadowEngine2();
-    deactivateShadowScan();
   }
-  persistShadow();
   return getShadowState();
 }
 function updateShadowConfig(patch) {
@@ -403399,7 +402441,7 @@ function getAutoTradeState() {
 }
 function getExecHealth() {
   const idleMin = execHealth.inactiveMinutes;
-  const enabled = state3.enabled;
+  const enabled = dca.enabled;
   const hasPosition = dca.openPosition !== null;
   const totalBlocks = execHealth.blockByDip + execHealth.blockByCooldown + execHealth.blockByRegime + execHealth.blockByQuality + execHealth.blockByBalance + execHealth.blockByKS;
   let botStatus;
@@ -403443,23 +402485,6 @@ function getExecHealth() {
 }
 function getAutoTradeLog() {
   return [...log];
-}
-function clearPositionState(symbol) {
-  const key = symbol.replace("/", "");
-  const withSlash = symbol.includes("/") ? symbol : symbol.replace("USDT", "/USDT");
-  const found = positions[key] ?? positions[withSlash] ?? positions[symbol];
-  if (!found) return { ok: false, message: `Pozisyon bulunamad\u0131: ${symbol}` };
-  delete positions[key];
-  delete positions[withSlash];
-  delete positions[symbol];
-  try {
-    const { writeFileSync: writeFileSync43 } = __require("fs");
-    const { join: join45 } = __require("path");
-    const DATA_DIR42 = join45(process.cwd(), "data");
-    writeFileSync43(join45(DATA_DIR42, "positions.json"), JSON.stringify(positions, null, 2));
-  } catch {
-  }
-  return { ok: true, message: `${symbol} pozisyonu state'ten temizlendi (Binance'ta sat\u0131\u015F yap\u0131lmad\u0131)` };
 }
 function getOpenPositions() {
   return Object.values(positions).map((pos) => {
@@ -403906,22 +402931,74 @@ function resetKillSwitch() {
   addLog({ action: "check", price: 0, message: "Kill switch manuel olarak s\u0131f\u0131rland\u0131" });
   logger.info("Kill switch manually reset");
 }
-function resetTradeStats() {
-  execHealth.totalOrderAttempts = 0;
-  execHealth.totalBinanceRejects = 0;
-  execHealth.dailyOrdersSent = 0;
-  execHealth.lastBinanceRejectAt = null;
-  execHealth.lastBinanceRejectMsg = null;
-  ks.dailyRealizedPnl = 0;
-  ks.consecutiveSL = 0;
-  cb.recentPnls = [];
-  if (cb.pauseUntil > Date.now()) cb.pauseUntil = 0;
-  persistConfig();
-  addLog({ action: "check", price: 0, message: "\u{1F4CA} Trade istatistikleri s\u0131f\u0131rland\u0131 (execHealth + daily PnL + devre kesici)" });
-  logger.info("Trade stats manually reset");
-  return { ok: true, message: "Trade istatistikleri s\u0131f\u0131rland\u0131." };
+async function autoAdoptAllPositions() {
+  try {
+    const { spot, fund, save: saveBal2 } = await fetchBalances();
+    const saveVal = saveBal2?.status === "fulfilled" ? saveBal2.value : null;
+    const spotVal = spot.status === "fulfilled" ? spot.value : null;
+    const fundVal = fund.status === "fulfilled" ? fund.value : null;
+    const SKIP_COINS = /* @__PURE__ */ new Set(["USDT", "BUSD", "USDC", "TUSD", "DAI", "FDUSD", "USDP", "BTC"]);
+    const allCoins = [.../* @__PURE__ */ new Set([
+      ...Object.keys(spotVal?.total ?? {}),
+      ...Object.keys(fundVal?.total ?? {}),
+      ...Object.keys(saveVal?.total ?? {})
+    ])].filter((c) => !SKIP_COINS.has(c) && !c.startsWith("LD") && c.length > 0);
+    logger.info({ allCoins }, "autoAdopt: bulunan coinler");
+    let adopted = 0;
+    for (const coin of allCoins) {
+      const symbol = `${coin}/USDT`;
+      if (positions[symbol]) continue;
+      const amount = getTotal(spotVal, coin) + getTotal(fundVal, coin);
+      if (amount <= 0) continue;
+      let price = 0;
+      try {
+        const r = await fetch(
+          `https://api.binance.com/api/v3/ticker/price?symbol=${coin}USDT`,
+          { signal: AbortSignal.timeout(5e3) }
+        );
+        if (r.ok) price = parseFloat((await r.json()).price ?? "0");
+      } catch {
+      }
+      if (price <= 0 || amount * price < 2) continue;
+      positions[symbol] = {
+        symbol,
+        amount,
+        buyPrice: price,
+        buyTimestamp: (/* @__PURE__ */ new Date()).toISOString(),
+        peakPrice: price,
+        lastKnownPrice: price,
+        lastPriceAt: (/* @__PURE__ */ new Date()).toISOString(),
+        stopLossPct: FALLBACK_STOP_LOSS_PCT,
+        takeProfitPct: FALLBACK_TAKE_PROFIT_PCT,
+        atrAtEntry: 0,
+        trailingMode: "none",
+        qualityScore: 50,
+        partialTakenAtr1: false,
+        partialTakenAtr2: false,
+        partialTakenAtr3: false,
+        entryReason: `AUTO-ADOPT: $${(amount * price).toFixed(2)} cuzdandan takibe alindi`
+      };
+      addLog({
+        action: "buy",
+        price,
+        amount,
+        cost: amount * price,
+        message: `ADOPT: ${amount.toFixed(6)} ${coin} @ $${price.toFixed(4)} = $${(amount * price).toFixed(2)} [SL:${FALLBACK_STOP_LOSS_PCT}% TP:${FALLBACK_TAKE_PROFIT_PCT}%]`
+      });
+      adopted++;
+    }
+    if (adopted > 0) {
+      persistPositions();
+      logger.info({ adopted }, "autoAdoptAllPositions: tamamlandi");
+      addLog({ action: "check", price: 0, message: `AUTO-ADOPT: ${adopted} coin takibe alindi` });
+    } else {
+      logger.info("autoAdoptAllPositions: yeni coin yok");
+    }
+  } catch (err2) {
+    logger.warn({ err: err2 }, "autoAdoptAllPositions hatasi (non-critical)");
+  }
 }
-var CHECK_INTERVAL_MS, THRESHOLD_INTERVAL_MS, FALLBACK_STOP_LOSS_PCT, FALLBACK_TAKE_PROFIT_PCT, COOLDOWN_MS2, signalPriceBuffer, SIGNAL_BUF_MAX, lastScanSummary, MODE_PARAM_DEFAULTS, MODE_FILTER_DEFAULTS, MAX_OPEN_POSITIONS, MAX_WALLET_EXPOSURE_PCT, KS_DAILY_LOSS_PCT, KS_WEEKLY_LOSS_PCT, KS_CONSECUTIVE_SL, MAX_SPREAD_PCT, DATA_DIR24, STATE_FILE4, POSITIONS_FILE, DCA_FILE, SHADOW_FILE3, state3, cb, ks, lastMarketFilter, lastRegimeResult, lastVolatility, lastBreadth, consecutiveApiFailures, MAX_API_FAILURES, buyInProgress, execHealth, dcaWatchdogAt, positions, lastSoldAt, shadowPositions, shadowTradeHistory, shadowActive, shadowTotalPnl, shadowFilters, pendingDcaIntent, notifiedDoubleProfit, log, intervalHandle2, v3CoinDecisions, dca, dcaDayResetAt, dcaDipMissCount, lastKnownUsdt, lastPortfolioSyncAt, forceNextTradeFlag, dcaSignal, shadowSizeV23Mode, _forceCautionBypass, autoSignal, precisionCache, LIQ_MIN_PROFIT_PCT, LIQ_SELL_FRACTION, LIQ_EMERGENCY_THRESHOLD_PCT, shadowScanHandle, SHADOW_CONFIG_DEFAULTS, SHADOW_FILTER_DEFAULTS, shadowConfig, shadowIntervalHandle, lastShadowBuyAt, shadowVirtualBalance, shadowHigh24h, shadowLastPrice, lastBlockReason;
+var CHECK_INTERVAL_MS, THRESHOLD_INTERVAL_MS, FALLBACK_STOP_LOSS_PCT, FALLBACK_TAKE_PROFIT_PCT, COOLDOWN_MS2, signalPriceBuffer, SIGNAL_BUF_MAX, lastScanSummary, MODE_PARAM_DEFAULTS, MODE_FILTER_DEFAULTS, MAX_OPEN_POSITIONS, MAX_WALLET_EXPOSURE_PCT, KS_DAILY_LOSS_PCT, KS_WEEKLY_LOSS_PCT, KS_CONSECUTIVE_SL, MAX_SPREAD_PCT, DATA_DIR19, STATE_FILE4, POSITIONS_FILE, DCA_FILE, SHADOW_FILE3, state3, cb, ks, lastMarketFilter, lastRegimeResult, lastVolatility, lastBreadth, consecutiveApiFailures, MAX_API_FAILURES, buyInProgress, execHealth, dcaWatchdogAt, positions, lastSoldAt, shadowPositions, shadowTradeHistory, shadowActive, shadowTotalPnl, shadowFilters, pendingDcaIntent, notifiedDoubleProfit, log, intervalHandle2, dca, dcaDayResetAt, dcaDipMissCount, lastKnownUsdt, lastPortfolioSyncAt, forceNextTradeFlag, dcaSignal, shadowSizeV23Mode, autoSignal, precisionCache, LIQ_MIN_PROFIT_PCT, LIQ_SELL_FRACTION, LIQ_EMERGENCY_THRESHOLD_PCT, shadowScanHandle, SHADOW_CONFIG_DEFAULTS, SHADOW_FILTER_DEFAULTS, shadowConfig, lastShadowBuyAt, shadowVirtualBalance, lastBlockReason;
 var init_autotrade_engine = __esm({
   "src/lib/autotrade-engine.ts"() {
     "use strict";
@@ -403930,12 +403007,10 @@ var init_autotrade_engine = __esm({
     init_strategy_engine();
     init_analytics_engine();
     init_breadth_engine();
-    init_shadow_test_mode();
-    init_feature_flags();
     init_market_regime_engine();
     init_volatility_engine();
     init_correlation_engine();
-    init_oracle();
+    init_decision_engine();
     init_notifier();
     init_adaptiveFilterEngine();
     init_caution_approval();
@@ -403946,12 +403021,11 @@ var init_autotrade_engine = __esm({
     init_strategy_selector();
     init_strategy_mode();
     init_trading_lock();
-    init_shadow_engine();
-    init_live_trade_store();
+    init_ml_data_bridge();
     CHECK_INTERVAL_MS = 2 * 6e4;
     THRESHOLD_INTERVAL_MS = 6e4;
-    FALLBACK_STOP_LOSS_PCT = 1;
-    FALLBACK_TAKE_PROFIT_PCT = 1.5;
+    FALLBACK_STOP_LOSS_PCT = 4;
+    FALLBACK_TAKE_PROFIT_PCT = 8;
     COOLDOWN_MS2 = 30 * 6e4;
     signalPriceBuffer = {};
     SIGNAL_BUF_MAX = 12;
@@ -403970,17 +403044,17 @@ var init_autotrade_engine = __esm({
       FREKANS: { regime: { enabled: true }, volatility: { enabled: false }, quality: { enabled: false, value: 25 }, cooldown: { enabled: false }, breadth: { enabled: false }, correlation: { enabled: false }, exposure: { enabled: true }, rsi: { enabled: false, value: 75 }, volume: { enabled: false }, maxPositions: { enabled: false, value: 5 } },
       SAFE: { regime: { enabled: true }, volatility: { enabled: true }, quality: { enabled: true, value: 65 }, cooldown: { enabled: true }, breadth: { enabled: true }, correlation: { enabled: true }, exposure: { enabled: true }, rsi: { enabled: true, value: 55 }, volume: { enabled: true }, maxPositions: { enabled: true, value: 1 } }
     };
-    MAX_OPEN_POSITIONS = 3;
-    MAX_WALLET_EXPOSURE_PCT = 40;
+    MAX_OPEN_POSITIONS = 12;
+    MAX_WALLET_EXPOSURE_PCT = 90;
     KS_DAILY_LOSS_PCT = 5;
     KS_WEEKLY_LOSS_PCT = 10;
     KS_CONSECUTIVE_SL = 3;
     MAX_SPREAD_PCT = 1;
-    DATA_DIR24 = join25(dirname24(fileURLToPath24(import.meta.url)), "..", "data");
-    STATE_FILE4 = join25(DATA_DIR24, "autotrade-state.json");
-    POSITIONS_FILE = join25(DATA_DIR24, "positions.json");
-    DCA_FILE = join25(DATA_DIR24, "dca-state.json");
-    SHADOW_FILE3 = join25(DATA_DIR24, "shadow-state.json");
+    DATA_DIR19 = join20(dirname19(fileURLToPath19(import.meta.url)), "..", "data");
+    STATE_FILE4 = join20(DATA_DIR19, "autotrade-state.json");
+    POSITIONS_FILE = join20(DATA_DIR19, "positions.json");
+    DCA_FILE = join20(DATA_DIR19, "dca-state.json");
+    SHADOW_FILE3 = join20(DATA_DIR19, "shadow-state.json");
     state3 = {
       enabled: false,
       mode: "auto",
@@ -404083,13 +403157,6 @@ var init_autotrade_engine = __esm({
     notifiedDoubleProfit = /* @__PURE__ */ new Set();
     log = [];
     intervalHandle2 = null;
-    setInterval(() => {
-      const cutoff = Date.now() - 30 * 6e4;
-      for (const [k, v] of v3CoinDecisions.entries()) {
-        if (v.ts < cutoff) v3CoinDecisions.delete(k);
-      }
-    }, 30 * 6e4);
-    v3CoinDecisions = /* @__PURE__ */ new Map();
     dca = {
       enabled: false,
       amountUsdt: 5,
@@ -404159,7 +403226,6 @@ var init_autotrade_engine = __esm({
       updatedAt: null
     };
     shadowSizeV23Mode = false;
-    _forceCautionBypass = false;
     autoSignal = {
       enabled: false,
       blocker: null,
@@ -404202,11 +403268,8 @@ var init_autotrade_engine = __esm({
       maxPositions: { enabled: false, value: 5 }
     };
     shadowConfig = { ...SHADOW_CONFIG_DEFAULTS };
-    shadowIntervalHandle = null;
     lastShadowBuyAt = 0;
     shadowVirtualBalance = shadowConfig.startingBalanceUsdt;
-    shadowHigh24h = 0;
-    shadowLastPrice = 0;
     lastBlockReason = null;
     setInterval(() => {
       try {
@@ -404218,24 +403281,6 @@ var init_autotrade_engine = __esm({
       } catch {
       }
     }, 6e4);
-    setInterval(async () => {
-      try {
-        const apiKey = process.env.EXCHANGE_API_KEY ?? "";
-        if (!apiKey) return;
-        const res = await fetch(
-          "https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
-          { headers: { "X-MBX-APIKEY": apiKey }, signal: AbortSignal.timeout(6e3) }
-        );
-        if (!res.ok) return;
-        const d = await res.json();
-        const rate = parseFloat(d.lastFundingRate ?? "0");
-        if (!isNaN(rate) && isFinite(rate)) {
-          const { setFundingRate: setFundingRate2 } = await Promise.resolve().then(() => (init_market_overview(), market_overview_exports));
-          setFundingRate2(rate);
-        }
-      } catch {
-      }
-    }, 30 * 6e4);
     setInterval(() => {
       try {
         const a = updateAdaptiveEngine(execHealth.dailySignals, execHealth.dailyFillsBuy);
@@ -404321,548 +403366,10 @@ Zarara asla sat\u0131lmaz \u2705`
         logger.info({ mode: state3.mode, totalAutoTrades: state3.totalAutoTrades }, "Auto-trade engine resumed from persisted state");
         addLog({ action: "check", price: 0, message: `Sunucu yeniden ba\u015Flat\u0131ld\u0131 \u2014 bot kald\u0131\u011F\u0131 yerden devam ediyor (toplam ${state3.totalAutoTrades} i\u015Flem)` });
       }
+      setTimeout(() => {
+        void autoAdoptAllPositions();
+      }, 6e4);
     })();
-  }
-});
-
-// src/lib/ml-learning-levels.ts
-var ml_learning_levels_exports = {};
-__export(ml_learning_levels_exports, {
-  LEVEL_DEFINITIONS: () => LEVEL_DEFINITIONS,
-  addOrUpdateSkill: () => addOrUpdateSkill,
-  computeMLLevelStatus: () => computeMLLevelStatus,
-  getInfiniteLearningStatus: () => getInfiniteLearningStatus,
-  getLearningMetricsForEngine: () => getLearningMetricsForEngine,
-  recordLearningTrade: () => recordLearningTrade,
-  resolveMistake: () => resolveMistake
-});
-import { readFileSync as readFileSync25, writeFileSync as writeFileSync24, existsSync as existsSync10, mkdirSync as mkdirSync24 } from "node:fs";
-import { join as join26, dirname as dirname25 } from "node:path";
-import { fileURLToPath as fileURLToPath25 } from "node:url";
-function computeProgress(def, trades2, analytics, mlCache, gazapAudit) {
-  const completed = trades2 >= def.minTrades;
-  const progress = completed ? 100 : Math.min(99, Math.round(trades2 / def.minTrades * 100));
-  const remaining = Math.max(0, def.minTrades - trades2);
-  let insight = "";
-  const metrics = [];
-  switch (def.level) {
-    case 1:
-      insight = trades2 > 0 ? `${trades2} i\u015Flem tamamland\u0131` : "\u0130lk i\u015Flem bekleniyor";
-      break;
-    case 2: {
-      const wr = analytics?.winRate ?? 0;
-      insight = `Win rate: %${wr}`;
-      metrics.push({ name: "Win Rate", value: `%${wr}`, trend: wr > 50 ? "up" : "down", good: wr > 50 });
-      break;
-    }
-    case 5: {
-      const tp12 = analytics?.tp1HitRate ?? 0;
-      insight = `TP1 isabet: %${tp12}`;
-      metrics.push({ name: "TP1 \u0130sabet", value: `%${tp12}`, trend: "stable", good: tp12 > 40 });
-      break;
-    }
-    case 12: {
-      const km = Object.keys(mlCache?.kellyByMode ?? {}).length;
-      insight = `${km} mod i\xE7in Kelly hesapland\u0131`;
-      metrics.push({ name: "Kelly Mod", value: `${km} mod`, trend: "up", good: km > 3 });
-      break;
-    }
-    case 14: {
-      const cc = mlCache?.coinRanking?.length ?? 0;
-      insight = `${cc} coin profili`;
-      metrics.push({ name: "Coin Profil", value: `${cc} coin`, trend: "up", good: cc > 5 });
-      break;
-    }
-    case 15: {
-      const bc = mlCache?.bannedCombos?.length ?? 0;
-      insight = `${bc} yasakl\u0131 kombinasyon`;
-      metrics.push({ name: "Yasakl\u0131 Combo", value: `${bc}`, trend: bc > 5 ? "up" : "stable", good: bc > 0 });
-      break;
-    }
-    default:
-      insight = completed ? `${trades2} i\u015Flemle tamamland\u0131` : `${remaining} i\u015Flem daha gerekli`;
-  }
-  const commits = gazapAudit.filter((a) => a.verdict === "COMMITTED").length;
-  if (def.level >= 4 && commits > 0) {
-    metrics.push({ name: "GAZAP Commit", value: `${commits}`, trend: "up", good: true });
-  }
-  return {
-    level: def.level,
-    name: def.name,
-    emoji: def.emoji,
-    category: def.category,
-    skill: def.skill,
-    description: def.description,
-    minTrades: def.minTrades,
-    progress,
-    completed,
-    currentTrades: trades2,
-    remaining,
-    insight,
-    metrics
-  };
-}
-function computeMLLevelStatus(totalTrades, analytics, mlCache, gazapAudit) {
-  const levels = LEVEL_DEFINITIONS.map(
-    (def) => computeProgress(def, totalTrades, analytics, mlCache, gazapAudit)
-  );
-  const completedLevels = levels.filter((l) => l.completed).length;
-  const currentLevel = Math.min(completedLevels + 1, 20);
-  const overallProgress = Math.round(completedLevels / LEVEL_DEFINITIONS.length * 100);
-  const categories = ["sinyal", "giris", "cikis", "risk", "coin", "rejim", "evrim"];
-  const categoryProgress = {};
-  for (const cat of categories) {
-    const catLevels = levels.filter((l) => l.category === cat);
-    const catCompleted = catLevels.filter((l) => l.completed).length;
-    categoryProgress[cat] = {
-      completed: catCompleted,
-      total: catLevels.length,
-      pct: catLevels.length > 0 ? Math.round(catCompleted / catLevels.length * 100) : 0
-    };
-  }
-  const nextLevel = levels.find((l) => !l.completed);
-  const nextMilestone = nextLevel ? `Level ${nextLevel.level}: ${nextLevel.name} \u2014 ${nextLevel.remaining} i\u015Flem` : "T\xFCm seviyeler tamamland\u0131! \u{1F3C6}";
-  return {
-    currentLevel,
-    maxLevel: 20,
-    completedLevels,
-    overallProgress,
-    levels,
-    categoryProgress,
-    nextMilestone,
-    lastUpdated: Date.now()
-  };
-}
-function ensureLearningDir() {
-  if (!existsSync10(LEARNING_DATA_DIR)) {
-    mkdirSync24(LEARNING_DATA_DIR, { recursive: true });
-  }
-}
-function loadProgress() {
-  try {
-    if (!existsSync10(PROGRESS_FILE)) return createInitialProgress();
-    return JSON.parse(readFileSync25(PROGRESS_FILE, "utf-8"));
-  } catch {
-    return createInitialProgress();
-  }
-}
-function saveProgress(p) {
-  ensureLearningDir();
-  writeFileSync24(PROGRESS_FILE, JSON.stringify(p, null, 2), "utf-8");
-}
-function loadSkills() {
-  try {
-    if (!existsSync10(SKILLS_FILE)) return [];
-    return JSON.parse(readFileSync25(SKILLS_FILE, "utf-8"));
-  } catch {
-    return [];
-  }
-}
-function saveSkills(skills) {
-  ensureLearningDir();
-  writeFileSync24(SKILLS_FILE, JSON.stringify(skills, null, 2), "utf-8");
-}
-function loadMistakes() {
-  try {
-    if (!existsSync10(MISTAKES_FILE)) return [];
-    return JSON.parse(readFileSync25(MISTAKES_FILE, "utf-8"));
-  } catch {
-    return [];
-  }
-}
-function saveMistakes(mistakes) {
-  ensureLearningDir();
-  writeFileSync24(MISTAKES_FILE, JSON.stringify(mistakes, null, 2), "utf-8");
-}
-function createInitialProgress() {
-  return {
-    totalTrades: 0,
-    cleanTrades: 0,
-    dirtyTrades: 0,
-    currentLevel: 1,
-    totalXP: 0,
-    skillsUnlocked: 0,
-    skillsMastered: 0,
-    mistakesCorrected: 0,
-    activeMistakes: 0,
-    learningVelocity: 0,
-    confidenceScore: 5,
-    lastAssessment: (/* @__PURE__ */ new Date()).toISOString()
-  };
-}
-function calculateXPForTrade(pnlUsdt, holdTimeMs, qualityScore) {
-  let xp = 10;
-  if (pnlUsdt > 0) {
-    xp += Math.min(pnlUsdt * 2, 100);
-  } else {
-    xp -= Math.min(Math.abs(pnlUsdt), 5);
-  }
-  if (qualityScore >= 80) xp += 20;
-  else if (qualityScore >= 60) xp += 10;
-  const holdMin = holdTimeMs / 6e4;
-  if (holdMin >= 30 && holdMin <= 180) xp += 5;
-  else if (holdMin < 10) xp -= 3;
-  return Math.max(1, Math.round(xp));
-}
-function levelFromXP(xp) {
-  return Math.floor(xp / 1e3) + 1;
-}
-function calculateConfidenceScore(progress) {
-  if (progress.totalTrades === 0) return 5;
-  const cleanRatio = progress.cleanTrades / progress.totalTrades;
-  const velocity = Math.min(progress.learningVelocity / 50, 1);
-  const skillsBonus = Math.min(progress.skillsMastered * 2, 30);
-  let score = cleanRatio * 40 + velocity * 30 + skillsBonus;
-  if (progress.totalTrades < 100) score *= 0.3;
-  else if (progress.totalTrades < 500) score *= 0.6;
-  else if (progress.totalTrades < 2e3) score *= 0.8;
-  return Math.min(100, Math.max(0, Math.round(score)));
-}
-function recordLearningTrade(params) {
-  const progress = loadProgress();
-  progress.totalTrades += 1;
-  const xp = calculateXPForTrade(params.pnlUsdt, params.holdTimeMs, params.qualityScore);
-  progress.totalXP += xp;
-  progress.currentLevel = levelFromXP(progress.totalXP);
-  if (params.pnlUsdt > 0 && params.qualityScore >= 50) {
-    progress.cleanTrades += 1;
-  } else {
-    progress.dirtyTrades += 1;
-  }
-  if (params.pnlUsdt < 0) {
-    const mistakes = loadMistakes();
-    let mistakeType = "analysis_error";
-    if (params.qualityScore < 40) mistakeType = "early_entry";
-    else if (params.holdTimeMs < 6e5) mistakeType = "wrong_exit";
-    else if (params.qualityScore > 70 && params.pnlUsdt < 0) mistakeType = "analysis_error";
-    const existing = mistakes.find((m) => m.type === mistakeType && !m.resolved);
-    if (existing) {
-      existing.repeated += 1;
-    } else {
-      mistakes.push({
-        id: `mistake_${Date.now()}`,
-        type: mistakeType,
-        coin: params.coin,
-        timestamp: (/* @__PURE__ */ new Date()).toISOString(),
-        description: `Zarar: $${params.pnlUsdt.toFixed(2)} | ${params.coin} | ${params.regime} | ${params.strategy}`,
-        lesson: `${mistakeType} tipinde hata tespit edildi. Model: ${params.modelUsed}`,
-        repeated: 1,
-        resolved: false
-      });
-    }
-    const activeCount = mistakes.filter((m) => !m.resolved).length;
-    if (activeCount > 50) {
-      const oldestUnresolved = mistakes.find((m) => !m.resolved);
-      if (oldestUnresolved) oldestUnresolved.resolved = true;
-    }
-    saveMistakes(mistakes);
-    progress.activeMistakes = mistakes.filter((m) => !m.resolved).length;
-  }
-  const recentXP = calculateXPForTrade(params.pnlUsdt, params.holdTimeMs, params.qualityScore);
-  progress.learningVelocity = Math.round(
-    progress.learningVelocity * 0.9 + recentXP * 0.1
-  );
-  progress.confidenceScore = calculateConfidenceScore(progress);
-  progress.lastAssessment = (/* @__PURE__ */ new Date()).toISOString();
-  saveProgress(progress);
-  return progress;
-}
-function addOrUpdateSkill(skill) {
-  const skills = loadSkills();
-  const existing = skills.find((s) => s.id === skill.id);
-  const now3 = (/* @__PURE__ */ new Date()).toISOString();
-  if (existing) {
-    existing.level = Math.min(100, existing.level + 1);
-    existing.lastUsed = now3;
-    existing.useCount += 1;
-    existing.successRate = Math.round(
-      (existing.successRate * (existing.useCount - 1) + (skill.mastered ? 100 : 50)) / existing.useCount
-    );
-    existing.mastered = existing.level >= 80 && existing.successRate >= 70;
-    saveSkills(skills);
-    return existing;
-  } else {
-    const newSkill = {
-      ...skill,
-      learnedAt: now3,
-      lastUsed: now3,
-      successRate: skill.mastered ? 100 : 50,
-      useCount: 1
-    };
-    skills.push(newSkill);
-    saveSkills(skills);
-    const progress = loadProgress();
-    progress.skillsUnlocked = skills.length;
-    progress.skillsMastered = skills.filter((s) => s.mastered).length;
-    saveProgress(progress);
-    return newSkill;
-  }
-}
-function resolveMistake(mistakeId) {
-  const mistakes = loadMistakes();
-  const mistake = mistakes.find((m) => m.id === mistakeId);
-  if (!mistake || mistake.resolved) return false;
-  mistake.resolved = true;
-  mistake.resolvedAt = (/* @__PURE__ */ new Date()).toISOString();
-  saveMistakes(mistakes);
-  const progress = loadProgress();
-  progress.mistakesCorrected += 1;
-  progress.activeMistakes = mistakes.filter((m) => !m.resolved).length;
-  saveProgress(progress);
-  return true;
-}
-function getInfiniteLearningStatus() {
-  const progress = loadProgress();
-  const skills = loadSkills();
-  const mistakes = loadMistakes();
-  const cleanRatio = progress.totalTrades > 0 ? progress.cleanTrades / progress.totalTrades : 0;
-  const dirtyRatio = progress.totalTrades > 0 ? progress.dirtyTrades / progress.totalTrades : 0;
-  const isReliable = progress.cleanTrades >= 500 && cleanRatio >= 0.6 && progress.confidenceScore >= 60;
-  let recommendation = "";
-  if (progress.totalTrades < 100) {
-    recommendation = "Yeterli veri yok. En az 100 i\u015Flem gerekiyor.";
-  } else if (progress.confidenceScore < 30) {
-    recommendation = "\xD6\u011Frenme g\xFCveni d\xFC\u015F\xFCk. Daha fazla ba\u015Far\u0131l\u0131 i\u015Flem gerekiyor. Aktif hatalar\u0131 \xE7\xF6z\xFCn.";
-  } else if (progress.confidenceScore < 60) {
-    recommendation = "\xD6\u011Frenme devam ediyor. Hatalardan ders \xE7\u0131kar\u0131l\u0131yor.";
-  } else if (isReliable) {
-    recommendation = "\xD6\u011Frenme g\xFCvenilir seviyede. Live mod \xF6nerilir.";
-  } else {
-    recommendation = "\xD6\u011Frenme devam ediyor. Aktif hatalar \xE7\xF6z\xFClmeden live mod \xF6nerilmez.";
-  }
-  return {
-    progress,
-    skills,
-    mistakes,
-    summary: {
-      cleanRatio: Math.round(cleanRatio * 100) / 100,
-      dirtyRatio: Math.round(dirtyRatio * 100) / 100,
-      isReliable,
-      recommendation
-    }
-  };
-}
-function getLearningMetricsForEngine() {
-  const { progress, summary } = getInfiniteLearningStatus();
-  let status = "TOHUM";
-  if (progress.confidenceScore >= 80) status = "USTA";
-  else if (progress.confidenceScore >= 60) status = "GEL\u0130\u015EM\u0130\u015E";
-  else if (progress.confidenceScore >= 40) status = "\xD6\u011EREN\u0130YOR";
-  else if (progress.confidenceScore >= 20) status = "BA\u015ELANGI\xC7";
-  return {
-    confidenceScore: progress.confidenceScore,
-    currentLevel: progress.currentLevel,
-    totalXP: progress.totalXP,
-    cleanTrades: progress.cleanTrades,
-    dirtyTrades: progress.dirtyTrades,
-    skillsCount: progress.skillsUnlocked,
-    activeMistakes: progress.activeMistakes,
-    isReliable: summary.isReliable,
-    status
-  };
-}
-var LEVEL_DEFINITIONS, DATA_DIR25, LEARNING_DATA_DIR, PROGRESS_FILE, SKILLS_FILE, MISTAKES_FILE;
-var init_ml_learning_levels = __esm({
-  "src/lib/ml-learning-levels.ts"() {
-    "use strict";
-    LEVEL_DEFINITIONS = [
-      // ── KATMAN 1: SİNYAL KALİTESİ (1-4) ───────────────────────────────────────
-      {
-        level: 1,
-        emoji: "\u26A1",
-        category: "sinyal",
-        name: "Ham Sinyal",
-        skill: "Tick verisinden al\u0131m sinyali \xFCretiyor",
-        minTrades: 20,
-        description: "Bot ilk kez sinyal \xFCretiyor. Kalite ayr\u0131m\u0131 yok, her GREEN sinyalde al\u0131m yap\u0131yor."
-      },
-      {
-        level: 2,
-        emoji: "\u{1F4CA}",
-        category: "sinyal",
-        name: "Sinyal G\xFCc\xFC",
-        skill: "G\xFC\xE7l\xFC ve zay\u0131f sinyali ay\u0131rt ediyor",
-        minTrades: 200,
-        // PATCH-03: 50→200 (istatistiksel güvenilirlik için yeterli örnek)
-        description: "qualityScore hesaplan\u0131yor. D\xFC\u015F\xFCk kaliteli sinyaller (< 50) reddediliyor."
-      },
-      {
-        level: 3,
-        emoji: "\u{1F50D}",
-        category: "sinyal",
-        name: "Kay\u0131p Analizi",
-        skill: "Neyin zarar ettirdi\u011Fini anl\u0131yor",
-        minTrades: 400,
-        // PATCH-03: 100→400
-        description: "GAZAP kay\u0131p s\u0131n\u0131fland\u0131rmas\u0131 ba\u015Flad\u0131. Dominant kay\u0131p sebebi tespit edildi."
-      },
-      {
-        level: 4,
-        emoji: "\u{1F3AF}",
-        category: "sinyal",
-        name: "Sinyal Filtresi",
-        skill: "K\xF6t\xFC sinyalleri otomatik reddediyor",
-        minTrades: 600,
-        // PATCH-03: 200→600
-        description: "RMSE 1.0 kalibre edildi. Tarihsel hata band\u0131 d\u0131\u015F\u0131ndaki sinyaller engelleniyor."
-      },
-      // ── KATMAN 2: GİRİŞ ZAMANLAMASI (5-7) ──────────────────────────────────────
-      {
-        level: 5,
-        emoji: "\u{1F680}",
-        category: "giris",
-        name: "Giri\u015F Zamanlamas\u0131",
-        skill: "Erken ve ge\xE7 giri\u015Fleri ay\u0131rt ediyor",
-        minTrades: 800,
-        // PATCH-03: 300→800
-        description: "ML Bridge ile giri\u015F zamanlamas\u0131 analiz edildi. Erken giri\u015F %30'un alt\u0131na indi."
-      },
-      {
-        level: 6,
-        emoji: "\u{1F4C8}",
-        category: "giris",
-        name: "Momentum Takibi",
-        skill: "Momentum y\xF6n\xFCnde giri\u015F yap\u0131yor",
-        minTrades: 500,
-        description: "ADX + volume kombinasyonu kalibre edildi. Momentum giri\u015Fleri %60+ ba\u015Far\u0131 oran\u0131na ula\u015Ft\u0131."
-      },
-      {
-        level: 7,
-        emoji: "\u26A1",
-        category: "giris",
-        name: "Sniper Giri\u015F",
-        skill: "Volume spike + fiyat k\u0131r\u0131l\u0131m\u0131nda giri\u015F",
-        minTrades: 750,
-        description: "SNIPER modu kalibre edildi. G\xFCnde 0-2 kez tetikleniyor, y\xFCksek g\xFCven gerektiriyor."
-      },
-      // ── KATMAN 3: ÇIKIŞ ZAMANLAMASI (8-10) ─────────────────────────────────────
-      {
-        level: 8,
-        emoji: "\u{1F3AF}",
-        category: "cikis",
-        name: "TP1 Optimizasyonu",
-        skill: "\u0130lk kar hedefini do\u011Fru belirliyor",
-        minTrades: 400,
-        description: "TP1 isabet oran\u0131 %40+ seviyesine ula\u015Ft\u0131. Erken \xE7\u0131k\u0131\u015F kay\u0131plar\u0131 azald\u0131."
-      },
-      {
-        level: 9,
-        emoji: "\u{1F4C9}",
-        category: "cikis",
-        name: "Trailing Stop",
-        skill: "Treyling stop ile kar\u0131 koruyor",
-        minTrades: 600,
-        description: "Dinamik trailing stop kalibre edildi. Ortalama kar %0.3 artt\u0131."
-      },
-      {
-        level: 10,
-        emoji: "\u{1F3C6}",
-        category: "cikis",
-        name: "TP2 Yakalama",
-        skill: "\u0130kinci kar hedefine ula\u015F\u0131yor",
-        minTrades: 1e3,
-        description: "TP2 isabet oran\u0131 %15+ seviyesine ula\u015Ft\u0131. B\xFCy\xFCk hareket tespiti kalibre edildi."
-      },
-      // ── KATMAN 4: RİSK YÖNETİMİ (11-13) ────────────────────────────────────────
-      {
-        level: 11,
-        emoji: "\u{1F6E1}\uFE0F",
-        category: "risk",
-        name: "SL Kalibrasyonu",
-        skill: "Stop loss mesafesini optimize ediyor",
-        minTrades: 800,
-        description: "SL isabet oran\u0131 %25'in alt\u0131na indi. Gereksiz stop-out say\u0131s\u0131 minimuma indi."
-      },
-      {
-        level: 12,
-        emoji: "\u{1F4B0}",
-        category: "risk",
-        name: "Kelly Pozisyon",
-        skill: "Her mod i\xE7in optimal pozisyon b\xFCy\xFCkl\xFC\u011F\xFC",
-        minTrades: 1500,
-        description: "Half-Kelly form\xFCl\xFC kalibre edildi. Y\xFCksek g\xFCvenli i\u015Flemlerde b\xFCy\xFCk, d\xFC\u015F\xFCkte k\xFC\xE7\xFCk lot."
-      },
-      {
-        level: 13,
-        emoji: "\u26A1",
-        category: "risk",
-        name: "Dinamik Risk",
-        skill: "Piyasa ko\u015Fuluna g\xF6re risk profili de\u011Fi\u015Ftiriyor",
-        minTrades: 2e3,
-        description: "RMSE 3.0 belirsizlik motoru kalibre edildi. G\xFCven < 55 \u2192 k\xFC\xE7\xFCk lot otomatik."
-      },
-      // ── KATMAN 5: COİN PROFİLLEME (14-16) ──────────────────────────────────────
-      {
-        level: 14,
-        emoji: "\u{1F3C6}",
-        category: "coin",
-        name: "Coin Ba\u015Far\u0131 Oran\u0131",
-        skill: "Hangi coinin kazand\u0131rd\u0131\u011F\u0131n\u0131 biliyor",
-        minTrades: 2500,
-        description: "Her coin i\xE7in win rate, avg PnL, en iyi rejim profili olu\u015Fturuldu."
-      },
-      {
-        level: 15,
-        emoji: "\u{1F6AB}",
-        category: "coin",
-        name: "Yasakl\u0131 Kombinasyonlar",
-        skill: "Hangi coin+rejim+mod \xFC\xE7l\xFCs\xFCn\xFCn zarar etti\u011Fini biliyor",
-        minTrades: 3e3,
-        description: "ML Bridge yasakl\u0131 combo listesi 10+ kombinasyona ula\u015Ft\u0131. Kay\u0131plar %20 azald\u0131."
-      },
-      {
-        level: 16,
-        emoji: "\u{1F3AD}",
-        category: "coin",
-        name: "Coin Ki\u015Fili\u011Fi",
-        skill: "Her coinin nas\u0131l hareket etti\u011Fini modelliyor",
-        minTrades: 4e3,
-        description: "Her coin i\xE7in \xF6zel parametre profili olu\u015Fturuldu."
-      },
-      // ── KATMAN 6: PİYASA REJİMİ (17-18) ────────────────────────────────────────
-      {
-        level: 17,
-        emoji: "\u{1F30D}",
-        category: "rejim",
-        name: "Rejim Tespiti",
-        skill: "Piyasan\u0131n hangi karakterde oldu\u011Funu anl\u0131yor",
-        minTrades: 5e3,
-        description: "XGBoost rejim modeli SIDEWAYS/BULL/CHAOS i\xE7in %75+ do\u011Fruluk sa\u011Flad\u0131."
-      },
-      {
-        level: 18,
-        emoji: "\u{1F504}",
-        category: "rejim",
-        name: "Rejim Adaptasyonu",
-        skill: "Rejim de\u011Fi\u015Fince otomatik strateji de\u011Fi\u015Ftiriyor",
-        minTrades: 7500,
-        description: "APEX strateji ge\xE7i\u015Fleri %90 do\u011Frulukla ger\xE7ekle\u015Fiyor."
-      },
-      // ── KATMAN 7: TAM ADAPTASYON (19-20) ────────────────────────────────────────
-      {
-        level: 19,
-        emoji: "\u{1F9EC}",
-        category: "evrim",
-        name: "Strateji Evrimi",
-        skill: "Kendi stratejilerini mutasyon ile iyile\u015Ftiriyor",
-        minTrades: 1e4,
-        description: "RMSE 3.0 strateji mutasyonu 5+ ba\u015Far\u0131l\u0131 iterasyon tamamlad\u0131."
-      },
-      {
-        level: 20,
-        emoji: "\u{1F916}",
-        category: "evrim",
-        name: "Otonom Karar",
-        skill: "\u0130nsan m\xFCdahalesi olmadan tam optimize karar",
-        minTrades: 15e3,
-        description: "T\xFCm sistemler entegre. APEX+GAZAP+RMSE3+XGBoost birlikte \xE7al\u0131\u015F\u0131yor. Win rate %65+."
-      }
-    ];
-    DATA_DIR25 = join26(dirname25(fileURLToPath25(import.meta.url)), "..", "data");
-    LEARNING_DATA_DIR = join26(DATA_DIR25, "infinite-learning");
-    PROGRESS_FILE = join26(LEARNING_DATA_DIR, "progress.json");
-    SKILLS_FILE = join26(LEARNING_DATA_DIR, "skills.json");
-    MISTAKES_FILE = join26(LEARNING_DATA_DIR, "mistakes.json");
   }
 });
 
@@ -413900,7 +412407,7 @@ var require_mime_types2 = __commonJS({
   "../../node_modules/.pnpm/mime-types@2.1.35/node_modules/mime-types/index.js"(exports) {
     "use strict";
     var db = require_mime_db2();
-    var extname = __require("path").extname;
+    var extname2 = __require("path").extname;
     var EXTRACT_TYPE_REGEXP = /^\s*([^;\s]*)(?:;|\s|$)/;
     var TEXT_TYPE_REGEXP = /^text\//i;
     exports.charset = charset;
@@ -413950,11 +412457,11 @@ var require_mime_types2 = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path5) {
-      if (!path5 || typeof path5 !== "string") {
+    function lookup(path4) {
+      if (!path4 || typeof path4 !== "string") {
         return false;
       }
-      var extension3 = extname("x." + path5).toLowerCase().substr(1);
+      var extension3 = extname2("x." + path4).toLowerCase().substr(1);
       if (!extension3) {
         return false;
       }
@@ -419678,11 +418185,11 @@ var require_server = __commonJS({
        * @protected
        */
       _computePath(options) {
-        let path5 = (options.path || "/engine.io").replace(/\/$/, "");
+        let path4 = (options.path || "/engine.io").replace(/\/$/, "");
         if (options.addTrailingSlash !== false) {
-          path5 += "/";
+          path4 += "/";
         }
-        return path5;
+        return path4;
       }
       /**
        * Returns a list of available transports for upgrade given a certain transport.
@@ -420198,10 +418705,10 @@ var require_server = __commonJS({
        * @param {Object} options
        */
       attach(server, options = {}) {
-        const path5 = this._computePath(options);
+        const path4 = this._computePath(options);
         const destroyUpgradeTimeout = options.destroyUpgradeTimeout || 1e3;
         function check2(req) {
-          return path5 === req.url.slice(0, path5.length);
+          return path4 === req.url.slice(0, path4.length);
         }
         const listeners = server.listeners("request").slice(0);
         server.removeAllListeners("request");
@@ -420209,7 +418716,7 @@ var require_server = __commonJS({
         server.on("listening", this.init.bind(this));
         server.on("request", (req, res) => {
           if (check2(req)) {
-            debug('intercepting request for path "%s"', path5);
+            debug('intercepting request for path "%s"', path4);
             this.handleRequest(req, res);
           } else {
             let i = 0;
@@ -421049,8 +419556,8 @@ var require_userver = __commonJS({
        * @param options
        */
       attach(app2, options = {}) {
-        const path5 = this._computePath(options);
-        app2.any(path5, this.handleRequest.bind(this)).ws(path5, {
+        const path4 = this._computePath(options);
+        app2.any(path4, this.handleRequest.bind(this)).ws(path4, {
           compression: options.compression,
           idleTimeout: options.idleTimeout,
           maxBackpressure: options.maxBackpressure,
@@ -425117,7 +423624,7 @@ var require_cluster_adapter = __commonJS({
 });
 
 // ../../node_modules/.pnpm/socket.io-adapter@2.5.7/node_modules/socket.io-adapter/dist/index.js
-var require_dist2 = __commonJS({
+var require_dist3 = __commonJS({
   "../../node_modules/.pnpm/socket.io-adapter@2.5.7/node_modules/socket.io-adapter/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -425152,7 +423659,7 @@ var require_parent_namespace = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ParentNamespace = void 0;
     var namespace_1 = require_namespace();
-    var socket_io_adapter_1 = require_dist2();
+    var socket_io_adapter_1 = require_dist3();
     var debug_1 = __importDefault(require_src());
     var debug = (0, debug_1.default)("socket.io:parent-namespace");
     var ParentNamespace = class _ParentNamespace extends namespace_1.Namespace {
@@ -425222,7 +423729,7 @@ var require_uws = __commonJS({
     exports.patchAdapter = patchAdapter;
     exports.restoreAdapter = restoreAdapter;
     exports.serveFile = serveFile;
-    var socket_io_adapter_1 = require_dist2();
+    var socket_io_adapter_1 = require_dist3();
     var fs_1 = __require("fs");
     var debug_1 = __importDefault(require_src());
     var debug = (0, debug_1.default)("socket.io:adapter-uws");
@@ -425435,7 +423942,7 @@ var require_package2 = __commonJS({
 });
 
 // ../../node_modules/.pnpm/socket.io@4.8.3/node_modules/socket.io/dist/index.js
-var require_dist3 = __commonJS({
+var require_dist4 = __commonJS({
   "../../node_modules/.pnpm/socket.io@4.8.3/node_modules/socket.io/dist/index.js"(exports, module2) {
     "use strict";
     var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -425475,7 +423982,7 @@ var require_dist3 = __commonJS({
     var zlib_1 = __require("zlib");
     var accepts = require_accepts2();
     var stream_1 = __require("stream");
-    var path5 = __require("path");
+    var path4 = __require("path");
     var engine_io_1 = require_engine_io();
     var client_1 = require_client2();
     var events_1 = __require("events");
@@ -425484,7 +423991,7 @@ var require_dist3 = __commonJS({
       return namespace_1.Namespace;
     } });
     var parent_namespace_1 = require_parent_namespace();
-    var socket_io_adapter_1 = require_dist2();
+    var socket_io_adapter_1 = require_dist3();
     var parser = __importStar(require_cjs3());
     var debug_1 = __importDefault(require_src());
     var socket_1 = require_socket2();
@@ -425670,7 +424177,7 @@ var require_dist3 = __commonJS({
             res.writeHeader("cache-control", "public, max-age=0");
             res.writeHeader("content-type", "application/" + (isMap ? "json" : "javascript") + "; charset=utf-8");
             res.writeHeader("etag", expectedEtag);
-            const filepath = path5.join(__dirname, "../client-dist/", filename);
+            const filepath = path4.join(__dirname, "../client-dist/", filename);
             (0, uws_1.serveFile)(res, filepath);
           });
         }
@@ -425752,7 +424259,7 @@ var require_dist3 = __commonJS({
        * @private
        */
       static sendFile(filename, req, res) {
-        const readStream = (0, fs_1.createReadStream)(path5.join(__dirname, "../client-dist/", filename));
+        const readStream = (0, fs_1.createReadStream)(path4.join(__dirname, "../client-dist/", filename));
         const encoding = accepts(req).encodings(["br", "gzip", "deflate"]);
         const onError = (err2) => {
           if (err2) {
@@ -426189,14 +424696,14 @@ var require_dist3 = __commonJS({
 // src/index.ts
 import http4 from "http";
 import https2 from "https";
-import { readFileSync as readFileSync47 } from "fs";
+import { readFileSync as readFileSync31 } from "fs";
 
 // src/app.ts
 var import_express15 = __toESM(require_express2(), 1);
 var import_cors = __toESM(require_lib3(), 1);
 var import_pino_http = __toESM(require_logger(), 1);
-import path4 from "path";
-import { fileURLToPath as fileURLToPath43 } from "url";
+import path3 from "path";
+import { fileURLToPath as fileURLToPath27 } from "url";
 
 // ../../node_modules/.pnpm/express-rate-limit@8.5.2_express@5.2.1/node_modules/express-rate-limit/dist/index.mjs
 var import_ip_address = __toESM(require_ip_address(), 1);
@@ -427152,10 +425659,10 @@ var rateLimit = (passedOptions) => {
 var rate_limit_default = rateLimit;
 
 // src/routes/index.ts
-var import_express14 = __toESM(require_express2(), 1);
-import path3 from "path";
-import { fileURLToPath as fileURLToPath42 } from "url";
-import { readFileSync as readFileSync44, existsSync as existsSync25 } from "fs";
+var import_express13 = __toESM(require_express2(), 1);
+import path2 from "path";
+import { fileURLToPath as fileURLToPath25 } from "url";
+import { readFileSync as readFileSync26, existsSync as existsSync9 } from "fs";
 
 // src/routes/health.ts
 var import_express = __toESM(require_express2(), 1);
@@ -427519,8 +426026,8 @@ function getErrorMap() {
 
 // ../../node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data: data2, path: path5, errorMaps, issueData } = params;
-  const fullPath = [...path5, ...issueData.path || []];
+  const { data: data2, path: path4, errorMaps, issueData } = params;
+  const fullPath = [...path4, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -427635,11 +426142,11 @@ var errorUtil;
 
 // ../../node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path5, key) {
+  constructor(parent, value, path4, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path5;
+    this._path = path4;
     this._key = key;
   }
   get path() {
@@ -431350,7 +429857,7 @@ function getTotal2(balance, currency) {
   return amount;
 }
 var BINANCE_BASE = "https://api.binance.com";
-async function binanceSigned(method, path5, params = {}) {
+async function binanceSigned(method, path4, params = {}) {
   const apiKey = process.env["EXCHANGE_API_KEY"];
   const secret = process.env["EXCHANGE_SECRET"];
   if (!apiKey || !secret) throw new Error("EXCHANGE_API_KEY / EXCHANGE_SECRET eksik");
@@ -431360,7 +429867,7 @@ async function binanceSigned(method, path5, params = {}) {
   allParams["timestamp"] = String(ts);
   const qs = new URLSearchParams(allParams).toString();
   const sig = createHmac3("sha256", secret).update(qs).digest("hex");
-  const url = `${BINANCE_BASE}${path5}?${qs}&signature=${sig}`;
+  const url = `${BINANCE_BASE}${path4}?${qs}&signature=${sig}`;
   const res = await fetch(url, {
     method,
     headers: { "X-MBX-APIKEY": apiKey },
@@ -431481,11 +429988,11 @@ router2.get("/trading/balance", async (req, res) => {
       }
     }
     const btcValueInUsdt = btc * priceData.price;
-    const TRACKED_SYMS = ["XRPUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "DOGEUSDT", "LINKUSDT", "NEARUSDT"];
-    let altPrices = new Array(TRACKED_SYMS.length).fill(0);
+    const ALT_SYMS = ["XRPUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "DOGEUSDT", "LINKUSDT", "NEARUSDT"];
+    let altPrices = new Array(ALT_SYMS.length).fill(0);
     try {
       const ticks = await Promise.allSettled(
-        TRACKED_SYMS.map(
+        ALT_SYMS.map(
           (sym) => fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${sym}`, { signal: AbortSignal.timeout(3e3) }).then((r) => r.json())
         )
       );
@@ -431500,54 +430007,7 @@ router2.get("/trading/balance", async (req, res) => {
     const dogeValueInUsdt = doge * (dogePrice ?? 0);
     const linkValueInUsdt = link * (linkPrice ?? 0);
     const nearValueInUsdt = near * (nearPrice ?? 0);
-    let otherCoinsUsdt = 0;
-    const otherCoins = {};
-    const KNOWN = /* @__PURE__ */ new Set(["USDT", "BTC", "XRP", "ETH", "SOL", "BNB", "DOGE", "LINK", "NEAR", "LDUSDT", "FDUSD"]);
-    try {
-      const key = process.env["EXCHANGE_API_KEY"] ?? "";
-      const sec = process.env["EXCHANGE_SECRET"] ?? "";
-      if (key && sec) {
-        const { createHmac: createHmac6 } = await import("node:crypto");
-        const ts = Date.now();
-        const qs = `timestamp=${ts}`;
-        const sig = createHmac6("sha256", sec).update(qs).digest("hex");
-        const r = await fetch(
-          `https://api.binance.com/api/v3/account?${qs}&signature=${sig}`,
-          { headers: { "X-MBX-APIKEY": key }, signal: AbortSignal.timeout(8e3) }
-        );
-        if (r.ok) {
-          const d = await r.json();
-          for (const b2 of d.balances ?? []) {
-            const amt = parseFloat(b2.free) + parseFloat(b2.locked);
-            if (amt <= 0) continue;
-            if (b2.asset === "FDUSD") {
-              otherCoinsUsdt += amt;
-              otherCoins["FDUSD"] = { amount: amt, valueUsdt: amt, price: 1 };
-              continue;
-            }
-            if (KNOWN.has(b2.asset)) continue;
-            try {
-              const pr = await fetch(
-                `https://api.binance.com/api/v3/ticker/price?symbol=${b2.asset}USDT`,
-                { signal: AbortSignal.timeout(3e3) }
-              );
-              if (pr.ok) {
-                const pd = await pr.json();
-                const price = parseFloat(pd.price ?? "0");
-                const val = amt * price;
-                if (val > 0.01) {
-                  otherCoinsUsdt += val;
-                  otherCoins[b2.asset] = { amount: amt, valueUsdt: val, price };
-                }
-              }
-            } catch {
-            }
-          }
-        }
-      }
-    } catch {
-    }
-    const altcoinTotalUsdt = xrpValueInUsdt + ethValueInUsdt + solValueInUsdt + bnbValueInUsdt + dogeValueInUsdt + linkValueInUsdt + nearValueInUsdt + otherCoinsUsdt;
+    const altcoinTotalUsdt = xrpValueInUsdt + ethValueInUsdt + solValueInUsdt + bnbValueInUsdt + dogeValueInUsdt + linkValueInUsdt + nearValueInUsdt;
     const costBasis = getManualCostBasis();
     const usdt = totalUsdt;
     res.json({
@@ -431562,10 +430022,6 @@ router2.get("/trading/balance", async (req, res) => {
       doge,
       link,
       near,
-      btcPrice: priceData.price,
-      btcChange24h: priceData.changePercent24h,
-      btcHigh24h: priceData.high24h,
-      btcLow24h: priceData.low24h,
       btcValueInUsdt,
       xrpValueInUsdt,
       ethValueInUsdt,
@@ -431581,8 +430037,6 @@ router2.get("/trading/balance", async (req, res) => {
       dogePrice,
       linkPrice,
       nearPrice,
-      otherCoinsUsdt,
-      otherCoins,
       altcoinTotalUsdt,
       totalValueInUsdt: usdt + btcValueInUsdt + altcoinTotalUsdt,
       costBasis: {
@@ -431870,9 +430324,9 @@ var trading_default = router2;
 // src/routes/autotrade.ts
 var import_express3 = __toESM(require_express2(), 1);
 init_dynamic_kelly();
-import { readFileSync as readFileSync37, existsSync as existsSync21 } from "node:fs";
-import { join as join38, dirname as dirname37 } from "node:path";
-import { fileURLToPath as fileURLToPath37 } from "node:url";
+import { readFileSync as readFileSync20, existsSync as existsSync6 } from "node:fs";
+import { join as join21, dirname as dirname20 } from "node:path";
+import { fileURLToPath as fileURLToPath20 } from "node:url";
 init_autotrade_engine();
 init_shadow_engine();
 init_shadow_coin_advisor();
@@ -431884,1109 +430338,304 @@ init_utilization_tracker();
 init_hil_engine();
 init_strategy_engine();
 init_analytics_engine();
-
-// src/lib/system-health-monitor.ts
-init_logger();
-var CHECK_INTERVAL_MS2 = 3e4;
-var ZOMBIE_THRESHOLD_MS = 10 * 6e4;
-var _modules = /* @__PURE__ */ new Map();
-var _lastReport = null;
-var _monitorHandle = null;
-var _autoRepairs = [];
-function registerModule(name, checkFn, repairFn) {
-  _modules.set(name, { lastOkAt: Date.now(), failCount: 0, checkFn, repairFn });
-}
-async function runChecks() {
-  const results = [];
-  const issues = [];
-  const repairs = [];
-  const now3 = Date.now();
-  for (const [name, state4] of _modules.entries()) {
-    const start = Date.now();
-    let status = "OK";
-    let message = "\xC7al\u0131\u015F\u0131yor";
-    try {
-      const r = await Promise.race([
-        state4.checkFn(),
-        new Promise(
-          (_, rej) => setTimeout(() => rej(new Error("timeout")), 5e3)
-        )
-      ]);
-      const latencyMs = Date.now() - start;
-      if (r.ok) {
-        state4.lastOkAt = now3;
-        state4.failCount = 0;
-        status = "OK";
-        message = r.message || "OK";
-        results.push({ name, status, message, lastOkAt: state4.lastOkAt, failCount: 0, latencyMs });
-      } else {
-        state4.failCount++;
-        const staleMs = now3 - state4.lastOkAt;
-        status = staleMs > ZOMBIE_THRESHOLD_MS ? "ZOMBIE" : "WARN";
-        message = r.message || "Yan\u0131t vermedi";
-        issues.push(`${name}: ${message}`);
-        if (status === "ZOMBIE" && state4.repairFn) {
-          try {
-            await state4.repairFn();
-            repairs.push(`${name} onar\u0131ld\u0131`);
-            _autoRepairs.push(`${(/* @__PURE__ */ new Date()).toISOString()} \u2014 ${name} onar\u0131ld\u0131`);
-            state4.lastOkAt = now3;
-            state4.failCount = 0;
-            status = "OK";
-            message = "Onar\u0131m ba\u015Far\u0131l\u0131";
-          } catch (repErr) {
-            message = `Onar\u0131m ba\u015Far\u0131s\u0131z: ${String(repErr).slice(0, 60)}`;
-          }
-        }
-        results.push({ name, status, message, lastOkAt: state4.lastOkAt, failCount: state4.failCount, latencyMs });
-      }
-    } catch (err2) {
-      state4.failCount++;
-      const staleMs = now3 - state4.lastOkAt;
-      status = staleMs > ZOMBIE_THRESHOLD_MS ? "ZOMBIE" : "ERROR";
-      message = `Hata: ${String(err2).slice(0, 80)}`;
-      issues.push(`${name}: ${message}`);
-      results.push({ name, status, message, lastOkAt: state4.lastOkAt, failCount: state4.failCount });
-    }
-  }
-  const okCount = results.filter((r) => r.status === "OK").length;
-  const score = results.length > 0 ? Math.round(okCount / results.length * 100) : 100;
-  const overallStatus = score >= 80 ? "HEALTHY" : score >= 50 ? "DEGRADED" : "CRITICAL";
-  const report = {
-    timestamp: now3,
-    overallStatus,
-    score,
-    modules: results,
-    autoRepairs: repairs,
-    issues
-  };
-  _lastReport = report;
-  if (issues.length > 0) {
-    logger.warn({ score, issues: issues.slice(0, 5), repairs }, "system-health: sorunlar tespit edildi");
-  }
-  return report;
-}
-function getLastHealthReport() {
-  return _lastReport;
-}
-function getAutoRepairLog() {
-  return [..._autoRepairs].reverse().slice(0, 50);
-}
-function startSystemHealthMonitor() {
-  if (_monitorHandle) return;
-  void runChecks();
-  _monitorHandle = setInterval(() => {
-    void runChecks();
-  }, CHECK_INTERVAL_MS2);
-  logger.info({ intervalMs: CHECK_INTERVAL_MS2 }, "system-health-monitor: ba\u015Flat\u0131ld\u0131");
-}
-
-// src/lib/market-symbol-updater.ts
-init_logger();
-var MIN_VOLUME_24H_USDT = 1e6;
-var UPDATE_INTERVAL_MS2 = 60 * 6e4;
-var PRIORITY_COINS = [
-  "BTC",
-  "ETH",
-  "BNB",
-  "XRP",
-  "SOL",
-  "DOGE",
-  "ADA",
-  "DOT",
-  "LINK",
-  "NEAR",
-  "AVAX",
-  "ATOM",
-  "FIL",
-  "SUI",
-  "ZEC",
-  "UNI",
-  "LTC",
-  "MATIC",
-  "ARB",
-  "OP"
-];
-var FALLBACK_SYMBOLS = [
-  "BTC/USDT",
-  "ETH/USDT",
-  "XRP/USDT",
-  "SOL/USDT",
-  "BNB/USDT",
-  "DOGE/USDT",
-  "LINK/USDT",
-  "NEAR/USDT",
-  "ADA/USDT",
-  "DOT/USDT",
-  "AVAX/USDT",
-  "ATOM/USDT",
-  "FIL/USDT",
-  "SUI/USDT",
-  "ZEC/USDT"
-];
-var _dynamicSymbols = [...FALLBACK_SYMBOLS];
-var _lastUpdate = 0;
-var _updateHandle = null;
-async function refreshDynamicSymbols() {
-  try {
-    const r = await fetch(
-      "https://api.binance.com/api/v3/ticker/24hr",
-      { signal: AbortSignal.timeout(15e3) }
-    );
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const tickers = await r.json();
-    const filtered = tickers.filter((t) => t.symbol.endsWith("USDT") && !t.symbol.includes("UP") && !t.symbol.includes("DOWN") && !t.symbol.includes("BEAR") && !t.symbol.includes("BULL")).filter((t) => parseFloat(t.quoteVolume) >= MIN_VOLUME_24H_USDT).map((t) => ({ sym: t.symbol.replace("USDT", "/USDT"), vol: parseFloat(t.quoteVolume) })).sort((a, b2) => b2.vol - a.vol);
-    if (filtered.length < 5) {
-      logger.warn({ count: filtered.length }, "market-symbol-updater: yeterli sonu\xE7 yok, fallback");
-      return;
-    }
-    const priority = filtered.filter((f2) => PRIORITY_COINS.some((p) => f2.sym.startsWith(p + "/")));
-    const rest = filtered.filter((f2) => !PRIORITY_COINS.some((p) => f2.sym.startsWith(p + "/")));
-    const merged = [...priority, ...rest].slice(0, 30).map((f2) => f2.sym);
-    _dynamicSymbols = merged;
-    _lastUpdate = Date.now();
-    logger.info({ count: merged.length, topCoins: merged.slice(0, 5) }, "market-symbol-updater: g\xFCncellendi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "market-symbol-updater: g\xFCncelleme ba\u015Far\u0131s\u0131z, fallback korundu");
-  }
-}
-function getDynamicSymbols() {
-  return [..._dynamicSymbols];
-}
-function getSymbolUpdateStatus() {
-  const ageMs = _lastUpdate > 0 ? Date.now() - _lastUpdate : -1;
-  return {
-    lastUpdate: _lastUpdate,
-    count: _dynamicSymbols.length,
-    ageMinutes: _lastUpdate > 0 ? Math.round(ageMs / 6e4) : -1
-  };
-}
-function startDynamicMarketUpdater() {
-  if (_updateHandle) return;
-  void refreshDynamicSymbols();
-  _updateHandle = setInterval(() => {
-    void refreshDynamicSymbols();
-  }, UPDATE_INTERVAL_MS2);
-  logger.info({ intervalMs: UPDATE_INTERVAL_MS2, minVolume: MIN_VOLUME_24H_USDT }, "market-symbol-updater: ba\u015Flat\u0131ld\u0131");
-}
-
-// src/routes/autotrade.ts
 init_ml_data_bridge();
 init_strategy_performance();
 init_system_maturity();
-init_ml_learning_levels();
-init_generation_engine();
-init_ml_client();
 
-// src/lib/pred-mode-state.ts
-import { readFileSync as readFileSync26, writeFileSync as writeFileSync25, mkdirSync as mkdirSync25 } from "fs";
-import { join as join27, dirname as dirname26 } from "path";
-import { fileURLToPath as fileURLToPath26 } from "url";
-var DATA_DIR26 = join27(dirname26(fileURLToPath26(import.meta.url)), "..", "data");
-var PRED_MODE_FILE = join27(DATA_DIR26, "pred-mode.json");
-function loadFromDisk() {
-  try {
-    const raw = JSON.parse(readFileSync26(PRED_MODE_FILE, "utf8"));
-    return {
-      shadow: raw.shadow ?? false,
-      shadowSince: raw.shadowSince ?? null,
-      live: raw.live ?? false,
-      liveSince: raw.liveSince ?? null
+// src/lib/ml-learning-levels.ts
+var LEVEL_DEFINITIONS = [
+  // ── KATMAN 1: SİNYAL KALİTESİ (1-4) ───────────────────────────────────────
+  {
+    level: 1,
+    emoji: "\u26A1",
+    category: "sinyal",
+    name: "Ham Sinyal",
+    skill: "Tick verisinden al\u0131m sinyali \xFCretiyor",
+    minTrades: 20,
+    description: "Bot ilk kez sinyal \xFCretiyor. Kalite ayr\u0131m\u0131 yok, her GREEN sinyalde al\u0131m yap\u0131yor."
+  },
+  {
+    level: 2,
+    emoji: "\u{1F4CA}",
+    category: "sinyal",
+    name: "Sinyal G\xFCc\xFC",
+    skill: "G\xFC\xE7l\xFC ve zay\u0131f sinyali ay\u0131rt ediyor",
+    minTrades: 50,
+    description: "qualityScore hesaplan\u0131yor. D\xFC\u015F\xFCk kaliteli sinyaller (< 50) reddediliyor."
+  },
+  {
+    level: 3,
+    emoji: "\u{1F50D}",
+    category: "sinyal",
+    name: "Kay\u0131p Analizi",
+    skill: "Neyin zarar ettirdi\u011Fini anl\u0131yor",
+    minTrades: 100,
+    description: "GAZAP kay\u0131p s\u0131n\u0131fland\u0131rmas\u0131 ba\u015Flad\u0131. Dominant kay\u0131p sebebi tespit edildi."
+  },
+  {
+    level: 4,
+    emoji: "\u{1F3AF}",
+    category: "sinyal",
+    name: "Sinyal Filtresi",
+    skill: "K\xF6t\xFC sinyalleri otomatik reddediyor",
+    minTrades: 200,
+    description: "RMSE 1.0 kalibre edildi. Tarihsel hata band\u0131 d\u0131\u015F\u0131ndaki sinyaller engelleniyor."
+  },
+  // ── KATMAN 2: GİRİŞ ZAMANLAMASI (5-7) ──────────────────────────────────────
+  {
+    level: 5,
+    emoji: "\u{1F680}",
+    category: "giris",
+    name: "Giri\u015F Zamanlamas\u0131",
+    skill: "Erken ve ge\xE7 giri\u015Fleri ay\u0131rt ediyor",
+    minTrades: 300,
+    description: "ML Bridge ile giri\u015F zamanlamas\u0131 analiz edildi. Erken giri\u015F %30'un alt\u0131na indi."
+  },
+  {
+    level: 6,
+    emoji: "\u{1F4C8}",
+    category: "giris",
+    name: "Momentum Takibi",
+    skill: "Momentum y\xF6n\xFCnde giri\u015F yap\u0131yor",
+    minTrades: 500,
+    description: "ADX + volume kombinasyonu kalibre edildi. Momentum giri\u015Fleri %60+ ba\u015Far\u0131 oran\u0131na ula\u015Ft\u0131."
+  },
+  {
+    level: 7,
+    emoji: "\u26A1",
+    category: "giris",
+    name: "Sniper Giri\u015F",
+    skill: "Volume spike + fiyat k\u0131r\u0131l\u0131m\u0131nda giri\u015F",
+    minTrades: 750,
+    description: "SNIPER modu kalibre edildi. G\xFCnde 0-2 kez tetikleniyor, y\xFCksek g\xFCven gerektiriyor."
+  },
+  // ── KATMAN 3: ÇIKIŞ ZAMANLAMASI (8-10) ─────────────────────────────────────
+  {
+    level: 8,
+    emoji: "\u{1F3AF}",
+    category: "cikis",
+    name: "TP1 Optimizasyonu",
+    skill: "\u0130lk kar hedefini do\u011Fru belirliyor",
+    minTrades: 400,
+    description: "TP1 isabet oran\u0131 %40+ seviyesine ula\u015Ft\u0131. Erken \xE7\u0131k\u0131\u015F kay\u0131plar\u0131 azald\u0131."
+  },
+  {
+    level: 9,
+    emoji: "\u{1F4C9}",
+    category: "cikis",
+    name: "Trailing Stop",
+    skill: "Treyling stop ile kar\u0131 koruyor",
+    minTrades: 600,
+    description: "Dinamik trailing stop kalibre edildi. Ortalama kar %0.3 artt\u0131."
+  },
+  {
+    level: 10,
+    emoji: "\u{1F3C6}",
+    category: "cikis",
+    name: "TP2 Yakalama",
+    skill: "\u0130kinci kar hedefine ula\u015F\u0131yor",
+    minTrades: 1e3,
+    description: "TP2 isabet oran\u0131 %15+ seviyesine ula\u015Ft\u0131. B\xFCy\xFCk hareket tespiti kalibre edildi."
+  },
+  // ── KATMAN 4: RİSK YÖNETİMİ (11-13) ────────────────────────────────────────
+  {
+    level: 11,
+    emoji: "\u{1F6E1}\uFE0F",
+    category: "risk",
+    name: "SL Kalibrasyonu",
+    skill: "Stop loss mesafesini optimize ediyor",
+    minTrades: 800,
+    description: "SL isabet oran\u0131 %25'in alt\u0131na indi. Gereksiz stop-out say\u0131s\u0131 minimuma indi."
+  },
+  {
+    level: 12,
+    emoji: "\u{1F4B0}",
+    category: "risk",
+    name: "Kelly Pozisyon",
+    skill: "Her mod i\xE7in optimal pozisyon b\xFCy\xFCkl\xFC\u011F\xFC",
+    minTrades: 1500,
+    description: "Half-Kelly form\xFCl\xFC kalibre edildi. Y\xFCksek g\xFCvenli i\u015Flemlerde b\xFCy\xFCk, d\xFC\u015F\xFCkte k\xFC\xE7\xFCk lot."
+  },
+  {
+    level: 13,
+    emoji: "\u26A1",
+    category: "risk",
+    name: "Dinamik Risk",
+    skill: "Piyasa ko\u015Fuluna g\xF6re risk profili de\u011Fi\u015Ftiriyor",
+    minTrades: 2e3,
+    description: "RMSE 3.0 belirsizlik motoru kalibre edildi. G\xFCven < 55 \u2192 k\xFC\xE7\xFCk lot otomatik."
+  },
+  // ── KATMAN 5: COİN PROFİLLEME (14-16) ──────────────────────────────────────
+  {
+    level: 14,
+    emoji: "\u{1F3C6}",
+    category: "coin",
+    name: "Coin Ba\u015Far\u0131 Oran\u0131",
+    skill: "Hangi coinin kazand\u0131rd\u0131\u011F\u0131n\u0131 biliyor",
+    minTrades: 2500,
+    description: "Her coin i\xE7in win rate, avg PnL, en iyi rejim profili olu\u015Fturuldu."
+  },
+  {
+    level: 15,
+    emoji: "\u{1F6AB}",
+    category: "coin",
+    name: "Yasakl\u0131 Kombinasyonlar",
+    skill: "Hangi coin+rejim+mod \xFC\xE7l\xFCs\xFCn\xFCn zarar etti\u011Fini biliyor",
+    minTrades: 3e3,
+    description: "ML Bridge yasakl\u0131 combo listesi 10+ kombinasyona ula\u015Ft\u0131. Kay\u0131plar %20 azald\u0131."
+  },
+  {
+    level: 16,
+    emoji: "\u{1F3AD}",
+    category: "coin",
+    name: "Coin Ki\u015Fili\u011Fi",
+    skill: "Her coinin nas\u0131l hareket etti\u011Fini modelliyor",
+    minTrades: 4e3,
+    description: "Her coin i\xE7in \xF6zel parametre profili olu\u015Fturuldu."
+  },
+  // ── KATMAN 6: PİYASA REJİMİ (17-18) ────────────────────────────────────────
+  {
+    level: 17,
+    emoji: "\u{1F30D}",
+    category: "rejim",
+    name: "Rejim Tespiti",
+    skill: "Piyasan\u0131n hangi karakterde oldu\u011Funu anl\u0131yor",
+    minTrades: 5e3,
+    description: "XGBoost rejim modeli SIDEWAYS/BULL/CHAOS i\xE7in %75+ do\u011Fruluk sa\u011Flad\u0131."
+  },
+  {
+    level: 18,
+    emoji: "\u{1F504}",
+    category: "rejim",
+    name: "Rejim Adaptasyonu",
+    skill: "Rejim de\u011Fi\u015Fince otomatik strateji de\u011Fi\u015Ftiriyor",
+    minTrades: 7500,
+    description: "APEX strateji ge\xE7i\u015Fleri %90 do\u011Frulukla ger\xE7ekle\u015Fiyor."
+  },
+  // ── KATMAN 7: TAM ADAPTASYON (19-20) ────────────────────────────────────────
+  {
+    level: 19,
+    emoji: "\u{1F9EC}",
+    category: "evrim",
+    name: "Strateji Evrimi",
+    skill: "Kendi stratejilerini mutasyon ile iyile\u015Ftiriyor",
+    minTrades: 1e4,
+    description: "RMSE 3.0 strateji mutasyonu 5+ ba\u015Far\u0131l\u0131 iterasyon tamamlad\u0131."
+  },
+  {
+    level: 20,
+    emoji: "\u{1F916}",
+    category: "evrim",
+    name: "Otonom Karar",
+    skill: "\u0130nsan m\xFCdahalesi olmadan tam optimize karar",
+    minTrades: 15e3,
+    description: "T\xFCm sistemler entegre. APEX+GAZAP+RMSE3+XGBoost birlikte \xE7al\u0131\u015F\u0131yor. Win rate %65+."
+  }
+];
+function computeProgress(def, trades2, analytics, mlCache, gazapAudit) {
+  const completed = trades2 >= def.minTrades;
+  const progress = completed ? 100 : Math.min(99, Math.round(trades2 / def.minTrades * 100));
+  const remaining = Math.max(0, def.minTrades - trades2);
+  let insight = "";
+  const metrics = [];
+  switch (def.level) {
+    case 1:
+      insight = trades2 > 0 ? `${trades2} i\u015Flem tamamland\u0131` : "\u0130lk i\u015Flem bekleniyor";
+      break;
+    case 2: {
+      const wr = analytics?.winRate ?? 0;
+      insight = `Win rate: %${wr}`;
+      metrics.push({ name: "Win Rate", value: `%${wr}`, trend: wr > 50 ? "up" : "down", good: wr > 50 });
+      break;
+    }
+    case 5: {
+      const tp12 = analytics?.tp1HitRate ?? 0;
+      insight = `TP1 isabet: %${tp12}`;
+      metrics.push({ name: "TP1 \u0130sabet", value: `%${tp12}`, trend: "stable", good: tp12 > 40 });
+      break;
+    }
+    case 12: {
+      const km = Object.keys(mlCache?.kellyByMode ?? {}).length;
+      insight = `${km} mod i\xE7in Kelly hesapland\u0131`;
+      metrics.push({ name: "Kelly Mod", value: `${km} mod`, trend: "up", good: km > 3 });
+      break;
+    }
+    case 14: {
+      const cc = mlCache?.coinRanking?.length ?? 0;
+      insight = `${cc} coin profili`;
+      metrics.push({ name: "Coin Profil", value: `${cc} coin`, trend: "up", good: cc > 5 });
+      break;
+    }
+    case 15: {
+      const bc = mlCache?.bannedCombos?.length ?? 0;
+      insight = `${bc} yasakl\u0131 kombinasyon`;
+      metrics.push({ name: "Yasakl\u0131 Combo", value: `${bc}`, trend: bc > 5 ? "up" : "stable", good: bc > 0 });
+      break;
+    }
+    default:
+      insight = completed ? `${trades2} i\u015Flemle tamamland\u0131` : `${remaining} i\u015Flem daha gerekli`;
+  }
+  const commits = gazapAudit.filter((a) => a.verdict === "COMMITTED").length;
+  if (def.level >= 4 && commits > 0) {
+    metrics.push({ name: "GAZAP Commit", value: `${commits}`, trend: "up", good: true });
+  }
+  return {
+    level: def.level,
+    name: def.name,
+    emoji: def.emoji,
+    category: def.category,
+    skill: def.skill,
+    description: def.description,
+    minTrades: def.minTrades,
+    progress,
+    completed,
+    currentTrades: trades2,
+    remaining,
+    insight,
+    metrics
+  };
+}
+function computeMLLevelStatus(totalTrades, analytics, mlCache, gazapAudit) {
+  const levels = LEVEL_DEFINITIONS.map(
+    (def) => computeProgress(def, totalTrades, analytics, mlCache, gazapAudit)
+  );
+  const completedLevels = levels.filter((l) => l.completed).length;
+  const currentLevel = Math.min(completedLevels + 1, 20);
+  const overallProgress = Math.round(completedLevels / LEVEL_DEFINITIONS.length * 100);
+  const categories = ["sinyal", "giris", "cikis", "risk", "coin", "rejim", "evrim"];
+  const categoryProgress = {};
+  for (const cat of categories) {
+    const catLevels = levels.filter((l) => l.category === cat);
+    const catCompleted = catLevels.filter((l) => l.completed).length;
+    categoryProgress[cat] = {
+      completed: catCompleted,
+      total: catLevels.length,
+      pct: catLevels.length > 0 ? Math.round(catCompleted / catLevels.length * 100) : 0
     };
-  } catch {
-    return { shadow: false, shadowSince: null, live: false, liveSince: null };
   }
-}
-function saveToDisk(s) {
-  try {
-    mkdirSync25(DATA_DIR26, { recursive: true });
-    writeFileSync25(PRED_MODE_FILE, JSON.stringify(s, null, 2));
-  } catch {
-  }
-}
-var _state10 = loadFromDisk();
-function getPredMode() {
-  return { shadow: false, shadowSince: null, live: false, liveSince: null };
-}
-function setPredMode(patch) {
-  if (patch.shadow !== void 0) {
-    _state10.shadow = patch.shadow;
-    _state10.shadowSince = patch.shadow ? Date.now() : null;
-  }
-  if (patch.live !== void 0) {
-    _state10.live = patch.live;
-    _state10.liveSince = patch.live ? Date.now() : null;
-  }
-  saveToDisk(_state10);
-  return { shadow: false, shadowSince: null, live: false, liveSince: null };
+  const nextLevel = levels.find((l) => !l.completed);
+  const nextMilestone = nextLevel ? `Level ${nextLevel.level}: ${nextLevel.name} \u2014 ${nextLevel.remaining} i\u015Flem` : "T\xFCm seviyeler tamamland\u0131! \u{1F3C6}";
+  return {
+    currentLevel,
+    maxLevel: 20,
+    completedLevels,
+    overallProgress,
+    levels,
+    categoryProgress,
+    nextMilestone,
+    lastUpdated: Date.now()
+  };
 }
 
 // src/routes/autotrade.ts
+init_generation_engine();
+init_ml_client();
 init_notifier();
 init_bot_health();
 init_dynamic_coin_scanner();
 init_narrative_engine();
 init_news_collector();
-init_shadow_test_mode();
-init_market_calendar();
 init_rmse_engine();
-
-// src/lib/oracle-controller.ts
-init_logger();
-init_orchestrator();
-init_apex_engine();
-init_gazap_engine();
-init_hil_engine();
-init_news_collector();
-import { readFileSync as readFileSync36, writeFileSync as writeFileSync35, mkdirSync as mkdirSync35, existsSync as existsSync20, appendFileSync as appendFileSync4 } from "node:fs";
-import { join as join37, dirname as dirname36 } from "node:path";
-import { fileURLToPath as fileURLToPath36 } from "node:url";
-
-// src/lib/v5-learning/regime-memory.ts
-init_logger();
-import { readFileSync as readFileSync27, writeFileSync as writeFileSync26, existsSync as existsSync11, mkdirSync as mkdirSync26 } from "node:fs";
-import { join as join28, dirname as dirname27 } from "node:path";
-import { fileURLToPath as fileURLToPath27 } from "node:url";
-var DATA_DIR27 = join28(dirname27(fileURLToPath27(import.meta.url)), "..", "..", "data");
-var REGIME_FILE = join28(DATA_DIR27, "regime-memory.json");
-var _regimeState = {
-  entries: [],
-  regimeStats: {},
-  version: "v5.0"
-};
-function initRegimeMemory() {
-  try {
-    mkdirSync26(DATA_DIR27, { recursive: true });
-    if (existsSync11(REGIME_FILE)) {
-      const saved = JSON.parse(readFileSync27(REGIME_FILE, "utf-8"));
-      _regimeState = { ..._regimeState, ...saved };
-    }
-    logger.info({ entries: _regimeState.entries.length }, "regime-memory: baslatildi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "regime-memory: init hatasi");
-  }
-}
-function getBestParamSetForRegime(regime) {
-  const result = {};
-  for (const param of ["dipPct", "cooldownMinutes", "tpPct", "slPct", "holdTimeMin"]) {
-    const best = getBestParamForRegime(regime, param);
-    if (best !== null) result[param] = best;
-  }
-  return result;
-}
-function getBestParamForRegime(regime, param) {
-  const entries = _regimeState.entries.filter(
-    (e) => e.regime === regime && e.param === param && e.sampleCount >= 5
-  );
-  if (entries.length === 0) return null;
-  const scored = entries.map((e) => ({
-    ...e,
-    score: e.wins / e.sampleCount * 40 + Math.max(0, e.sharpe) * 30 + Math.max(0, e.avgPnl) * 20 + e.confidence * 0.1
-  }));
-  scored.sort((a, b2) => b2.score - a.score);
-  return scored[0].value;
-}
-function detectRegimeShift(currentRegime, previousRegime) {
-  if (currentRegime === previousRegime) return { shifted: false, recommendedParams: null };
-  const params = getBestParamSetForRegime(currentRegime);
-  return { shifted: true, recommendedParams: Object.keys(params).length > 0 ? params : null };
-}
-function getRegimeMemoryState() {
-  return { ..._regimeState };
-}
-function getRegimeStats(regime) {
-  return _regimeState.regimeStats[regime] ?? null;
-}
-
-// src/lib/v5-learning/coin-memory.ts
-init_logger();
-import { readFileSync as readFileSync28, writeFileSync as writeFileSync27, existsSync as existsSync12, mkdirSync as mkdirSync27 } from "node:fs";
-import { join as join29, dirname as dirname28 } from "node:path";
-import { fileURLToPath as fileURLToPath28 } from "node:url";
-var DATA_DIR28 = join29(dirname28(fileURLToPath28(import.meta.url)), "..", "..", "data");
-var COIN_FILE = join29(DATA_DIR28, "coin-memory.json");
-var _coinState = { entries: [], coinRankings: [], version: "v5.0" };
-function initCoinMemory() {
-  try {
-    mkdirSync27(DATA_DIR28, { recursive: true });
-    if (existsSync12(COIN_FILE)) {
-      const saved = JSON.parse(readFileSync28(COIN_FILE, "utf-8"));
-      _coinState = { ..._coinState, ...saved };
-    }
-    logger.info({ entries: _coinState.entries.length }, "coin-memory: baslatildi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "coin-memory: init hatasi");
-  }
-}
-function getBestStrategyForCoin(symbol, regime) {
-  const entries = _coinState.entries.filter((e) => e.symbol === symbol);
-  if (entries.length === 0) return null;
-  const scored = entries.map((e) => {
-    const rp = e.regimePerformance[regime];
-    const regimeScore = rp.count > 0 ? rp.winRate * 50 + rp.avgPnl * 30 : 0;
-    const overallScore = e.winRate * 30 + e.avgPnl * 20 + e.confidence * 0.2;
-    return { ...e, totalScore: regimeScore + overallScore };
-  });
-  scored.sort((a, b2) => b2.totalScore - a.totalScore);
-  const best = scored[0];
-  return { strategy: best.strategy, confidence: best.confidence, expectedPnl: best.avgPnl };
-}
-function getCoinRanking() {
-  return [..._coinState.coinRankings];
-}
-
-// src/lib/v5-learning/thompson-sampling.ts
-init_logger();
-import { readFileSync as readFileSync29, writeFileSync as writeFileSync28, existsSync as existsSync13, mkdirSync as mkdirSync28 } from "node:fs";
-import { join as join30, dirname as dirname29 } from "node:path";
-import { fileURLToPath as fileURLToPath29 } from "node:url";
-var DATA_DIR29 = join30(dirname29(fileURLToPath29(import.meta.url)), "..", "..", "data");
-var TS_FILE = join30(DATA_DIR29, "thompson-sampling.json");
-var _mkStrategy = (mode) => ({ mode, alpha: 2, beta: 2, totalScore: 0, lastSelected: 0, explorationCount: 0, exploitationCount: 0 });
-var _tsState = {
-  strategies: ["SCALP", "MOMENTUM", "MEAN_REVERSION", "TREND", "SNIPER", "AGRESIF", "GUVENLI"].map(_mkStrategy),
-  epsilon: 0.15,
-  minEpsilon: 0.05,
-  decayRate: 0.995,
-  totalTrials: 0,
-  version: "v5.0"
-};
-function initThompsonSampling() {
-  try {
-    mkdirSync28(DATA_DIR29, { recursive: true });
-    if (existsSync13(TS_FILE)) {
-      const saved = JSON.parse(readFileSync29(TS_FILE, "utf-8"));
-      _tsState = { ..._tsState, ...saved };
-    }
-    logger.info({ strategies: _tsState.strategies.length }, "thompson-sampling: baslatildi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "thompson-sampling: init hatasi");
-  }
-}
-function selectStrategy2() {
-  _tsState.totalTrials++;
-  const isExploration = Math.random() < _tsState.epsilon;
-  let selected;
-  if (isExploration) {
-    selected = _tsState.strategies[Math.floor(Math.random() * _tsState.strategies.length)];
-    selected.explorationCount++;
-  } else {
-    const samples = _tsState.strategies.map((s) => ({ ...s, sample: _betaSample(s.alpha, s.beta) }));
-    samples.sort((a, b2) => b2.sample - a.sample);
-    const found = _tsState.strategies.find((s) => s.mode === samples[0].mode);
-    found.exploitationCount++;
-    selected = found;
-  }
-  selected.lastSelected = Date.now();
-  _tsState.epsilon = Math.max(_tsState.minEpsilon, _tsState.epsilon * _tsState.decayRate);
-  _saveTsState();
-  return { mode: selected.mode, isExploration, confidence: Math.round(selected.alpha / (selected.alpha + selected.beta) * 100) };
-}
-function getThompsonState() {
-  return { ..._tsState };
-}
-function getStrategyDistribution() {
-  return _tsState.strategies.map((s) => ({ mode: s.mode, winRate: s.alpha / (s.alpha + s.beta), samples: s.alpha + s.beta - 4 }));
-}
-function _betaSample(alpha, beta) {
-  const x = _gammaSample(alpha, 1), y = _gammaSample(beta, 1);
-  return x / (x + y);
-}
-function _gammaSample(shape, scale) {
-  if (shape < 1) return _gammaSample(shape + 1, scale) * Math.pow(Math.random(), 1 / shape);
-  const d = shape - 1 / 3, c = 1 / Math.sqrt(9 * d);
-  for (; ; ) {
-    const x = _randNormal(), v = Math.pow(1 + c * x, 3);
-    if (v > 0) {
-      const u = Math.random();
-      if (u < 1 - 0.0331 * x * x * x * x || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v * scale;
-    }
-  }
-}
-function _randNormal() {
-  let u = 0, v = 0;
-  while (u === 0) u = Math.random();
-  while (v === 0) v = Math.random();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-}
-function _saveTsState() {
-  try {
-    mkdirSync28(DATA_DIR29, { recursive: true });
-    writeFileSync28(TS_FILE, JSON.stringify(_tsState, null, 2), "utf-8");
-  } catch {
-  }
-}
-
-// src/lib/v5-learning/dynamic-weights.ts
-init_logger();
-import { readFileSync as readFileSync30, writeFileSync as writeFileSync29, existsSync as existsSync14, mkdirSync as mkdirSync29 } from "node:fs";
-import { join as join31, dirname as dirname30 } from "node:path";
-import { fileURLToPath as fileURLToPath30 } from "node:url";
-var DATA_DIR30 = join31(dirname30(fileURLToPath30(import.meta.url)), "..", "..", "data");
-var WEIGHTS_FILE = join31(DATA_DIR30, "dynamic-weights.json");
-var _weightsState = {
-  weights: [
-    { source: "market", weight: 0.2, accuracyHistory: [], currentAccuracy: 50, streak: 0, sleeping: false, sleepUntil: 0, lastUpdated: 0 },
-    { source: "apex", weight: 0.2, accuracyHistory: [], currentAccuracy: 50, streak: 0, sleeping: false, sleepUntil: 0, lastUpdated: 0 },
-    { source: "gazap", weight: 0.15, accuracyHistory: [], currentAccuracy: 50, streak: 0, sleeping: false, sleepUntil: 0, lastUpdated: 0 },
-    { source: "hil", weight: 0.15, accuracyHistory: [], currentAccuracy: 50, streak: 0, sleeping: false, sleepUntil: 0, lastUpdated: 0 },
-    { source: "news", weight: 0.1, accuracyHistory: [], currentAccuracy: 50, streak: 0, sleeping: false, sleepUntil: 0, lastUpdated: 0 },
-    { source: "regimeLearning", weight: 0.1, accuracyHistory: [], currentAccuracy: 50, streak: 0, sleeping: false, sleepUntil: 0, lastUpdated: 0 },
-    { source: "coinLearning", weight: 0.05, accuracyHistory: [], currentAccuracy: 50, streak: 0, sleeping: false, sleepUntil: 0, lastUpdated: 0 },
-    { source: "thompson", weight: 0.05, accuracyHistory: [], currentAccuracy: 50, streak: 0, sleeping: false, sleepUntil: 0, lastUpdated: 0 }
-  ],
-  minWeight: 0.05,
-  maxWeight: 0.4,
-  version: "v5.0"
-};
-function initDynamicWeights() {
-  try {
-    mkdirSync29(DATA_DIR30, { recursive: true });
-    if (existsSync14(WEIGHTS_FILE)) {
-      const saved = JSON.parse(readFileSync30(WEIGHTS_FILE, "utf-8"));
-      _weightsState = { ..._weightsState, ...saved };
-    }
-    logger.info({ sources: _weightsState.weights.length }, "dynamic-weights: baslatildi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "dynamic-weights: init hatasi");
-  }
-}
-function updateWeights() {
-  let active2 = _weightsState.weights.filter((w) => !w.sleeping);
-  if (active2.length === 0) {
-    _weightsState.weights.forEach((w) => {
-      w.sleeping = false;
-      w.streak = 0;
-    });
-    active2 = _weightsState.weights;
-  }
-  const expAcc = active2.map((w) => Math.exp(w.currentAccuracy / 20));
-  const sumExp = expAcc.reduce((a, b2) => a + b2, 0);
-  active2.forEach((w, i) => {
-    w.weight = Math.max(_weightsState.minWeight, Math.min(_weightsState.maxWeight, expAcc[i] / sumExp));
-  });
-  const total = active2.reduce((s, w) => s + w.weight, 0);
-  active2.forEach((w) => {
-    w.weight /= total;
-  });
-  _saveWeightsState();
-  return getWeights();
-}
-function getWeights() {
-  const result = { market: 0, apex: 0, gazap: 0, hil: 0, news: 0, regimeLearning: 0, coinLearning: 0, thompson: 0 };
-  _weightsState.weights.forEach((w) => {
-    result[w.source] = w.weight;
-  });
-  return result;
-}
-function _saveWeightsState() {
-  try {
-    mkdirSync29(DATA_DIR30, { recursive: true });
-    writeFileSync29(WEIGHTS_FILE, JSON.stringify(_weightsState, null, 2), "utf-8");
-  } catch {
-  }
-}
-
-// src/lib/v5-learning/counterfactual.ts
-init_logger();
-import { readFileSync as readFileSync31, writeFileSync as writeFileSync30, existsSync as existsSync15, mkdirSync as mkdirSync30 } from "node:fs";
-import { join as join32, dirname as dirname31 } from "node:path";
-import { fileURLToPath as fileURLToPath31 } from "node:url";
-var DATA_DIR31 = join32(dirname31(fileURLToPath31(import.meta.url)), "..", "..", "data");
-var CFR_FILE = join32(DATA_DIR31, "counterfactual.json");
-var _cfrState = { entries: [], cumulativeRegret: {}, strategy: {}, version: "v5.0" };
-function initCounterfactual() {
-  try {
-    mkdirSync30(DATA_DIR31, { recursive: true });
-    if (existsSync15(CFR_FILE)) {
-      const saved = JSON.parse(readFileSync31(CFR_FILE, "utf-8"));
-      _cfrState = { ..._cfrState, ...saved };
-    }
-    logger.info({ entries: _cfrState.entries.length }, "counterfactual: baslatildi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "counterfactual: init hatasi");
-  }
-}
-function getBestAction(regime, coin, strategy) {
-  const key = `${regime}-${coin}-${strategy}`;
-  const regrets = _cfrState.cumulativeRegret[key] ?? { BUY: 0, HOLD: 0, SELL: 0, WAIT: 0 };
-  const totalPositive = Object.values(regrets).reduce((s, r) => s + Math.max(0, r), 0);
-  const dist = { BUY: 0, HOLD: 0, SELL: 0, WAIT: 0 };
-  if (totalPositive > 0) Object.keys(regrets).forEach((a) => {
-    dist[a] = Math.max(0, regrets[a]) / totalPositive;
-  });
-  const best = _cfrState.strategy[key] ?? "HOLD";
-  return { action: best, confidence: totalPositive > 0 ? Math.round((1 - regrets[best] / totalPositive) * 100) : 50, regretDist: dist };
-}
-function getCFRState() {
-  return { ..._cfrState };
-}
-
-// src/lib/v5-learning/meta-learning.ts
-init_logger();
-import { readFileSync as readFileSync32, writeFileSync as writeFileSync31, existsSync as existsSync16, mkdirSync as mkdirSync31 } from "node:fs";
-import { join as join33, dirname as dirname32 } from "node:path";
-import { fileURLToPath as fileURLToPath32 } from "node:url";
-var DATA_DIR32 = join33(dirname32(fileURLToPath32(import.meta.url)), "..", "..", "data");
-var META_FILE = join33(DATA_DIR32, "meta-learning.json");
-var _metaState = {
-  tasks: [],
-  metaParams: { baseAdaptationSpeed: 0.3, baseTransferScore: 0.5, baseLearningRate: 0.1, regimeChangeThreshold: 0.15 },
-  adaptationHistory: [],
-  version: "v5.0"
-};
-function initMetaLearning() {
-  try {
-    mkdirSync31(DATA_DIR32, { recursive: true });
-    if (existsSync16(META_FILE)) {
-      const saved = JSON.parse(readFileSync32(META_FILE, "utf-8"));
-      _metaState = { ..._metaState, ...saved };
-    }
-    logger.info({ tasks: _metaState.tasks.length }, "meta-learning: baslatildi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "meta-learning: init hatasi");
-  }
-}
-function onRegimeChange(fromRegime, toRegime, previousWinRate, currentWinRate) {
-  const winRateDrop = previousWinRate - currentWinRate;
-  const needsFast = winRateDrop > _metaState.metaParams.regimeChangeThreshold;
-  const similar = _metaState.adaptationHistory.filter((h) => h.fromRegime === fromRegime && h.toRegime === toRegime);
-  const successRate = similar.length > 0 ? similar.filter((h) => h.success).length / similar.length : 0.5;
-  const task = {
-    regime: toRegime,
-    adaptationSpeed: needsFast ? Math.min(1, _metaState.metaParams.baseAdaptationSpeed * 2) : _metaState.metaParams.baseAdaptationSpeed,
-    transferScore: successRate > 0.6 ? Math.min(1, _metaState.metaParams.baseTransferScore * 1.3) : _metaState.metaParams.baseTransferScore * 0.7,
-    learningRate: needsFast ? _metaState.metaParams.baseLearningRate * 1.5 : _metaState.metaParams.baseLearningRate,
-    explorationBoost: needsFast ? 0.25 : 0.05
-  };
-  _metaState.tasks.push(task);
-  _metaState.adaptationHistory.push({ ts: Date.now(), fromRegime, toRegime, adaptationTime: 0, success: false });
-  _saveMetaState();
-  logger.info({ fromRegime, toRegime, adaptationSpeed: task.adaptationSpeed }, "meta-learning: adaptasyon basladi");
-  return task;
-}
-function getMetaLearningState() {
-  return { ..._metaState };
-}
-function getCurrentMetaParams() {
-  return _metaState.tasks[_metaState.tasks.length - 1] ?? null;
-}
-function _saveMetaState() {
-  try {
-    mkdirSync31(DATA_DIR32, { recursive: true });
-    writeFileSync31(META_FILE, JSON.stringify(_metaState, null, 2), "utf-8");
-  } catch {
-  }
-}
-
-// src/lib/v5-learning/transfer-learning.ts
-init_logger();
-import { readFileSync as readFileSync33, writeFileSync as writeFileSync32, existsSync as existsSync17, mkdirSync as mkdirSync32 } from "node:fs";
-import { join as join34, dirname as dirname33 } from "node:path";
-import { fileURLToPath as fileURLToPath33 } from "node:url";
-var DATA_DIR33 = join34(dirname33(fileURLToPath33(import.meta.url)), "..", "..", "data");
-var TRANSFER_FILE = join34(DATA_DIR33, "transfer-learning.json");
-var _transferState = { similarities: [], transferHistory: [], version: "v5.0" };
-function initTransferLearning() {
-  try {
-    mkdirSync32(DATA_DIR33, { recursive: true });
-    if (existsSync17(TRANSFER_FILE)) {
-      const saved = JSON.parse(readFileSync33(TRANSFER_FILE, "utf-8"));
-      _transferState = { ..._transferState, ...saved };
-    }
-    logger.info({ similarities: _transferState.similarities.length }, "transfer-learning: baslatildi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "transfer-learning: init hatasi");
-  }
-}
-
-// src/lib/v5-learning/causal-inference.ts
-init_logger();
-import { readFileSync as readFileSync34, writeFileSync as writeFileSync33, existsSync as existsSync18, mkdirSync as mkdirSync33 } from "node:fs";
-import { join as join35, dirname as dirname34 } from "node:path";
-import { fileURLToPath as fileURLToPath34 } from "node:url";
-var DATA_DIR34 = join35(dirname34(fileURLToPath34(import.meta.url)), "..", "..", "data");
-var CAUSAL_FILE = join35(DATA_DIR34, "causal-inference.json");
-var _causalState = { experiments: [], activeExperiments: [], version: "v5.0" };
-function initCausalInference() {
-  try {
-    mkdirSync33(DATA_DIR34, { recursive: true });
-    if (existsSync18(CAUSAL_FILE)) {
-      const saved = JSON.parse(readFileSync34(CAUSAL_FILE, "utf-8"));
-      _causalState = { ..._causalState, ...saved };
-    }
-    logger.info({ experiments: _causalState.experiments.length }, "causal-inference: baslatildi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "causal-inference: init hatasi");
-  }
-}
-
-// src/lib/v5-learning/adversarial.ts
-init_logger();
-import { readFileSync as readFileSync35, writeFileSync as writeFileSync34, existsSync as existsSync19, mkdirSync as mkdirSync34 } from "node:fs";
-import { join as join36, dirname as dirname35 } from "node:path";
-import { fileURLToPath as fileURLToPath35 } from "node:url";
-var DATA_DIR35 = join36(dirname35(fileURLToPath35(import.meta.url)), "..", "..", "data");
-var ADV_FILE = join36(DATA_DIR35, "adversarial.json");
-var _advState = { tests: [], shifts: [], robustnessScore: 100, worstCaseParams: {}, version: "v5.0" };
-function initAdversarial() {
-  try {
-    mkdirSync34(DATA_DIR35, { recursive: true });
-    if (existsSync19(ADV_FILE)) {
-      const saved = JSON.parse(readFileSync35(ADV_FILE, "utf-8"));
-      _advState = { ..._advState, ...saved };
-    }
-    logger.info({ tests: _advState.tests.length }, "adversarial: baslatildi");
-  } catch (err2) {
-    logger.warn({ err: err2 }, "adversarial: init hatasi");
-  }
-}
-function detectDistributionShift(currentFeatures, historicalMean, historicalStd) {
-  const features = [];
-  let totalZ = 0;
-  for (const [key, val] of Object.entries(currentFeatures)) {
-    const mean = historicalMean[key] ?? 0;
-    const std = historicalStd[key] ?? 1;
-    const zScore = std > 0 ? Math.abs((val - mean) / std) : 0;
-    totalZ += zScore;
-    features.push({ name: key, zScore, threshold: 2 });
-  }
-  const avgZ = Object.keys(currentFeatures).length > 0 ? totalZ / Object.keys(currentFeatures).length : 0;
-  const klDivergence = avgZ * 0.5;
-  const detected = features.some((f2) => f2.zScore > f2.threshold);
-  const recommendedAction = detected ? klDivergence > 3 ? "STOP" : klDivergence > 2 ? "HALF_SIZE" : "CAUTION" : "NORMAL";
-  const shift = { detected, regime: detected ? "CHAOS" : "SIDEWAYS", klDivergence, features, recommendedAction };
-  _advState.shifts.push(shift);
-  if (_advState.shifts.length > 50) _advState.shifts.shift();
-  _saveAdversarialState();
-  if (detected) logger.warn({ klDivergence, action: recommendedAction }, "adversarial: distribution shift algilandi");
-  return shift;
-}
-function getAdversarialState() {
-  return { ..._advState };
-}
-function getRobustnessScore() {
-  return Math.round(_advState.robustnessScore);
-}
-function _saveAdversarialState() {
-  try {
-    mkdirSync34(DATA_DIR35, { recursive: true });
-    writeFileSync34(ADV_FILE, JSON.stringify(_advState, null, 2), "utf-8");
-  } catch {
-  }
-}
-
-// src/lib/oracle-controller.ts
-init_narrative_engine();
-var DATA_DIR36 = join37(dirname36(fileURLToPath36(import.meta.url)), "..", "data");
-var STATE_FILE5 = join37(DATA_DIR36, "oracle-state.json");
-var DECISION_LOG = join37(DATA_DIR36, "oracle-decisions.jsonl");
-var _state11 = {
-  active: true,
-  strategyBias: "BALANCED",
-  lastDecision: null,
-  lastDecisionAt: 0,
-  totalDecisions: 0,
-  correctDecisions: 0,
-  accuracy: 0,
-  opportunityCapture: 0,
-  health: _defaultHealth(),
-  integrityScore: 100,
-  integrityIssues: [],
-  updatedAt: Date.now(),
-  previousRegime: "SIDEWAYS"
-};
-function _defaultHealth() {
-  return {
-    oracle: { ok: true, lastRun: 0 },
-    apex: { ok: false, lastRun: 0, active: false },
-    gazap: { ok: false, lastRun: 0 },
-    shadow: { ok: false, enabled: false },
-    live: { ok: false, enabled: false },
-    hil: { ok: false, phase: 0, weight: 0 },
-    breadth: { ok: false, regime: "?", pct: 0 },
-    circuitBreaker: { active: false, reason: "", tier: 0 },
-    dataFreshness: { binance: 0, news: 0, breadth: 0 }
-  };
-}
-function initOracle() {
-  try {
-    mkdirSync35(DATA_DIR36, { recursive: true });
-    if (existsSync20(STATE_FILE5)) {
-      const saved = JSON.parse(readFileSync36(STATE_FILE5, "utf-8"));
-      _state11 = { ..._state11, ...saved };
-    }
-    initRegimeMemory();
-    initCoinMemory();
-    initThompsonSampling();
-    initDynamicWeights();
-    initCounterfactual();
-    initMetaLearning();
-    initTransferLearning();
-    initCausalInference();
-    initAdversarial();
-    logger.info({ bias: _state11.strategyBias }, "oracle-controller: V5 TAM KAPASITE ba\u015Flat\u0131ld\u0131");
-  } catch (e) {
-    logger.warn({ e }, "oracle: init hatas\u0131");
-  }
-}
-function setStrategyBias(bias) {
-  _state11.strategyBias = bias;
-  _saveState2();
-  logger.info({ bias }, "oracle: strateji e\u011Filimi de\u011Fi\u015Fti");
-}
-function _getBiasWeights(bias) {
-  switch (bias) {
-    case "SAFE":
-      return { SCALP: 0.4, MEAN_REVERSION: 0.3, GUVENLI: 0.3, MOMENTUM: 0, SNIPER: 0, AGRESIF: 0, TREND: 0 };
-    case "BALANCED":
-      return { SCALP: 0.25, MOMENTUM: 0.25, MEAN_REVERSION: 0.2, TREND: 0.2, SNIPER: 0.1, GUVENLI: 0, AGRESIF: 0 };
-    case "AGGRESSIVE":
-      return { SNIPER: 0.4, MOMENTUM: 0.3, AGRESIF: 0.2, TREND: 0.1, SCALP: 0, GUVENLI: 0, MEAN_REVERSION: 0 };
-  }
-}
-function _updateHealth() {
-  const h = _state11.health;
-  const now3 = Date.now();
-  try {
-    const orchState = getOrchestratorState();
-    h.shadow.enabled = orchState.shadowEnabled ?? false;
-    h.live.enabled = orchState.liveEnabled ?? false;
-    h.shadow.ok = h.shadow.enabled;
-    h.live.ok = h.live.enabled;
-    const apexState = getApexState();
-    h.apex.active = apexState.active;
-    h.apex.ok = apexState.active;
-    h.apex.lastRun = apexState.lastRunAt ?? 0;
-    const gazapState = getGazapState("live");
-    h.gazap.ok = true;
-    h.gazap.lastRun = gazapState.lastRunAt ?? 0;
-    const cb2 = gazapState.circuitBreaker;
-    h.circuitBreaker.active = (cb2?.tier ?? 0) >= 2;
-    h.circuitBreaker.tier = cb2?.tier ?? 0;
-    h.circuitBreaker.reason = h.circuitBreaker.active ? `Tier ${cb2?.tier} \u2014 ${cb2?.consecutiveLosses ?? 0} ard\u0131\u015F\u0131k kay\u0131p` : "";
-    const hilState = getHILState();
-    h.hil.phase = hilState.phase;
-    h.hil.weight = hilState.currentWeight;
-    h.hil.ok = hilState.totalRecords > 0;
-    const breadthPct = getCachedBreadthPct();
-    const mktCtx = getActiveMarketContext();
-    h.breadth.pct = breadthPct;
-    h.breadth.regime = breadthPct >= 55 ? "strong" : breadthPct >= 25 ? "neutral" : "weak";
-    h.breadth.ok = breadthPct >= 25;
-    const news = getNewsCache();
-    const latestNews = Object.values(news).map((n2) => n2.updatedAt ?? 0);
-    h.dataFreshness.news = latestNews.length > 0 ? now3 - Math.max(...latestNews) : 999999;
-    h.dataFreshness.breadth = 0;
-    h.dataFreshness.binance = 0;
-    h.oracle.ok = true;
-    h.oracle.lastRun = now3;
-  } catch (err2) {
-    logger.warn({ err: err2 }, "oracle: health g\xFCncelleme hatas\u0131");
-  }
-}
-function _computeIntegrity() {
-  const issues = [];
-  let score = 100;
-  const h = _state11.health;
-  if (!h.apex.ok) {
-    score -= 15;
-    issues.push("\u{1F534} APEX \xE7al\u0131\u015Fm\u0131yor");
-  }
-  if (!h.shadow.enabled) {
-    score -= 10;
-    issues.push("\u{1F534} Shadow devre d\u0131\u015F\u0131");
-  }
-  if (!h.live.enabled) {
-    score -= 5;
-    issues.push("\u{1F7E1} Live devre d\u0131\u015F\u0131");
-  }
-  if (h.hil.weight === 0 && h.hil.phase >= 2) {
-    score -= 8;
-    issues.push("\u{1F7E1} HIL aktif ama a\u011F\u0131rl\u0131k s\u0131f\u0131r");
-  }
-  if (h.dataFreshness.news > 60 * 6e4) {
-    score -= 10;
-    issues.push("\u{1F534} Haber verisi bayat (>1 saat)");
-  }
-  if (h.circuitBreaker.active) {
-    score -= 5;
-    issues.push(`\u{1F7E1} Circuit Breaker aktif (Tier ${h.circuitBreaker.tier})`);
-  }
-  if (h.breadth.regime === "weak") {
-    score -= 5;
-    issues.push("\u{1F7E1} Breadth zay\u0131f");
-  }
-  _state11.integrityScore = Math.max(0, score);
-  _state11.integrityIssues = issues;
-}
-function computeOracleDecision() {
-  _updateHealth();
-  _computeIntegrity();
-  const id2 = `ORC-${Date.now().toString(36).toUpperCase()}`;
-  const reasons = [];
-  const blockers = [];
-  const contributions = {
-    market: 0,
-    apex: 0,
-    gazap: 0,
-    hil: 0,
-    news: 0,
-    regimeLearning: 0,
-    coinLearning: 0,
-    thompson: 0,
-    adversarial: 0,
-    metaLearning: 0
-  };
-  const breadthPct = getCachedBreadthPct();
-  const mktCtx = getActiveMarketContext();
-  const orchState = getOrchestratorState();
-  const scenario = orchState.lastDecision?.scenario ?? "SIDEWAYS";
-  if (breadthPct >= 55) {
-    contributions.market += 12;
-    reasons.push(`Breadth g\xFC\xE7l\xFC %${breadthPct.toFixed(0)}`);
-  } else if (breadthPct >= 25) {
-    contributions.market += 5;
-    reasons.push(`Breadth n\xF6tr %${breadthPct.toFixed(0)}`);
-  } else {
-    contributions.market -= 15;
-    blockers.push(`Breadth zay\u0131f %${breadthPct.toFixed(0)}`);
-  }
-  if (scenario === "BULL" || scenario === "RECOVERY") {
-    contributions.market += 10;
-    reasons.push(`Rejim: ${scenario}`);
-  } else if (scenario === "CHAOS" || scenario === "PANIC") {
-    contributions.market -= 20;
-    blockers.push(`Rejim: ${scenario}`);
-  } else if (scenario === "BEAR") {
-    contributions.market -= 12;
-    blockers.push(`Rejim: ${scenario}`);
-  } else if (scenario) {
-    reasons.push(`Rejim: ${scenario}`);
-  }
-  const apexScores = getApexLastScores();
-  const biasWeights = _getBiasWeights(_state11.strategyBias);
-  let selectedStrategy = "SCALP";
-  if (apexScores && apexScores.length > 0) {
-    const biasAdjusted = apexScores.map((s) => ({
-      ...s,
-      adjustedScore: s.totalScore * (biasWeights[s.mode] ?? 0.1)
-    }));
-    const best = biasAdjusted.sort((a, b2) => b2.adjustedScore - a.adjustedScore)[0];
-    if (best) {
-      selectedStrategy = best.mode;
-      contributions.apex = Math.round(best.totalScore / 100 * 20);
-      reasons.push(`APEX: ${selectedStrategy} (${best.totalScore.toFixed(0)} puan)`);
-    }
-  }
-  const cb2 = _state11.health.circuitBreaker;
-  if (cb2.active) {
-    contributions.gazap = -15;
-    blockers.push(`Circuit Breaker: ${cb2.reason}`);
-  } else {
-    contributions.gazap = 5;
-    reasons.push("Circuit Breaker pasif");
-  }
-  const hilState = getHILState();
-  if (hilState.phase >= 4 && hilState.manualInfluence) {
-    const hilBonus = Math.round(hilState.combinedReliability * 0.1);
-    contributions.hil = hilBonus;
-    reasons.push(`HIL aktif (%${hilState.combinedReliability} g\xFCvenilirlik)`);
-  }
-  const news = getNewsCache();
-  const allNews = Object.values(news);
-  let avgSentiment = 0;
-  if (allNews.length > 0) {
-    avgSentiment = allNews.reduce((s, n2) => {
-      const total = (n2.positive ?? 0) + (n2.negative ?? 0);
-      return s + (total > 0 ? (n2.positive - n2.negative) / total : 0);
-    }, 0) / allNews.length;
-    contributions.news = Math.round(avgSentiment * 10);
-    if (avgSentiment > 0.3) reasons.push("Haber ak\u0131\u015F\u0131 pozitif");
-    else if (avgSentiment < -0.3) blockers.push("Haber ak\u0131\u015F\u0131 negatif");
-  }
-  const narrativeMem = getNarrativeMemory();
-  const recentEvents = getRecentNarrativeEvents(5);
-  if (recentEvents.length > 0 || narrativeMem.overallAccuracy > 0) {
-    const btcCache = news["BTCUSDT"] ?? {};
-    const narrativeSignal = computeNarrativeSignal(
-      "BTCUSDT",
-      btcCache.positive ?? 0,
-      btcCache.negative ?? 0,
-      0,
-      0,
-      "UNKNOWN"
-    );
-    const edge = narrativeSignal.narrativeEdge;
-    if (edge > 0.15) {
-      contributions.news += Math.round(edge * 20);
-      reasons.push(`Narrative edge: ${narrativeSignal.dominantNarrative} (${(edge * 100).toFixed(0)}%)`);
-    } else if (edge < -0.1) {
-      contributions.news -= Math.round(Math.abs(edge) * 15);
-      blockers.push(`Narrative olumsuz: ${narrativeSignal.dominantNarrative}`);
-    }
-    if (narrativeMem.overallAccuracy > 0.6) {
-      reasons.push(`Narrative haf\u0131za do\u011Fruluk: %${(narrativeMem.overallAccuracy * 100).toFixed(0)}`);
-    }
-  }
-  const currentRegime = scenario ?? "SIDEWAYS";
-  const previousRegime = _state11.previousRegime;
-  const regimeShift = detectRegimeShift(currentRegime, previousRegime);
-  if (regimeShift.shifted) {
-    contributions.regimeLearning += 8;
-    reasons.push(`Regime ge\xE7i\u015Fi: ${previousRegime}\u2192${currentRegime}`);
-    const metaTask = onRegimeChange(
-      previousRegime,
-      currentRegime,
-      getRegimeStats(previousRegime)?.winRate ?? 0.5,
-      getRegimeStats(currentRegime)?.winRate ?? 0.5
-    );
-    contributions.metaLearning = Math.round(metaTask.adaptationSpeed * 8);
-    _state11.previousRegime = currentRegime;
-  }
-  const regimeParams = getBestParamSetForRegime(currentRegime);
-  if (Object.keys(regimeParams).length > 0) {
-    contributions.regimeLearning += 7;
-    reasons.push(`Regime params: ${currentRegime}`);
-  }
-  const TRACKED_COINS = ["BTCUSDT", "ETHUSDT", "XRPUSDT", "SOLUSDT", "DOGEUSDT"];
-  let bestCoinStrategy = null;
-  let bestCoinSymbol = "BTCUSDT";
-  for (const sym of TRACKED_COINS) {
-    const cs = getBestStrategyForCoin(sym, currentRegime);
-    if (cs && cs.confidence > 30 && (!bestCoinStrategy || cs.confidence > bestCoinStrategy.confidence)) {
-      bestCoinStrategy = cs;
-      bestCoinSymbol = sym;
-    }
-  }
-  const coinStrategy = bestCoinStrategy;
-  if (coinStrategy && coinStrategy.confidence > 30) {
-    contributions.coinLearning = Math.round(coinStrategy.confidence * 0.25);
-    selectedStrategy = coinStrategy.strategy;
-    reasons.push(`Coin ML: ${bestCoinSymbol} \u2192 ${coinStrategy.strategy} (%${coinStrategy.confidence})`);
-  }
-  const tsResult = selectStrategy2();
-  if (tsResult.isExploration) {
-    contributions.thompson = 3;
-    selectedStrategy = tsResult.mode;
-    reasons.push(`Thompson: ke\u015Fif modu \u2192 ${tsResult.mode}`);
-  } else if (tsResult.confidence > 60) {
-    contributions.thompson = Math.round(tsResult.confidence * 0.15);
-    selectedStrategy = tsResult.mode;
-    reasons.push(`Thompson: ${tsResult.mode} (%${tsResult.confidence})`);
-  }
-  const weights = updateWeights();
-  contributions.market = Math.round(contributions.market * (1 + weights.market - 0.2));
-  contributions.apex = Math.round(contributions.apex * (1 + weights.apex - 0.2));
-  contributions.gazap = Math.round(contributions.gazap * (1 + weights.gazap - 0.15));
-  contributions.news = Math.round(contributions.news * (1 + weights.news - 0.1));
-  const cfrResult = getBestAction(currentRegime, bestCoinSymbol, selectedStrategy);
-  if (cfrResult.action !== "BUY" && cfrResult.confidence > 70) {
-    blockers.push(`CFR: ${cfrResult.action} \xF6nerilir (%${cfrResult.confidence})`);
-  }
-  const robustness = getRobustnessScore();
-  if (robustness < 60) {
-    contributions.adversarial = -8;
-    blockers.push(`Robustness d\xFC\u015F\xFCk: %${robustness}`);
-  }
-  const shift = detectDistributionShift(
-    { breadth: breadthPct / 100, sentiment: avgSentiment + 0.5 },
-    { breadth: 0.45, sentiment: 0.5 },
-    { breadth: 0.15, sentiment: 0.2 }
-  );
-  if (shift.detected) {
-    contributions.adversarial -= 5;
-    blockers.push(`Da\u011F\u0131l\u0131m kaymas\u0131: ${shift.recommendedAction}`);
-  }
-  const totalContrib = Object.values(contributions).reduce((a, b2) => a + b2, 0);
-  const confidence = Math.min(100, Math.max(0, Math.round(50 + totalContrib)));
-  let type = "HOLD";
-  if (blockers.length >= 3 || confidence < 35) type = "WAIT";
-  else if (cb2.active) type = "WAIT";
-  else if (confidence >= 55) type = "BUY";
-  else type = "HOLD";
-  const narrativeEdge = contributions.news * 5;
-  const liquidityScore = 50;
-  const slotMultiplier = getHILSlotMultiplier(narrativeEdge, liquidityScore);
-  const decision = {
-    id: id2,
-    ts: Date.now(),
-    type,
-    confidence,
-    reasons,
-    blockers,
-    contributions,
-    selectedStrategy,
-    strategyBias: _state11.strategyBias,
-    slotMultiplier,
-    learningData: {
-      regimeParams,
-      coinStrategy,
-      thompsonResult: tsResult,
-      cfrAction: cfrResult.action,
-      robustness,
-      distributionShift: shift.detected
-    }
-  };
-  _state11.lastDecision = decision;
-  _state11.lastDecisionAt = Date.now();
-  _state11.totalDecisions++;
-  _state11.updatedAt = Date.now();
-  _saveState2();
-  try {
-    appendFileSync4(DECISION_LOG, JSON.stringify(decision) + "\n", "utf-8");
-  } catch {
-  }
-  logger.debug({ id: id2, type, confidence, strategy: selectedStrategy }, "oracle: V5 karar \xFCretildi");
-  return decision;
-}
-function setLiveEnabled(enabled) {
-  setLiveOrchestratorEnabled(enabled);
-  _updateHealth();
-  _saveState2();
-}
-function setShadowEnabled(enabled) {
-  setShadowOrchestratorEnabled(enabled);
-  _updateHealth();
-  _saveState2();
-}
-function getOracleState() {
-  return { ..._state11 };
-}
-function getRecentDecisions(limit = 20) {
-  try {
-    if (!existsSync20(DECISION_LOG)) return [];
-    const lines = readFileSync36(DECISION_LOG, "utf-8").trim().split("\n").filter(Boolean);
-    return lines.slice(-limit).reverse().map((l) => JSON.parse(l));
-  } catch {
-    return [];
-  }
-}
-function _saveState2() {
-  try {
-    mkdirSync35(DATA_DIR36, { recursive: true });
-    writeFileSync35(STATE_FILE5, JSON.stringify(_state11, null, 2), "utf-8");
-  } catch {
-  }
-}
-var _interval = null;
-function startOracle() {
-  initOracle();
-  try {
-    computeOracleDecision();
-  } catch {
-  }
-  _interval = setInterval(() => {
-    try {
-      computeOracleDecision();
-    } catch {
-    }
-  }, 2 * 6e4);
-  logger.info("oracle-controller: ba\u015Flat\u0131ld\u0131");
-}
-
-// src/routes/autotrade.ts
-init_feature_flags();
 var router3 = (0, import_express3.Router)();
 router3.get("/autotrade/status", (req, res) => {
   res.json(getAutoTradeState());
@@ -433002,11 +430651,6 @@ router3.post("/autotrade/config", (req, res) => {
 });
 router3.get("/autotrade/log", (req, res) => {
   res.json(getAutoTradeLog());
-});
-router3.get("/autotrade/live-trades", (_req, res) => {
-  void Promise.resolve().then(() => (init_live_trade_store(), live_trade_store_exports)).then((m) => {
-    res.json({ trades: m.getLiveTrades(), stats: m.getLiveTradeStats() });
-  });
 });
 router3.get("/autotrade/strategy", async (req, res) => {
   try {
@@ -433031,129 +430675,7 @@ router3.get("/autotrade/positions", (req, res) => {
   res.json(getOpenPositions());
 });
 router3.get("/autotrade/analytics", (req, res) => {
-  const limit = Math.min(5e3, parseInt(req.query.limit ?? "100") || 100);
-  res.json(getAnalytics(limit));
-});
-router3.get("/autotrade/trades", (req, res) => {
-  const limit = Math.min(5e3, parseInt(req.query.limit ?? "200") || 200);
-  const offset = Math.max(0, parseInt(req.query.offset ?? "0") || 0);
-  const sym = req.query.symbol?.toUpperCase();
-  const mode = req.query.mode;
-  let all = getAllTrades().reverse();
-  if (sym) all = all.filter((t) => t.symbol === sym || t.symbol === sym + "USDT");
-  if (mode === "profit") all = all.filter((t) => t.pnlUsdt > 0);
-  if (mode === "loss") all = all.filter((t) => t.pnlUsdt <= 0);
-  res.json({ total: all.length, trades: all.slice(offset, offset + limit) });
-});
-router3.post("/autotrade/import-binance-history", async (req, res) => {
-  const key = process.env["EXCHANGE_API_KEY"] ?? "";
-  const sec = process.env["EXCHANGE_SECRET"] ?? "";
-  if (!key || !sec) {
-    res.status(400).json({ error: "API key eksik" });
-    return;
-  }
-  const { createHmac: createHmac6 } = await import("node:crypto");
-  const SYMBOLS = [
-    "BTCUSDT",
-    "XRPUSDT",
-    "ETHUSDT",
-    "SOLUSDT",
-    "BNBUSDT",
-    "DOGEUSDT",
-    "LINKUSDT",
-    "NEARUSDT",
-    "ADAUSDT",
-    "DOTUSDT",
-    "AVAXUSDT",
-    "ATOMUSDT",
-    "FILUSDT",
-    "SUIUSDT",
-    "ZECUSDT"
-  ];
-  const allImported = [];
-  let totalNew = 0;
-  for (const symbol of SYMBOLS) {
-    try {
-      let fromId;
-      let batch = [];
-      do {
-        const ts = Date.now();
-        const qs = `symbol=${symbol}&limit=1000${fromId ? `&fromId=${fromId}` : ""}&timestamp=${ts}`;
-        const sig = createHmac6("sha256", sec).update(qs).digest("hex");
-        const r = await fetch(
-          `https://api.binance.com/api/v3/myTrades?${qs}&signature=${sig}`,
-          { headers: { "X-MBX-APIKEY": key }, signal: AbortSignal.timeout(1e4) }
-        );
-        if (!r.ok) {
-          batch = [];
-          break;
-        }
-        batch = await r.json();
-        if (batch.length > 0) {
-          allImported.push(...batch);
-          fromId = batch[batch.length - 1].id + 1;
-        }
-      } while (batch.length === 1e3);
-    } catch {
-    }
-  }
-  const closedFromBinance = [];
-  const bySymbol = /* @__PURE__ */ new Map();
-  for (const t of allImported) {
-    const sym = t["symbol"];
-    const arr = bySymbol.get(sym) ?? [];
-    arr.push(t);
-    bySymbol.set(sym, arr);
-  }
-  for (const [symbol, symTrades] of bySymbol) {
-    const buys = symTrades.filter((t) => t["isBuyer"]).sort((a, b2) => a["time"] - b2["time"]);
-    const sells = symTrades.filter((t) => !t["isBuyer"]).sort((a, b2) => a["time"] - b2["time"]);
-    for (const buy of buys) {
-      const sell = sells.find(
-        (s) => s["time"] > buy["time"] && !s["_matched"]
-      );
-      if (sell) {
-        sell["_matched"] = true;
-        const buyQty = parseFloat(buy["qty"]);
-        const buyPrice = parseFloat(buy["price"]);
-        const sellPrice = parseFloat(sell["price"]);
-        const cost = buyQty * buyPrice;
-        const proceeds = buyQty * sellPrice;
-        closedFromBinance.push({
-          id: `bnx_${buy["id"]}_${sell["id"]}`,
-          symbol,
-          buyPrice,
-          sellPrice,
-          amount: buyQty,
-          costUsdt: cost,
-          proceedsUsdt: proceeds,
-          pnlUsdt: proceeds - cost,
-          pnlPct: (proceeds - cost) / cost * 100,
-          buyTimestamp: new Date(buy["time"]).toISOString(),
-          sellTimestamp: new Date(sell["time"]).toISOString(),
-          holdTimeMs: sell["time"] - buy["time"],
-          regime: "LIVE",
-          exitReason: "LIVE SELL",
-          qualityScore: 70,
-          generation: "binance-import",
-          mode: "live"
-        });
-      }
-    }
-  }
-  const newCount = addClosedTrades(closedFromBinance);
-  totalNew = newCount;
-  req.log.info(
-    { totalTrades: allImported.length, paired: closedFromBinance.length, newAdded: newCount },
-    "Binance ge\xE7mi\u015Fi import edildi"
-  );
-  res.json({
-    ok: true,
-    rawTrades: allImported.length,
-    pairedTrades: closedFromBinance.length,
-    newAdded: totalNew,
-    message: `${allImported.length} Binance i\u015Flemi \xE7ekildi, ${closedFromBinance.length} e\u015Fle\u015Fti, ${totalNew} yeni eklendi`
-  });
+  res.json(getAnalytics());
 });
 router3.get("/autotrade/dca", (req, res) => {
   res.json(getDcaState());
@@ -433307,14 +430829,6 @@ router3.post("/autotrade/wallet-sell", async (req, res) => {
   } catch (err2) {
     res.status(500).json({ ok: false, error: String(err2) });
   }
-});
-router3.delete("/autotrade/position-state", (req, res) => {
-  const { symbol } = req.body;
-  if (!symbol) {
-    res.status(400).json({ ok: false, error: "symbol gerekli" });
-    return;
-  }
-  res.json(clearPositionState(symbol));
 });
 router3.get("/bot-context", (req, res) => {
   const dca2 = getDcaState();
@@ -433607,9 +431121,6 @@ AI'a yap\u0131\u015Ft\u0131r \u2192 hata ay\u0131klama yap:
 router3.get("/exec-health", (_req, res) => {
   res.json(getExecHealth());
 });
-router3.get("/autotrade/v3-decisions", (_req, res) => {
-  res.json({ ok: true, decisions: getV3CoinDecisions() });
-});
 router3.post("/autotrade/dca/recovery", (_req, res) => {
   res.json(resetExecPipeline());
 });
@@ -433635,9 +431146,7 @@ router3.post("/autotrade/manual", async (req, res) => {
   }
 });
 router3.get("/orchestrator/state", (_req, res) => {
-  const st = getOrchestratorState();
-  const ts = getShadowTestState();
-  res.json({ ...st, shadowTestMode: ts.enabled });
+  res.json(getOrchestratorState());
 });
 router3.post("/orchestrator/override", (req, res) => {
   const active2 = Boolean(req.body.active);
@@ -433662,7 +431171,7 @@ router3.post("/orchestrator/enabled/shadow", (req, res) => {
 });
 router3.get("/autotrade/shadow-trades", (_req, res) => {
   const raw = getShadowEngineRawState();
-  const trades2 = raw.shadowTrades.filter((t) => t.reason !== "LIVE SELL" && t.side !== "live").slice(0, 50);
+  const trades2 = raw.shadowTrades.slice(0, 50);
   res.json(trades2);
 });
 router3.get("/autotrade/scan-summary", (_req, res) => {
@@ -433735,15 +431244,6 @@ router3.post("/autotrade/shadow-coin-reset", (req, res) => {
     return;
   }
   const result = resetShadowCoinData(coin);
-  res.json(result);
-});
-router3.post("/autotrade/shadow-coin-clear-pause", (req, res) => {
-  const { coin } = req.body;
-  if (!coin) {
-    res.status(400).json({ ok: false, error: "coin required" });
-    return;
-  }
-  const result = clearShadowCoinAutoPause(coin);
   res.json(result);
 });
 router3.get("/autotrade/shadow-coin-suggestions", (_req, res) => {
@@ -433986,25 +431486,6 @@ router3.post("/autotrade/gazap/reset-drift", (req, res) => {
   resetGazapDrift(s);
   res.json({ ok: true, side: s, message: `Drift s\u0131f\u0131rland\u0131 (${s})` });
 });
-router3.post("/autotrade/gazap/reset-cb", (req, res) => {
-  const { side } = req.body;
-  const s = side === "shadow" ? "shadow" : side === "both" ? "both" : "live";
-  resetGazapCb(s);
-  req.log.info({ side: s }, "gazap: devre kesici manuel s\u0131f\u0131rland\u0131");
-  res.json({ ok: true, side: s, message: `Devre kesici s\u0131f\u0131rland\u0131 (${s})` });
-});
-router3.get("/autotrade/pred-mode", (_req, res) => {
-  res.json({ ok: true, ...getPredMode() });
-});
-router3.post("/autotrade/pred-mode", (req, res) => {
-  const body = req.body;
-  const updated = setPredMode({
-    ...body.shadow !== void 0 ? { shadow: !!body.shadow } : {},
-    ...body.live !== void 0 ? { live: !!body.live } : {}
-  });
-  req.log.info({ predMode: updated }, "tahmin modu g\xFCncellendi");
-  res.json({ ok: true, ...updated });
-});
 router3.get("/autotrade/ml-bridge", (_req, res) => {
   res.json(getMLBridgeCache());
 });
@@ -434043,7 +431524,7 @@ router3.post("/autotrade/apex/coin-lists", (req, res) => {
   req.log.info({ action, coin: c }, "apex coin-lists g\xFCncellendi");
   res.json({ ok: true, lists });
 });
-var _ML_DATA_DIR = join38(dirname37(fileURLToPath37(import.meta.url)), "..", "data");
+var _ML_DATA_DIR = join21(dirname20(fileURLToPath20(import.meta.url)), "..", "data");
 var MODEL_SUMMARY_PATH = "/root/artifacts/ml-service/models/training_summary.json";
 router3.get("/autotrade/ml-status", async (_req, res) => {
   try {
@@ -434056,15 +431537,15 @@ router3.get("/autotrade/ml-status", async (_req, res) => {
     ]);
     let closedTrades = 0;
     try {
-      const raw = JSON.parse(readFileSync37(join38(_ML_DATA_DIR, "closed-trades.json"), "utf-8"));
+      const raw = JSON.parse(readFileSync20(join21(_ML_DATA_DIR, "closed-trades.json"), "utf-8"));
       closedTrades = raw.length;
     } catch {
     }
     const strategyRecords = getTotalStrategyTrades();
     let trainSummary = {};
     try {
-      if (existsSync21(MODEL_SUMMARY_PATH)) {
-        trainSummary = JSON.parse(readFileSync37(MODEL_SUMMARY_PATH, "utf-8"));
+      if (existsSync6(MODEL_SUMMARY_PATH)) {
+        trainSummary = JSON.parse(readFileSync20(MODEL_SUMMARY_PATH, "utf-8"));
       }
     } catch {
     }
@@ -434173,7 +431654,7 @@ router3.get("/autotrade/ml-learning-progress", (_req, res) => {
   let closedTrades = totalTrades;
   try {
     const raw = JSON.parse(
-      readFileSync37(join38(_ML_DATA_DIR, "closed-trades.json"), "utf-8")
+      readFileSync20(join21(_ML_DATA_DIR, "closed-trades.json"), "utf-8")
     );
     closedTrades = raw.length;
   } catch {
@@ -434363,30 +431844,6 @@ router3.get("/system/bot-health/shadow", (_req, res) => {
 router3.get("/system/dynamic-scanner", (_req, res) => {
   res.json(getDynamicScannerState());
 });
-router3.get("/system/health", (_req, res) => {
-  res.json({
-    report: getLastHealthReport(),
-    repairs: getAutoRepairLog()
-  });
-});
-router3.get("/system/market-symbols", (_req, res) => {
-  res.json({
-    symbols: getDynamicSymbols(),
-    status: getSymbolUpdateStatus()
-  });
-});
-router3.post("/system/market-symbols/refresh", async (_req, res) => {
-  await refreshDynamicSymbols();
-  res.json({ ok: true, symbols: getDynamicSymbols(), status: getSymbolUpdateStatus() });
-});
-router3.post("/orchestrator/clear-chaos", (_req, res) => {
-  setChaosAllow(true, true);
-  res.json({ ok: true, message: "CHAOS blo\u011Fu temizlendi \u2014 yeni giri\u015Flere izin verildi" });
-});
-router3.delete("/autotrade/fso", (_req, res) => {
-  setFeatureFlags({ forceSignalOverride: false });
-  res.json({ ok: true, message: "Force Signal Override temizlendi" });
-});
 router3.get("/system/market-overview", async (_req, res) => {
   try {
     const { getMarketOverview: getMarketOverview2 } = await Promise.resolve().then(() => (init_market_overview(), market_overview_exports));
@@ -434455,63 +431912,12 @@ router3.post("/autotrade/generation/new", (req, res) => {
   openNewGeneration(name, reason);
   res.json({ ok: true, state: getGenerationState() });
 });
-router3.get("/autotrade/hil/accountability", (_req, res) => res.json(getAccountabilityReport()));
-router3.get("/autotrade/hil/training-protocol", (_req, res) => res.json(getTrainingProtocolReport()));
-router3.post("/autotrade/hil/kill-switch", (req, res) => {
-  const { active: active2, reason } = req.body;
-  res.json(setKillSwitch(active2 ?? true, reason ?? ""));
-});
-router3.post("/autotrade/hil/live-risk", (req, res) => {
-  const { pct } = req.body;
-  if (typeof pct !== "number") {
-    res.status(400).json({ error: "pct gerekli" });
-    return;
-  }
-  res.json(setLiveMaxRisk(pct));
-});
 router3.get("/autotrade/hil/state", (_req, res) => res.json(getHILState()));
 router3.get("/autotrade/hil/feed", (req, res) => {
   const limit = Math.min(500, parseInt(req.query.limit ?? "15") || 15);
   res.json({ records: getHILFeed(limit), state: getHILState() });
 });
 router3.get("/autotrade/hil/predictions", (_req, res) => res.json(getHILPredictions(50)));
-router3.get("/autotrade/hil/open-predictions", async (_req, res) => {
-  try {
-    const { getShadowEngineRawState: getShadowEngineRawState2 } = await Promise.resolve().then(() => (init_shadow_engine(), shadow_engine_exports));
-    const { getCachedBreadth: getCachedBreadth2, getCachedBtcChange24h: getCachedBtcChange24h2, getCachedFearGreed: getCachedFearGreed2, getCachedFundingRateSync: getCachedFundingRateSync2 } = await Promise.resolve().then(() => (init_market_overview(), market_overview_exports));
-    const raw = getShadowEngineRawState2();
-    const now3 = Date.now();
-    const openPreds = Object.entries(raw.positions).filter(([, pos]) => pos.qty > 1e-7 && pos.avgEntry > 0).map(([coin, pos]) => {
-      const liveVal = raw.liveValues[coin];
-      const price = liveVal?.price ?? pos.avgEntry;
-      const pnlPct = pos.avgEntry > 0 ? (price - pos.avgEntry) / pos.avgEntry * 100 : 0;
-      const pnlUsdt = pos.qty * (price - pos.avgEntry);
-      const holdMs = pos.buyTimestamp > 0 ? now3 - pos.buyTimestamp : 0;
-      return {
-        id: `open_${coin}_${pos.buyTimestamp}`,
-        coin,
-        side: "shadow",
-        status: "OPEN",
-        buyPrice: pos.avgEntry,
-        currentPrice: price,
-        qty: pos.qty,
-        pnlUsdt: Math.round(pnlUsdt * 100) / 100,
-        pnlPct: Math.round(pnlPct * 100) / 100,
-        holdMs,
-        ts: pos.buyTimestamp > 0 ? pos.buyTimestamp : now3,
-        ctx: {
-          fearGreed: getCachedFearGreed2(),
-          fundingRate: getCachedFundingRateSync2(),
-          breadthPct: getCachedBreadth2(),
-          btcChange24h: getCachedBtcChange24h2()
-        }
-      };
-    }).sort((a, b2) => b2.ts - a.ts);
-    res.json(openPreds);
-  } catch (e) {
-    res.json([]);
-  }
-});
 router3.post("/autotrade/hil/influence", (req, res) => {
   const { enabled } = req.body;
   const result = setHILManualInfluence(enabled);
@@ -434520,92 +431926,6 @@ router3.post("/autotrade/hil/influence", (req, res) => {
 router3.get("/autotrade/hil/memory", (_req, res) => res.json(getCoinRegimeMemory()));
 router3.get("/autotrade/hil/patterns", (_req, res) => res.json(getNewsPatternStats()));
 router3.get("/autotrade/hil/missed", (_req, res) => res.json(getMissedOpportunities(50)));
-router3.get("/autotrade/shadow-test-mode", (_req, res) => {
-  res.json(getShadowTestState());
-});
-router3.post("/autotrade/shadow-test-mode", (req, res) => {
-  const { enabled, reason } = req.body;
-  setShadowTestMode(enabled, reason);
-  setShadowOrchestratorEnabled(enabled);
-  if (enabled) activateShadowScan();
-  res.json({ ok: true, state: getShadowTestState() });
-});
-router3.get("/autotrade/market-calendar", (_req, res) => {
-  const state4 = scanMarketCalendar();
-  res.json(state4);
-});
-router3.get("/autotrade/oracle/state", (_req, res) => {
-  res.json(getOracleState());
-});
-router3.get("/autotrade/oracle/decisions", (req, res) => {
-  const limit = Math.min(100, parseInt(req.query.limit ?? "20") || 20);
-  res.json(getRecentDecisions(limit));
-});
-router3.post("/autotrade/oracle/bias", (req, res) => {
-  const { bias } = req.body;
-  if (!["SAFE", "BALANCED", "AGGRESSIVE"].includes(bias)) {
-    res.status(400).json({ error: "Ge\xE7ersiz bias" });
-    return;
-  }
-  setStrategyBias(bias);
-  res.json({ ok: true, state: getOracleState() });
-});
-router3.post("/autotrade/oracle/live", (req, res) => {
-  const { enabled } = req.body;
-  setLiveEnabled(enabled);
-  res.json({ ok: true, state: getOracleState() });
-});
-router3.post("/autotrade/oracle/shadow", (req, res) => {
-  const { enabled } = req.body;
-  setShadowEnabled(enabled);
-  res.json({ ok: true, state: getOracleState() });
-});
-router3.post("/autotrade/oracle/refresh", (_req, res) => {
-  const decision = computeOracleDecision();
-  res.json({ ok: true, decision });
-});
-router3.get("/autotrade/learning/regime", (_req, res) => {
-  res.json(getRegimeMemoryState());
-});
-router3.get("/autotrade/learning/coins", (_req, res) => {
-  res.json({ rankings: getCoinRanking() });
-});
-router3.get("/autotrade/learning/thompson", (_req, res) => {
-  const ts = getThompsonState();
-  res.json({ distribution: getStrategyDistribution(), epsilon: ts.epsilon, totalTrials: ts.totalTrials });
-});
-router3.get("/autotrade/learning/cfr", (_req, res) => {
-  res.json(getCFRState());
-});
-router3.get("/autotrade/learning/meta", (_req, res) => {
-  res.json({ currentParams: getCurrentMetaParams(), state: getMetaLearningState() });
-});
-router3.get("/autotrade/learning/weights", (_req, res) => {
-  res.json(getWeights());
-});
-router3.get("/autotrade/learning/robustness", (_req, res) => {
-  res.json({ score: getRobustnessScore(), state: getAdversarialState() });
-});
-router3.get("/autotrade/feature-flags", (_req, res) => {
-  res.json(getFeatureFlags());
-});
-router3.post("/autotrade/feature-flags", (req, res) => {
-  const updated = setFeatureFlags(req.body);
-  res.json({ ok: true, flags: updated });
-});
-router3.post("/autotrade/force-check", async (_req, res) => {
-  try {
-    const result = await forceAutoCheck();
-    res.json(result);
-  } catch (err2) {
-    const msg = err2 instanceof Error ? err2.message : String(err2);
-    res.status(500).json({ ok: false, message: msg });
-  }
-});
-router3.post("/autotrade/stats/reset", (_req, res) => {
-  const result = resetTradeStats();
-  res.json(result);
-});
 var autotrade_default = router3;
 
 // src/routes/performance.ts
@@ -434617,11 +431937,11 @@ init_logger();
 init_analytics_engine();
 init_autotrade_engine();
 init_utilization_tracker();
-import { readFileSync as readFileSync38, writeFileSync as writeFileSync36, mkdirSync as mkdirSync36 } from "fs";
-import { join as join39, dirname as dirname38 } from "path";
-import { fileURLToPath as fileURLToPath38 } from "url";
-var DATA_DIR37 = join39(dirname38(fileURLToPath38(import.meta.url)), "..", "data");
-var TUNING_LOG_FILE = join39(DATA_DIR37, "tuning-log.json");
+import { readFileSync as readFileSync21, writeFileSync as writeFileSync19, mkdirSync as mkdirSync19 } from "fs";
+import { join as join22, dirname as dirname21 } from "path";
+import { fileURLToPath as fileURLToPath21 } from "url";
+var DATA_DIR20 = join22(dirname21(fileURLToPath21(import.meta.url)), "..", "data");
+var TUNING_LOG_FILE = join22(DATA_DIR20, "tuning-log.json");
 var DCA_DIP_DEFAULT = 2.2;
 var DCA_COOLDOWN_DEFAULT = 40;
 var DCA_DIP_MAX = 4;
@@ -434631,15 +431951,15 @@ var REVIEW_PERIOD_MS = 7 * 24 * 60 * 6e4;
 var tuningLog = [];
 function loadLog() {
   try {
-    tuningLog = JSON.parse(readFileSync38(TUNING_LOG_FILE, "utf8"));
+    tuningLog = JSON.parse(readFileSync21(TUNING_LOG_FILE, "utf8"));
   } catch {
     tuningLog = [];
   }
 }
 function saveLog() {
   try {
-    mkdirSync36(DATA_DIR37, { recursive: true });
-    writeFileSync36(TUNING_LOG_FILE, JSON.stringify(tuningLog, null, 2));
+    mkdirSync19(DATA_DIR20, { recursive: true });
+    writeFileSync19(TUNING_LOG_FILE, JSON.stringify(tuningLog, null, 2));
   } catch (err2) {
     logger.warn({ err: err2 }, "Could not save tuning log");
   }
@@ -434867,8 +432187,8 @@ var performance_default = router4;
 var import_express5 = __toESM(require_express2(), 1);
 init_ccxt();
 init_logger();
-import { writeFileSync as writeFileSync37, mkdirSync as mkdirSync37 } from "fs";
-import { join as join40 } from "path";
+import { writeFileSync as writeFileSync20, mkdirSync as mkdirSync20 } from "fs";
+import { join as join23 } from "path";
 var router5 = (0, import_express5.Router)();
 async function runSmokeTest() {
   const errors = [];
@@ -434916,9 +432236,9 @@ async function runSmokeTest() {
   }
   state4.health = errors.length === 0 ? "OK" : "FAIL";
   try {
-    const dataDir2 = join40(process.cwd(), "data");
-    mkdirSync37(dataDir2, { recursive: true });
-    writeFileSync37(join40(dataDir2, "health-state.json"), JSON.stringify(state4, null, 2));
+    const dataDir2 = join23(process.cwd(), "data");
+    mkdirSync20(dataDir2, { recursive: true });
+    writeFileSync20(join23(dataDir2, "health-state.json"), JSON.stringify(state4, null, 2));
   } catch (err2) {
     logger.warn({ err: err2 }, "health-state.json yaz\u0131lamad\u0131");
   }
@@ -434936,8 +432256,8 @@ router5.post("/smoke-test", async (req, res) => {
 });
 router5.get("/health-state", (_req, res) => {
   try {
-    const { readFileSync: readFileSync48 } = __require("fs");
-    const raw = readFileSync48(join40(process.cwd(), "data", "health-state.json"), "utf8");
+    const { readFileSync: readFileSync32 } = __require("fs");
+    const raw = readFileSync32(join23(process.cwd(), "data", "health-state.json"), "utf8");
     res.json(JSON.parse(raw));
   } catch {
     res.status(404).json({ error: "Hen\xFCz smoke test \xE7al\u0131\u015Ft\u0131r\u0131lmad\u0131" });
@@ -434947,9 +432267,9 @@ var smoke_test_default = router5;
 
 // src/routes/simple-bot.ts
 var import_express6 = __toESM(require_express2(), 1);
-import { readFileSync as readFileSync39, writeFileSync as writeFileSync38, existsSync as existsSync22 } from "node:fs";
-import { join as join41, dirname as dirname39 } from "node:path";
-import { fileURLToPath as fileURLToPath39 } from "node:url";
+import { readFileSync as readFileSync22, writeFileSync as writeFileSync21, existsSync as existsSync7 } from "node:fs";
+import { join as join24, dirname as dirname22 } from "node:path";
+import { fileURLToPath as fileURLToPath22 } from "node:url";
 import { createHmac as createHmac4 } from "node:crypto";
 
 // src/lib/shadow-bot.ts
@@ -434982,32 +432302,32 @@ init_trade_stats();
 init_notifier();
 init_ml_data_bridge();
 init_strategy_performance();
-var _ROUTE_DATA_DIR = join41(dirname39(fileURLToPath39(import.meta.url)), "..", "data");
+var _ROUTE_DATA_DIR = join24(dirname22(fileURLToPath22(import.meta.url)), "..", "data");
 var router6 = (0, import_express6.Router)();
-var PORTFOLIO_CFG_PATH = join41(process.cwd(), "data", "portfolio-config.json");
+var PORTFOLIO_CFG_PATH = join24(process.cwd(), "data", "portfolio-config.json");
 function loadPortfolioCfg() {
   try {
-    if (existsSync22(PORTFOLIO_CFG_PATH)) {
-      return JSON.parse(readFileSync39(PORTFOLIO_CFG_PATH, "utf-8"));
+    if (existsSync7(PORTFOLIO_CFG_PATH)) {
+      return JSON.parse(readFileSync22(PORTFOLIO_CFG_PATH, "utf-8"));
     }
   } catch {
   }
   return { manualPrincipal: 0, principalNote: "", updatedAt: 0 };
 }
 function savePortfolioCfg(cfg) {
-  writeFileSync38(PORTFOLIO_CFG_PATH, JSON.stringify(cfg, null, 2), "utf-8");
+  writeFileSync21(PORTFOLIO_CFG_PATH, JSON.stringify(cfg, null, 2), "utf-8");
 }
-var PORTFOLIO_DEPOSITS_PATH = join41(process.cwd(), "data", "portfolio-deposits.json");
+var PORTFOLIO_DEPOSITS_PATH = join24(process.cwd(), "data", "portfolio-deposits.json");
 function loadManualDeposits() {
   try {
-    if (existsSync22(PORTFOLIO_DEPOSITS_PATH))
-      return JSON.parse(readFileSync39(PORTFOLIO_DEPOSITS_PATH, "utf-8"));
+    if (existsSync7(PORTFOLIO_DEPOSITS_PATH))
+      return JSON.parse(readFileSync22(PORTFOLIO_DEPOSITS_PATH, "utf-8"));
   } catch {
   }
   return [];
 }
 function saveManualDeposits(deps) {
-  writeFileSync38(PORTFOLIO_DEPOSITS_PATH, JSON.stringify(deps, null, 2), "utf-8");
+  writeFileSync21(PORTFOLIO_DEPOSITS_PATH, JSON.stringify(deps, null, 2), "utf-8");
 }
 router6.get("/simple-bot/state", (_req, res) => {
   res.json(getSimpleBotState());
@@ -435498,11 +432818,11 @@ router6.get("/simple-bot/portfolio-summary", async (_req, res) => {
   }
   const sinceTs = 17460576e5;
   const portfolioCfg = loadPortfolioCfg();
-  const binanceSigned2 = async (path5, extra = "") => {
+  const binanceSigned2 = async (path4, extra = "") => {
     const ts = Date.now();
     const qs = `timestamp=${ts}${extra ? "&" + extra : ""}`;
     const sig = createHmac4("sha256", sec).update(qs).digest("hex");
-    const r = await fetch(`https://api.binance.com${path5}?${qs}&signature=${sig}`, {
+    const r = await fetch(`https://api.binance.com${path4}?${qs}&signature=${sig}`, {
       headers: { "X-MBX-APIKEY": key },
       signal: AbortSignal.timeout(1e4)
     });
@@ -435992,10 +433312,10 @@ router6.post("/simple-bot/import-binance-trades", async (req, res) => {
 router6.post("/simple-bot/backfill-strategy", async (req, res) => {
   try {
     const doReset = req.body.reset !== false;
-    const TRADES_PATH = join41(_ROUTE_DATA_DIR, "closed-trades.json");
+    const TRADES_PATH = join24(_ROUTE_DATA_DIR, "closed-trades.json");
     let trades2 = [];
     try {
-      trades2 = JSON.parse(readFileSync39(TRADES_PATH, "utf-8"));
+      trades2 = JSON.parse(readFileSync22(TRADES_PATH, "utf-8"));
     } catch {
       res.json({ ok: true, backfilled: 0, message: "closed-trades.json bulunamad\u0131" });
       return;
@@ -436145,16 +433465,13 @@ var strategy_default = router8;
 var import_express9 = __toESM(require_express2(), 1);
 init_logger();
 init_notifier();
-init_orchestrator();
-init_ml_learning_levels();
-init_news_collector();
-import { exec as exec2 } from "node:child_process";
+import { exec } from "node:child_process";
 import { promisify as promisify2 } from "node:util";
 import path from "node:path";
-import { fileURLToPath as fileURLToPath40 } from "node:url";
-import { readFileSync as readFileSync40, writeFileSync as writeFileSync39, existsSync as existsSync23, mkdirSync as mkdirSync38 } from "node:fs";
-var execAsync = promisify2(exec2);
-var __dirname2 = path.dirname(fileURLToPath40(import.meta.url));
+import { fileURLToPath as fileURLToPath23 } from "node:url";
+import { readFileSync as readFileSync23, writeFileSync as writeFileSync22, existsSync as existsSync8, mkdirSync as mkdirSync21 } from "node:fs";
+var execAsync = promisify2(exec);
+var __dirname2 = path.dirname(fileURLToPath23(import.meta.url));
 var WORKSPACE = path.resolve(__dirname2, "..", "..", "..", "..", "..");
 var VPS_HOST = "82.165.180.44";
 var CRED_FILE = path.join(WORKSPACE, "artifacts/api-server/data/.vps_credentials.json");
@@ -436172,19 +433489,19 @@ function addLog2(line) {
   if (job.log.length > 200) job.log.shift();
 }
 async function runDeploy() {
-  let VPS_PASS = process.env["VPS_PASS"];
-  if (!VPS_PASS && existsSync23(CRED_FILE)) {
+  let VPS_PASS2 = process.env["VPS_PASS"];
+  if (!VPS_PASS2 && existsSync8(CRED_FILE)) {
     try {
-      const cred = JSON.parse(readFileSync40(CRED_FILE, "utf-8"));
-      VPS_PASS = cred.vpsPass;
+      const cred = JSON.parse(readFileSync23(CRED_FILE, "utf-8"));
+      VPS_PASS2 = cred.vpsPass;
     } catch {
     }
   }
-  if (!VPS_PASS) throw new Error("VPS_PASS env de\u011Fi\u015Fkeni tan\u0131ml\u0131 de\u011Fil");
+  if (!VPS_PASS2) throw new Error("VPS_PASS env de\u011Fi\u015Fkeni tan\u0131ml\u0131 de\u011Fil");
   if (process.env["VPS_PASS"]) {
     try {
-      mkdirSync38(path.join(WORKSPACE, "artifacts/api-server/data"), { recursive: true });
-      writeFileSync39(CRED_FILE, JSON.stringify({ vpsPass: VPS_PASS }), "utf-8");
+      mkdirSync21(path.join(WORKSPACE, "artifacts/api-server/data"), { recursive: true });
+      writeFileSync22(CRED_FILE, JSON.stringify({ vpsPass: VPS_PASS2 }), "utf-8");
     } catch {
     }
   }
@@ -436203,7 +433520,7 @@ async function runDeploy() {
   addLog2("\u2705 Build tamamland\u0131");
   job.step = "Ar\u015Fiv olu\u015Fturuluyor\u2026";
   addLog2("\u{1F4E6} tar ar\u015Fivi olu\u015Fturuluyor\u2026");
-  const credExists = existsSync23(CRED_FILE);
+  const credExists = existsSync8(CRED_FILE);
   await execAsync(
     `tar czf /tmp/api-deploy.tar.gz dist/ public/ package.json${credExists ? " data/.vps_credentials.json" : ""}`,
     { cwd: path.join(WORKSPACE, "artifacts/api-server"), timeout: 3e4 }
@@ -436213,7 +433530,7 @@ async function runDeploy() {
   job.step = "VPS'e y\xFCkleniyor\u2026";
   addLog2(`\u{1F4E1} SCP \u2192 root@${VPS_HOST}\u2026`);
   await execAsync(
-    `sshpass -p '${VPS_PASS}' scp -o StrictHostKeyChecking=no /tmp/api-deploy.tar.gz root@${VPS_HOST}:/tmp/api-deploy.tar.gz`,
+    `sshpass -p '${VPS_PASS2}' scp -o StrictHostKeyChecking=no /tmp/api-deploy.tar.gz root@${VPS_HOST}:/tmp/api-deploy.tar.gz`,
     { timeout: 6e4 }
   );
   addLog2("\u2705 Dosya VPS'e y\xFCklendi");
@@ -436221,7 +433538,7 @@ async function runDeploy() {
   job.step = "pm2 yeniden ba\u015Flat\u0131l\u0131yor\u2026";
   addLog2("\u{1F504} VPS'te tar a\xE7 + pm2 restart\u2026");
   const { stdout: sshOut } = await execAsync(
-    `sshpass -p '${VPS_PASS}' ssh -o StrictHostKeyChecking=no root@${VPS_HOST} "cd /root/artifacts/api-server && tar xzf /tmp/api-deploy.tar.gz && pm2 restart api-server"`,
+    `sshpass -p '${VPS_PASS2}' ssh -o StrictHostKeyChecking=no root@${VPS_HOST} "cd /root/artifacts/api-server && tar xzf /tmp/api-deploy.tar.gz && pm2 restart api-server"`,
     { timeout: 6e4 }
   );
   for (const l of sshOut.split("\n").filter((l2) => l2.trim())) addLog2(l);
@@ -436260,77 +433577,6 @@ router9.post("/admin/deploy", (req, res) => {
 });
 router9.get("/admin/deploy/status", (_req, res) => {
   res.json(job);
-});
-router9.get("/admin/force-live/status", (_req, res) => {
-  res.json({
-    forceLiveActive: isForceLiveActive(),
-    timestamp: (/* @__PURE__ */ new Date()).toISOString()
-  });
-});
-router9.post("/admin/force-live/toggle", (req, res) => {
-  const { active: active2 } = req.body;
-  if (typeof active2 !== "boolean") {
-    res.status(400).json({ error: "active (boolean) zorunlu" });
-    return;
-  }
-  setForceLive(active2);
-  res.json({
-    forceLiveActive: isForceLiveActive(),
-    message: active2 ? "\u{1F6A8} Force Live AKTIF \u2014 Risk kontrolleri bypass edildi" : "Force Live devre d\u0131\u015F\u0131",
-    timestamp: (/* @__PURE__ */ new Date()).toISOString()
-  });
-});
-router9.get("/admin/learning/status", (_req, res) => {
-  const status = getInfiniteLearningStatus();
-  res.json(status);
-});
-router9.get("/admin/learning/metrics", (_req, res) => {
-  const metrics = getLearningMetricsForEngine();
-  res.json(metrics);
-});
-router9.post("/admin/learning/resolve-mistake", (req, res) => {
-  const { mistakeId } = req.body;
-  if (!mistakeId) {
-    res.status(400).json({ error: "mistakeId zorunlu" });
-    return;
-  }
-  const { resolveMistake: resolveMistake2 } = (init_ml_learning_levels(), __toCommonJS(ml_learning_levels_exports));
-  const ok = resolveMistake2(mistakeId);
-  res.json({ ok, message: ok ? "Hata \xE7\xF6z\xFCld\xFC" : "Hata bulunamad\u0131 veya zaten \xE7\xF6z\xFClm\xFC\u015F" });
-});
-router9.get("/admin/news/usage", (_req, res) => {
-  const stats = getNewsUsageStats();
-  res.json(stats);
-});
-router9.post("/admin/news/bypass", (req, res) => {
-  const { active: active2 } = req.body;
-  if (typeof active2 !== "boolean") {
-    res.status(400).json({ error: "active (boolean) zorunlu" });
-    return;
-  }
-  setNewsBypass(active2);
-  res.json({
-    bypassActive: isNewsBypassActive(),
-    message: active2 ? "Alternatif haber kaynaklar\u0131 aktifle\u015Ftirildi" : "Alternatif kaynaklar devre d\u0131\u015F\u0131"
-  });
-});
-router9.post("/admin/news/rss-toggle", (req, res) => {
-  const { active: active2 } = req.body;
-  if (typeof active2 !== "boolean") {
-    res.status(400).json({ error: "active (boolean) zorunlu" });
-    return;
-  }
-  setRssActive(active2);
-  res.json({ rssActive: active2, message: active2 ? "RSS aktif" : "RSS devre d\u0131\u015F\u0131" });
-});
-router9.post("/admin/news/telegram-toggle", (req, res) => {
-  const { active: active2 } = req.body;
-  if (typeof active2 !== "boolean") {
-    res.status(400).json({ error: "active (boolean) zorunlu" });
-    return;
-  }
-  setTelegramActive(active2);
-  res.json({ telegramActive: active2, message: active2 ? "Telegram aktif" : "Telegram devre d\u0131\u015F\u0131" });
 });
 var admin_default = router9;
 
@@ -436435,9 +433681,9 @@ var rmse_tune_default = router10;
 
 // src/routes/system.ts
 var import_express11 = __toESM(require_express2(), 1);
-import { readFileSync as readFileSync42 } from "node:fs";
-import { join as join42, dirname as dirname40 } from "node:path";
-import { fileURLToPath as fileURLToPath41 } from "node:url";
+import { readFileSync as readFileSync25 } from "node:fs";
+import { join as join25, dirname as dirname23 } from "node:path";
+import { fileURLToPath as fileURLToPath24 } from "node:url";
 import { createHmac as createHmac5 } from "node:crypto";
 
 // src/lib/brain-status.ts
@@ -436445,7 +433691,7 @@ init_orchestrator();
 init_apex_engine();
 init_gazap_engine();
 init_ml_data_bridge();
-import { readFileSync as readFileSync41 } from "node:fs";
+import { readFileSync as readFileSync24 } from "node:fs";
 var REGIME_EMOJI = {
   BULL: "\u{1F680}",
   SIDEWAYS: "\u2696\uFE0F",
@@ -436532,7 +433778,7 @@ function getBrainStatus(portfolioUsdt = 0, todayPnl = 0, weekPnl = 0, mlOnline =
   let mlAuc = null;
   try {
     const summary = JSON.parse(
-      readFileSync41("/root/artifacts/ml-service/models/training_summary.json", "utf-8")
+      readFileSync24("/root/artifacts/ml-service/models/training_summary.json", "utf-8")
     );
     mlAuc = summary?.outcome_model?.auc ?? null;
   } catch {
@@ -436571,7 +433817,7 @@ function getBrainStatus(portfolioUsdt = 0, todayPnl = 0, weekPnl = 0, mlOnline =
 init_ml_client();
 init_shadow_engine();
 var router11 = (0, import_express11.Router)();
-var DATA_DIR38 = join42(dirname40(fileURLToPath41(import.meta.url)), "..", "data");
+var DATA_DIR21 = join25(dirname23(fileURLToPath24(import.meta.url)), "..", "data");
 async function fetchAllBinanceBalances() {
   const key = process.env.EXCHANGE_API_KEY ?? "";
   const sec = process.env.EXCHANGE_SECRET ?? "";
@@ -436621,7 +433867,7 @@ router11.get("/system/brain-status", async (req, res) => {
     const weekPnl = 0;
     try {
       const st = JSON.parse(
-        readFileSync42(join42(DATA_DIR38, "simple-bot-state.json"), "utf-8")
+        readFileSync25(join25(DATA_DIR21, "simple-bot-state.json"), "utf-8")
       );
       portfolioUsdt = st.tradeSlotUsdt ?? 0;
     } catch {
@@ -436644,7 +433890,7 @@ router11.get("/system/open-counts", (req, res) => {
     let liveOpen = 0;
     try {
       const st = JSON.parse(
-        readFileSync42(join42(DATA_DIR38, "simple-bot-state.json"), "utf-8")
+        readFileSync25(join25(DATA_DIR21, "simple-bot-state.json"), "utf-8")
       );
       liveOpen = Object.values(st.coins ?? {}).filter((c) => (c.position?.qty ?? 0) > 1e-6).length;
     } catch {
@@ -436673,7 +433919,6 @@ var system_default = router11;
 // src/routes/nie.ts
 var import_express12 = __toESM(require_express2(), 1);
 init_nie_engine();
-init_news_collector();
 var router12 = (0, import_express12.Router)();
 router12.get("/nie/sources", (_req, res) => {
   res.json({ sources: getAllSources() });
@@ -436842,304 +434087,26 @@ router12.post("/nie/nci", (req, res) => {
   });
   res.json({ nci });
 });
-router12.get("/nie/news", (req, res) => {
-  const limit = Math.min(50, parseInt(String(req.query["limit"] ?? "20"), 10) || 20);
-  const cache = getNewsCache();
-  const headlines = getAllHeadlines().slice(0, limit);
-  const coins = Object.entries(cache).map(([coin, data2]) => ({
-    coin,
-    sentiment: getCoinSentiment(coin),
-    headlines: data2.headlines?.slice(0, 3) ?? [],
-    updatedAt: data2.updatedAt ?? null
-  })).sort((a, b2) => Math.abs(b2.sentiment.sentimentScore - 50) - Math.abs(a.sentiment.sentimentScore - 50));
-  res.json({ headlines, coins, total: headlines.length });
-});
-router12.get("/nie/headlines", (_req, res) => {
-  res.json({ headlines: getAllHeadlines().slice(0, 50), total: getAllHeadlines().length });
-});
 var nie_default = router12;
 
-// src/routes/shadow-sim.ts
-var import_express13 = __toESM(require_express2(), 1);
-import { readFileSync as readFileSync43, writeFileSync as writeFileSync40, existsSync as existsSync24, mkdirSync as mkdirSync39 } from "fs";
-import path2 from "path";
-var router13 = (0, import_express13.Router)();
-var DATA_DIR39 = path2.join(process.cwd(), "data");
-var SESSION_FILE = path2.join(DATA_DIR39, "shadow-sim-session.json");
-var PORTFOLIO_FILE = path2.join(DATA_DIR39, "shadow-sim-portfolio.json");
-var TRADES_FILE2 = path2.join(DATA_DIR39, "shadow-sim-trades.json");
-function ensureDir2() {
-  if (!existsSync24(DATA_DIR39)) mkdirSync39(DATA_DIR39, { recursive: true });
-}
-function readSession() {
-  try {
-    if (!existsSync24(SESSION_FILE)) return null;
-    return JSON.parse(readFileSync43(SESSION_FILE, "utf-8"));
-  } catch {
-    return null;
-  }
-}
-function writeSession(s) {
-  ensureDir2();
-  writeFileSync40(SESSION_FILE, JSON.stringify(s, null, 2), "utf-8");
-}
-function readPortfolio() {
-  try {
-    if (!existsSync24(PORTFOLIO_FILE)) return createEmptyPortfolio(5e3);
-    return JSON.parse(readFileSync43(PORTFOLIO_FILE, "utf-8"));
-  } catch {
-    return createEmptyPortfolio(5e3);
-  }
-}
-function writePortfolio(p) {
-  ensureDir2();
-  writeFileSync40(PORTFOLIO_FILE, JSON.stringify(p, null, 2), "utf-8");
-}
-function readTrades() {
-  try {
-    if (!existsSync24(TRADES_FILE2)) return [];
-    return JSON.parse(readFileSync43(TRADES_FILE2, "utf-8"));
-  } catch {
-    return [];
-  }
-}
-function writeTrades(trades2) {
-  ensureDir2();
-  writeFileSync40(TRADES_FILE2, JSON.stringify(trades2, null, 2), "utf-8");
-}
-function createEmptyPortfolio(budget) {
-  return {
-    budget,
-    currentUsdt: budget,
-    totalValue: budget,
-    totalPnlUsdt: 0,
-    totalPnlPct: 0,
-    winCount: 0,
-    lossCount: 0,
-    openPositions: 0,
-    closedTrades: 0,
-    positions: {},
-    updatedAt: (/* @__PURE__ */ new Date()).toISOString()
-  };
-}
-function generateId() {
-  return Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
-}
-router13.get("/shadow-sim/session", (_req, res) => {
-  const session = readSession();
-  const portfolio = readPortfolio();
-  if (!session) {
-    res.json({ active: false, startedAt: null, budget: 5e3, portfolio: createEmptyPortfolio(5e3) });
-    return;
-  }
-  res.json({ ...session, portfolio });
-});
-router13.post("/shadow-sim/start", (req, res) => {
-  const budget = Number(req.body.budget) || 5e3;
-  const now3 = (/* @__PURE__ */ new Date()).toISOString();
-  const session = {
-    startedAt: now3,
-    budget,
-    active: true,
-    currentPortfolioValue: budget,
-    totalReturnPct: 0
-  };
-  const portfolio = createEmptyPortfolio(budget);
-  portfolio.updatedAt = now3;
-  writeSession(session);
-  writePortfolio(portfolio);
-  writeTrades([]);
-  res.json({ ...session, portfolio, message: "Sim\xFClasyon ba\u015Flat\u0131ld\u0131", trades: [] });
-});
-router13.post("/shadow-sim/stop", (_req, res) => {
-  const session = readSession();
-  if (session) {
-    session.active = false;
-    writeSession(session);
-  }
-  res.json({ ok: true, message: "Sim\xFClasyon durduruldu" });
-});
-router13.get("/shadow-sim/portfolio", (_req, res) => {
-  const portfolio = readPortfolio();
-  const session = readSession();
-  res.json({ portfolio, active: session?.active ?? false });
-});
-router13.get("/shadow-sim/trades", (_req, res) => {
-  const trades2 = readTrades();
-  res.json(trades2);
-});
-router13.post("/shadow-sim/trade", (req, res) => {
-  const session = readSession();
-  if (!session || !session.active) {
-    res.status(400).json({ error: "Sim\xFClasyon aktif de\u011Fil. \xD6nce ba\u015Flat\u0131n." });
-    return;
-  }
-  const body = req.body;
-  if (!body.coin || !body.side || !body.price || !body.qty) {
-    res.status(400).json({ error: "coin, side, price, qty zorunlu" });
-    return;
-  }
-  const portfolio = readPortfolio();
-  const cost = body.price * body.qty;
-  const coin = body.coin.toUpperCase();
-  const now3 = /* @__PURE__ */ new Date();
-  const tradeMode = body.mode || "shadow";
-  if (body.side === "buy") {
-    if (portfolio.currentUsdt < cost) {
-      res.status(400).json({ error: "Yetersiz bakiye", currentUsdt: portfolio.currentUsdt, required: cost });
-      return;
-    }
-    portfolio.currentUsdt -= cost;
-    const existing = portfolio.positions[coin];
-    if (existing) {
-      const newTotalCost = existing.totalCost + cost;
-      const newQty = existing.qty + body.qty;
-      existing.avgEntry = newTotalCost / newQty;
-      existing.qty = newQty;
-      existing.totalCost = newTotalCost;
-      existing.buyCount += 1;
-    } else {
-      portfolio.positions[coin] = {
-        coin,
-        qty: body.qty,
-        avgEntry: body.price,
-        totalCost: cost,
-        buyCount: 1,
-        buyTimestamp: now3.toISOString(),
-        qualityScore: body.predictionAccuracy || 50,
-        entryReason: body.reason || "Sim\xFClasyon al\u0131m\u0131",
-        modelUsed: body.modelUsed || "MANUAL"
-      };
-    }
-  } else {
-    const pos = portfolio.positions[coin];
-    if (!pos || pos.qty <= 0) {
-      res.status(400).json({ error: "Sat\u0131lacak pozisyon yok", coin });
-      return;
-    }
-    const sellQty = Math.min(body.qty, pos.qty);
-    const proceeds = body.price * sellQty;
-    const costBasis = pos.avgEntry * sellQty;
-    const pnlUsdt = proceeds - costBasis;
-    const pnlPct = pnlUsdt / costBasis * 100;
-    portfolio.currentUsdt += proceeds;
-    portfolio.totalPnlUsdt += pnlUsdt;
-    portfolio.totalPnlPct = portfolio.totalPnlUsdt / portfolio.budget * 100;
-    if (pnlUsdt >= 0) portfolio.winCount += 1;
-    else portfolio.lossCount += 1;
-    portfolio.closedTrades += 1;
-    const holdTimeMs = pos.buyTimestamp ? now3.getTime() - new Date(pos.buyTimestamp).getTime() : 0;
-    const trade = {
-      id: generateId(),
-      ts: now3.toISOString(),
-      coin,
-      side: "sell",
-      price: body.price,
-      qty: sellQty,
-      cost: proceeds,
-      pnlUsdt,
-      pnlPct,
-      reason: body.reason || "Sim\xFClasyon sat\u0131\u015F\u0131",
-      entryReason: pos.entryReason,
-      modelUsed: pos.modelUsed || body.modelUsed,
-      predictionAccuracy: body.predictionAccuracy,
-      holdTimeMs,
-      mode: tradeMode
-    };
-    const trades2 = readTrades();
-    trades2.unshift(trade);
-    writeTrades(trades2.slice(0, 1e3));
-    pos.qty -= sellQty;
-    pos.totalCost -= costBasis;
-    if (pos.qty <= 1e-6) {
-      delete portfolio.positions[coin];
-    }
-  }
-  const positionValues = Object.values(portfolio.positions).reduce(
-    (sum3, p) => sum3 + p.qty * p.avgEntry,
-    0
-  );
-  portfolio.totalValue = portfolio.currentUsdt + positionValues;
-  portfolio.openPositions = Object.keys(portfolio.positions).length;
-  portfolio.updatedAt = now3.toISOString();
-  session.currentPortfolioValue = portfolio.totalValue;
-  session.totalReturnPct = (portfolio.totalValue - portfolio.budget) / portfolio.budget * 100;
-  writeSession(session);
-  writePortfolio(portfolio);
-  res.json({
-    ok: true,
-    portfolio,
-    trade: {
-      coin,
-      side: body.side,
-      price: body.price,
-      qty: body.qty,
-      cost,
-      mode: tradeMode
-    }
-  });
-});
-router13.post("/shadow-sim/reset", (_req, res) => {
-  const session = readSession();
-  const budget = session?.budget || 5e3;
-  const portfolio = createEmptyPortfolio(budget);
-  if (session) {
-    session.currentPortfolioValue = budget;
-    session.totalReturnPct = 0;
-    writeSession(session);
-  }
-  writePortfolio(portfolio);
-  writeTrades([]);
-  res.json({ ok: true, message: "Portf\xF6y s\u0131f\u0131rland\u0131", portfolio });
-});
-router13.get("/shadow-sim/analytics", (_req, res) => {
-  const trades2 = readTrades();
-  const portfolio = readPortfolio();
-  const totalTrades = trades2.length;
-  const winRate = totalTrades > 0 ? portfolio.winCount / totalTrades * 100 : 0;
-  const profitFactor = portfolio.lossCount > 0 ? Math.abs(trades2.filter((t) => (t.pnlUsdt || 0) >= 0).reduce((s, t) => s + (t.pnlUsdt || 0), 0)) / Math.abs(trades2.filter((t) => (t.pnlUsdt || 0) < 0).reduce((s, t) => s + (t.pnlUsdt || 0), 0)) : 0;
-  const avgHoldTime = totalTrades > 0 ? trades2.reduce((s, t) => s + (t.holdTimeMs || 0), 0) / totalTrades / 6e4 : 0;
-  const byCoin = {};
-  for (const t of trades2) {
-    if (!byCoin[t.coin]) byCoin[t.coin] = { trades: 0, pnl: 0, wins: 0 };
-    byCoin[t.coin].trades += 1;
-    byCoin[t.coin].pnl += t.pnlUsdt || 0;
-    if ((t.pnlUsdt || 0) >= 0) byCoin[t.coin].wins += 1;
-  }
-  res.json({
-    totalTrades,
-    winRate: Math.round(winRate * 100) / 100,
-    totalPnlUsdt: Math.round(portfolio.totalPnlUsdt * 100) / 100,
-    totalPnlPct: Math.round(portfolio.totalPnlPct * 100) / 100,
-    profitFactor: Math.round(profitFactor * 100) / 100,
-    expectancyUsdt: totalTrades > 0 ? Math.round(portfolio.totalPnlUsdt / totalTrades * 100) / 100 : 0,
-    avgHoldTimeMin: Math.round(avgHoldTime * 100) / 100,
-    byCoin,
-    recentTrades: trades2.slice(0, 20),
-    portfolio
-  });
-});
-var shadow_sim_default = router13;
-
 // src/routes/index.ts
-var __dirname3 = path3.dirname(fileURLToPath42(import.meta.url));
-var publicDir = path3.join(__dirname3, "..", "public");
-var dataDir = path3.join(__dirname3, "..", "data");
-var router14 = (0, import_express14.Router)();
-router14.use(health_default);
-router14.use(trading_default);
-router14.use(autotrade_default);
-router14.use(performance_default);
-router14.use(smoke_test_default);
-router14.use(simple_bot_default);
-router14.use(stats_default);
-router14.use(strategy_default);
-router14.use(admin_default);
-router14.use(rmse_tune_default);
-router14.use(system_default);
-router14.use(nie_default);
-router14.use(shadow_sim_default);
-router14.get("/server-ip", async (req, res) => {
+var __dirname3 = path2.dirname(fileURLToPath25(import.meta.url));
+var publicDir = path2.join(__dirname3, "..", "public");
+var dataDir = path2.join(__dirname3, "..", "data");
+var router13 = (0, import_express13.Router)();
+router13.use(health_default);
+router13.use(trading_default);
+router13.use(autotrade_default);
+router13.use(performance_default);
+router13.use(smoke_test_default);
+router13.use(simple_bot_default);
+router13.use(stats_default);
+router13.use(strategy_default);
+router13.use(admin_default);
+router13.use(rmse_tune_default);
+router13.use(system_default);
+router13.use(nie_default);
+router13.get("/server-ip", async (req, res) => {
   try {
     const r = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(5e3) });
     const data2 = await r.json();
@@ -437148,55 +434115,55 @@ router14.get("/server-ip", async (req, res) => {
     res.status(500).json({ error: "Could not determine server IP" });
   }
 });
-router14.get("/version", (_req, res) => {
+router13.get("/version", (_req, res) => {
   try {
-    const snapshotFile = path3.join(dataDir, "source-snapshot.json");
-    const builtAt = existsSync25(snapshotFile) ? JSON.parse(readFileSync44(snapshotFile, "utf8"))["_builtAt"] ?? "bilinmiyor" : "bilinmiyor";
+    const snapshotFile = path2.join(dataDir, "source-snapshot.json");
+    const builtAt = existsSync9(snapshotFile) ? JSON.parse(readFileSync26(snapshotFile, "utf8"))["_builtAt"] ?? "bilinmiyor" : "bilinmiyor";
     res.json({ status: "ok", builtAt, uptime: Math.floor(process.uptime()) + "s", deployMarker: "DEPLOY_MARKER_20260601" });
   } catch {
     res.json({ status: "ok", builtAt: "okunamad\u0131", uptime: Math.floor(process.uptime()) + "s", deployMarker: "DEPLOY_MARKER_20260601" });
   }
 });
-router14.get("/download-bot", (_req, res) => {
-  res.download(path3.join(dataDir, "trading-bot.tar.gz"), "trading-bot.tar.gz");
+router13.get("/download-bot", (_req, res) => {
+  res.download(path2.join(dataDir, "trading-bot.tar.gz"), "trading-bot.tar.gz");
 });
-router14.get("/download-update", (_req, res) => {
-  res.download(path3.join(dataDir, "vps-update.tar.gz"), "vps-update.tar.gz");
+router13.get("/download-update", (_req, res) => {
+  res.download(path2.join(dataDir, "vps-update.tar.gz"), "vps-update.tar.gz");
 });
-router14.get("/checksum", (_req, res) => {
+router13.get("/checksum", (_req, res) => {
   try {
-    const hash4 = readFileSync44(path3.join(dataDir, "vps-update.sha256"), "utf8").trim();
+    const hash4 = readFileSync26(path2.join(dataDir, "vps-update.sha256"), "utf8").trim();
     res.json({ sha256: hash4 });
   } catch {
     res.status(404).json({ error: "Checksum not found" });
   }
 });
-router14.get("/restore", (_req, res) => {
+router13.get("/restore", (_req, res) => {
   try {
-    const script = readFileSync44(path3.join(publicDir, "restore.sh"), "utf8");
+    const script = readFileSync26(path2.join(publicDir, "restore.sh"), "utf8");
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.send(script);
   } catch {
     res.status(404).send("# restore.sh not found");
   }
 });
-router14.get("/setup-https", (_req, res) => {
+router13.get("/setup-https", (_req, res) => {
   try {
-    const script = readFileSync44(path3.join(publicDir, "setup-https.sh"), "utf8");
+    const script = readFileSync26(path2.join(publicDir, "setup-https.sh"), "utf8");
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.send(script);
   } catch {
     res.status(404).send("# setup-https.sh not found");
   }
 });
-router14.get("/code-context", (_req, res) => {
-  const snapshotFile = path3.join(dataDir, "source-snapshot.json");
-  if (!existsSync25(snapshotFile)) {
+router13.get("/code-context", (_req, res) => {
+  const snapshotFile = path2.join(dataDir, "source-snapshot.json");
+  if (!existsSync9(snapshotFile)) {
     res.status(404).json({ error: "Kaynak snapshot bulunamad\u0131 \u2014 \xF6nce build al\u0131n" });
     return;
   }
   try {
-    const snapshot = JSON.parse(readFileSync44(snapshotFile, "utf8"));
+    const snapshot = JSON.parse(readFileSync26(snapshotFile, "utf8"));
     const builtAt = snapshot["_builtAt"] ?? "bilinmiyor";
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     let output2 = `# KriptoBot \u2014 Kaynak Kod Snapshot
@@ -437231,7 +434198,7 @@ var COINGECKO_ID2 = {
   LINK: "chainlink",
   NEAR: "near"
 };
-router14.get("/klines", async (req, res) => {
+router13.get("/klines", async (req, res) => {
   const symbol = (typeof req.query["symbol"] === "string" ? req.query["symbol"] : "BTCUSDT").toUpperCase();
   const interval = typeof req.query["interval"] === "string" ? req.query["interval"] : "1h";
   const limit = Number(typeof req.query["limit"] === "string" ? req.query["limit"] : "24") || 24;
@@ -437282,7 +434249,550 @@ router14.get("/klines", async (req, res) => {
     res.status(500).json({ error: "klines fetch failed" });
   }
 });
-var routes_default = router14;
+var routes_default = router13;
+
+// src/routes/assistant.ts
+var import_express14 = __toESM(require_express2(), 1);
+import { readFileSync as readFileSync28, writeFileSync as writeFileSync24, readdirSync, statSync as statSync2, existsSync as existsSync10 } from "node:fs";
+import { join as join27, extname, relative } from "node:path";
+
+// src/lib/exec-async.ts
+import { exec as exec2 } from "node:child_process";
+function execAsync2(cmd, options = {}) {
+  return new Promise((resolve, reject) => {
+    exec2(cmd, { timeout: options.timeout ?? 3e4 }, (err2, stdout, stderr) => {
+      if (err2) reject(Object.assign(err2, { stdout, stderr }));
+      else resolve({ stdout, stderr });
+    });
+  });
+}
+
+// src/routes/assistant.ts
+init_orchestrator();
+init_market_overview();
+init_apex_engine();
+init_gazap_engine();
+init_ml_data_bridge();
+init_bot_health();
+
+// src/lib/assistant-memory.ts
+init_logger();
+import { readFileSync as readFileSync27, writeFileSync as writeFileSync23, mkdirSync as mkdirSync22 } from "node:fs";
+import { join as join26, dirname as dirname24 } from "node:path";
+import { fileURLToPath as fileURLToPath26 } from "node:url";
+import { randomUUID as randomUUID3 } from "node:crypto";
+var DATA_DIR22 = join26(dirname24(fileURLToPath26(import.meta.url)), "..", "data");
+var HIST_FILE = join26(DATA_DIR22, "assistant-history.json");
+var MAX_ENTRIES = 50;
+function ensureDir() {
+  mkdirSync22(DATA_DIR22, { recursive: true });
+}
+function loadMemory() {
+  try {
+    return JSON.parse(readFileSync27(HIST_FILE, "utf-8"));
+  } catch {
+    return [];
+  }
+}
+function saveMemory(entries) {
+  ensureDir();
+  try {
+    writeFileSync23(HIST_FILE, JSON.stringify(entries.slice(-MAX_ENTRIES), null, 2));
+  } catch (err2) {
+    logger.warn({ err: err2 }, "assistant-memory: kay\u0131t hatas\u0131");
+  }
+}
+function addConversation(messages) {
+  const userMsg = messages.find((m) => m.role === "user");
+  const title = userMsg ? userMsg.content.slice(0, 60) : "Konu\u015Fma";
+  const entry = {
+    id: randomUUID3(),
+    ts: Date.now(),
+    title,
+    messages
+  };
+  const all = loadMemory();
+  all.push(entry);
+  saveMemory(all);
+  return entry;
+}
+function getRecentConversations(limit = 10) {
+  return loadMemory().slice(-limit).reverse();
+}
+function clearMemory() {
+  saveMemory([]);
+}
+function getMemoryStats() {
+  const entries = loadMemory();
+  return {
+    total: entries.length,
+    oldest: entries[0]?.ts ?? null
+  };
+}
+
+// src/routes/assistant.ts
+init_system_maturity();
+init_logger();
+var router14 = (0, import_express14.Router)();
+var VPS_HOST2 = process.env["VPS_HOST"] ?? "82.165.180.44";
+var VPS_PASS = process.env["VPS_PASS"] ?? "";
+var SRC_DIR = join27(process.cwd(), "src");
+var PASS_FILE = join27(process.cwd(), "data", ".vps_session");
+var _sessionVpsPass = (() => {
+  try {
+    return existsSync10(PASS_FILE) ? readFileSync28(PASS_FILE, "utf-8").trim() : "";
+  } catch {
+    return "";
+  }
+})();
+function saveSessionPass(p) {
+  try {
+    writeFileSync24(PASS_FILE, p, { mode: 384 });
+  } catch {
+  }
+}
+var PROTECTED_PATTERNS = [
+  ".env",
+  "data/simple-bot-state.json",
+  "data/shadow-state.json",
+  "data/closed-trades.json",
+  "data/ml-training-data.jsonl",
+  "credentials",
+  "binance",
+  "api-key",
+  "secret"
+];
+function isProtected(path4) {
+  const lower = path4.toLowerCase();
+  return PROTECTED_PATTERNS.some((p) => lower.includes(p));
+}
+function readSourceFile(filePath) {
+  try {
+    if (isProtected(filePath)) return "[KORUNAN DOSYA \u2014 okunamaz]";
+    return readFileSync28(filePath, "utf-8");
+  } catch {
+    return "[Dosya okunamad\u0131]";
+  }
+}
+function listSourceFiles(dir, maxDepth = 3, depth = 0) {
+  if (depth > maxDepth) return [];
+  const files = [];
+  try {
+    for (const entry of readdirSync(dir)) {
+      const full = join27(dir, entry);
+      const stat = statSync2(full);
+      if (stat.isDirectory()) {
+        if (!["node_modules", ".git", "dist", "coverage"].includes(entry)) {
+          files.push(...listSourceFiles(full, maxDepth, depth + 1));
+        }
+      } else {
+        const ext = extname(entry);
+        if ([".ts", ".tsx", ".js", ".json", ".md"].includes(ext) && !isProtected(full)) {
+          files.push(full);
+        }
+      }
+    }
+  } catch {
+  }
+  return files;
+}
+function readFileWithLines(filePath, startLine, endLine) {
+  const content = readSourceFile(filePath);
+  if (content.startsWith("[")) return content;
+  const lines = content.split("\n");
+  const start = startLine ?? 1;
+  const end = endLine ?? lines.length;
+  return lines.slice(start - 1, end).map((l, i) => `${start + i}: ${l}`).join("\n");
+}
+function searchInFiles(pattern, dir) {
+  const results = [];
+  const files = listSourceFiles(dir);
+  const regex = new RegExp(pattern, "i");
+  for (const file of files) {
+    const content = readSourceFile(file);
+    if (content.startsWith("[")) continue;
+    const lines = content.split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      if (regex.test(lines[i])) {
+        results.push({ file: relative(SRC_DIR, file), line: i + 1, content: lines[i].trim() });
+      }
+    }
+    if (results.length >= 50) break;
+  }
+  return results;
+}
+var ALLOWED_COMMANDS = [
+  "pm2",
+  "curl",
+  "cat",
+  "ls",
+  "df",
+  "du",
+  "wc",
+  "tail",
+  "head",
+  "grep",
+  "find",
+  "python3",
+  "node",
+  "npm",
+  "tar",
+  "systemctl",
+  "ps",
+  "top",
+  "free",
+  "uptime",
+  "whoami",
+  "pwd",
+  "echo",
+  "ss"
+];
+function isCommandAllowed(cmd) {
+  const firstWord = cmd.trim().split(" ")[0]?.toLowerCase() ?? "";
+  return ALLOWED_COMMANDS.some((a) => firstWord.startsWith(a));
+}
+async function runVPSCommand(cmd, timeout2 = 3e4) {
+  const pass = _sessionVpsPass || VPS_PASS;
+  if (!pass) return '\u274C VPS \u015Fifresi yok \u2014 sohbette "vps ba\u011Flan: \u015E\u0130FRE" yaz';
+  if (!isCommandAllowed(cmd)) return `\u274C G\xFCvenlik: "${cmd.split(" ")[0]}" komutu izin listesinde de\u011Fil`;
+  try {
+    const { stdout, stderr } = await execAsync2(
+      `sshpass -p '${pass}' ssh -o StrictHostKeyChecking=no root@${VPS_HOST2} "${cmd.replace(/"/g, '\\"')}"`,
+      { timeout: timeout2 }
+    );
+    return (stdout + stderr).trim() || "\u2705 Tamamland\u0131 (\xE7\u0131kt\u0131 yok)";
+  } catch (err2) {
+    return `\u274C Hata: ${err2 instanceof Error ? err2.message : String(err2)}`;
+  }
+}
+function buildContext() {
+  const orch = getOrchestratorState();
+  const mkt = getActiveMarketContext();
+  const apex3 = getApexState();
+  const gazap = getGazapState("live");
+  const ml = getMLBridgeCache();
+  const mlStats = getMLStats();
+  const health = getBotHealth("live");
+  const maturity = computeMaturityStatus();
+  return {
+    regime: orch.lastDecision?.scenario ?? "SIDEWAYS",
+    breadthPct: Math.round(mkt?.breadthPct ?? getCachedBreadth()),
+    btcChange4h: mkt?.btcDrop4h?.toFixed(2) ?? "0",
+    allowNewEntries: orch.lastDecision?.allowNewEntries ?? false,
+    apexMode: apex3.lastDecision?.selectedMode ?? "\u2014",
+    apexConfidence: apex3.lastDecision?.confidence ?? 0,
+    apexActive: apex3.active,
+    gazapPhase: gazap?.phase ?? "stable",
+    gazapDrift: gazap?.driftScore ?? 0,
+    gazapCbTier: gazap?.cb?.tier ?? 0,
+    gazapTp1: gazap?.params?.tp1 ?? 0.25,
+    gazapSl: gazap?.params?.sl ?? 0.4,
+    healthOverall: health.overall,
+    healthSummary: health.summary,
+    blocking: health.checks.filter((c) => c.status === "blocking").map((c) => `${c.name}: ${c.reason}`),
+    mlTrades: ml.totalTrades,
+    mlRecords: mlStats.recordCount,
+    maturityLevel: maturity.level,
+    maturityName: maturity.levelName,
+    cleanTrades: maturity.cleanTradeCount
+  };
+}
+async function callClaude(userMessage, sessionHistory, extraContext = "") {
+  const apiKey = process.env["ANTHROPIC_API_KEY"];
+  if (!apiKey) return "\u26A0\uFE0F ANTHROPIC_API_KEY eksik.";
+  const ctx = buildContext();
+  const history = getRecentConversations(5);
+  const maturity = computeMaturityStatus();
+  const recentHistory = history.slice(0, 5).reverse().map((h) => {
+    const u = h.messages.find((m) => m.role === "user")?.content ?? "";
+    const a = h.messages.find((m) => m.role === "assistant")?.content ?? "";
+    return `K: ${u}
+A: ${a}`;
+  }).join("\n\n");
+  const system = `Sen KriptoBot'un AI asistan\u0131s\u0131n. TypeScript/Node.js trading bot sistemini tam olarak anl\u0131yorsun.
+
+G\xDCNCEL S\u0130STEM DURUMU:
+- Piyasa: ${ctx.regime}, Breadth: %${ctx.breadthPct}, BTC 4s: %${ctx.btcChange4h}
+- Al\u0131m izni: ${ctx.allowNewEntries ? "A\xC7IK" : "KAPALI"}
+- APEX: ${ctx.apexMode} (%${ctx.apexConfidence} g\xFCven), Aktif: ${ctx.apexActive}
+- GAZAP: ${ctx.gazapPhase}, Drift: ${ctx.gazapDrift}/100, CB: Tier${ctx.gazapCbTier}
+- Sa\u011Fl\u0131k: ${ctx.healthOverall} \u2014 ${ctx.healthSummary}
+- Engeller: ${ctx.blocking.join(", ") || "yok"}
+- ML: ${ctx.mlTrades} i\u015Flem, ${ctx.mlRecords} kay\u0131t
+- Olgunluk: Lv${maturity.level} ${maturity.levelName}, ${ctx.cleanTrades} temiz i\u015Flem
+
+${extraContext ? `DOSYA/KOD \u0130\xC7ER\u0130\u011E\u0130:
+${extraContext}
+` : ""}
+${recentHistory ? `\xD6NCEK\u0130 KONU\u015EMALAR:
+${recentHistory}
+` : ""}
+
+YETENEKLER\u0130N:
+1. Kod analizi \u2014 hata, eksik import, mant\u0131k sorunu bul
+2. Sistem analizi \u2014 neden \xE7al\u0131\u015Fm\u0131yor, ne eksik
+3. VPS komutlar\u0131 \u2014 pm2, curl, log okuma \xF6ner
+4. Deploy rehberli\u011Fi \u2014 ad\u0131m ad\u0131m a\xE7\u0131kla
+5. G\xFCvenlik analizi \u2014 a\xE7\u0131k port, auth eksikli\u011Fi
+
+KURALLAR:
+- T\xFCrk\xE7e, k\u0131sa ve net
+- Kod hatas\u0131 bulunca sat\u0131r numaras\u0131 ver
+- VPS komutu \xF6nerirken backtick i\xE7inde yaz
+- Emin de\u011Filsen "\u015Funu kontrol et" de
+- Kritik dosyalara (.env, state) dokunma \xF6nerme
+
+\xD6ZEL KOMUTLAR (kullan\u0131c\u0131 yazabilir):
+deploy et, restart, log g\xF6ster, ml e\u011Fit, drift s\u0131f\u0131rla,
+shadow ba\u015Flat/durdur, durum, bakiye,
+"[dosya ad\u0131] analiz et", "[pattern] ara", "t\xFCm dosyalar\u0131 listele"
+
+\u0130NTERAKT\u0130F BUTON FORMAT (\xD6NEML\u0130):
+Yan\u0131t\u0131nda t\u0131klanabilir aksiyon butonu g\xF6stermek istedi\u011Finde \u015Fu s\xF6zdizimini kullan:
+  [BTN:Buton Etiketi:komut metni]
+\xD6rnek: [BTN:Drift S\u0131f\u0131rla:drift s\u0131f\u0131rla] veya [BTN:Log G\xF6ster:log g\xF6ster]
+Bu format otomatik olarak t\u0131klanabilir bir chip'e d\xF6n\xFC\u015F\xFCr.
+Maksimum 3 buton \xF6ner, sadece ger\xE7ekten yararl\u0131 aksiyonlar i\xE7in.`;
+  try {
+    const messages = [
+      ...sessionHistory.slice(-6).filter((m) => m.role === "user" || m.role === "assistant").map((m) => ({ role: m.role, content: m.content })),
+      { role: "user", content: userMessage }
+    ];
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01"
+      },
+      body: JSON.stringify({
+        model: "claude-haiku-4-5-20251001",
+        max_tokens: 1e3,
+        system,
+        messages
+      }),
+      signal: AbortSignal.timeout(2e4)
+    });
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => "");
+      logger.warn({ status: res.status, body: errBody.slice(0, 200) }, "assistant: Claude API hata");
+      return `\u274C AI servisi hata (${res.status}). Tekrar dene.`;
+    }
+    const data2 = await res.json();
+    return data2.content.filter((c) => c.type === "text").map((c) => c.text).join("\n");
+  } catch {
+    return "\u274C Ba\u011Flant\u0131 hatas\u0131. Tekrar dene.";
+  }
+}
+async function processMessage(message, sessionHistory) {
+  const m = message.toLowerCase().trim();
+  if (m.includes("deploy et") || m === "deploy") {
+    try {
+      await fetch("http://localhost:8080/api/admin/deploy", { method: "POST" });
+      return { response: "\u{1F680} Deploy ba\u015Flat\u0131ld\u0131! Build + upload + pm2 restart \xE7al\u0131\u015F\u0131yor.\n~2-3 dakika s\xFCrer.", command: "deploy" };
+    } catch {
+      return { response: "\u274C Deploy ba\u015Flat\u0131lamad\u0131.", command: "deploy" };
+    }
+  }
+  if (m === "restart" || m.includes("yeniden ba\u015Flat")) {
+    const result = await runVPSCommand("pm2 restart api-server && sleep 2 && pm2 list | grep api-server");
+    return { response: `\u{1F504} Restart:
+\`\`\`
+${result}
+\`\`\``, command: "restart" };
+  }
+  if (m.includes("log") || m.includes("hata g\xF6ster")) {
+    const result = await runVPSCommand("pm2 logs api-server --lines 20 --nostream 2>&1 | tail -25");
+    return { response: `\u{1F4CB} Loglar:
+\`\`\`
+${result}
+\`\`\``, command: "log" };
+  }
+  if (m.includes("ml e\u011Fit") || m.includes("model e\u011Fit")) {
+    const result = await runVPSCommand("cd /root/artifacts/ml-service && python3 ml-trainer.py 2>&1 | tail -15", 6e4);
+    return { response: `\u{1F916} ML e\u011Fitim:
+\`\`\`
+${result}
+\`\`\``, command: "ml_train" };
+  }
+  if (m.includes("drift s\u0131f\u0131rla") || m.includes("g\xF6zlem modundan \xE7\u0131k")) {
+    resetGazapDrift("both");
+    return { response: "\u26A1 Drift s\u0131f\u0131rland\u0131! Bot tekrar i\u015Flem yapabilir.", command: "drift_reset" };
+  }
+  if (m.includes("shadow ba\u015Flat")) {
+    await fetch("http://localhost:8080/api/shadow-bot/start", { method: "POST" }).catch(() => {
+    });
+    return { response: "\u{1F47B} Shadow bot ba\u015Flat\u0131ld\u0131!", command: "shadow_start" };
+  }
+  if (m.includes("shadow durdur")) {
+    await fetch("http://localhost:8080/api/shadow-bot/stop", { method: "POST" }).catch(() => {
+    });
+    return { response: "\u23F9\uFE0F Shadow bot durduruldu.", command: "shadow_stop" };
+  }
+  if (m === "durum" || m === "status" || m.includes("sistem durumu")) {
+    const ctx = buildContext();
+    const maturity = computeMaturityStatus();
+    const response = `\u{1F4CA} **Sistem Durumu**
+
+**Piyasa:** ${ctx.regime} \xB7 Breadth %${ctx.breadthPct} \xB7 BTC 4s: %${ctx.btcChange4h}
+**Al\u0131m:** ${ctx.allowNewEntries ? "\u2705 A\xE7\u0131k" : "\u274C Engelli"}
+**APEX:** ${ctx.apexMode} (%${ctx.apexConfidence}) \xB7 ${ctx.apexActive ? "Aktif" : "Pasif"}
+**GAZAP:** ${ctx.gazapPhase} \xB7 Drift ${ctx.gazapDrift}/100 \xB7 Tier${ctx.gazapCbTier}
+**Sa\u011Fl\u0131k:** ${ctx.healthOverall} \u2014 ${ctx.healthSummary}
+**ML:** ${ctx.mlTrades} i\u015Flem \xB7 ${ctx.mlRecords} kay\u0131t
+**Olgunluk:** ${maturity.levelEmoji} Lv${maturity.level} ${maturity.levelName}
+${ctx.blocking.length > 0 ? `
+\u26A0\uFE0F **Engel:** ${ctx.blocking.join(", ")}` : "\n\u2705 Engel yok"}`;
+    return { response, command: "status" };
+  }
+  if (m === "bakiye" || m.includes("balance") || m.includes("portf\xF6y")) {
+    const r = await fetch("http://localhost:8080/api/simple-bot/balance").catch(() => null);
+    if (!r) return { response: "\u274C Bakiye al\u0131namad\u0131.", command: "balance" };
+    const data2 = await r.json();
+    return { response: `\u{1F4B0} USDT: $${data2.totalUsdt?.toFixed(2) ?? "?"} \xB7 A\xE7\u0131k pozisyon: ${data2.openPositions ?? 0}`, command: "balance" };
+  }
+  const fileMatch = message.match(/([a-zA-Z0-9_\-/.]+\.(ts|tsx|js|json|md))\s*(analiz|oku|incele|kontrol)/i);
+  if (fileMatch) {
+    const fileName = fileMatch[1];
+    const files = listSourceFiles(SRC_DIR);
+    const found = files.find((f2) => f2.endsWith(fileName) || f2.includes(fileName));
+    if (found) {
+      const content = readFileWithLines(found);
+      const truncated = content.slice(0, 8e3);
+      const extraCtx = `Dosya: ${relative(SRC_DIR, found)}
+\`\`\`typescript
+${truncated}
+\`\`\``;
+      const aiResponse2 = await callClaude(message, sessionHistory, extraCtx);
+      return { response: aiResponse2, command: "file_analyze" };
+    }
+    return { response: `\u274C "${fileName}" bulunamad\u0131. "t\xFCm dosyalar\u0131 listele" ile kontrol et.`, command: "file_not_found" };
+  }
+  const searchMatch = message.match(/["']([^"']+)["']\s*ara/i) ?? message.match(/(\w+)\s+ara\s*$/i);
+  if (searchMatch) {
+    const pattern = searchMatch[1];
+    const results = searchInFiles(pattern, SRC_DIR);
+    if (results.length === 0) {
+      return { response: `"${pattern}" hi\xE7bir dosyada bulunamad\u0131.`, command: "search" };
+    }
+    const summary = results.slice(0, 20).map((r) => `${r.file}:${r.line} \u2014 ${r.content}`).join("\n");
+    return { response: `\u{1F50D} "${pattern}" i\xE7in ${results.length} sonu\xE7:
+\`\`\`
+${summary}
+\`\`\``, command: "search" };
+  }
+  if (m.includes("dosyalar\u0131 listele") || m.includes("dosya listesi")) {
+    const files = listSourceFiles(SRC_DIR);
+    const listing = files.map((f2) => relative(SRC_DIR, f2)).join("\n");
+    return { response: `\u{1F4C1} Kaynak dosyalar (${files.length}):
+\`\`\`
+${listing}
+\`\`\``, command: "list_files" };
+  }
+  const vpsConnIntent = /^(?:vps|ssh)(?:'?e)?\s+bağlan\s*$/i.test(message.trim()) || /^(?:vps|ssh)\s+(?:e\s+)?bağlan\s*$/i.test(message.trim());
+  if (vpsConnIntent) {
+    const test = await runVPSCommand("echo ba\u011Flant\u0131_ok", 8e3);
+    if (test.includes("ba\u011Flant\u0131_ok")) {
+      return { response: `\u2705 VPS ba\u011Flant\u0131s\u0131 zaten aktif (${VPS_HOST2}). \`vps: pm2 list\` ile komut \xE7al\u0131\u015Ft\u0131rabilirsin.`, command: "vps_connect" };
+    }
+    return { response: `\u{1F510} VPS \u015Fifresi gerekiyor.
+
+\u015Eifre ile ba\u011Flanmak i\xE7in yaz:
+\`vps ba\u011Flan: \u015EIFRENIZ\``, command: "vps_needs_pass" };
+  }
+  const vpsConnMatch = message.match(/^(?:vps|ssh)(?:'?e)?\s+bağlan[:\s]+(.+)$/i);
+  if (vpsConnMatch) {
+    const pass = vpsConnMatch[1].trim();
+    _sessionVpsPass = pass;
+    const test = await runVPSCommand("echo ba\u011Flant\u0131_ok", 1e4);
+    if (test.includes("ba\u011Flant\u0131_ok")) {
+      saveSessionPass(pass);
+      return { response: `\u2705 VPS ba\u011Flant\u0131s\u0131 kuruldu (${VPS_HOST2}). Art\u0131k \`vps: pm2 list\` gibi komutlar \xE7al\u0131\u015F\u0131r.`, command: "vps_connect" };
+    }
+    _sessionVpsPass = "";
+    saveSessionPass("");
+    return { response: `\u274C VPS ba\u011Flanamad\u0131: ${test}
+\u015Eifreyi kontrol edip tekrar dene: "vps ba\u011Flan: \u015E\u0130FRE"`, command: "vps_connect" };
+  }
+  const vpsMatch = message.match(/^(?:vps|terminal|komut)\s*:\s*(.+)$/i);
+  if (vpsMatch) {
+    const cmd = vpsMatch[1].trim();
+    const result = await runVPSCommand(cmd);
+    return { response: `\u{1F4BB} \`${cmd}\`:
+\`\`\`
+${result}
+\`\`\``, command: "vps_cmd" };
+  }
+  let extraContext = "";
+  if (m.includes("neden") || m.includes("hata") || m.includes("\xE7al\u0131\u015Fm\u0131yor") || m.includes("sorun")) {
+    const health = getBotHealth("live");
+    const logResult = await runVPSCommand("pm2 logs api-server --lines 10 --nostream 2>&1 | tail -12").catch(() => "");
+    extraContext = `Bot sa\u011Fl\u0131k: ${JSON.stringify(health.checks.map((c) => ({ name: c.name, status: c.status, reason: c.reason })), null, 2)}
+
+Son loglar:
+${logResult}`;
+  }
+  if (m.includes("ml") || m.includes("\xF6\u011Fren") || m.includes("veri")) {
+    const mlStats = getMLStats();
+    const mlCache = getMLBridgeCache();
+    extraContext += `
+ML istatistik: ${JSON.stringify({ recordCount: mlStats.recordCount, totalTrades: mlCache.totalTrades, bannedCombos: mlCache.bannedCombos?.length }, null, 2)}`;
+  }
+  if (m.includes("g\xFCvenlik") || m.includes("sald\u0131r\u0131") || m.includes("a\xE7\u0131k")) {
+    const portResult = await runVPSCommand("ss -tlnp | grep -E '8080|8090|22|80|443'").catch(() => "");
+    extraContext += `
+A\xE7\u0131k portlar:
+${portResult}`;
+  }
+  const aiResponse = await callClaude(message, sessionHistory, extraContext);
+  return { response: aiResponse, command: "chat" };
+}
+router14.get("/context", (_req, res) => {
+  try {
+    res.json({ ...buildContext(), maturity: computeMaturityStatus(), memory: getMemoryStats() });
+  } catch (err2) {
+    res.status(500).json({ error: String(err2) });
+  }
+});
+router14.get("/history", (_req, res) => {
+  res.json({ conversations: getRecentConversations(20), stats: getMemoryStats() });
+});
+router14.delete("/history", (_req, res) => {
+  clearMemory();
+  res.json({ ok: true });
+});
+router14.post("/chat", async (req, res) => {
+  const { message, sessionHistory = [] } = req.body;
+  if (!message?.trim()) return res.status(400).json({ error: "Mesaj bo\u015F" });
+  const { response, command } = await processMessage(message, sessionHistory);
+  const ctx = buildContext();
+  addConversation([
+    { role: "user", content: message },
+    { role: "assistant", content: response }
+  ]);
+  return res.json({ response, command, context: ctx });
+});
+router14.get("/files", (_req, res) => {
+  try {
+    const files = listSourceFiles(SRC_DIR).map((f2) => relative(SRC_DIR, f2));
+    res.json({ files, count: files.length });
+  } catch (err2) {
+    res.status(500).json({ error: String(err2) });
+  }
+});
+router14.get("/file", (req, res) => {
+  try {
+    const { path: filePath, start, end } = req.query;
+    if (!filePath) return res.status(400).json({ error: "path gerekli" });
+    const full = join27(SRC_DIR, filePath);
+    if (!existsSync10(full)) return res.status(404).json({ error: "Dosya bulunamad\u0131" });
+    const content = readFileWithLines(full, start ? parseInt(start) : void 0, end ? parseInt(end) : void 0);
+    return res.json({ content, path: filePath });
+  } catch (err2) {
+    return res.status(500).json({ error: String(err2) });
+  }
+});
+var assistant_default = router14;
 
 // src/app.ts
 init_logger();
@@ -437293,18 +434803,13 @@ init_ml_data_bridge();
 init_shadow_coin_advisor();
 init_rmse_engine();
 init_autotrade_engine();
-init_shadow_engine();
 init_simple_bot();
 init_narrative_engine();
 init_news_collector();
-init_market_calendar();
-init_shadow_test_mode();
 init_hil_engine();
 init_nie_engine();
-init_market_overview();
 init_notifier();
 init_strategy_performance();
-init_autotrade_engine();
 var SCANNER_PATHS = [
   "/wp-",
   "/phpinfo",
@@ -437393,6 +434898,7 @@ app.use(apiPrefixes, apiLimiter);
 app.use(["/api/autotrade/dca", "/trading-dashboard/api/autotrade/dca"], strictLimiter);
 app.use(["/api/autotrade/status", "/trading-dashboard/api/autotrade/status"], strictLimiter);
 app.use(apiPrefixes, routes_default);
+app.use(["/api/assistant", "/trading-dashboard/api/assistant"], assistant_default);
 async function sendDailyReport() {
   try {
     const perf = getAllPerformance();
@@ -437442,70 +434948,25 @@ initNIE();
 initNarrativeEngine();
 startNewsCollector();
 initHIL();
-void getMarketOverview().catch(() => {
-});
-setTimeout(() => {
-  void getMarketOverview().catch(() => {
-  });
-}, 9e4);
 logger.info("Narrative v4 engine started (30min collection cycle)");
 startAutoTuning();
 logger.info("Auto-tuning engine scheduled (runs every 24h)");
-scanMarketCalendar();
-setInterval(() => scanMarketCalendar(), 30 * 6e4);
-logger.info("Market calendar scanner started (30min interval)");
 startRMSE3();
 logger.info("RMSE 3.0 engine started (6 personalities, 15min tick)");
 startOrchestrator();
 startShadowCoinAdvisor();
-cleanupV3Legacy();
-startDynamicMarketUpdater();
-registerModule("orchestrator", async () => {
-  const st = getOrchestratorState();
-  return { ok: st.lastDecision !== null || true, message: `scenario: ${st.lastDecision?.scenario ?? "NONE"}` };
-});
-registerModule("shadow-engine", async () => {
-  const { isShadowEngineActive: isActive } = await Promise.resolve().then(() => (init_shadow_engine(), shadow_engine_exports));
-  return { ok: true, message: isActive() ? "aktif" : "pasif" };
-});
-registerModule("hil", async () => {
-  const { getHILState: getHILState2 } = await Promise.resolve().then(() => (init_hil_engine(), hil_engine_exports));
-  const st = getHILState2();
-  return { ok: (st.totalRecords ?? 0) > 0, message: `phase: ${st.phase} | records: ${st.totalRecords}` };
-});
-registerModule("ml-bridge", async () => {
-  const { getMLBridgeCache: getMLBridgeCache2 } = await Promise.resolve().then(() => (init_ml_data_bridge(), ml_data_bridge_exports));
-  const c = getMLBridgeCache2();
-  return { ok: (c.totalTrades ?? 0) >= 0, message: `trades: ${c.totalTrades}` };
-});
-startSystemHealthMonitor();
 if (getApexState().active) {
   startApexEngine();
   logger.info("APEX engine resumed from saved state");
 }
 startGazap();
 logger.info("GAZAP engine started");
-startOracle();
-logger.info("Oracle Controller V5 started");
 startMLBridge();
 logger.info("ML Bridge started");
 setTimeout(() => {
   logger.info("Startup: shadow scan loop kontrol ediliyor");
-  if (isShadowTestMode()) {
-    setShadowOrchestratorEnabled(true);
-    logger.info("Startup: Shadow Test Mode aktif \u2014 orchestrator shadow etkinle\u015Ftirildi");
-  }
-  if (!isShadowEngineActive()) {
-    startShadowEngine(5e3);
-    logger.info("Startup: Core Shadow Engine ba\u015Flat\u0131ld\u0131 (5000 USDT sanal)");
-  }
   activateShadowScan();
 }, 8e3);
-setInterval(() => {
-  if (!isShadowEngineActive()) {
-    resumeShadowEngine();
-  }
-}, 5 * 6e4);
 registerChaosTimeoutCallback(async () => {
   await Promise.allSettled([
     emergencyCloseAll(),
@@ -437513,8 +434974,8 @@ registerChaosTimeoutCallback(async () => {
   ]);
   logger.warn("CHAOS timeout callback: t\xFCm pozisyonlar kapat\u0131ld\u0131");
 });
-var __dirname4 = path4.dirname(fileURLToPath43(import.meta.url));
-var dashboardDist = path4.join(__dirname4, "..", "public");
+var __dirname4 = path3.dirname(fileURLToPath27(import.meta.url));
+var dashboardDist = path3.join(__dirname4, "..", "public");
 app.get("/", (_req, res) => {
   res.redirect(302, "/trading-dashboard/");
 });
@@ -437522,7 +434983,7 @@ app.get(["/trading-dashboard/", "/trading-dashboard/index.html"], (_req, res) =>
   res.set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.set("Pragma", "no-cache");
   res.set("Expires", "0");
-  res.sendFile(path4.join(dashboardDist, "index.html"));
+  res.sendFile(path3.join(dashboardDist, "index.html"));
 });
 app.use("/trading-dashboard", import_express15.default.static(dashboardDist, {
   maxAge: "1y",
@@ -437532,7 +434993,7 @@ app.use("/trading-dashboard", import_express15.default.static(dashboardDist, {
 app.get("/trading-dashboard/{*splat}", (_req, res) => {
   res.set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.set("Pragma", "no-cache");
-  res.sendFile(path4.join(dashboardDist, "index.html"));
+  res.sendFile(path3.join(dashboardDist, "index.html"));
 });
 app.use((err2, _req, res, _next) => {
   if (err2 instanceof URIError) {
@@ -437554,14 +435015,14 @@ init_autotrade_engine();
 init_notifier();
 init_caution_approval();
 import { Bot, InlineKeyboard } from "grammy";
-import { readFileSync as readFileSync45, writeFileSync as writeFileSync41, mkdirSync as mkdirSync40 } from "fs";
-import { join as join43, dirname as dirname41 } from "path";
-import { fileURLToPath as fileURLToPath44 } from "url";
-var DATA_DIR40 = join43(dirname41(fileURLToPath44(import.meta.url)), "..", "data");
-var CHATS_FILE = join43(DATA_DIR40, "telegram-chats.json");
+import { readFileSync as readFileSync29, writeFileSync as writeFileSync25, mkdirSync as mkdirSync23 } from "fs";
+import { join as join28, dirname as dirname25 } from "path";
+import { fileURLToPath as fileURLToPath28 } from "url";
+var DATA_DIR23 = join28(dirname25(fileURLToPath28(import.meta.url)), "..", "data");
+var CHATS_FILE = join28(DATA_DIR23, "telegram-chats.json");
 function loadChatIds() {
   try {
-    const raw = JSON.parse(readFileSync45(CHATS_FILE, "utf8"));
+    const raw = JSON.parse(readFileSync29(CHATS_FILE, "utf8"));
     return new Set(Array.isArray(raw) ? raw : []);
   } catch {
     return /* @__PURE__ */ new Set();
@@ -437569,8 +435030,8 @@ function loadChatIds() {
 }
 function saveChatIds(ids) {
   try {
-    mkdirSync40(DATA_DIR40, { recursive: true });
-    writeFileSync41(CHATS_FILE, JSON.stringify([...ids], null, 2));
+    mkdirSync23(DATA_DIR23, { recursive: true });
+    writeFileSync25(CHATS_FILE, JSON.stringify([...ids], null, 2));
   } catch {
   }
 }
@@ -437938,12 +435399,12 @@ Bir sonraki sinyal geldi\u011Finde tekrar sorulacak.`;
 // src/lib/ip-monitor.ts
 init_logger();
 init_notifier();
-import { readFileSync as readFileSync46, writeFileSync as writeFileSync42, mkdirSync as mkdirSync41 } from "fs";
-import { join as join44, dirname as dirname42 } from "path";
-import { fileURLToPath as fileURLToPath45 } from "url";
-var CHECK_INTERVAL_MS3 = 5 * 6e4;
-var DATA_DIR41 = join44(dirname42(fileURLToPath45(import.meta.url)), "..", "data");
-var IP_FILE = join44(DATA_DIR41, "last-ip.txt");
+import { readFileSync as readFileSync30, writeFileSync as writeFileSync26, mkdirSync as mkdirSync24 } from "fs";
+import { join as join29, dirname as dirname26 } from "path";
+import { fileURLToPath as fileURLToPath29 } from "url";
+var CHECK_INTERVAL_MS2 = 5 * 6e4;
+var DATA_DIR24 = join29(dirname26(fileURLToPath29(import.meta.url)), "..", "data");
+var IP_FILE = join29(DATA_DIR24, "last-ip.txt");
 var IP_SOURCES = [
   "https://api.ipify.org?format=json",
   "https://ifconfig.me/ip",
@@ -437970,15 +435431,15 @@ async function fetchPublicIp() {
 }
 function loadStoredIp() {
   try {
-    return readFileSync46(IP_FILE, "utf8").trim() || null;
+    return readFileSync30(IP_FILE, "utf8").trim() || null;
   } catch {
     return null;
   }
 }
 function saveIp(ip) {
   try {
-    mkdirSync41(DATA_DIR41, { recursive: true });
-    writeFileSync42(IP_FILE, ip);
+    mkdirSync24(DATA_DIR24, { recursive: true });
+    writeFileSync26(IP_FILE, ip);
   } catch (err2) {
     logger.warn({ err: err2 }, "Could not save IP to disk");
   }
@@ -438012,12 +435473,12 @@ function startIpMonitor() {
   void check();
   setInterval(() => {
     void check();
-  }, CHECK_INTERVAL_MS3);
-  logger.info({ intervalMs: CHECK_INTERVAL_MS3 }, "IP monitor started");
+  }, CHECK_INTERVAL_MS2);
+  logger.info({ intervalMs: CHECK_INTERVAL_MS2 }, "IP monitor started");
 }
 
 // ../../node_modules/.pnpm/socket.io@4.8.3/node_modules/socket.io/wrapper.mjs
-var import_dist = __toESM(require_dist3(), 1);
+var import_dist = __toESM(require_dist4(), 1);
 var { Server, Namespace, Socket: Socket2 } = import_dist.default;
 
 // src/lib/ssh-terminal.ts
@@ -438154,8 +435615,8 @@ var keyPath = process.env["SSL_KEY"];
 var httpsPort = Number(process.env["HTTPS_PORT"] ?? 443);
 if (certPath && keyPath) {
   try {
-    const cert = readFileSync47(certPath);
-    const key = readFileSync47(keyPath);
+    const cert = readFileSync31(certPath);
+    const key = readFileSync31(keyPath);
     https2.createServer({ cert, key }, app_default).listen(httpsPort, (err2) => {
       if (err2) {
         logger.error({ err: err2 }, "Error starting HTTPS server");

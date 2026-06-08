@@ -14,7 +14,7 @@
   "autoPausedCoins": [],
   "boostMode": false,
   "cooldownSec": 300,
-  "profitPool": -22.35,
+  "profitPool": -24.35,
   "circuitBreaker": {
     "enabled": false,
     "drawdownPct": 10,
@@ -27,7 +27,7 @@
   "spreadCheckEnabled": true,
   "marketCrashProtection": true,
   "dailyBuyCount": 0,
-  "dailyBuyDate": "2026-06-08",
+  "dailyBuyDate": "2026-06-09",
   "lotMode": "auto",
   "manualLotUsdt": 50,
   "coinTp1Enabled": false,
@@ -126,7 +126,7 @@
     "DOGE",
     "ETH"
   ],
-  "lastDustConvertAt": 1780904022357,
+  "lastDustConvertAt": 1780959801496,
   "dynamicSlotEnabled": true,
   "phasingOutCoins": [],
   "pendingSwapCoin": null,
@@ -167,8 +167,8 @@
       }
     },
     "BNB": {
-      "lastBuyPrice": 0,
-      "lastSellAt": 1780904037586,
+      "lastBuyPrice": 587.72,
+      "lastSellAt": 1780923218328,
       "position": {
         "qty": 0,
         "avgEntry": 0,
@@ -178,8 +178,8 @@
       }
     },
     "DOGE": {
-      "lastBuyPrice": 0.09047,
-      "lastSellAt": 1780532972985,
+      "lastBuyPrice": 0.08623,
+      "lastSellAt": 1780923220412,
       "position": {
         "qty": 0,
         "avgEntry": 0,

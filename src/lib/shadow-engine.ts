@@ -511,6 +511,30 @@ export function shadowEngineEvaluate(
 
 // ── Kontrol ───────────────────────────────────────────────────────────────────
 
+
+// Shadow Independent Loop
+const SHADOW_TICK_MS = 2 * 60_000;
+let _shadowLoopHandle: NodeJS.Timeout | null = null;
+
+function computeShadowSlots(c: number): { slots: number; amountPerSlot: number } {
+  const s = c < 100 ? 2 : c < 200 ? 3 : c < 500 ? 5 : c < 1000 ? 8 : 10;
+  return { slots: s, amountPerSlot: (c * 0.80) / Math.max(1, s) };
+}
+
+async function runIndependentShadowTick(): Promise<void> {
+  if (!se.active) return;
+  try {
+    checkShadowEngineExits();
+    const { scanActiveMarkets } = await import("./strategy-engine.js");
+    const sigs = await scanActiveMarkets();
+    const pm: Record<string, number> = {};
+    for (const s of sigs) { const c = s.symbol.split("/")[0] ?? s.symbol; if (s.currentPrice > 0) pm[c] = s.currentPrice; }
+    updateShadowEnginePrices(pm);
+    const { slots, amountPerSlot } = computeShadowSlots(getShadowEngineTotalValue());
+    shadowEngineEvaluate(sigs, { maxPositions: slots, amountUsdt: amountPerSlot, minQuality: 48 });
+  } catch (err) { logger.warn({ err }, "Shadow independent tick error"); }
+}
+
 export function startShadowEngine(initialUsdt: number): void {
   se.initialUsdt  = Math.max(10, initialUsdt);
   se.usdt         = se.initialUsdt;
@@ -524,10 +548,16 @@ export function startShadowEngine(initialUsdt: number): void {
   logger.info({ initialUsdt: se.initialUsdt, holdingCoins: se.holdingCoins }, "shadow-engine: started");
   persist();
 }
+  if (!_shadowLoopHandle) {
+    _shadowLoopHandle = setInterval(() => { void runIndependentShadowTick(); }, SHADOW_TICK_MS);
+    void runIndependentShadowTick();
+    logger.info({ intervalMs: SHADOW_TICK_MS }, "Shadow independent loop started");
+  }
 
 export function stopShadowEngine(): void {
   se.active = false;
   se.status = "Durduruldu";
+  if (_shadowLoopHandle) { clearInterval(_shadowLoopHandle); _shadowLoopHandle = null; }
   persist();
 }
 

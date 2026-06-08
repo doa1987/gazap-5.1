@@ -25,7 +25,7 @@ import {
 import { recordExecuted, recordRejected, resolveMissedOpportunities, addCapturedWinPnl, type MovData } from "./utilization-tracker";
 import {
   shadowEngineBuy, shadowEngineSell, shadowEnginePartialSell,
-  updateShadowEnginePrices, checkShadowEngineExits, isShadowEngineActive,
+  updateShadowEnginePrices, checkShadowEngineExits, isShadowEngineActive, getShadowEngineRawState,
   shadowEngineEvaluate, getShadowEngineTotalValue, getShadowAvgEntry,
   startShadowEngine as startRealShadowEngine,
   stopShadowEngine  as stopRealShadowEngine,
@@ -38,6 +38,7 @@ import { getOrchestratorState, getChaosInfo, getShadowChaosAllow, getLiveChaosAl
 import { getRsTopN, getMinQuality } from "./strategy-selector.js";
 import { getEffectiveLiveMode, getEffectiveShadowMode } from "./strategy-mode.js";
 import { isBuyAllowed, acquireCoinMutex, releaseCoinMutex } from "./trading-lock.js";
+import { getCoinScore, isComboBanned } from "./ml-data-bridge.js";
 
 const CHECK_INTERVAL_MS   = 2 * 60_000;
 const THRESHOLD_INTERVAL_MS = 60_000;
@@ -177,8 +178,11 @@ export const MODE_FILTER_DEFAULTS: Record<string, ShadowFilters> = {
   SAFE:         { regime:{enabled:true},  volatility:{enabled:true},  quality:{enabled:true,value:65},  cooldown:{enabled:true},  breadth:{enabled:true},  correlation:{enabled:true},  exposure:{enabled:true},  rsi:{enabled:true,value:55},  volume:{enabled:true},  maxPositions:{enabled:true,value:1}  },
 };
 
-const MAX_OPEN_POSITIONS      = 3;    // max concurrent positions
-const MAX_WALLET_EXPOSURE_PCT = 40;   // max % of portfolio in open positions at once
+const MAX_OPEN_POSITIONS      = 12;    // max concurrent positions
+// MİKRO-HESAP DÜZELTMESİ: $50 altı sermayede tek pozisyon bile portföyün büyük
+// kısmını kullanır → %40 limiti her alımı bloklar. Gerçek koruma slot sistemi
+// (max %15/trade) + decision-engine'de. Limit %90'a çekildi.
+const MAX_WALLET_EXPOSURE_PCT = 90;   // max % of portfolio in open positions at once
 
 // Kill switch thresholds
 const KS_DAILY_LOSS_PCT       = 5;    // 24-hour pause if daily loss > 5%
@@ -1344,11 +1348,12 @@ function getExchange(extraSymbols: string[] = []): ccxt.Exchange {
 
 async function fetchBalances() {
   const exchange = getExchange();
-  const [spotBal, fundBal] = await Promise.allSettled([
+  const [spotBal, fundBal, saveBal] = await Promise.allSettled([
     exchange.fetchBalance({ type: "spot" }),
     exchange.fetchBalance({ type: "funding" }),
+    exchange.fetchBalance({ type: "savings" }),
   ]);
-  return { spot: spotBal, fund: fundBal };
+  return { spot: spotBal, fund: fundBal, save: saveBal };
 }
 
 async function fetchCurrentBtcPrice(): Promise<number> {
@@ -1890,35 +1895,7 @@ async function runAutoStrategy() {
       : (regime?.mode === "CAUTION" || regime?.mode === "RECOVERY") ? 48 : 55;
     const rawQualified = signalsBuyFiltered.filter(s => s.signal === "buy" && !positions[s.symbol] && s.qualityScore >= rawQualThreshold);
     // Resolve pending missed-opportunity checks with this scan's fresh prices
-    { const pm: Record<string, number> = {}; for (const s of signals) pm[s.symbol] = s.currentPrice; resolveMissedOpportunities(pm); updateShadowEnginePrices(pm); if (state.shadowMode) checkShadowEngineExits(); }
-    // ── Shadow bağımsız karar döngüsü ────────────────────────────────────────
-    // Shadow kendi sermayesine göre ayrı slot hesaplar — live'dan bağımsız.
-    // CHAOS'ta shadow alımı: sadece shadowChaosAllow=true ise devam et.
-    if (isShadowEngineActive()) {
-      const orchStateShadow = getOrchestratorState();
-      const orchDecShadow   = orchStateShadow.lastDecision;
-      // CHAOS senaryosu + koruma aktif (allowNewEntries=false) → shadow alımlar bloke.
-      // shadowEnabled=false (Shadow Pasif) ise bu mod CHAOS engelinden muaf — bağımsız kontrol.
-      const shadowBlockedByChaos = orchStateShadow.shadowEnabled
-        && !!orchDecShadow
-        && orchDecShadow.scenario === "CHAOS"
-        && !orchDecShadow.allowNewEntries;
-      if (!shadowBlockedByChaos) {
-        const shadowCapital = getShadowEngineTotalValue();
-        const shadowSlots   = computeDynamicSlots(shadowCapital);
-        const shadowAmtUsdt = shadowSizeV23Mode
-          ? computePositionSizeV23({ toplamPortfoy: shadowCapital, kalanSlot: shadowSlots.slots, carpan: 1.0, safeMode: ks.safeMode })
-          : shadowSlots.amountPerSlot;
-        // Shadow coin listesini COIN_CFG ile senkronize et
-        applyShadowCoinList(getCoinCfgKeys());
-        shadowEngineEvaluate(signalsBuyFiltered, {
-          maxPositions: shadowSlots.slots,
-          amountUsdt:   shadowAmtUsdt,
-          minQuality:   mktCtx ? getMinQuality(mktCtx, effectiveShadow) : 55,
-        });
-      }
-    }
-
+    { const pm: Record<string, number> = {}; for (const s of signals) pm[s.symbol] = s.currentPrice; resolveMissedOpportunities(pm); if (state.shadowMode) checkShadowEngineExits(); }
     // ATR trailing-stop multiplier by volatility regime (wider during high vol)
     const VOL_TRAIL_MULT: Record<string, number> = { LOW: 0.8, NORMAL: 1.0, HIGH: 1.2, EXTREME: 1.5 };
     const atrTrailMult = VOL_TRAIL_MULT[vol?.regime ?? "NORMAL"] ?? 1.0;
@@ -2147,9 +2124,10 @@ async function runAutoStrategy() {
     // Gate 2.5: TradingLock (Katman 3 öncesi strateji loop filtresi)
     const orchState      = getOrchestratorState();
     const orchDecision   = orchState.lastDecision;
-    const orchBudgetMult = orchDecision
-      ? (orchDecision.scenario === "BULL" ? 1.0 : orchDecision.budgetPct / 100)
-      : 1.0;
+    // MİKRO-HESAP DÜZELTMESİ: orchBudgetMult artık boyutu küçültmüyor.
+    // SIDEWAYS'de budgetPct=40 → pozisyon ×0.40 oluyor, mikro hesapta zaten küçük
+    // slot daha da küçülüp min notional ($5) altına düşüyordu. CHAOS bloğu (aşağıda) korunuyor.
+    const orchBudgetMult = 1.0;
     // CHAOS senaryosu + koruma aktif (allowNewEntries=false) → live alımlar bloke.
     // liveEnabled=false (Live Pasif) ise bu mod CHAOS engelinden muaf — bağımsız kontrol.
     const orchBlocksLive = orchState.liveEnabled
@@ -2172,7 +2150,7 @@ async function runAutoStrategy() {
     const liveSlots    = computeDynamicSlots(totalUsdt + openValueForSlots);
     const regimeMax    = regime  ? regime.maxPositions              : MAX_OPEN_POSITIONS;
     const volReduce    = vol     ? vol.maxPositionsReduction        : 0;
-    const effectiveMax = Math.max(0, Math.min(liveSlots.slots, regimeMax, MAX_OPEN_POSITIONS) - volReduce);
+    const effectiveMax = Math.max(0, Math.min(liveSlots.slots, regimeMax) - volReduce);
     const openCount    = Object.keys(positions).length;
     if (openCount >= effectiveMax) {
       addLog({ action: "check", price: 0, message: `Max pozisyon (${openCount}/${effectiveMax}) [sepet:${liveSlots.slots}, mod:${regime?.mode ?? "?"}, vol:${vol?.regime ?? "?"}] — alım yok` });
@@ -2337,9 +2315,23 @@ async function runAutoStrategy() {
         : 0;
 
     // ── Central Decision Engine — single brain, weighted verdict ──────────────
+    // ── ML Score + Ban Kontrolu ──────────────────────────────────────────────
+    const _mlCoin    = best.symbol.replace("/USDT", "").replace("USDT", "");
+    const _mlScore   = getCoinScore(_mlCoin);
+    const _mlBanned  = isComboBanned(_mlCoin, regime?.mode ?? "NORMAL", dca.dcaMode ?? "CONSERVATIVE");
+    if (_mlBanned) {
+      addLog({ action: "check", price: best.currentPrice,
+        message: `ML BAN: ${best.symbol} bu rejim+mod kombinasyonunda yasakli` });
+      recordRejected("MAIN", best.symbol, "ML_BANNED", best.qualityScore);
+      return;
+    }
+    // ML skoru kaliteye hafif etki: >70 = +5 bonus, <30 = -10 ceza, diger = nötr
+    const _mlQuality = Math.max(0, Math.min(100,
+      best.qualityScore + (_mlScore > 70 ? 5 : _mlScore < 30 ? -10 : 0)
+    ));
     const cde = decide({
       symbol:               best.symbol,
-      qualityScore:         best.qualityScore,
+      qualityScore:         _mlQuality,
       regime,
       volatility:           vol,
       breadth:              breadthRes,
@@ -3614,7 +3606,8 @@ async function runShadowOnlyScan(): Promise<void> {
   }
 }
 
-export function activateShadowScan(): void {
+export function activateShadowScan(): void { // shadow-engine.ts kendi yonetiyor
+  return;
   if (intervalHandle) return;           // live engine çalışıyor — zaten runAutoStrategy içinde değerleniyor
   if (shadowScanHandle) clearInterval(shadowScanHandle);
   shadowScanHandle = setInterval(() => { void runShadowOnlyScan(); }, 2 * 60_000);
@@ -3622,7 +3615,8 @@ export function activateShadowScan(): void {
   logger.info("Shadow-only scan loop başlatıldı");
 }
 
-export function deactivateShadowScan(): void {
+export function deactivateShadowScan(): void { // shadow-engine.ts kendi yonetiyor
+  return;
   if (shadowScanHandle) { clearInterval(shadowScanHandle); shadowScanHandle = null; }
 }
 
@@ -3925,45 +3919,25 @@ function stopShadowEngine() {
 // ── Shadow Public API ─────────────────────────────────────────────────────────
 
 export function getShadowState(): ShadowState {
-  const wins  = shadowTradeHistory.filter(t => t.pnl >= 0).length;
-  const total = shadowTradeHistory.length;
-  return {
-    active:         shadowActive,
-    filters:        { ...shadowFilters },
-    filterDefaults: { ...SHADOW_FILTER_DEFAULTS },
-    config:         { ...shadowConfig },
-    configDefaults: { ...SHADOW_CONFIG_DEFAULTS },
-    positions:      { ...shadowPositions },
-    tradeHistory:   shadowTradeHistory.slice(0, 100),
-    totalPnl:       shadowTotalPnl,
-    totalTrades:    total,
-    winRate:        total > 0 ? Math.round((wins / total) * 100) : 0,
-    virtualBalance: shadowVirtualBalance,
-    lastPrice:      shadowLastPrice,
-    high24h:        shadowHigh24h,
-    dipFromHigh:    shadowHigh24h > 0 ? ((shadowHigh24h - shadowLastPrice) / shadowHigh24h) * 100 : 0,
-    lastBlockReason,
-  };
+  // Yeni shadow engine'den gercek state'i dogrudan donus
+  const raw = getShadowEngineRawState();
+  return raw as unknown as ShadowState;
 }
 
 export function toggleShadow(active: boolean): ShadowState {
   shadowActive = active;
   if (active) {
-    // Yeni multi-coin shadow engine'i başlat (daha önce başlatılmamışsa)
     if (!isShadowEngineActive()) {
       startRealShadowEngine(shadowConfig.startingBalanceUsdt);
-      logger.info({ balance: shadowConfig.startingBalanceUsdt }, "toggleShadow: gerçek shadow engine başlatıldı");
+      logger.info({ balance: shadowConfig.startingBalanceUsdt }, "toggleShadow: shadow engine baslatildi");
     }
-    startShadowEngine();    // eski BTC/Kraken tick'ini de çalıştır (geriye dönük uyumluluk)
-    activateShadowScan();   // live bot kapalıysa bağımsız scan döngüsünü başlat
+    // Eski BTC/Kraken tick kaldirildi — shadow-engine.ts kendi dongusuyle yonetiyor
   } else {
-    stopRealShadowEngine(); // yeni engine'i durdur → se.active = false
-    stopShadowEngine();     // eski BTC tick'ini durdur
-    deactivateShadowScan(); // shadow-only scan döngüsünü durdur
+    stopRealShadowEngine();
   }
-  persistShadow();
   return getShadowState();
 }
+
 
 export function updateShadowConfig(patch: Partial<ShadowConfig>): ShadowState {
   const prevBalance = shadowConfig.startingBalanceUsdt;
@@ -4658,6 +4632,78 @@ setTimeout(async () => {
   }
 }, 45_000);
 
+
+// ── Portföy Senkronizasyonu ────────────────────────────────────────────────────
+// Bot sadece kendi açtığı pozisyonları yönetiyor. Bu fonksiyon startup'ta
+// Binance cüzdanındaki tüm coinleri positions[] listesine ekler.
+// Sonuç: SL/TP takibi, doğru portföy hesabı, sell sinyallerinde satış çalışır.
+async function autoAdoptAllPositions(): Promise<void> {
+  try {
+    const { spot, fund, save: saveBal2 } = await fetchBalances();
+    const saveVal = saveBal2?.status === "fulfilled" ? saveBal2.value : null;
+    const spotVal = spot.status === "fulfilled" ? spot.value : null;
+    const fundVal = fund.status === "fulfilled" ? fund.value : null;
+
+    const SKIP_COINS = new Set(["USDT","BUSD","USDC","TUSD","DAI","FDUSD","USDP","BTC"]);
+    const allCoins = [...new Set([
+      ...Object.keys((spotVal as any)?.total ?? {}),
+      ...Object.keys((fundVal as any)?.total ?? {}),
+      ...Object.keys((saveVal as any)?.total ?? {}),
+    ])].filter(c => !SKIP_COINS.has(c) && !c.startsWith("LD") && c.length > 0);
+
+    logger.info({ allCoins }, "autoAdopt: bulunan coinler");
+    let adopted = 0;
+    for (const coin of allCoins) {
+      const symbol = `${coin}/USDT`;
+      if (positions[symbol]) continue;
+
+      const amount = getTotal(spotVal, coin) + getTotal(fundVal, coin);
+      if (amount <= 0) continue;
+
+      let price = 0;
+      try {
+        const r = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${coin}USDT`,
+          { signal: AbortSignal.timeout(5_000) });
+        if (r.ok) price = parseFloat(((await r.json()) as { price?: string }).price ?? "0");
+      } catch { /* fiyat alınamadı */ }
+
+      if (price <= 0 || amount * price < 2) continue;
+
+      positions[symbol] = {
+        symbol, amount,
+        buyPrice:         price,
+        buyTimestamp:     new Date().toISOString(),
+        peakPrice:        price,
+        lastKnownPrice:   price,
+        lastPriceAt:      new Date().toISOString(),
+        stopLossPct:      FALLBACK_STOP_LOSS_PCT,
+        takeProfitPct:    FALLBACK_TAKE_PROFIT_PCT,
+        atrAtEntry:       0,
+        trailingMode:     "none" as const,
+        qualityScore:     50,
+        partialTakenAtr1: false,
+        partialTakenAtr2: false,
+        partialTakenAtr3: false,
+        entryReason: `AUTO-ADOPT: $${(amount * price).toFixed(2)} cuzdandan takibe alindi`,
+      };
+      addLog({ action: "buy", price, amount, cost: amount * price,
+        message: `ADOPT: ${amount.toFixed(6)} ${coin} @ $${price.toFixed(4)} = $${(amount * price).toFixed(2)} [SL:${FALLBACK_STOP_LOSS_PCT}% TP:${FALLBACK_TAKE_PROFIT_PCT}%]` });
+      adopted++;
+    }
+
+    if (adopted > 0) {
+      persistPositions();
+      logger.info({ adopted }, "autoAdoptAllPositions: tamamlandi");
+      addLog({ action: "check", price: 0, message: `AUTO-ADOPT: ${adopted} coin takibe alindi` });
+    } else {
+      logger.info("autoAdoptAllPositions: yeni coin yok");
+    }
+  } catch (err) {
+    logger.warn({ err }, "autoAdoptAllPositions hatasi (non-critical)");
+  }
+}
+
+
 // ── Boot ──────────────────────────────────────────────────────────────────────
 
 (function initFromDisk() {
@@ -4691,4 +4737,6 @@ setTimeout(async () => {
     logger.info({ mode: state.mode, totalAutoTrades: state.totalAutoTrades }, "Auto-trade engine resumed from persisted state");
     addLog({ action: "check", price: 0, message: `Sunucu yeniden başlatıldı — bot kaldığı yerden devam ediyor (toplam ${state.totalAutoTrades} işlem)` });
   }
+  // Portfoy senkronizasyonu: 60sn sonra cuzdandaki coinleri takibe al
+  setTimeout(() => { void autoAdoptAllPositions(); }, 60_000);
 })();

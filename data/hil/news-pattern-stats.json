@@ -1,11 +1,11 @@
 {
   "FED": {
-    "samples": 15,
-    "correct": 10,
-    "accuracy": 67,
+    "samples": 16,
+    "correct": 11,
+    "accuracy": 69,
     "avgPnlWhenUp": 0.387866117610364,
-    "avgPnlWhenDown": -3.6240154696273175,
-    "lastUpdated": 1780878783965,
+    "avgPnlWhenDown": -3.409590741108988,
+    "lastUpdated": 1780909267698,
     "accuracy30d": 0,
     "accuracy90d": 0,
     "edgeDecay": 0
@@ -17,6 +17,17 @@
     "avgPnlWhenUp": 0.31166776343069297,
     "avgPnlWhenDown": -1.809584642498367,
     "lastUpdated": 1780822188269,
+    "accuracy30d": 0,
+    "accuracy90d": 0,
+    "edgeDecay": 0
+  },
+  "REGULATION": {
+    "samples": 1,
+    "correct": 0,
+    "accuracy": 0,
+    "avgPnlWhenUp": 0,
+    "avgPnlWhenDown": -0.7097385926012526,
+    "lastUpdated": 1780911307701,
     "accuracy30d": 0,
     "accuracy90d": 0,
     "edgeDecay": 0
